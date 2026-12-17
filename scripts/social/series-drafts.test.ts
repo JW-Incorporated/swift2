@@ -180,6 +180,12 @@ describe('social-series-drafts.yml', () => {
     expect(same).toBeGreaterThan(lines.findIndex((l) => /git ls-remote --exit-code --heads origin "\$BRANCH"/.test(l)));
     expect(same).toBeLessThan(lines.findIndex((l) => /^\s*else/.test(l)));
     expect(step).toMatch(/set -euo pipefail/);
+    const push = lines.findIndex((l) => /git push origin "\$BRANCH"/.test(l));
+    for (const re of [/git config lfs\.locksverify false/, /git config "lfs\.https:\/\/github\.com\/\$\{GITHUB_REPOSITORY\}\.git\/info\/lfs\.locksverify" false/]) {
+      const at = lines.findIndex((l) => re.test(l));
+      expect(at).toBeGreaterThan(-1);
+      expect(at).toBeLessThan(push);
+    }
   });
   it('writes nothing with its own token, never merges and never approves', () => {
     expect(wf.permissions).toEqual({ contents: 'read' });
@@ -241,5 +247,11 @@ describe('readScheduledItems, for the planners', () => {
     schedule(item);
     writeFileSync(path.join(root, SCHEDULED_DIR, 'broken.json'), '{');
     expect(readScheduledItems(root).map(({ data }) => data.reelId)).toEqual([item.reelId]);
+  });
+  it('leaves out a waiting file whose scheduledAt is not a string or whose sources are not a list', () => {
+    schedule(seriesItem({ reelId: 'blank-spaces-rel-harris-a', scheduledAt: 123 }));
+    schedule(seriesItem({ reelId: 'blank-spaces-rel-harris-b', sources: 'x' }));
+    schedule(seriesItem({ reelId: 'blank-spaces-rel-harris-c' }));
+    expect(readScheduledItems(root).map(({ data }) => data.reelId)).toEqual(['blank-spaces-rel-harris-c']);
   });
 });

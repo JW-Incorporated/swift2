@@ -123,6 +123,8 @@ jobs:
           else
             git config user.name 'github-actions[bot]'
             git config user.email 'github-actions[bot]@users.noreply.github.com'
+            git config lfs.locksverify false
+            git config "lfs.https://github.com/${GITHUB_REPOSITORY}.git/info/lfs.locksverify" false
             git checkout -b "$BRANCH"
             git add $PATHS
             git commit -m "$TITLE"

@@ -86,7 +86,15 @@ export function recall({ items, branches, made, readDraft, today, scheduled = []
     if (!entries.has(id)) entries.set(id, entryFromId(id, date));
   }
   // Last, so that a draft of it, open or closed, speaks for it: a series reel that waits for its draft holds its day.
-  for (const { data } of scheduled) if (!entries.has(data.reelId)) entries.set(data.reelId, entryFromItem(data));
+  for (const { file, data } of scheduled) {
+    if (entries.has(data.reelId)) continue;
+    // One bad waiting file must never stop the planner; series-drafts.yml is red for it.
+    try {
+      entries.set(data.reelId, entryFromItem(data));
+    } catch (err) {
+      console.warn(`::warning::reel planner: ${file ?? data.reelId} in social/scheduled/ cannot be read, left out (${err.message})`);
+    }
+  }
   const all = [...entries.values()];
   const bad = all.find(({ id, date, stories }) => !id || Number.isNaN(Date.parse(date)) || !Array.isArray(stories));
   if (bad) throw new Error(`an earlier reel cannot be read: ${JSON.stringify(bad).slice(0, 200)}`);

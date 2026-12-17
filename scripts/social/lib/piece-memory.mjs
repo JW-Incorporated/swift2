@@ -44,7 +44,8 @@ export function readScheduledItems(root) {
   return files.flatMap((f) => {
     try {
       const data = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
-      return data?.mediaKind === 'reel' && typeof data.reelId === 'string' && !Number.isNaN(Date.parse(data.scheduledAt)) ? [{ file: path.join(dir, f), data }] : [];
+      const sound = data?.mediaKind === 'reel' && typeof data.reelId === 'string' && typeof data.scheduledAt === 'string' && !Number.isNaN(Date.parse(data.scheduledAt)) && (data.sources === undefined || Array.isArray(data.sources));
+      return sound ? [{ file: path.join(dir, f), data }] : [];
     } catch {
       return [];
     }
