@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 104
+
+## Taylor Swift Expressed Affection for Jason Isbell in 2019
+
+- first seen: 2026-12-17 05:38 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a 2019 statement, Taylor Swift expressed her admiration for Jason Isbell, and he was later spotted attending her birthday celebration. This shows a continued connection between the two artists.
+- sources:
+  - [unverified] Country Thang Daily — https://www.countrythangdaily.com/jason-isbell-joined-jack-antonoff-at-taylor-swifts-birthday-dinner-years-after-she-said-i-love-jason-isbell/
 
 ## Trending Manicure Styles Inspired by Celebrities Including Taylor Swift
 
@@ -877,19 +885,3 @@ Stories: 105
 - summary: Taylor Swift sent a message after the Chiefs' loss against the Bengals, coinciding with significant personal news. The details surrounding the personal news were not specified in the snippet.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sends-message-chiefs-052802445.html
-
-## Taylor Swift Posts Rare Photo for Her 37th Birthday
-
-- first seen: 2026-12-14 04:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: On her 37th birthday, Taylor Swift shared a rare photo, marking the occasion with her fans. The post reflects a personal moment from the singer's special day.
-- sources:
-  - [unverified] KarloBag.eu — https://karlobag.eu/en/entertainment/taylor-swift-shares-rare-childhood-photo-for-her-37th-birthday-and-thanks-fans-f-2boon/
-
-## Kolossal Arts Explores Taylor Swift's Friendship Bracelets
-
-- first seen: 2026-12-14 04:46 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Kolossal Arts discusses the trend of friendship bracelets inspired by Taylor Swift and their cultural significance. The article highlights various artistic interpretations and their popularity among fans.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/kolossal-arts-taylor-swift-friendship-043000475.html
