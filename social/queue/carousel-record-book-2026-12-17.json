@@ -121,5 +121,19 @@
     "at": "2026-12-16T04:22:33.282Z",
     "tries": 1,
     "bodyHash": "sha256:99a378d73d32c2fa9c434da177c3cae137d28321abe3ac2de658d927cc82e5a6"
+  },
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T00:23:01.856Z",
+      "bodyHash": "sha256:39355a7cecf7a07e6955b60025c587aa5c897ec8da9c9e52b033ac282e20ad0d",
+      "sig": "18f5566d7097c6437d1aafda333ff1f26b52a21306065af650170532cf7f0398"
+    }
   }
 }
