@@ -10,13 +10,16 @@ import { JUDGE_MODEL, buildJudgeRecord, signJudge } from './lib/judge-rubric.mjs
 const KEY = 'test-key';
 const AT = '2026-10-09T12:00:00.000Z';
 const ITEM = { platform: 'x', body: 'hello', scheduledAt: '2026-10-10T00:00:00Z', campaign: 'c1' };
+// A peer review that passes all three checks (lib/peer-review.mjs): every passing record carries one now.
+const REVIEW = { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 5, speaksAsTaylor: false, notes: {} };
+const POSTED = [{ platform: 'x', body: 'an older, different post', campaign: 'old', postedAt: '2026-10-01T00:00:00Z' }];
 
 function harness(item: Record<string, unknown> = ITEM, gate = { ok: true, output: '' }) {
   const writes = new Map<string, string>();
   const readFileImpl = vi.fn(() => JSON.stringify(item));
   const writeFileImpl = vi.fn((p: string, text: string) => void writes.set(String(p), text));
   const checkDraftsImpl = vi.fn(() => gate);
-  return { writes, readFileImpl, writeFileImpl, checkDraftsImpl, readMediaImpl: () => null };
+  return { writes, readFileImpl, writeFileImpl, checkDraftsImpl, readMediaImpl: () => null, readPostedImpl: () => POSTED, readQueueImpl: () => [] };
 }
 
 describe('stampTreeAuto — judge enforcement in the parent (SOCIAL_JUDGE_KEY)', () => {
@@ -24,7 +27,7 @@ describe('stampTreeAuto — judge enforcement in the parent (SOCIAL_JUDGE_KEY)',
   const FILE = '2026-10-10-a-x.json';
   const scores = { onVoice: 4, specific: 5, formula: 4, notEmbarrassed: 5 };
   const signed = (over: Record<string, unknown> = {}, body = ITEM.body) => {
-    const judge: Record<string, unknown> = { ...buildJudgeRecord({ model: JUDGE_MODEL, scores, body, at: AT }), ...over };
+    const judge: Record<string, unknown> = { ...buildJudgeRecord({ model: JUDGE_MODEL, scores, body, at: AT }), review: REVIEW, ...over };
     return { ...ITEM, critique: { judge: { ...judge, sig: signJudge(judge, FILE, JKEY) } } };
   };
   const run = (item: Record<string, unknown>, judgeKey = JKEY) => {
@@ -133,7 +136,7 @@ describe('runCli — exit codes and the pending signal the workflow reads', () =
     return { code, h, appended, out };
   };
   const judged = (scores: Record<string, number>) => {
-    const judge = buildJudgeRecord({ model: JUDGE_MODEL, scores, body: ITEM.body, at: AT });
+    const judge = { ...buildJudgeRecord({ model: JUDGE_MODEL, scores, body: ITEM.body, at: AT }), review: REVIEW };
     return { ...ITEM, critique: { judge: { ...judge, sig: signJudge(judge, 'a-x.json', JKEY) } } };
   };
   const good = { onVoice: 4, specific: 5, formula: 4, notEmbarrassed: 5 };
