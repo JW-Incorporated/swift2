@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 103
+
+## Taylor Swift Confirms Pregnancy Through Unexpected Announcement
+
+- first seen: 2026-12-17 11:24 UTC | category: relationship | importance: 8
+- verification_status: rumor | source_count: 1
+- summary: In an unexpected turn, Taylor Swift has confirmed her pregnancy, as reported by The News International. Details regarding the announcement and circumstances remain unclear, but the news has garnered significant attention.
+- sources:
+  - [unverified] The News International — https://www.thenews.com.pk/latest/1427969-taylor-swift-confirms-pregnancy-in-the-unlikeliest-of-ways
 
 ## Taylor Swift praises 'The 2 Johnnies' in €10m Dalkey property
 
@@ -867,19 +875,3 @@ Stories: 104
 - summary: Recent discussions have sparked intense rumors about Taylor Swift's potential pregnancy, with some fans expressing disappointment. The situation has drawn considerable attention and commentary from various sources.
 - sources:
   - [established] The Independent — https://www.independent.co.uk/life-style/taylor-swift-pregnant-travis-kelce-lily-allen-hailey-bieber-b3102215.html
-
-## Taylor Swift dons $120 necklace for her 37th birthday dinner in NYC
-
-- first seen: 2026-12-14 10:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted wearing a $120 necklace during her 37th birthday dinner in New York. The fashionable choice was highlighted by Something About Rocks.
-- sources:
-  - [unverified] Something About Rocks — https://somethingaboutrocks.com/taylor-swift-wears-120-necklace-to-37th-birthday-party-dinner-in-new-york/
-
-## Polymarket Speculates on Taylor Swift's Potential Pregnancy by 2027
-
-- first seen: 2026-12-14 10:36 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new speculation from Polymarket discusses the possibility of Taylor Swift being pregnant by June 30, 2027.
-- sources:
-  - [unverified] Polymarket — https://polymarket.com/event/taylor-swift-pregnant-in-2025/taylor-swift-pregnant-by-june-30-2027
