@@ -95,7 +95,8 @@ function picturesOf(candidates, name) {
     .map((candidate) => choosePhoto([candidate], name))
     .filter(({ photo, photoCheck }) => photo && !photo.standIn && photoCheck.state !== 'rejected' && !seen.has(photo.url) && seen.add(photo.url))
     .sort((a, b) => (a.photoCheck.state === 'approved' ? 0 : 1) - (b.photoCheck.state === 'approved' ? 0 : 1))
-    .map(({ photo }) => ({ url: photo.url, credit: creditLine(photo.credit), flat: FLAT.test(`${decodeURIComponent(new URL(photo.url).pathname)} ${photo.caption ?? ''}`) }));
+    // The caption says what the picture shows, for the words written under the film (captions/brief.mjs).
+    .map(({ photo }) => ({ url: photo.url, credit: creditLine(photo.credit), flat: FLAT.test(`${decodeURIComponent(new URL(photo.url).pathname)} ${photo.caption ?? ''}`), ...(clean(photo.caption) ? { caption: clean(photo.caption) } : {}) }));
 }
 
 /** The credit as it is printed under a picture: who took it, without our own notes. */

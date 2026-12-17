@@ -1,5 +1,5 @@
 // What the planner remembers, from where, and what that keeps it from doing twice.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { dayFrom, limits, nothingDue, weekOf } from './due.mjs';
 import { makeWorld } from './fixture';
 import { WEEK_TOTAL, readMix } from './mix.mjs';
@@ -44,6 +44,26 @@ describe('an earlier reel', () => {
     } as Loose);
     expect(got.map((e: Loose) => [e.id, e.counts]).sort()).toEqual([[a.reelId, true], [b.reelId, false], [c.reelId, true]].sort());
     expect(got.find((e: Loose) => e.id === b.reelId)).toMatchObject({ mood: b.madeWith.mood });
+  });
+
+  it('counts a series reel that waits for its draft, unless a draft of it speaks for it', () => {
+    const series = { mediaKind: 'reel', reelId: 'blank-spaces-rel-harris-2026-12-17', scheduledAt: '2026-12-17T20:00:00Z', sources: [], body: 'x' };
+    const rejected = { ...series, reelId: 'blank-spaces-rel-alwyn-2026-12-18', scheduledAt: '2026-12-18T20:00:00Z' };
+    const got = recall({ items: NONE, branches: [{ number: 5, ref: `tree/draft/reel-${rejected.reelId}`, state: 'CLOSED', date: FROM }], made: [], today: FROM, readDraft: () => rejected, scheduled: [{ data: series }, { data: rejected }] } as Loose);
+    expect(got.map((e: Loose) => [e.id, e.date, e.counts])).toEqual([[series.reelId, '2026-12-17', true], [rejected.reelId, '2026-12-18', false]]);
+    // The reel planner leaves that day to the series.
+    expect(nothingDue({ entries: got, madeToday: [] }, { today: '2026-12-16', perWeek: 4, perDay: 1 })).toBeNull();
+    expect(nothingDue({ entries: [...got, { id: 'p', date: '2026-12-16', counts: true }], madeToday: [] }, { today: '2026-12-16', perWeek: 4, perDay: 1 })).toMatch(/taken/);
+  });
+
+  it('skips a malformed waiting series reel with a warning, and goes on', () => {
+    const good = { mediaKind: 'reel', reelId: 'blank-spaces-rel-harris-2026-12-17', scheduledAt: '2026-12-17T20:00:00Z', sources: [], body: 'x' };
+    const bad = { ...good, reelId: 'blank-spaces-rel-alwyn-2026-12-18', sources: 'not a list' };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const got = recall({ items: NONE, branches: [], made: [], today: FROM, readDraft: () => null, scheduled: [{ file: 'bad.json', data: bad }, { file: 'good.json', data: good }] } as Loose);
+    expect(got.map((e: Loose) => e.id)).toEqual([good.reelId]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('bad.json'));
+    warn.mockRestore();
   });
 
   it('stops the run when a draft cannot be read', () => {

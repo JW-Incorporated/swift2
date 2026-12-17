@@ -2,6 +2,7 @@
 // (docs/social/reels.md, "The queue item"). It never writes an approval.
 import { FORMAT_NAMES } from './mix.mjs';
 import { addDays } from './due.mjs';
+import { filmBeats } from './film-beats.mjs';
 import { madeWith, reelIdOf } from './memory.mjs';
 
 /** TikTok joins when its sender and key are there (docs/social/switching-on.md). */
@@ -37,6 +38,8 @@ export function queueItem({ candidate, choice, reel, facts, caption, opening }, 
     media: [`/social/library/reels/${reelId}.jpg`],
     video,
     onScreenText: wordsShown(reel),
+    // Shot by shot what the viewer sees, for the caption writer (captions/brief.mjs). The judge does not read it.
+    film: filmBeats(reel, facts.stories),
     sources: [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
     campaign: `reel:${candidate.kind}`,
     why: `Made by the reel planner: ${candidate.kind}, told as "${choice.structure}${choice.order ? `: ${choice.order}` : ''}".`,

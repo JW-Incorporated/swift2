@@ -90,3 +90,43 @@ planner does not call it yet. An id without an entry in `SERIES` cannot be rende
 | 14 | rel-styles | | 4 |
 | 15 | single-2013 | | the old teaser |
 | 16 | single-early | | 12 |
+
+## Drafts that open on time
+
+Nobody has to open a series draft by hand. Each finished reel waits on main in
+`social/scheduled/<id>.json` (its queue item, without approval or judge record) and
+`<id>.jpg` (its poster, in LFS), with its film already in the reel store. That folder is
+inert: the poster, the judge and the approval never read it, and `store-reel.mjs prune`
+keeps its films.
+
+```
+node scripts/social/series-drafts.mjs stage --item <item.json> --video <film.mp4> --poster <poster.jpg>
+```
+
+checks the item and its film (the sha256 must be in the reel's `films`, and not retired),
+uploads the film, and writes the two files, which go to main through an ordinary PR.
+
+`social-series-drafts.yml` (hourly, and on the home clock; only while `SOCIAL_VIDEO_ENABLED` is
+`true`, never under `SOCIAL_FREEZE`) opens each one **30 hours before its `scheduledAt`**,
+through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`, as one
+`tree/draft/reel-<id>` PR created with the label `social-draft`. From there it is a
+hand-opened draft: the judge, the message, and only the owner's own tick.
+
+It never opens one that had a draft before, open, merged or closed, or that is queued,
+posted or failed, so nothing goes red after the series. A run that pushed the branch and
+died before the PR is picked up by the next one, which opens the PR only when the branch
+is exactly this draft. It is red for a film the series does not list, an open draft
+without its label, a branch that is not exactly the draft, or a slot that passed 12 hours
+ago without a draft.
+
+Why 30 hours: the poster waits for `scheduledAt` and then takes the next free reel slot
+(one a day, `reels.maxPerPlatformPerWeek` a week, the earliest `scheduledAt` first); an
+evergreen reel stays postable for 14 days after it. A draft without the owner's tick is
+closed 48 hours after it opened (`retire-stale-drafts.mjs`), and the approval message must
+stay among the channel's last 100. So the owner has a day before the slot, and 18 hours
+after it, to tick.
+
+The reel planner counts the waiting reels in `social/scheduled/` as taken days in its
+memory (`readScheduledItems`), so with three series reels a week it plans at most one
+reel of its own there, on another day. Delete `social/scheduled/` when the series is over,
+so that `store-reel.mjs prune` can remove the films.
