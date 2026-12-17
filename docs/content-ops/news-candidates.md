@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 97
+
+## Taylor Swift Showcases Versatile Bag for Various Events
+
+- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift demonstrates the versatility of a handbag that can be used for different occasions, from Knicks games to holiday parties, as highlighted in Harper's BAZAAR.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74731989/taylor-swift-dior-cigale-bag-rewear-holiday-party-photos/
+
+## Taylor Swift Spotted in Make-Up Free Moments
+
+- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent article showcases various moments of Taylor Swift without makeup, capturing the attention of fans and observers alike. The focus on her natural appearance emphasizes her authenticity.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/free-taylor-swift-moments-had-140000494.html
+
+## Taylor Swift's Former Beverly Hills Home Sells for Nearly $7 Million
+
+- first seen: 2026-12-17 16:32 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift's former Beverly Hills estate, significant in her career, has been sold for nearly $7 million. The sale marks a notable event in the real estate market related to the singer.
+- sources:
+  - [unverified] InStyle — https://www.aol.com/articles/taylor-swift-former-beverly-hills-155813000.html
 
 ## Taylor Swift Spotted With Brittany Mahomes
 
@@ -167,9 +191,10 @@ Stories: 96
 ## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
 
 - first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-brittany-mahomes-christmas-party-chiefs-wags-1236409084/
   - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
@@ -435,14 +460,6 @@ Stories: 96
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/15/entertainment/taylor-swift-takes-major-step-toward-winning-her-first-oscar-for-toy-story-5-song/
 
-## Taylor Swift Hit with Second Lawsuit Over 'Life of a Showgirl'
-
-- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is facing a second lawsuit from a woman claiming rights related to 'Life of a Showgirl'. Details of the claims have not been disclosed in the brief report.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
-
 ## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
 
 - first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
@@ -461,6 +478,14 @@ Stories: 96
   - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
   - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/16/taylor-swift-charli-xcx-lady-gaga-and-doechii-make-the-oscars-song-shortlist/
   - [unverified] WSB-TV — https://www.wsbtv.com/news/trending/2027-oscars-taylor-swift-lady-gaga-make-cut-best-original-song-12-shortlists-named/DAJLXFWX3NBFPBWACPAEEHYWMU/
+
+## Taylor Swift Hit with Second Lawsuit Over 'Life of a Showgirl'
+
+- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is facing a second lawsuit from a woman claiming rights related to 'Life of a Showgirl'. Details of the claims have not been disclosed in the brief report.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
 
 ## Performer Files Lawsuit Against Taylor Swift Over Album Title
 
@@ -802,19 +827,3 @@ Stories: 96
 - summary: Taylor Swift has paired Aquazzura shoes with her icy blue Prada birthday dress. The combination highlights her fashion sense and attention to detail.
 - sources:
   - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
-
-## Taylor Swift Celebrates 37th Birthday in Baby Blue Dress
-
-- first seen: 2026-12-14 16:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift was spotted wearing a baby blue dress for her 37th birthday celebration, which coincided with rumors about her potential pregnancy.
-- sources:
-  - [unverified] TMZ — https://news.google.com/rss/articles/CBMimAFBVV95cUxNLXRIT2NUTEo4TkVnWXo5eXc3M21FeGI5ei0zdThQQ2pQWExtdzl4LTQyb2ZtWG1LaVZDalMzSXhRSE84UnJHaXFHSEY0cWdlaUh2Znh5aVpCT2d1LUczcW13bHdDUmRYZmEyRmhITHBReWRzVFFLdXRwWTk5M3l4RFltdE5DQWRqTEd3cmZnZkJEXzB2bnpESg?oc=5
-
-## Taylor Swift Holds Birthday Squad Meeting
-
-- first seen: 2026-12-14 16:31 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: For her birthday, Taylor Swift organized a gathering with her close friends, often referred to as her 'squad'. This event reflects her strong connections with her inner circle.
-- sources:
-  - [established] The Cut — https://www.thecut.com/article/taylor-swift-37-birthday-dinner.html
