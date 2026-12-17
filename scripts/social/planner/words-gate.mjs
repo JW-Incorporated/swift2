@@ -95,9 +95,15 @@ function orderFaults(said, facts) {
   return found;
 }
 
+/**
+ * Our own words on screen ask the viewer nothing: a question over a film reads as a quiz and a reflex (the judge marks it
+ * down as formula). The same rule as the Blank Spaces series. A headline of the archive keeps its words.
+ */
+export const asksOnScreen = (said) => said.filter(({ text, frame, written }) => (frame || written) && text.includes('?')).map(({ text }) => `"${text}" asks the viewer a question on screen: say it as a statement or a tease`);
+
 /** Findings for the words on screen; `[]` when every one of them is backed. Reported news must name who reported it. */
 export function gateScreen(said, facts) {
-  const found = said.map((item) => lineFault(item, facts)).filter(Boolean);
+  const found = [...said.map((item) => lineFault(item, facts)).filter(Boolean), ...asksOnScreen(said)];
   for (const story of facts.stories) {
     if (story.hold) found.push(`${story.id} may not be used: ${story.hold}`);
     if (story.outlet && said.some((item) => item.story === story.id) && !said.some((item) => item.frame === 'outlet-says' && item.slots?.outlet === story.outlet))

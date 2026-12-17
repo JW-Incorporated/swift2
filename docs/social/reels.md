@@ -26,6 +26,7 @@ This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` 
 | `media` | Exactly the poster |
 | `video` | `sha256`, `bytes`, `durationSec`, `width`, `height` |
 | `onScreenText` | Every line shown, in order |
+| `film` | Optional, written by the reel planner: shot by shot, from when to when (seconds), what is on screen, the stories and the picture it shows, and the words over it. Only the caption writer reads it (`captions.md`); the judge and the poster do not |
 | `format` | One of the formats in [`results.md`](results.md). Optional, but without it the piece teaches the mix nothing |
 | `sources` | Ids of the site stories it is made from. They stay in each posted record |
 | `critique` | As for photos |

@@ -16,18 +16,18 @@ const ORANGE = 'vault-tloas-all-12-tracks-debut-as-the-hot-100s-entire-top-12';
 
 export const CLUE_SCRIPTS = {
   'clue-seven-palm-trees': {
-    seal: '679c98e30e9c', stories: [ME], thing: { kind: 'palms', count: 7 }, ask: 'did you count them?',
+    seal: '679c98e30e9c', stories: [ME], thing: { kind: 'palms', count: 7 }, ask: 'count the trees again',
     told: 'seven palm trees, fans said album number seven, and she confirmed the clue later.',
     lines: [
       ['count the *palm trees*', 'plant', 'seven palm trees', 'thing'],
       ['she posted *seven*', 'plant', 'posted an Instagram photo of seven palm trees', 'near'],
-      ['her next album? *number seven*', 'plant', 'her upcoming seventh studio album', 'tile'],
+      ['her next album: *number seven*', 'plant', 'her upcoming seventh studio album', 'tile'],
       ['then came *ME!*', 'payoff', 'The Lover rollout began with “ME!,”', ['close', HER]],
       ['she *confirmed* it later', 'payoff', 'Taylor later confirmed the palm-tree post', 'payoff'],
     ],
   },
   'clue-lover-neon-sign': {
-    seal: 'e0a2ddcae7a7', stories: [ME], thing: { kind: 'neon', label: 'Lover' }, ask: 'did you spot it?',
+    seal: 'e0a2ddcae7a7', stories: [ME], thing: { kind: 'neon', label: 'Lover' }, ask: 'look at the sign behind her',
     told: 'the album title was glowing on a sign in the ME! video, and she told us it was hidden in there.',
     lines: [
       ['the title was *right there*', 'plant', 'the word “Lover” glowing in neon', 'thing'],
@@ -38,7 +38,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-orange-door-showgirl': {
-    seal: '1cbef8e7f75b', stories: [ORANGE], thing: { kind: 'door' }, ask: 'did you see it coming?',
+    seal: '1cbef8e7f75b', stories: [ORANGE], thing: { kind: 'door' }, ask: 'watch which door she takes',
     told: 'she left the last show through an orange door, and the next era came in orange.',
     lines: [
       ['she left through *a door*', 'plant', 'Taylor exited through an orange door', 'thing'],
@@ -49,10 +49,10 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-1989-elevator-eighteen': {
-    seal: '0da983b1ee71', stories: [], thing: { kind: 'button', label: '18' }, ask: 'what would you have guessed?',
+    seal: '0da983b1ee71', stories: [], thing: { kind: 'button', label: '18' }, ask: 'watch the button she keeps pressing',
     told: 'a button marked 18, pressed over and over. on August 18 she announced 1989.',
     lines: [
-      ['why *18?*', 'plant', 'an elevator button marked 18', 'thing'],
+      ['the button says *18*', 'plant', 'an elevator button marked 18', 'thing'],
       ['pressed *again* and again', 'plant', 'being pressed repeatedly', 'near'],
       ['her *first clue*', 'plant', 'what she called her “first clue”', 'plant'],
       ['then came *August 18*', 'payoff', 'On August 18', 'gap'],
@@ -60,7 +60,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-iheartradio-butterfly-stilettos': {
-    seal: 'df3575f3f9a3', stories: [ME], thing: { kind: 'butterflies' }, ask: 'did you notice the shoes?',
+    seal: 'df3575f3f9a3', stories: [ME], thing: { kind: 'butterflies' }, ask: 'look down at her shoes',
     told: 'she wore butterflies on her shoes, and the ME! video opened with a snake bursting into more of them.',
     lines: [
       ['after all those *snakes*', 'plant', 'the snake-heavy reputation palette', ['tile', { era: 'reputation', from: 2 }]],
@@ -70,7 +70,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-lover-426-countdown': {
-    seal: 'e54a86eb4505', stories: [ME], thing: { kind: 'countdown', label: '4.26' }, ask: 'what was your guess?',
+    seal: 'e54a86eb4505', stories: [ME], thing: { kind: 'countdown', label: '4.26' }, ask: 'the countdown never said what for',
     told: 'a countdown to 4.26, and not yet a word about why. the answer was ME!',
     lines: [
       ['*4.26* and no reason', 'plant', 'pointing to 4.26, without initially saying what would happen', 'thing'],
@@ -81,7 +81,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-lover-nashville-butterfly-mural': {
-    seal: '70837d1a926c', stories: [ME], thing: { kind: 'butterflies', shade: 0.15 }, ask: 'would you have gone?',
+    seal: '70837d1a926c', stories: [ME], thing: { kind: 'butterflies', shade: 0.15 }, ask: 'a wall in town, and then her',
     told: 'a butterfly mural in Nashville, then she showed up there with fans, and the next day we had ME!',
     lines: [
       ['a *mural* showed up', 'plant', 'A butterfly mural appeared in Nashville', ['thing', { start: 0.7 }]],
@@ -92,7 +92,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-fearless-april-ninth': {
-    seal: 'e162df36606e', stories: [], thing: { kind: 'letters', label: 'APRIL\nNINTH' }, ask: 'do you read every capital now?',
+    seal: 'e162df36606e', stories: [], thing: { kind: 'letters', label: 'APRIL\nNINTH' }, ask: 'read only the capital letters',
     told: 'the random capitals in her letter spelled APRIL NINTH, and Fearless (Taylor’s Version) came out on April 9.',
     lines: [
       ['read the *capital letters*', 'plant', 'random capital letters', 'thing'],
@@ -103,7 +103,7 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-fearless-vault-scramble': {
-    seal: '3d44602bf954', stories: [], thing: { kind: 'letters', label: 'VAULT\nTRACKS' }, ask: 'how fast did you solve it?',
+    seal: '3d44602bf954', stories: [], thing: { kind: 'letters', label: 'VAULT\nTRACKS' }, ask: 'unscramble it before the end',
     told: 'she posted scrambled letters for fans to decode, and then she revealed the full tracklist.',
     lines: [
       ['she *scrambled* the letters', 'plant', 'a vault video with scrambled letters', 'thing'],
@@ -114,10 +114,10 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-showgirl-1212-countdown': {
-    seal: '572c16184b1a', stories: [SHOWGIRL], thing: { kind: 'countdown', label: '12:12' }, ask: 'were you refreshing too?',
+    seal: '572c16184b1a', stories: [SHOWGIRL], thing: { kind: 'countdown', label: '12:12' }, ask: 'watch the clock on her site',
     told: 'the countdown on her website was set to run out at 12:12, and behind it was album number 12.',
     lines: [
-      ['why *12:12?*', 'plant', 'set to expire at 12:12 a.m. ET', 'thing'],
+      ['it runs out at *12:12*', 'plant', 'set to expire at 12:12 a.m. ET', 'thing'],
       ['on *her own* website', 'plant', 'Taylor’s website displayed', 'plant'],
       ['glittering and *orange*', 'plant', 'a glittering orange countdown', 'near'],
       ['then it *ran out*', 'payoff', 'At the end of the countdown', ['close', STAR]],
@@ -125,10 +125,10 @@ export const CLUE_SCRIPTS = {
     ],
   },
   'clue-showgirl-briefcase-colors': {
-    seal: '2774a56b472e', stories: [SHOWGIRL], thing: { kind: 'briefcase', label: 'T.S.' }, ask: 'what did you think it was?',
+    seal: '2774a56b472e', stories: [SHOWGIRL], thing: { kind: 'briefcase', label: 'T.S.' }, ask: 'keep your eyes on the briefcase',
     told: 'a mint green briefcase, orange initials, a blurred album, and then The Life of a Showgirl.',
     lines: [
-      ['what’s in the *briefcase?*', 'plant', 'a mint-green briefcase', 'thing'],
+      ['something in the *briefcase*', 'plant', 'a mint-green briefcase', 'thing'],
       ['mint green, *orange* initials', 'plant', 'a mint-green briefcase marked with orange “T.S.” initials', 'plant'],
       ['the album was *blurred*', 'plant', 'pulling a blurred album', 'near'],
       ['gap', ['close', STAR]],

@@ -51,9 +51,49 @@ const titleOf = ({ text }) => /^Title: (.+)$/m.exec(text)?.[1] ?? '';
  */
 const filmOf = (item, sources) => (item.format === 'site-cut' ? { eras: (item.madeWith?.eras ?? []).map((era) => ERA_NAMES.get(era) ?? era), headlines: sources.map(titleOf).filter(Boolean) } : null);
 
+/** The end card says where and who; it is no detail. */
+const ADDRESS = new Set(['longlivets.com', 'made by fans']);
+/** A page of a story is on screen long enough to read: the film opens it. */
+const OPENS = /^the page of a story/;
+
 /**
- * `{ shown, film, screen, sources, outlets, end }`. `sources` are `{ id, text, reported }`. Throws when a story cannot be
- * read: nothing is written about a story nobody can look up.
+ * A reel's shots as lines for the writer, from `film` of the queue item (planner/film-beats.mjs), or null for a piece
+ * made before it was kept. A story is named by its headline.
+ */
+function beatsOf(item, sources) {
+  if (!Array.isArray(item.film)) return null;
+  const title = new Map(sources.map((s) => [s.id, titleOf(s)]));
+  return item.film.map(({ at, until, shows, stories = [], picture, words = [] }) => [
+    `${at}-${until} s: ${shows}`,
+    ...stories.flatMap((id) => (title.get(id) ? [`story "${title.get(id)}"`] : [])),
+    ...(picture ? [`the picture: ${picture}`] : []),
+    ...(words.length ? [`words on screen: ${words.map((w) => `"${w}"`).join(' ')}`] : []),
+  ].join(' | '));
+}
+
+/**
+ * What the viewer of a site cut or a carousel really sees, or null for other pieces: `{ text, lead, eras }`. `text` is
+ * the words on screen, the headlines shown and what the pictures show; `lead` the stories the film opens (a carousel:
+ * all its slides), whose text comes first. The caption's main detail has to be in these (gate.mjs).
+ */
+function seenOf(item, sources, film) {
+  if (isCarouselItem(item)) return { text: slideLines(item).join('\n'), lead: sources.map((s) => s.id), eras: [] };
+  if (!film) return null;
+  const byId = new Map(sources.map((s) => [s.id, s]));
+  const beats = Array.isArray(item.film) ? item.film : null;
+  const shown = beats ? [...new Set(beats.flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : sources.map((s) => s.id);
+  const opened = beats ? [...new Set(beats.filter((b) => OPENS.test(b.shows)).flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : [];
+  const words = (beats ? beats.flatMap((b) => b.words ?? []) : item.onScreenText).filter((w) => !ADDRESS.has(w));
+  const pictures = beats ? beats.flatMap((b) => b.picture ?? []) : [];
+  return { text: [...words, ...shown.map((id) => titleOf(byId.get(id))), ...pictures].filter(Boolean).join('\n'), lead: opened.length ? opened : shown.slice(0, 1), eras: film.eras };
+}
+
+/** The stories the film opens first, then the others: those are support. */
+const leadFirst = (sources, seen) => (seen ? [...sources.filter((s) => seen.lead.includes(s.id)), ...sources.filter((s) => !seen.lead.includes(s.id))] : sources);
+
+/**
+ * `{ shown, film, beats, seen, screen, sources, outlets, end }`. `sources` are `{ id, text, reported }`. Throws when a
+ * story cannot be read: nothing is written about a story nobody can look up.
  */
 export async function briefOf(item, { archive, read = readSources } = {}) {
   if (isCarouselItem(item)) {
@@ -63,7 +103,7 @@ export async function briefOf(item, { archive, read = readSources } = {}) {
       if (!story?.date || story.hold) throw new Error(`the story ${id} may not be used`);
       return { id, text: [`Title: ${story.title}`, `Date: ${dateLabel(story)}`, `Summary: ${story.lead}`].join('\n'), reported: false };
     });
-    return { shown: SHOWN.carousel, screen: slideLines(item), sources, outlets: [], end: signOff(item) };
+    return { shown: SHOWN.carousel, screen: slideLines(item), seen: seenOf(item, sources, null), sources, outlets: [], end: signOff(item) };
   }
   const day = item.scheduledAt.slice(0, 10);
   const sources = [];
@@ -72,5 +112,7 @@ export async function briefOf(item, { archive, read = readSources } = {}) {
     const status = /^Status: (.+)$/m.exec(text)?.[1];
     sources.push({ id, reported: status !== undefined && status !== 'confirmed', text: [text, item.format === 'on-this-day' && yearsAgo(text, day)].filter(Boolean).join('\n') });
   }
-  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), film: filmOf(item, sources), screen: item.onScreenText, sources, outlets: outletsOf(item.onScreenText), end: signOff(item) };
+  const film = filmOf(item, sources);
+  const seen = seenOf(item, sources, film);
+  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), film, beats: beatsOf(item, sources), seen, screen: item.onScreenText, sources: leadFirst(sources, seen), outlets: outletsOf(item.onScreenText), end: signOff(item) };
 }
