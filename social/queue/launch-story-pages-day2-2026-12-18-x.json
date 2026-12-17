@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-18T22:00:00Z",
+  "campaign": "launch:story-pages:day2",
+  "body": "finally sending my friends ONE Taylor moment instead of a scavenger hunt 😭 i open the moment, tap share, send what it copies, and it opens right on that moment.\n\nfirst one i sent: her record FIFTH year as billboard's year-end top artist 🩷\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-18 beat: launch:story-pages DAY +2, the how-to, utm_campaign=launch. Redraft of PR #7848's X half (judge refused: onVoice 3 / notEmbarrassed 3, how-to read like a product launch and jumped from the record to the share steps). Now one idea, in first person throughout: the relief of sending one moment, the taps as what I do, then the story I sent. Tap-path: a curated moment's share button builds /story/<slug> (packages/experience/src/share-copy.ts, docs/decisions.md 2026-12-13). Linked page https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end (title 'Top Artist of 2026: Taylor's record fifth year-end crown'; description 'November 30, 2026: Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time', Billboard). Photo: precomputed beat pick, viewed via fetch-photo this run, matches alt. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "The day +2 how-to told as one fan's relief: the three taps are what i do, not instructions, and the story i sent proves it works. One idea start to finish, with no jump from the news to the feature.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2
+  }
+}

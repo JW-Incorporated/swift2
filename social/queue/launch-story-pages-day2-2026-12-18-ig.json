@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3-ig45",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-18T22:00:00Z",
+  "campaign": "launch:story-pages:day2",
+  "body": "my group chat has suffered through SO many \"scroll down, past the red one, no, keep going\" texts from me 😭 so yes, i'm weirdly emotional that i finally found the share button.\n\nfor anyone else who never spotted it: pick an era, open whichever moment you love, hit share and copy what it gives you. your friend lands right on that one moment, nothing to dig for.\n\nfirst thing i sent with it was Taylor closing out 2026 as Billboard's year-end No. 1 Top Artist, a record FIFTH time!! 🩷\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nthe story i sent:\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-18 beat: launch:story-pages DAY +2, the how-to, utm_campaign=launch. Redraft of PR #7848: this IG body is the judge-passed text from that PR (onVoice 4, specific 4, formula 5, notEmbarrassed 4); the PR was refused only for its X half, which is rewritten. Tap-path: a curated moment's share button builds /story/<slug> (packages/experience/src/share-copy.ts, docs/decisions.md 2026-12-13). Linked page https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end (title 'Top Artist of 2026: Taylor's record fifth year-end crown'; description 'November 30, 2026: Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time', Billboard). Photo: precomputed beat pick (ig45 variant of the X photo), viewed via fetch-photo this run, matches alt. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "The day +2 how-to as a fan's relief: the taps in one casual sentence, then a real story worth sending to prove it works. The linked page is that exact story, so the steps have somewhere to land.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
