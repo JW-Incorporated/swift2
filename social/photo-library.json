@@ -6061,6 +6061,21 @@
       "sha256": "4295472a4cbb3c02e3fef0f7bbac5febb427b7fd96076f264702d1b873ca5fde"
     },
     {
+      "id": "site-red-1c8aacb193",
+      "mediaPath": "/social/library/photos/site-red-1c8aacb193.jpg",
+      "credit": "Jana Zills, Wikimedia Commons (CC BY 2.0)",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Taylor_Swift_2013_RED_tour_%288588016225%29.jpg/1920px-Taylor_Swift_2013_RED_tour_%288588016225%29.jpg",
+      "alt": "Singing in a red dress on the Red Tour, March 2013.",
+      "tags": [
+        "red",
+        "site-photo"
+      ],
+      "width": 1920,
+      "height": 1367,
+      "bytes": 257942,
+      "sha256": "a534a224072415d1294bc75a0c500fbc60dcd2cded9f32ef79810809ed9cda71"
+    },
+    {
       "id": "site-red-21821fff1b",
       "mediaPath": "/social/library/photos/site-red-21821fff1b.jpg",
       "source": "https://akns-images.eonline.com/eol_images/Entire_Site/2014724/rs_634x1024-140824172545-634-taylor-swift-mtv-vma.ls.82414.jpg",
