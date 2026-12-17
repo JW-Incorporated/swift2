@@ -123,7 +123,7 @@ export const SERIES = Object.freeze({
     accent: '#c992e0',
     ink: '32,8,44',
     photos: {
-      hook: { era: 'speak-now', item: 'vault-speak-now-a-gold-reem-acra-gown-and-side-ponytail-at-the-american-musi', whole: true, x: 0.5, y: 0.1, zoom: 1.5 },
+      hook: { era: 'speak-now', item: 'vault-speak-now-long-live-a-love-song-to-her-band', x: 0.5, y: 0.3 },
       turn: { era: 'speak-now', item: 'vault-speak-now-mean-wins-two-grammys-the-same-night', x: 0.45, y: 0.3 },
     },
     hook: [{ lines: ['*18* *months*', 'on her own.'], claims: [{ says: '18 months', chapter: 'single-2011', fact: 'months' }] }],
@@ -135,7 +135,7 @@ export const SERIES = Object.freeze({
     },
     // The site's own note on these months: "The Speak Now World Tour, fully solo."
     crumb: { lines: ['A world tour, and', 'every song *hers.*'], size: 100 },
-    films: ['b84984b44754ca43d3972e56948a5486299caf7ecb93f984462149bc30de9789'],
+    films: ['e4be65f018c49ba9532c52ef51db832c4861217782405741a3a582525babde67'],
     retired: [],
   },
   'blank-spaces-rel-harris': {
