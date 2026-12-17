@@ -28,6 +28,26 @@ Going back: delete the workflow; the files it wrote are ordinary repo files that
 
 ---
 
+## 2026-12-17 — Reels go to TikTok automatically: one on 2026-12-22, every one from 2026-12-28
+
+**Decision (the owner, in chat, 2026-12-17: "I want tiktok, IG, X, and all our facebook group posts all going out automatically"; the dates come from Fable's plan, which the owner approved the same day).** Every reel goes to TikTok as well as Instagram and Facebook. It goes under the same judge, the same peer review and the same signed stamp. A dated switch in code (`scripts/social/lib/tiktok-rollout.mjs`) sets when:
+
+- **Days begin at midnight Pacific** (the owner's time zone; 08:00 UTC).
+- **Before 2026-12-22:** no TikTok. The planner leaves TikTok out of a piece's `targets`, and the reel lane never sends one there.
+- **2026-12-22 to 2026-12-27:** exactly one reel. The planner names TikTok for every piece from 12-22, and so does the series opener when it opens a Blank Spaces draft, because the stamp signs `targets` and cannot change later. The lane sends the first such piece to TikTok, and only that one: it does so while no TikTok record of another piece exists. The other pieces of that week go to Instagram and Facebook without TikTok and leave no TikTok record. A failed first try uses up that week, on purpose.
+- **From 2026-12-28:** every reel.
+
+- **Claude picks the first video, not the owner.** This replaces "The owner picks the first video" in the 2026-12-13 TikTok entry, because the owner's all-automatic call settles it. The first video is the lane's own pick: the first approved reel, in posting order, on or after 12-22.
+- **Our own daily number** (left open on 2026-12-13) is the reel slot: one a day and four a week per platform (`social/strategy-params.json`, `reels`).
+- **The rest of the 2026-12-13 channel policy stands.** It is labelled "Promotional content" (`brand_organic`). The caption names the piece as fan-made. TikTok gets a run of its own, so it never holds back Instagram or Facebook. `SOCIAL_FREEZE` stops it. A piece that is unclear is never sent again.
+- **No new switch.** `SOCIAL_VIDEO_ENABLED` and `SOCIAL_FREEZE` already stop it. A TikTok-only variable is not on the `set-switch.mjs` allowlist, and the dates are in code.
+- **Rehearsal:** `social-tiktok-rehearsal.yml` also runs by itself on 12-21 at 14:41 UTC (dry run only, cannot post). A broken key or connection therefore shows a day early.
+- **Comments:** still nobody is told. That is issue #7862.
+
+**Why.** The owner wants every channel to post without him. One reel first means a single real post shows whether TikTok accepts our video, caption and label before every reel depends on it. **Alternatives considered:** every reel from 12-22 (any fault would repeat for a week); a repo variable instead of dates (an agent could not set it, and the owner would have to act). **Reversal:** move the dates in `tiktok-rollout.mjs`, or set `SOCIAL_FREEZE`.
+
+---
+
 ## 2026-12-17 — Posts go out automatically, gated by an Opus peer review
 
 **Decision (the owner, in chat, 2026-12-17, final): "I want to eliminate the approval loop and just have posts go out automatically, but I want to add a peer-review via opus to ensure that posts are: 1. not duplicates, 2. engaging content, 3. have the 'voice of a swifty'".**

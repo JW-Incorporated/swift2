@@ -23,6 +23,7 @@
 // check-drafts.mjs if the two gates ever fold into one.
 
 import { weightedTweetLength } from './x-length.mjs';
+import { taggedCaptionLength } from './caption-links.mjs';
 import { MAX_X_IMAGES } from './platforms.mjs';
 import { SOCIAL_APPROVERS } from './approvers.mjs';
 import { approvalStatus, NEWS_EXTRA_SLOT } from './queue.mjs';
@@ -137,7 +138,7 @@ export const EXPERIMENT_LIMITS = { hypothesis: 300, variant: 100, metric: 100 };
 // only an actual own `x`/`instagram` key can ever resolve here.
 export const PLATFORM_RULES = Object.assign(Object.create(null), {
   x: { maxBody: 280, media: 'required', maxMedia: MAX_X_IMAGES, measure: weightedTweetLength, unit: 'weighted characters' },
-  instagram: { maxBody: 2200, media: 'required', maxMedia: 10, measure: (body) => String(body ?? '').length, unit: 'characters' },
+  instagram: { maxBody: 2200, media: 'required', maxMedia: 10, measure: (body) => taggedCaptionLength(body, ['instagram']), unit: 'characters' },
 });
 
 export const SINGLE_PLATFORM_REASON_MIN = 20;

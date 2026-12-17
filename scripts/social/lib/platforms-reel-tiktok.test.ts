@@ -38,6 +38,15 @@ describe('tiktok, through the real connector', () => {
     expect(keys()).toEqual([FIRST]);
   });
 
+  it('posts the reel with the "Promotional content" label and its own caption, which says fan-made', async () => {
+    const fanMade = { ...item, body: 'every era has its own little world. this is fan-made 🧡' };
+    const { ctx, fake } = world();
+    await adapter.publish({ ...ctx, item: fanMade } as never, await adapter.prepare(ctx as never));
+    const [create] = fake.sent('create');
+    expect(create.body?.content).toBe(fanMade.body);
+    expect(create.body?.tiktokSettings).toMatchObject({ commercialContentType: 'brand_organic', privacy_level: 'PUBLIC_TO_EVERYONE' });
+  });
+
   it('rehearses without creating a post', async () => {
     const { ctx, keys, fake } = world();
     await adapter.rehearse(ctx as never);

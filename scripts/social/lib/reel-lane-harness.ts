@@ -34,10 +34,11 @@ export const queue = (item = reelItem()) => writeFile(path.join(dir('queue'), `$
 export const unclear = () => Object.assign(new Error('timed out'), { ambiguous: true });
 
 export type Outcome = { kind: string; file: string; platform: string; error?: string; overdueHours?: number };
+// TikTok's start by date is tested on its own (tiktok-rollout.test.ts); here it is always open.
 export async function run(options: Record<string, unknown> = {}) {
   const outcomes: Outcome[] = [];
   const queued = await Promise.all((await names('queue')).map(async (f) => ({ full: path.join(dir('queue'), f), data: await read('queue', f) })));
-  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, log: () => {}, ...options } as never);
+  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, tiktokMay: () => true, log: () => {}, ...options } as never);
   return outcomes;
 }
 /** Two runs: TikTok has one of its own. */

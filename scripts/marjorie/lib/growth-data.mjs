@@ -108,7 +108,8 @@ export function socialSummary(posted, postMetrics, trafficResult, win, campaignV
   const unique = visits?.some((v) => typeof v.visitors === 'number');
   if (visits) for (const r of Object.values(rows)) { if (unique) r.visitors ??= 0; r.pageviews ??= 0; }
   const visitsNote = firstParty ? campaignVisits.note : visits ? 'Visits are Vercel Web Analytics rows with utmMedium=social, grouped by utmCampaign (unique visitors per row, not additive).' : (campaignVisits?.note ?? traffic?.campaignNote ?? trafficResult?.trafficNote ?? 'Campaign visits were not collected in this run.');
-  return { byCampaign: { ...rows }, visitsNote };
+  const visitsBySource = Array.isArray(campaignVisits?.bySource) ? campaignVisits.bySource : null;
+  return { byCampaign: { ...rows }, visitsBySource, visitsNote };
 }
 
 /** Merged content PRs → the eras they touched (`withFiles` = fetchContentShipped output). */
