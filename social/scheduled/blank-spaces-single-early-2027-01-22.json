@@ -1,0 +1,56 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-early-2027-01-22",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-22T20:00:00Z",
+  "title": "Before any name",
+  "body": "she was 17, sang tim mcgraw at the 2007 acms with tim mcgraw in the front row, then walked over and said \"hi, i'm taylor.\" the nerve 💚\n\nthat's in the first 30 months of her timeline, before any name, along with our song, her first country no. 1, which she wrote alone for her ninth-grade talent show.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #oursong #timmcgraw",
+  "media": [
+    "/social/library/reels/blank-spaces-single-early-2027-01-22.jpg"
+  ],
+  "video": {
+    "sha256": "69e1ea845acd18354fce9e7b4b2f8811addd9a52f1c4d8c63d49891c3406851a",
+    "bytes": 4803777,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "The bar opens with 30 months.",
+    "Her first No. 1 is in them.",
+    "Before any name, to scale.",
+    "Three songs filed here.",
+    "She sang Tim McGraw to Tim McGraw.",
+    "Next on the bar: two songs.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-debut-our-song-becomes-her-first-no-1",
+    "vault-debut-hi-im-taylor-sung-at-tim-mcgraw-then-said-to-him",
+    "vault-debut-wins-her-first-cma-award-the-horizon-award"
+  ],
+  "campaign": "reel:blank-spaces-single-early",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. How long, to scale, and the three songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising true thing about this chapter, then where it sits on the real bar. How long, to scale, and the three songs the site files there. Weak spot: a past partner's stretch is shown, so it gives dates and songs only and says nothing of why anything ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

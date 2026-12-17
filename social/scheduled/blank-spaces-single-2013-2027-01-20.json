@@ -1,0 +1,57 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-2013-2027-01-20",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-20T20:00:00Z",
+  "title": "The song the map is named after",
+  "body": "the song our blank spaces timeline is named after knocked her own shake it off out of no. 1 and i will never be normal about it 🤍\n\nshe was the first woman in the hot 100's history to take the top spot from herself, nearly two years into being single.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #blankspace #1989",
+  "media": [
+    "/social/library/reels/blank-spaces-single-2013-2027-01-20.jpg"
+  ],
+  "video": {
+    "sha256": "ad2521ed9699944abe71ca56b705ccaef235a5f80318e2934f35901c35f1f5c3",
+    "bytes": 3778404,
+    "durationSec": 13.340744858254585,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "Two years single.",
+    "And the song the map is named after.",
+    "Single, to scale.",
+    "Three songs filed here.",
+    "It took No. 1 from Shake It Off.",
+    "Next on the bar: 15 months.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+    "vault-1989-pulls-her-entire-catalog-from-spotify",
+    "vault-red-welcome-to-new-york-with-the-proceeds-going-to-the-citys-sch",
+    "vault-1989-polaroids-and-pastel"
+  ],
+  "campaign": "reel:blank-spaces-single-2013",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. How long, to scale, and the three songs the site files there, Blank Space among them. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising true thing about this chapter, then where it sits on the real bar. How long, to scale, and the three songs the site files there, Blank Space among them. Weak spot: a past partner's stretch is shown, so it gives dates and songs only and says nothing of why anything ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

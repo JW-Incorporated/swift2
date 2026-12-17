@@ -554,6 +554,13 @@ export default {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg/500px-Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg',
             credit: 'Wikimedia Commons',
           },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Taylor_Swift_2013_RED_tour_%288588016225%29.jpg/1920px-Taylor_Swift_2013_RED_tour_%288588016225%29.jpg',
+            focalPoint: '45% 30%',
+            credit: 'Jana Zills, Wikimedia Commons (CC BY 2.0)',
+            caption: 'Singing in a red dress on the Red Tour, March 2013.',
+            kind: 'archival',
+          },
         ],
         // Shop pass (2026-07-21): the 128 costumes were one-off Toybina
         // originals, never sold -- a current beaded fringe mini, verified
