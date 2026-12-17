@@ -1918,10 +1918,16 @@ happens anyway.
 Marjorie offered Instagram reach *or* site pageviews per post. Per-post pageviews
 do not exist as a number today: Vercel's UTM dimensions are HTTP 402 on this
 account, so per-campaign visits come from the first-party counter, which keys on
-`usage_daily` scope `utm-visit:<family>` — the **campaign family** (`thread`,
-`heartbeat`, `timeline`, `news`), one row per family per UTC day
-(`scripts/marjorie/lib/growth-campaign-visits.mjs`, `apps/web/lib/
-campaign-visit.ts`). Rule 6a sets `utm_campaign` to that family verbatim, so
+`usage_daily` scope `utm-visit:<family>:<source>` — the **campaign family**
+(`launch`, `thread`, `timeline`, `mood`, `heartbeat`, `news`, `reel`,
+`carousel`, `bio`) and the **channel** (`utm_source`: `instagram`, `x`,
+`facebook`, `tiktok`, `threads`, `youtube`, `reddit`, else `other`), one row
+per pair per UTC day (`scripts/marjorie/lib/growth-campaign-visits.mjs`,
+`apps/web/lib/campaign-visit.ts`; rows from before 2026-12-17 are
+`utm-visit:<family>` and read as channel `unknown`). The posters set
+`utm_source=<outlet>&utm_medium=social` on every site link at send time
+(`scripts/social/lib/caption-links.mjs`), so a caption shared by Instagram and
+the Page is counted per outlet. Rule 6a sets `utm_campaign` to that family verbatim, so
 every beat in a family shares one bucket and the finest readable grain is
 ~14-16 traceable pageviews a week across four buckets. An arm of three posts
 cannot be separated inside that. Making it readable means a per-item UTM

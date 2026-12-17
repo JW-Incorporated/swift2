@@ -14,6 +14,7 @@ import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem,
 import { CAROUSEL_PREFIX, carouselSignedFields, isCarouselItem } from './carousel-item.mjs';
 import { isStoryItem, STORY_PREFIX } from './story-item.mjs';
 import { madeBySignedFields, plannerMade } from './made-by.mjs';
+import { peerReviewPassed, verdictHash } from './peer-review.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -581,6 +582,7 @@ export function contentHash(item) {
  * editing an unsigned field. One named function, never inlined.
  */
 export function approvalSigPayload(a) {
+  if (a.v === 4 && a.kind === PEER_REVIEW_KIND) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.contentHash}|${a.mediaDigest}|${a.verdict}`;
   if (a.v === 4) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.contentHash}|${a.mediaDigest}`;
   if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a[Object.values(SHOWN).find((s) => s.stamp === a.kind)?.field ?? 'video']}|${a.contentHash}`;
   if (a.v === 3) return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.contentHash}`;
@@ -596,6 +598,13 @@ const HEAD_SHA_RE = /^[0-9a-f]{40}$/;
  * be mistaken for (or counted as) the owner's own approval. */
 export const TREE_AUTO_KIND = 'tree-auto';
 export const TREE_AUTO_BY = 'tree:auto';
+
+/** Schema v4, kind `peer-review` (2026-12-17, docs/decisions.md): the same main-only minting path as `tree-auto`,
+ * minted only when the signed judge record's peer review passes (lib/peer-review.mjs). It also signs `verdict`,
+ * verdictHash(critique.judge), so the poster checks that the judge record it carries is the one that passed. */
+export const PEER_REVIEW_KIND = 'peer-review';
+export const PEER_REVIEW_BY = 'judge:peer-review';
+const V4_KINDS = { [TREE_AUTO_KIND]: TREE_AUTO_BY, [PEER_REVIEW_KIND]: PEER_REVIEW_BY };
 
 // Schema v5 (2026-12-13): the owner's ✅ on a reel, a carousel or a story. Like v3, and it also signs which Discord message
 // he reacted on and the hash of every file on it (SHOWN in lib/reel-item.mjs). The only ✅ those three accept.
@@ -718,8 +727,9 @@ export function approvalStatus(item, options = {}) {
     !Array.isArray(approval) &&
     (approval.v === 2 ||
       (approval.v === 4 &&
-        approval.kind === TREE_AUTO_KIND &&
-        approval.by === TREE_AUTO_BY &&
+        Object.hasOwn(V4_KINDS, approval.kind) &&
+        approval.by === V4_KINDS[approval.kind] &&
+        (approval.kind !== PEER_REVIEW_KIND || (typeof approval.verdict === 'string' && approval.verdict.startsWith('sha256:'))) &&
         typeof approval.mediaDigest === 'string' &&
         approval.mediaDigest.startsWith('sha256:')) ||
       (approval.v === 5 && hasOwnLane(item) && approval.kind === SHOWN[item.mediaKind].stamp && typeof approval[SHOWN[item.mediaKind].field] === 'string' && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha)) ||
@@ -748,6 +758,13 @@ export function approvalStatus(item, options = {}) {
   }
   const reelProblem = hasOwnLane(item) ? reelApprovalProblem(item, approval) : null;
   if (reelProblem) return { ok: false, reason: reelProblem };
+  if (approval.v === 4 && approval.kind === PEER_REVIEW_KIND) {
+    const judge = item?.critique?.judge;
+    if (!judge || verdictHash(judge) !== approval.verdict) {
+      return { ok: false, reason: 'the judge record on file is not the one the peer-review approval signed' };
+    }
+    if (!peerReviewPassed(judge)) return { ok: false, reason: 'the peer review on file did not pass' };
+  }
   if (approval.contentHash !== contentHash(item)) {
     return {
       ok: false,
@@ -771,5 +788,5 @@ export function approvalStatus(item, options = {}) {
       return { ok: false, reason: 'approval signature invalid — this record was not written by the approval workflow' };
     }
   }
-  return treeAuto ? { ok: true, kind: TREE_AUTO_KIND } : { ok: true };
+  return treeAuto ? { ok: true, kind: approval.kind } : { ok: true };
 }

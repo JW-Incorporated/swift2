@@ -649,7 +649,7 @@ Her routines gain no Write/Edit tool. Contract:
 ## Amendment (2026-09-30, owner): growth first, and a bounded bridge to bot1
 
 **What changed.** The Mission now leads with growth (rewritten above). A weekly
-Fable-model review, `routine-marjorie-weekly-review.yml`, Sundays before
+review (on Opus, `claude-opus-5-5`; first planned on Fable), `routine-marjorie-weekly-review.yml`, Sundays before
 Tree's Monday plan, answers six standing questions with evidence from
 `scripts/marjorie/growth-data.mjs` and sets the week (Responsibility 7). The
 `#longlive` row of the Channels table gains one bounded exception.
@@ -678,7 +678,8 @@ Hermes-session change, filed as a human action.
 **What did not change.** Invariants 1–8. She still never writes product code,
 content, or specs, never edits a charter, never posts to `#longlive-tree`, and
 never decides product direction, spending, pricing or legal. The weekly review
-runs on Fable on purpose (one deep run a week); the brief's `claude-opus-4-8`
+was meant to run on Fable (one deep run a week) and runs on Opus
+(`claude-opus-5-5`, `routine-marjorie-weekly-review.yml`); the brief's `claude-opus-4-8`
 pin in the Cadence section is unchanged.
 
 **Design of record.** `docs/plans/bots-v2/PLAN.md` (W5, C2, C5);
@@ -738,8 +739,9 @@ in `docs/decisions.md` 2026-10-01; the matching Tree amendment is at the end of
 - **Taste disputes go to Fable, never the owner.** A disagreement with Tree, or a taste
   call either is unsure of, is a `taste-ruling` issue (`node scripts/marjorie/taste-ruling.mjs
   save`, filed by a plain job) ruled on by `routine-fable-taste-ruling.yml` — at most two a
-  UTC day; an over-cap one is ruled on in the weekly review. Fable's weekly review here is
-  the strategy owner of record.
+  UTC day; an over-cap one is ruled on in the weekly review. The Sunday weekly review (on
+  Opus) is the strategy owner of record; social tuning moved to Thursday (amendment
+  2026-12-17).
 - **The owner only gets what touches `docs/social/guardrails.md`.** A content or social
   `DECIDE` item reaches the owner (a `founder-decision`, a status-page DECIDE, a
   `HUMAN-ACTIONS.md` entry) **only if it touches that file**. Every other taste or strategy
@@ -766,7 +768,7 @@ The answer is yes, and it is now a mechanism, not an assumption.
   strategy` · `## What we stopped and why` · `## Owner direction (standing)` · `## Changelog`.
   The shape is enforced in code (`scripts/marjorie/lib/strategy-doc.mjs`, checked before
   any PR opens and by a test on `main`). The status page renders its Summary.
-- **Fable owns it.** The weekly review (Sundays) rewrites the whole file from the week's
+- **The Sunday review owns it** (it runs on Opus; this line used to say Fable). The weekly review (Sundays) rewrites the whole file from the week's
   evidence (prompt Step 1c), judges every bet, appends to the Changelog, and ties each
   priority in the plan's `## Next up` to a named bet. `## Next up` is grouped under
   `### To grow`, `### To make content better` and `### Other` (the status page parses these
@@ -893,3 +895,18 @@ She saves the ticket numbers; the plain `greenlight` job checks them and posts t
 other agent writes counts. Any owner comment on the ticket stops it, whatever a bot
 posts later; the owner's own `Plan approved` then works as it always has. Editing
 the ticket, or labelling it `hold`, `deferred` or `founder-decision`, also stops it.
+
+## Amendment (2026-12-17, owner): the Sunday review stops tuning social
+
+**What changed.** The Thursday learning loop (`routine-fable-thursday-learning.yml`,
+`docs/decisions.md` 2026-12-17) measures the week and decides the social changes: lessons,
+strategy-params taste and counts, per-channel piece counts, hook and topic priorities, one
+experiment. Monday's Tree plan treats them as binding. The Sunday review stays the
+whole-business review: it reads `social/metrics/weekly/*.json` and
+`social/learning/log/*.json` and reports them, but never keeps, reverts or adjusts a Thursday
+change and no longer judges Tree's experiments (prompt Step 1b). One writer per file:
+`docs/strategy/growth-strategy.md` stays hers, `social/metrics/reels/mix.json` stays with the
+Sunday step of `growth-snapshot.yml`, and `social/learning/**` is Thursday's.
+
+**Wording.** The Sunday review runs on Opus (`claude-opus-5-5`); several older lines here
+called it Fable. The model did not change; the wording did.

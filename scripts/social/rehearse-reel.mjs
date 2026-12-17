@@ -127,7 +127,8 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
     const due = { ...item, scheduledAt: new Date(Math.min(Date.now(), Date.parse(item.scheduledAt))).toISOString() };
     // The poster still of a draft is on its branch, not on main yet.
     const coverUrl = ref === 'main' ? undefined : mediaUrlFor(item.media[0]).replace('/main/', `/${ref}/`);
-    const lane = { root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload, coverUrl, log }), isFrozen: async () => false, log: () => {} };
+    const lane = { root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload, coverUrl, log }), isFrozen: async () => false, tiktokMay: () => true, log: () => {} };
+    // TikTok's start date (lib/tiktok-rollout.mjs) is the real lane's; a rehearsal proves the path on any day.
     await runReelLane(lane);
     await runReelLane(lane); // TikTok has a run of its own
     for (const platform of item.targets) {

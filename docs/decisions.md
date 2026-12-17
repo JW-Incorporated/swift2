@@ -7,6 +7,65 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
+
+**Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**
+
+`routine-fable-thursday-learning.yml`, Thursdays 14:07 UTC. Freshness comes from Actions, judgment from the routine.
+
+- **Measured.** A plain job writes `social/metrics/weekly/<week>.json` (`scripts/social/learning/collect.mjs`): site visits from social by channel (the first-party counter; a total until it records the channel), site visitors, pageviews, referrers and search pageviews (`growth-data.mjs`), per piece reach, views, watch, 3-second share, shares, saves and follows (`growth-snapshot.yml`'s records), followers per channel, the pipeline (made, passed, approved, posted: `week-funnel.mjs`), and group counts pushed from the PC. `null` is not measured, never zero; a PC that sent nothing shows "no data". A second plain job posts the numbers, and an optional "best 3 / worst 3", to Tree's channel through the weekly brief's webhook. It needs only the numbers, so it goes out when Fable fails.
+- **Fable decides alone**, at most 3 changes a week, each with the number it should move and a check date; "no signal yet" is a valid answer. It may change lessons, strategy-params taste and counts under ceilings, per-channel piece counts, hook and topic priorities, one experiment, and file up to 3 build tickets. It may nudge one reel slot only while Sunday's mix rule says "not enough data"; `mix.json` stays with the Sunday step and `growth-strategy.md` with the Sunday review (one writer per file).
+- **It may not touch** `docs/social/guardrails.md` or its checks, switches, spend, channels or accounts, replies and DMs, groups beyond advice, owner-only reels, the approval stamp or the veto window, site code, or its own bounds.
+- **The bounds live in code** (`scripts/social/learning/bounds.mjs`), never in the prompt. A plain job checks every decision there and writes only `social/lessons.md`, `social/strategy-params.json` and `social/learning/**`, as one auto-merging PR. Over a cap, the whole file is refused: code never picks.
+- **What replaces the owner's yes/no:** his vetoes (each one a lesson, quoted word for word), the Opus reviewer's rejections, a blind Fable re-judge of up to 10 posted pieces (each disagreement with the Opus judge becomes a lesson and a line of one calibration ticket), and audience numbers once a format has 5 pieces with 50 views each.
+- **Monday Tree** treats Thursday's decisions as binding. **Sunday Marjorie** stays the whole-business review and stops tuning social. (Her review runs on Opus, `claude-opus-5-5`; older docs called it Fable.)
+- **Schedule.** The first run, Thursday 2026-12-31, is report-only: no PR, no ticket. Apply is allowed from 2027-01-07. Both dates are constants in `bounds.mjs`.
+- **Model.** `claude-fable-5-2`, switchable to the proven `claude-fable-5` on a manual run; $12 cap, no write tool, no PAT. The agent shell still carries the job's `GITHUB_TOKEN` (routine-template.yml requires `issues: write` of every caller), so the GitHub-writing tools (`gh` issue/PR writes, `gh api`, `curl`) are denied in the run, and only apply files tickets.
+
+Alternatives: keeping the owner's ✅/❌ as the learning signal (he no longer approves posts, 2026-12-17 entry below); letting Sunday's review tune social too (two writers per file, and one deep run a week cannot both run the business and judge every post). Approved by: the owner.
+
+Going back: delete the workflow; the files it wrote are ordinary repo files that Tree and Marjorie can edit as before.
+
+---
+
+## 2026-12-17 — Reels go to TikTok automatically: one on 2026-12-22, every one from 2026-12-28
+
+**Decision (the owner, in chat, 2026-12-17: "I want tiktok, IG, X, and all our facebook group posts all going out automatically"; the dates come from Fable's plan, which the owner approved the same day).** Every reel goes to TikTok as well as Instagram and Facebook. It goes under the same judge, the same peer review and the same signed stamp. A dated switch in code (`scripts/social/lib/tiktok-rollout.mjs`) sets when:
+
+- **Days begin at midnight Pacific** (the owner's time zone; 08:00 UTC).
+- **Before 2026-12-22:** no TikTok. The planner leaves TikTok out of a piece's `targets`, and the reel lane never sends one there.
+- **2026-12-22 to 2026-12-27:** exactly one reel. The planner names TikTok for every piece from 12-22, and so does the series opener when it opens a Blank Spaces draft, because the stamp signs `targets` and cannot change later. The lane sends the first such piece to TikTok, and only that one: it does so while no TikTok record of another piece exists. The other pieces of that week go to Instagram and Facebook without TikTok and leave no TikTok record. A failed first try uses up that week, on purpose.
+- **From 2026-12-28:** every reel.
+
+- **Claude picks the first video, not the owner.** This replaces "The owner picks the first video" in the 2026-12-13 TikTok entry, because the owner's all-automatic call settles it. The first video is the lane's own pick: the first approved reel, in posting order, on or after 12-22.
+- **Our own daily number** (left open on 2026-12-13) is the reel slot: one a day and four a week per platform (`social/strategy-params.json`, `reels`).
+- **The rest of the 2026-12-13 channel policy stands.** It is labelled "Promotional content" (`brand_organic`). The caption names the piece as fan-made. TikTok gets a run of its own, so it never holds back Instagram or Facebook. `SOCIAL_FREEZE` stops it. A piece that is unclear is never sent again.
+- **No new switch.** `SOCIAL_VIDEO_ENABLED` and `SOCIAL_FREEZE` already stop it. A TikTok-only variable is not on the `set-switch.mjs` allowlist, and the dates are in code.
+- **Rehearsal:** `social-tiktok-rehearsal.yml` also runs by itself on 12-21 at 14:41 UTC (dry run only, cannot post). A broken key or connection therefore shows a day early.
+- **Comments:** still nobody is told. That is issue #7862.
+
+**Why.** The owner wants every channel to post without him. One reel first means a single real post shows whether TikTok accepts our video, caption and label before every reel depends on it. **Alternatives considered:** every reel from 12-22 (any fault would repeat for a week); a repo variable instead of dates (an agent could not set it, and the owner would have to act). **Reversal:** move the dates in `tiktok-rollout.mjs`, or set `SOCIAL_FREEZE`.
+
+---
+
+## 2026-12-17 — Posts go out automatically, gated by an Opus peer review
+
+**Decision (the owner, in chat, 2026-12-17, final): "I want to eliminate the approval loop and just have posts go out automatically, but I want to add a peer-review via opus to ensure that posts are: 1. not duplicates, 2. engaging content, 3. have the 'voice of a swifty'".**
+
+This replaces the owner's ✅ in Discord for every IG/X/Facebook-Page item that goes through `social/queue/`: reels, carousels, stories, Tree's daily drafts, news items and the Blank Spaces series drafts. Facebook GROUP comments do not change: a human always presses Post on those.
+
+How it works (one mechanism, the existing ones generalised):
+
+- The independent judge (`social-draft-judge.yml`, claude-opus-5-5) also runs the peer review of `scripts/social/lib/peer-review.mjs` on every draft. **Not a duplicate**: deterministic first, against the last 60 days of posted records (the poster's rolling view over main), main's queue, every other open draft PR and the PR's own other files: the same source item (`?item=` link or a piece's `sources`), the same media file, film hash or slide hash (library photos and era art are left to check-drafts' reuse rules), or a caption with word-bigram Jaccard ≥ 0.8. A hit fails without asking the model. Otherwise Opus sees the 5 closest past posts and says whether it is the same post again. **Engaging**: Opus score ≥ 4 and the judge's `specific` ≥ 4. **Swiftie voice**: Opus score ≥ 4, never speaking as Taylor, and the judge's `onVoice` ≥ 4. The four judge scores keep their bar of 4. The review sits inside the signed judge record; whether it passes is always recomputed from its facts. A judge or review error fails the run: held, never passed. Still at most 2 judge runs per draft, and a changed draft is judged again.
+- On a pass, the judge dispatches `social-tree-approve.yml`, which mints a signed v4 stamp of the new kind `peer-review` (`by: judge:peer-review`) that also signs `verdict`, the hash of the judge record, sends the heads-up, and merges only once Discord took it; a missing heads-up holds the draft. It keeps every refusal: `SOCIAL_FREEZE` (now also inside `stamp-tree-auto.mjs`), the 48h-ahead limit, the allowed files, check-drafts, and the deterministic duplicate check runs again at stamp time. The poster verifies the signature, the verdict hash and that the review passed, and holds the item for 60 minutes after the stamp (the veto window); the caps are unchanged.
+- Discord stays as a heads-up with a veto: "passed peer review, posts at <time>; reply or ❌ to stop it". A reply or ❌ before the merge removes the draft (the existing reject path); after the merge the poll writes the same `reject` ledger row and the poster drops the item (`lib/peer-veto.mjs`). A failed review posts "held back: <check>, <why>".
+- The owner's own ✅ keeps working as a manual override. A claim backed by quotes and a hand-made exception reel still wait for him; the "owner approves the first N" count of reels, carousels and stories no longer applies to a peer-review stamp.
+- Agents still never write an `approval` key and never dispatch the poster.
+
+Going back: stamp kind `tree-auto` again (mint it in `stamp-tree-auto.mjs` without the review), and restore the reel count in `treeReelRefusal`.
+
+---
+
 ## 2026-12-16 — The owner approves the Blank Spaces films, and the teaser may name several partners
 
 **Decision (the owner, in chat, 2026-12-16: "I like all the music now, and all the videos, and all the comments. let's go ahead with all. please spin up as much as you can").** The teaser (the whole map, to scale), the reels on Gyllenhaal, Harris and Alwyn, their captions and the proposed order of the series are approved. Guardrail 4 now reads "one chapter each, and the teaser the whole timeline with several names". Every other limit of the exception stays, and each reel is still approved by the owner's own tick on its message.
