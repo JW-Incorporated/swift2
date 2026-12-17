@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53109704999).jpg",
+  "altText": [
+    "Taylor Swift in a flowing pale-blue gown with one arm raised, singing during the folklore set of the Eras Tour in Inglewood, 2023."
+  ],
+  "scheduledAt": "2026-12-17T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:scl-awards-nomination-2026-12-17",
+  "photoId": "folklore-inglewood-2023-4-ig45",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-4-ig45.jpg"
+  ],
+  "body": "i'm grinning at my phone!! Taylor's \"I Knew It, I Knew You\" is an SCL Awards nominee for Outstanding Original Song for a Comedy or Musical, sharing the field with Jon Batiste and Damon Albarn 🥹 winners named Feb 4 in LA https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7854: the 8th annual SCL Awards nominations (announced Dec 16, 2026) list \"I Knew It, I Knew You\" from Toy Story 5 (credited to Taylor Swift) among six nominees for Outstanding Original Song for a Comedy or Musical, alongside Damon Albarn, Jon Batiste and others; ceremony Feb 4, 2027 in Los Angeles. Sources read: Film Music Reporter and Awards Radar (both Dec 16, 2026, full category list and ceremony date).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Opens on the fan's grin in first person, then the one checkable detail: the exact SCL category and the two big names in the same field, with Feb 4 as the stake. The photo is Taylor mid-song on the Eras Tour, on theme for a songwriting nod but not from the event itself.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
