@@ -625,6 +625,27 @@ credentials. Invariants 5-9, 11-13 and 17 (replies stay human, crisis stop,
 rubric gate), `check-drafts.mjs`, and every other row of
 `docs/social/guardrails.md`.
 
+## Amendment (2026-12-17): Thursday's decisions bind the Monday plan
+
+**What changed.** The Thursday learning loop (`routine-fable-thursday-learning.yml`,
+`docs/decisions.md` 2026-12-17) measures the week (`social/metrics/weekly/<week>.json`)
+and Fable decides, alone and inside bounds kept in `scripts/social/learning/bounds.mjs`,
+at most 3 social changes a week. They land in `social/lessons.md`,
+`social/strategy-params.json` and `social/learning/priorities.json` (per-channel piece
+counts, hook and topic priorities, one experiment, a one-slot mix nudge), with the
+week's record in `social/learning/log/<week>.json`.
+
+- **Monday treats them as binding.** The weekly plan reads the newest
+  `social/learning/log/*.json` and `social/learning/priorities.json` first and plans
+  inside them: the channel counts, the hooks and topics, the running experiment and a
+  mix nudge for its week. It does not revert or re-tune a Thursday change; a
+  disagreement is a `taste-ruling` issue, and the next Thursday weighs it.
+- **Tree still owns the rest** of execution: the calendar, the drafts, and any
+  strategy-params field or lesson Thursday did not change that week.
+
+**What did not change.** Every hard invariant, `docs/social/guardrails.md`, and the
+posting path.
+
 ## Breaking fast path (P2-06, inert)
 
 A breaking draft is an ordinary `tree/draft/*` PR cleared by `social-tree-approve.yml` and posted on the poster's normal clock. `breaking: true` items alone may use up to 2 extra posts per platform per day (pairs need both sides) once the poster passes `breakingEnabled` (not wired yet, so inert). `scripts/social/breaking-draft.mjs` is off unless `BREAKING_SOCIAL_ENABLED=true`, dry-run only, and never dispatches a workflow or writes `approval`. See `docs/decisions.md` 2026-10-15.

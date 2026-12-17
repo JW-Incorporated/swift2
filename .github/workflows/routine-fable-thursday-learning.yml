@@ -1,0 +1,233 @@
+# Fable — the Thursday learning loop (docs/decisions.md 2026-12-17; owner: "I want
+# it measured weekly, and I want some sort of learning feedback loop via fable
+# weekly, ideally on Thursdays"). Thursdays 14:07 UTC. Freshness comes from Actions,
+# judgment from the routine: the numbers are collected and posted by plain jobs, so
+# a failed or skipped Fable run still leaves the week measured and reported.
+#
+# Five jobs:
+#   when      plain: the dated switch in scripts/social/learning/bounds.mjs.
+#             Scheduled runs before FIRST_RUN (2026-12-31) do nothing; until
+#             APPLY_FROM (2027-01-07) every run is report-only (no PR, no issue).
+#   collect   plain, checkout pinned to main: writes social/metrics/weekly/<week>.json
+#             (scripts/social/learning/collect.mjs) and lands it with an auto-merging
+#             PR, the same way growth-snapshot.yml lands social/metrics. Hands the
+#             agent the file and the blind re-judge set as an artifact.
+#   scorecard plain, `social-brief` environment (main-only): posts the week's numbers,
+#             and the optional best 3 / worst 3, to Tree's channel through the weekly
+#             brief's webhook (DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL). Needs only collect.
+#   run       the agent (routine-template.yml), $12 cap. It writes
+#             `.scratch/out/thursday-decisions.json` and nothing else. It holds no PAT,
+#             but routine-template.yml gives every agent the job's GITHUB_TOKEN as
+#             GH_TOKEN, and the template's own `issues: write` (which every caller must
+#             grant; check-routine-workflows.mjs) cannot be lowered for this job alone.
+#             So the run denies the tools that write to GitHub (`gh issue`/`gh pr`
+#             writes, `gh api`, `curl`) in disallowed_tools, and the prompt forbids
+#             filing. Best effort and unproven: the template passes disallowed_tools as
+#             one quoted string, and a determined agent can still reach GH_TOKEN. Same
+#             exposure as the sibling routines. Tickets are filed only by apply (cap 3).
+#   apply     plain, checkout pinned to main: checks the decisions against the bounds
+#             kept in code (never in the prompt), writes only social/lessons.md,
+#             social/strategy-params.json and social/learning/**, opens one
+#             auto-merging PR of exactly those paths, and files at most 3 build
+#             tickets plus a judge-calibration ticket. A file that breaks a bound as
+#             a whole turns this job red and nothing lands.
+#
+# Model: `claude-fable-5-2` by default, switchable on a manual run. The proven ID in
+# this repo is `claude-fable-5` (routine-fable-strategy-update.yml,
+# routine-fable-taste-ruling.yml); 5-2 is unproven until a run of this routine is
+# green on it. If it is not, choose `claude-fable-5` on a manual run and change the
+# default here in one line. The first scheduled run is report-only, so an unproven
+# model there costs a red run, never a wrong change.
+name: routine-fable-thursday-learning
+
+on:
+  schedule:
+    - cron: "7 14 * * 4"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model for the Fable run"
+        required: false
+        type: choice
+        default: claude-fable-5-2
+        options:
+          - claude-fable-5-2
+          - claude-fable-5
+
+# Workflow level: what routine-template.yml requires of its caller (the `run` job).
+# Every plain job declares its own, smaller set; only `apply` gets `issues: write`.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  id-token: write # claude-code-action@v1 OIDC bootstrap fix, kanban t_81bec452
+
+concurrency:
+  group: fable-thursday-learning
+  cancel-in-progress: false
+
+jobs:
+  when:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      phase: ${{ steps.phase.outputs.phase }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Which phase this run is in (dated switch in code)
+        id: phase
+        env:
+          EVENT: ${{ github.event_name }}
+        run: node -e "import('./scripts/social/learning/bounds.mjs').then((b) => { const p = b.phaseFor(Date.now(), process.env.EVENT); console.log('phase', p); require('fs').appendFileSync(process.env.GITHUB_OUTPUT, 'phase=' + p + '\n'); })"
+
+  collect:
+    needs: when
+    if: needs.when.outputs.phase != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      actions: read # the week funnel reads the reel planner's run artifacts
+    steps:
+      - name: Checkout (resolve local composite actions)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ./.github/actions/setup-repo
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          ref: main
+          cache: npm
+          npm-ci: "true"
+          npm-ci-args: "--ignore-scripts"
+      - name: Collect the week's numbers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: timeout 900 node --use-env-proxy scripts/social/learning/collect.mjs --out-dir .scratch/thursday
+      - name: Hand the numbers to the scorecard, the agent and apply
+        uses: actions/upload-artifact@v7
+        with:
+          name: thursday-evidence
+          path: .scratch/thursday/
+          retention-days: 3
+      - name: Compute PR metadata
+        run: |
+          echo "branch=thursday-metrics/$(date -u +%Y%m%d%H%M%S)" >> "$GITHUB_ENV"
+          echo "stamp=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/commit-and-pr
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          paths: social/metrics/weekly
+          branch: ${{ env.branch }}
+          commit-message: "thursday-metrics: ${{ env.stamp }}"
+          pr-title: "thursday-metrics: ${{ env.stamp }}"
+          pr-body: "The week's numbers for the Thursday learning loop (scripts/social/learning/collect.mjs). Numbers only; no decision is made here."
+          no-changes-message: "No weekly metrics change to commit."
+
+  scorecard:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: social-brief
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the week's numbers (same run)
+        uses: actions/download-artifact@v8
+        with:
+          name: thursday-evidence
+          path: .scratch/thursday
+      - name: Post the scorecard to Tree's channel
+        env:
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: timeout 120 node scripts/social/learning/scorecard.mjs --weekly .scratch/thursday/weekly.json
+
+  run:
+    needs: collect
+    uses: ./.github/workflows/routine-template.yml
+    with:
+      routine_name: "Fable — Thursday learning"
+      prompt_file: docs/agents/runner-prompts/fable-thursday-learning.md
+      model: ${{ inputs.model || 'claude-fable-5-2' }}
+      allowed_tools: "Bash,Read,Grep,Glob"
+      disallowed_tools: "Write Edit NotebookEdit Task Bash(gh issue create:*) Bash(gh issue comment:*) Bash(gh issue edit:*) Bash(gh issue close:*) Bash(gh pr create:*) Bash(gh pr comment:*) Bash(gh pr edit:*) Bash(gh pr merge:*) Bash(gh api:*) Bash(gh workflow:*) Bash(curl:*) Bash(wget:*)"
+      timeout_minutes: 40
+      max_turns: 70
+      max_budget_usd: 12
+      pre_run_artifact: thursday-evidence
+      post_run_artifact: thursday-decisions
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  apply:
+    needs: [collect, run]
+    if: always() && needs.collect.result == 'success' && needs.run.result == 'success' && needs.run.outputs.session != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout (resolve local composite actions)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ./.github/actions/setup-repo
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          ref: main
+      - name: Download the blind set (same run)
+        uses: actions/download-artifact@v8
+        with:
+          name: thursday-evidence
+          path: .scratch/thursday
+      - name: Download Fable's decisions (same run)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: thursday-decisions
+          path: .scratch/out
+      - name: Check the decisions against the bounds in code and write what passes
+        id: apply
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: timeout 120 node scripts/social/learning/apply.mjs --decisions .scratch/out/thursday-decisions.json --blind .scratch/thursday/blind.json --run-url "$RUN_URL"
+      - name: Compute PR metadata
+        if: steps.apply.outputs.phase == 'apply'
+        run: |
+          echo "branch=thursday-learning/${{ steps.apply.outputs.week }}-$(date -u +%H%M%S)" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/commit-and-pr
+        if: steps.apply.outputs.phase == 'apply'
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          paths: social/lessons.md social/strategy-params.json social/learning
+          branch: ${{ env.branch }}
+          commit-message: "thursday-learning: ${{ steps.apply.outputs.week }}"
+          pr-title: "thursday-learning: ${{ steps.apply.outputs.week }}"
+          pr-body: "Fable's Thursday decisions for ${{ steps.apply.outputs.week }}, checked against scripts/social/learning/bounds.mjs before they were written. Only social/lessons.md, social/strategy-params.json and social/learning/** change. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          no-changes-message: "Nothing to apply this week."
+      - name: File the build and calibration tickets
+        if: steps.apply.outputs.phase == 'apply' && steps.apply.outputs.issues != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: timeout 120 node scripts/social/learning/apply.mjs file-issues --file .scratch/thursday/issues.json
