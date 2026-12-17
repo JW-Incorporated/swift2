@@ -52,12 +52,12 @@ export function writtenFault({ say, field, quote }, record) {
   return stranger ? `"${say}" says "${stranger}", which the record does not` : null;
 }
 
-/** The closing question may hold no fact: no figure, and no name the headline does not have. */
+/** The tease that opens or closes a film may hold no fact: no figure, and no name the headline does not have. It asks nothing: a question to the viewer on screen reads as a quiz (as in the Blank Spaces series). */
 function askFault(ask, { title }) {
   const words = clean(ask).split(' ');
-  if (!ask?.endsWith('?') || words.length > 8) return `"${ask}" is no short question`;
+  if (!ask || ask.includes('?') || words.length > 8) return `"${ask}" is no short tease without a question`;
   const odd = words.find((word) => tokens(word).some(counts) || (named(word) && !within(word, title)));
-  return odd ? `the question says "${odd}"` : null;
+  return odd ? `the tease says "${odd}"` : null;
 }
 
 /** The caption's sentence goes by the record too: no name and no figure it does not have. */
