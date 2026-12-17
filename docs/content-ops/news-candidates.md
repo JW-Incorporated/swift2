@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 95
+
+## Taylor Swift Seen Partying with Chiefs WAGs
+
+- first seen: 2026-12-17 21:17 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted attending a party with the partners of Kansas City Chiefs players, which has caused some concern among suburban mothers according to a report by Fox News.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-partying-chiefs-wags-suburban-moms-edge-sports-franchise-wont-kill-you
 
 ## Rumors Arise Regarding Taylor Swift and Jason Isbell
 
