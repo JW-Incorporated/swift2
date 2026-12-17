@@ -27,11 +27,12 @@ const MOST_ENLARGED = 1.4;
 const REST = { 1: 170, 2: 222 };
 
 /** A picture of her that fills the frame and drifts a little. */
-const picture = ({ era, item, crossEra }, seconds) => ({
+const picture = ({ era, item, crossEra, picture: other }, seconds) => ({
   scene: 'story-card',
   era,
   item,
   crossEra,
+  picture: other,
   drift: 6,
   seconds,
   scale: 6,

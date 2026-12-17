@@ -22,6 +22,8 @@ export function byHandFindings(reel) {
     if (!SCENES.has(options.scene)) found.push(`scene "${name}" is a ${options.scene}`);
     if (options.item !== undefined && !Object.hasOwn(allowed.stories, options.item))
       found.push(`scene "${name}" shows ${options.item}`);
+    if (options.picture !== undefined && !(allowed.pictures?.[options.item] ?? []).includes(options.picture))
+      found.push(`scene "${name}" shows the photo ${options.picture}`);
     if (
       options.chapter !== undefined &&
       !(allowed.opens ?? allowed.chapters).includes(options.chapter)

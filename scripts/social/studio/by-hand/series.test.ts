@@ -4,7 +4,8 @@ import { SERIES, SERIES_ORDER, seriesSchedule, seriesTrack } from '../../lib/bla
 import { OWNER_ONLY_REELS } from '../../lib/owner-only-reels.mjs';
 import { loadArchive } from '../archive.mjs';
 import { reelFindings } from '../check-reel.mjs';
-import { enlarged, photoSizes } from '../scenes/stories.mjs';
+import { loadTree } from '../../../lib/seed-moments.mjs';
+import { enlarged, libraryPhoto, photoSizes } from '../scenes/stories.mjs';
 import { seriesReel } from './series.mjs';
 
 const ids = Object.keys(SERIES);
@@ -33,11 +34,32 @@ describe.each(ids)('%s', (id) => {
     ['the chapter the crumb speaks of', (r) => void (r.scenes.chapter.chapter = SERIES[id as keyof typeof SERIES].next), /scene "chapter" opens/],
     ['another photo', (r) => void (r.scenes.hook.item = 'vault-1989-1989-becomes-her-third-million-copy-opening-week'), /scene "hook" shows/],
     ['another seed', (r) => void (r.seed = 3), /plays /],
+    ['another photo of the story', (r) => void (r.scenes.hook.picture = 'site-fearless-7ce5a7e000'), /shows the photo site-fearless-7ce5a7e000/],
   ])('does not cover %s', (_name, change, why) => expect(check(id, change)).toMatch(why));
 });
 
 it('does not cover another track', () => {
   expect(check('blank-spaces-rel-alwyn', (r) => void (r.track = 'shed'))).toMatch(/plays shed/);
+});
+
+describe('another photo of a story', () => {
+  it('is one of its own photos in our library, never the one its card shows', async () => {
+    const { moments } = await loadTree('supabase/seed');
+    for (const { photos } of Object.values(SERIES))
+      for (const { item, picture } of Object.values(photos).flat() as { item: string; picture?: string }[]) {
+        if (!picture) continue;
+        const own = moments.find((m: { id: string }) => m.id === item).item.moment.photos as { url: string; kind?: string }[];
+        const card = own.find(({ kind }) => kind === 'primary') ?? own[0];
+        const { source } = libraryPhoto(picture);
+        expect(own.map(({ url }) => url)).toContain(source);
+        expect(source).not.toBe(card!.url);
+      }
+  }, 60_000);
+
+  it('is refused when the library does not hold it', () => {
+    expect(() => libraryPhoto('site-nothing-0000000000')).toThrow(/holds no photo/);
+    expect(libraryPhoto('site-fearless-7ce5a7e000').mediaPath).toMatch(/^\/social\/library\/photos\//);
+  });
 });
 
 describe('a photo under the hook', () => {

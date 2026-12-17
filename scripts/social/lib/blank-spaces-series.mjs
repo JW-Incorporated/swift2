@@ -51,7 +51,7 @@ export const HIDDLESTON_SOURCES = [
  * at. `zoom`: how large the site is shown, so that the open card still fits the safe area. `track`, `seed`: its
  * music. `accent`, `ink`: the era's colour and the dark ground behind the words. `grade`: how much brighter
  * than on the page the site is shown, 1.5 without it.
- * `photos`: pictures of her, by story, with where the camera looks. `hook` (two lines of thought), `bar`, `card`,
+ * `photos`: pictures of her, by story, with where the camera looks; `picture` names another photo of that story in our library, shown in place of the card's own. `hook` (two lines of thought), `bar`, `card`,
  * `turn`, `crumb`: the words, each `{ lines, size?, claims? }`. `next`: the chapter the crumb speaks of, the one
  * that follows on the bar.
  * `sources`: what stands behind the dates of a chapter the site gives no source for.
@@ -230,6 +230,7 @@ export const seriesException = ({ chapter, next, name, track, seed, photos, hook
   seed,
   tells: [...new Set([...hook, words.bar, words.card, words.turn, words.crumb].flatMap(({ claims = [] }) => claims.flatMap(({ story }) => story ?? [])))],
   stories: Object.fromEntries(Object.values(photos).flat().map(({ item }) => [item, null])),
+  pictures: Object.fromEntries(Object.values(photos).flat().flatMap(({ item, picture }) => (picture ? [[item, [picture]]] : []))),
   chapters: [chapter, next],
   opens: [chapter],
   name,
