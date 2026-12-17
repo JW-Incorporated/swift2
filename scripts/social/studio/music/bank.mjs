@@ -4,9 +4,11 @@
 //
 // A track's name is its whole recipe, `bank.<name>.<beats>`, so a timeline that names it can be rendered again.
 // `add-to-bank.mjs` writes an entry:
-//   { name, title, feel, kinds, bpm, start, bar?, seconds, bytes, sha256 }
+//   { name, title, family?, feel, kinds, bpm, start, bar?, seconds, cuts?, bytes, sha256 }
 // `kinds`: the planner's formats it suits. `start`: the second its first beat falls on. `bar`: the second its
-// first whole bar falls on, where a reel begins that is short enough to.
+// first whole bar falls on, where a reel begins that is short enough to. `family` and `cuts` (the maker's fade
+// points for 12 s and 15 s reels, `{ seconds, fadeFrom, fadeTo }`) are optional notes copied from the piece's own
+// .json by hand; nothing reads them, and add-to-bank.mjs does not write `cuts`.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
