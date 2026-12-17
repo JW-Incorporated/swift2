@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-18T22:00:00Z",
   "campaign": "launch:story-pages:day2",
-  "body": "finally sending my friends ONE Taylor moment instead of a scavenger hunt 😭 i open the moment, tap share, send what it copies, and it opens right on that moment.\n\nfirst one i sent: her record FIFTH year as billboard's year-end top artist 🩷\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "my friends are free from my Taylor scavenger hunts 😭 i hit share on a moment and the link opens right on it, no scrolling.\n\nfirst one i sent: her record FIFTH year as billboard's year-end top artist 🩷 so proud of her\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "Calendar 2026-12-18 beat: launch:story-pages DAY +2, the how-to, utm_campaign=launch. Redraft of PR #7848's X half (judge refused: onVoice 3 / notEmbarrassed 3, how-to read like a product launch and jumped from the record to the share steps). Now one idea, in first person throughout: the relief of sending one moment, the taps as what I do, then the story I sent. Tap-path: a curated moment's share button builds /story/<slug> (packages/experience/src/share-copy.ts, docs/decisions.md 2026-12-13). Linked page https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end (title 'Top Artist of 2026: Taylor's record fifth year-end crown'; description 'November 30, 2026: Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time', Billboard). Photo: precomputed beat pick, viewed via fetch-photo this run, matches alt. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-17T11:15:29.467Z",
+      "fromBodyHash": "sha256:2e898f32a7422d010a30ea9b07ec9cfde9c0e938f27400d9b9139beb4fdb0643",
+      "changes": "I rewrote the middle sentence. It read like product instructions, so it's now one quick first-person line: \"i hit share on a moment and the link opens right on it.\" That drops the awkward \"send what it copies\" and cuts \"moment\" from three uses to one, which should lift onVoice and notEmbarrassed. I added \"so proud of her\" to make it sound more like a fan. The subject, the record-fifth-year claim and the link are unchanged. I kept the 2 emoji and avoided stock frames, so the specific and formula scores should hold. The wording and sentence structure stay clear of the Instagram sibling, and the caption is about 230 weighted characters with the link counted as 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T11:15:40.346Z",
+      "bodyHash": "sha256:d0574bfaac94421a2fb98fbdfdd148dafd9b46c011037bc3c4efcbbeab62d2ad",
+      "sig": "aab7b11b606ee6008870e3dca02a67c96e80761afba757aac9ccc2fef223ed0e"
+    }
   }
 }
