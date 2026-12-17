@@ -179,7 +179,11 @@ describe('judgeItem', () => {
   it('skips a draft whose judge record is signed for this body, and re-judges after an edit', async () => {
     const KEY = 'k';
     const file = 'd-x.json';
-    const judged = (await judgeItem(draft, { claude: async () => ({ status: 'ok', data: ok }), now })).item;
+    const unreviewed = (await judgeItem(draft, { claude: async () => ({ status: 'ok', data: ok }), now })).item;
+    // A record from before the peer review is judged again (docs/decisions.md 2026-12-17).
+    expect(alreadyJudged(signItem(unreviewed, file, KEY), JUDGE_MODEL, { key: KEY, file })).toBe(false);
+    const review = { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {} };
+    const judged = { ...unreviewed, critique: { ...unreviewed.critique, judge: { ...unreviewed.critique.judge, review } } };
     const item = signItem(judged, file, KEY);
     expect(alreadyJudged(item, JUDGE_MODEL, { key: KEY, file })).toBe(true);
     const calls: number[] = [];

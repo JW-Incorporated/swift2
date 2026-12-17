@@ -7,6 +7,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-17 — Posts go out automatically, gated by an Opus peer review
+
+**Decision (the owner, in chat, 2026-12-17, final): "I want to eliminate the approval loop and just have posts go out automatically, but I want to add a peer-review via opus to ensure that posts are: 1. not duplicates, 2. engaging content, 3. have the 'voice of a swifty'".**
+
+This replaces the owner's ✅ in Discord for every IG/X/Facebook-Page item that goes through `social/queue/`: reels, carousels, stories, Tree's daily drafts, news items and the Blank Spaces series drafts. Facebook GROUP comments do not change: a human always presses Post on those.
+
+How it works (one mechanism, the existing ones generalised):
+
+- The independent judge (`social-draft-judge.yml`, claude-opus-5-5) also runs the peer review of `scripts/social/lib/peer-review.mjs` on every draft. **Not a duplicate**: deterministic first, against the last 60 days of posted records (the poster's rolling view over main), main's queue, every other open draft PR and the PR's own other files: the same source item (`?item=` link or a piece's `sources`), the same media file, film hash or slide hash (library photos and era art are left to check-drafts' reuse rules), or a caption with word-bigram Jaccard ≥ 0.8. A hit fails without asking the model. Otherwise Opus sees the 5 closest past posts and says whether it is the same post again. **Engaging**: Opus score ≥ 4 and the judge's `specific` ≥ 4. **Swiftie voice**: Opus score ≥ 4, never speaking as Taylor, and the judge's `onVoice` ≥ 4. The four judge scores keep their bar of 4. The review sits inside the signed judge record; whether it passes is always recomputed from its facts. A judge or review error fails the run: held, never passed. Still at most 2 judge runs per draft, and a changed draft is judged again.
+- On a pass, the judge dispatches `social-tree-approve.yml`, which mints a signed v4 stamp of the new kind `peer-review` (`by: judge:peer-review`) that also signs `verdict`, the hash of the judge record, sends the heads-up, and merges only once Discord took it; a missing heads-up holds the draft. It keeps every refusal: `SOCIAL_FREEZE` (now also inside `stamp-tree-auto.mjs`), the 48h-ahead limit, the allowed files, check-drafts, and the deterministic duplicate check runs again at stamp time. The poster verifies the signature, the verdict hash and that the review passed, and holds the item for 60 minutes after the stamp (the veto window); the caps are unchanged.
+- Discord stays as a heads-up with a veto: "passed peer review, posts at <time>; reply or ❌ to stop it". A reply or ❌ before the merge removes the draft (the existing reject path); after the merge the poll writes the same `reject` ledger row and the poster drops the item (`lib/peer-veto.mjs`). A failed review posts "held back: <check>, <why>".
+- The owner's own ✅ keeps working as a manual override. A claim backed by quotes and a hand-made exception reel still wait for him; the "owner approves the first N" count of reels, carousels and stories no longer applies to a peer-review stamp.
+- Agents still never write an `approval` key and never dispatch the poster.
+
+Going back: stamp kind `tree-auto` again (mint it in `stamp-tree-auto.mjs` without the review), and restore the reel count in `treeReelRefusal`.
+
+---
+
 ## 2026-12-16 — The owner approves the Blank Spaces films, and the teaser may name several partners
 
 **Decision (the owner, in chat, 2026-12-16: "I like all the music now, and all the videos, and all the comments. let's go ahead with all. please spin up as much as you can").** The teaser (the whole map, to scale), the reels on Gyllenhaal, Harris and Alwyn, their captions and the proposed order of the series are approved. Guardrail 4 now reads "one chapter each, and the teaser the whole timeline with several names". Every other limit of the exception stays, and each reel is still approved by the owner's own tick on its message.
