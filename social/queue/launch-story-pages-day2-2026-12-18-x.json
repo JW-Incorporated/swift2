@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-18T22:00:00Z",
+  "campaign": "launch:story-pages:day2",
+  "body": "the tiny joy of finally knowing where the button is 🥹\n\nopen any story, tap share, copy. that link IS the story now, so whoever you send it to lands on the exact moment you meant. no more \"keep scrolling, no, further down\"\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-18 beat: launch:story-pages DAY +2, the how-to, utm_campaign=launch. Tap-path verified this run: the share button on a curated moment calls buildShareUrl (packages/experience/src/share-copy.ts storyUrl → /story/<slug>), per docs/decisions.md 2026-12-13 'The share button shares the story page'; live news items get no /story/ page, so the caption says 'story', not news. The linked page https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 this run, title 'Top Artist of 2026: Taylor's record fifth year-end crown', description 'November 30, 2026: Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time'. The link itself is a live example of a story page. Photo: precomputed beat pick (unpadded original for X; IG uses its ig45 variant, same photograph), viewed via fetch-photo: Taylor in the pale-blue folklore gown singing, matches alt. Different sentence from the IG half (Rule C). Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Executes the day +2 how-to: the three taps in plain words, led by the small relief of finding the button. The link is itself a live story page, so the post shows the thing it explains.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
