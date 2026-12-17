@@ -7,6 +7,7 @@ import { ALWAYS_NAMED, mixedUp } from '../lib/carousel-facts.mjs';
 import { claimsIn, namesIn, numbersIn, wordsOf } from '../lib/carousel-words.mjs';
 import { captionText, checkVoiceStyle } from '../lib/voice-gates.mjs';
 import { CAPTION_FRAMES } from '../planner/captions.mjs';
+import { LINES } from '../planner/lines.mjs';
 import { unwanted } from '../planner/topics.mjs';
 import { bannedIn } from '../planner/words-gate.mjs';
 import { escapeRe } from '../links/text.mjs';
@@ -80,6 +81,28 @@ function lineFaults(lines, sources) {
 
 /** A site cut is a film about something: its caption has to touch an era it shows or a headline on its cards. */
 const filmFaults = (text, film) => (!film || uses(text, [...film.eras, ...film.headlines].join(' ')) ? [] : ['it has nothing to do with what the film shows: take the detail from one of its headlines']);
+
+/** The planner's own words on screen ("you zoomed in, right?") are no detail: only a story's are. */
+const FRAME_WORDS = new Set(Object.values(LINES).flatMap((frame) => wordsOf(frame.replace(/\{\w+\}/g, ' '))));
+/** The name of the era a film is about is on screen all the time, and says nothing about one thing in it. */
+const without = (text, eras) => eras.reduce((rest, era) => rest.replace(new RegExp(`\\b${escapeRe(era)}\\b`, 'gi'), ' '), text);
+/**
+ * The detail the caption is about is one the viewer SEES: the first line that stands on a passage has to use the words
+ * on screen, a headline shown or what a picture shows, and its passage is of a story the film opens, or is itself on
+ * screen. A detail from deep inside a story behind one card reads as a caption of another video.
+ */
+function seenFaults(lines, brief) {
+  const { seen } = brief;
+  const main = lines.find(({ from }) => from);
+  if (!seen || !main) return [];
+  const shown = without(seen.text, seen.eras);
+  const found = [];
+  const said = stemsOf(without(main.text, seen.eras));
+  if (!telling(shown).some((w) => !FRAME_WORDS.has(w) && told(w, said))) found.push(`the line "${main.text}" is about something the viewer never sees: take its detail from the words on screen, a headline shown or a picture`);
+  const lead = brief.sources.filter((s) => seen.lead.includes(s.id));
+  if (!lead.some((s) => within(main.from, s.text)) && !within(main.from, seen.text)) found.push(`the passage "${main.from}" is from a story the film only passes by: take the main detail from the story it opens, or from a headline or picture on screen`);
+  return found;
+}
 
 /** "i'd", "i want", "i need": a fan starts like that now and then, and not every time. */
 const OPENS_ON_I = /^[^\p{L}]*i(?:'\w+)?\b/iu;
@@ -161,6 +184,7 @@ export async function captionFaults({ lines }, { brief, archive, recent = [], po
   return [
     ...lineFaults(lines, brief.sources),
     ...filmFaults(text, brief.film),
+    ...seenFaults(lines, brief),
     ...factFaults(text, brief, archive),
     ...STOCK.flatMap((re) => re.exec(text) ?? []).slice(0, 2).map((hit) => `stock phrase: "${hit}"`),
     ...BIOGRAPHY.flatMap((re) => re.exec(text)?.[0] ?? []).filter((hit) => !inTitle(hit, brief)).slice(0, 1).map((hit) => `"${hit}" invents a life for the account: an opinion, no memory`),

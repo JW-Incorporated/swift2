@@ -13,6 +13,8 @@ export const MAX_CALLS_PER_DAY = 12;
 /** A longer input is refused before it costs anything. */
 export const MAX_INPUT_TOKENS = 12_000;
 const SOURCE_CHARS = 1800;
+/** A story the film only passes by is there to check a fact, not to be the caption. */
+const SUPPORT_CHARS = 600;
 const RECENT = 12;
 
 export const WRITER_SYSTEM = `You write the caption under a short video or swipe post on a Taylor Swift fan account. You are a fan typing a comment with one thumb, not a brand and not a narrator.
@@ -26,7 +28,7 @@ HOW IT IS BUILT:
 - Vary how you begin. Your three captions begin in three different ways, and at most one of them on "i": a verdict on the thing ("13 exclamation points is the correct amount"), an order ("bring back the moss cabin"), a word to some of us ("briefcase people, report in"), the thing and what it does to you, half a thought. "i'd", "i want" and "i need" are what everybody writes here, and so is the tail "and i'm framing that".
 - Take the smallest, oddest, most concrete thing: a number of hours, a color, a button, a place, who was in the room. Not "this era", not "her looks", not how big or important it was.
 - Say the detail the way you would tell a friend: never a headline, never a summary, never a list of facts. A stranger who has not seen the video must still get it, so say what the thing is and name the song, the show or the night it belongs to.
-- The caption belongs to THIS post: take the detail from what the post is about (a clue film: that clue; an anniversary: that day; two eras against each other: take a side with the detail). With a <film> block the stories come in the order they are shown: take the first ones first, and talk about a thing on one of those headlines, as an answer to the film's opening words where that works. A funny fact from the edge of a story leaves the viewer wondering what they just watched.
+- The caption belongs to THIS post: take the detail from what the post is about (a clue film: that clue; an anniversary: that day; two eras against each other: take a side with the detail). The viewer reads the caption under what they just watched, so its main detail is a thing they SAW: the words on screen, a headline on a card, what a picture shows, a slide. With a <film> block you get the film shot by shot: the story whose page it opens comes first, the others are only support, and the detail of your first line is in that story, a headline, a picture or the words named there. Answer the film's opening words where that works. A detail from deep inside a story that is never on screen (a costume nobody sees, a fact behind one card) makes the caption feel like it belongs to another video.
 - You love this. Even the joke is on her side, and a nitpick or a "why only" about her work is not a joke. Stay on what went right, not on what she lost.
 - The last line is bait in the good sense: usually a take somebody will want to top or fight, said as a statement. Ask a question at most in one of your three captions, and only one that this detail alone could raise. "how fast did you get it", "would you have", "who else" and "which one is your favorite" fit under anything and are worth nothing.
 
@@ -67,13 +69,23 @@ const option = {
 export const WRITER_SCHEMA = { type: 'object', properties: { captions: { type: 'array', items: option } }, required: ['captions'], additionalProperties: false };
 
 const strip = (text) => String(text ?? '').replace(/<\/?(?:story|film|screen|recent|refused|judge)\b[^>]*>/gi, '');
-const short = (text) => (text.length <= SOURCE_CHARS ? text : `${text.slice(0, text.lastIndexOf(' ', SOURCE_CHARS))} ...`);
+const short = (text, most = SOURCE_CHARS) => (text.length <= most ? text : `${text.slice(0, text.lastIndexOf(' ', most))} ...`);
+
+/** The film for the writer: shot by shot when the item keeps its shots, else its opening words and headlines in order. */
+function filmBlock({ film, beats, seen, screen, sources }) {
+  if (!film && !beats) return '';
+  const eras = film?.eras.length ? `Eras: ${strip(film.eras.join(', '))}\n` : '';
+  const opened = seen ? sources.filter((s) => seen.lead.includes(s.id)).map((s) => /^Title: (.+)$/m.exec(s.text)?.[1]).filter(Boolean) : [];
+  const lead = opened.length ? `\nThe film is about: ${opened.map((t) => `"${strip(t)}"`).join(', ')}. Its text comes first; the other stories are support.` : '';
+  if (beats) return `<film>\n${eras}What the viewer sees, shot by shot:\n${beats.map((b) => `- ${strip(b)}`).join('\n')}${lead}\n</film>`;
+  return `<film>\n${eras}Opening words: ${strip(screen[0] ?? '')}\nHeadlines shown, in order:\n${film.headlines.map((h) => `- ${strip(h)}`).join('\n')}${lead}\n</film>`;
+}
 
 export function writerMessage(brief, { recent = [], refused = [], judged = null } = {}) {
   return [
     `THE POST: ${brief.shown}.`,
-    ...brief.sources.map(({ id, text, reported }) => `<story id="${id}"${reported ? ' status="only reported"' : ''}>\n${strip(short(text))}\n</story>`),
-    brief.film ? `<film>\n${brief.film.eras.length ? `Eras: ${strip(brief.film.eras.join(', '))}\n` : ''}Opening words: ${strip(brief.screen[0] ?? '')}\nHeadlines shown, in order:\n${brief.film.headlines.map((h) => `- ${strip(h)}`).join('\n')}\n</film>` : '',
+    ...brief.sources.map(({ id, text, reported }) => { const support = brief.seen && !brief.seen.lead.includes(id); return `<story id="${id}"${reported ? ' status="only reported"' : ''}${support ? ' role="support"' : ''}>\n${strip(short(text, support ? SUPPORT_CHARS : SOURCE_CHARS))}\n</story>`; }),
+    filmBlock(brief),
     `<screen>\nWords the viewer reads in the post; do not repeat them:\n${strip(brief.screen.join('\n'))}\n</screen>`,
     recent.length ? `<recent>\nRecent captions. Do not open, close or joke like these:\n${recent.slice(0, RECENT).map((body) => `- ${strip(body).replace(/\s*\n\s*/g, ' / ')}`).join('\n')}\n</recent>` : '',
     iIsSpent(recent) ? `One of the last ${I_EVERY - 1} captions began with "i", so none of yours may begin with "i", "i'd", "i'm" or the like.` : '',
