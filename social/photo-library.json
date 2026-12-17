@@ -4753,6 +4753,21 @@
       "sha256": "324922baff79bf34313e4ef7053ec4d0ed4c5a724d98336c1c0eda2de7ec2405"
     },
     {
+      "id": "site-1989-64c3043463",
+      "mediaPath": "/social/library/photos/site-1989-64c3043463.jpg",
+      "credit": "Denielle / Wikimedia Commons, CC BY-SA 2.0",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg/960px-Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg",
+      "alt": "The black sequined romper worn for \"Blank Space,\" walking the catwalk with a dancer, Los Angeles, Aug. 22, 2015.",
+      "tags": [
+        "1989",
+        "site-photo"
+      ],
+      "width": 965,
+      "height": 1430,
+      "bytes": 143618,
+      "sha256": "e6bdd1545c4dcb949dc1936217ab50909b7d3fa0136de3760b9bd29df9c2fdf4"
+    },
+    {
       "id": "site-1989-7f38b9e4d2",
       "mediaPath": "/social/library/photos/site-1989-7f38b9e4d2.jpg",
       "source": "https://upload.wikimedia.org/wikipedia/commons/5/55/Taylor_Swift_AAMI_Park_20151212_01.jpg",
@@ -5986,6 +6001,36 @@
       "sha256": "8b798d77a16a67271e2d33441668bbffbe70c45a10bc9109045e0ed064fb0012"
     },
     {
+      "id": "site-red-0589bbc8a9",
+      "mediaPath": "/social/library/photos/site-red-0589bbc8a9.jpg",
+      "credit": "jazills / Wikimedia Commons, CC BY 2.0",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Taylor_Swift_-_Red_Tour_13.jpg/1280px-Taylor_Swift_-_Red_Tour_13.jpg",
+      "alt": "In the black-and-cream ballgown worn for the tour's acoustic segment, April 2013.",
+      "tags": [
+        "red",
+        "site-photo"
+      ],
+      "width": 1600,
+      "height": 1564,
+      "bytes": 180201,
+      "sha256": "9ee90c833f7694cbf89bacf50ad5eae53dc7602ec5751807ce4e8a655570d9ba"
+    },
+    {
+      "id": "site-red-18949c493a",
+      "mediaPath": "/social/library/photos/site-red-18949c493a.jpg",
+      "credit": "Paolo Villanueva, CC BY 2.0, via Wikimedia Commons",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Taylor_Swift_GMA_2012.jpg/500px-Taylor_Swift_GMA_2012.jpg",
+      "alt": "Taylor at the \"Good Morning America\" studio on Oct. 22, 2012, the night before her Times Square concert marking the Red release.",
+      "tags": [
+        "red",
+        "site-photo"
+      ],
+      "width": 954,
+      "height": 1314,
+      "bytes": 161138,
+      "sha256": "4295472a4cbb3c02e3fef0f7bbac5febb427b7fd96076f264702d1b873ca5fde"
+    },
+    {
       "id": "site-red-21821fff1b",
       "mediaPath": "/social/library/photos/site-red-21821fff1b.jpg",
       "source": "https://akns-images.eonline.com/eol_images/Entire_Site/2014724/rs_634x1024-140824172545-634-taylor-swift-mtv-vma.ls.82414.jpg",
@@ -5998,6 +6043,21 @@
       "height": 1024,
       "bytes": 127639,
       "sha256": "60f31e15f32f52182ac8dbfc831c35c7d2a05a6e81bab657a1b48f91d0983903"
+    },
+    {
+      "id": "site-red-307b4a2e29",
+      "mediaPath": "/social/library/photos/site-red-307b4a2e29.jpg",
+      "credit": "jazills / Wikimedia Commons, CC BY 2.0",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Taylor_Swift_-_Red_Tour_06.jpg/1280px-Taylor_Swift_-_Red_Tour_06.jpg",
+      "alt": "The opening-number look — a black bowler hat and cream lace top — from an April 2013 tour stop.",
+      "tags": [
+        "red",
+        "site-photo"
+      ],
+      "width": 1459,
+      "height": 1600,
+      "bytes": 195009,
+      "sha256": "479bdcf5cf94052a1b248e545ca012b7a384ea2169eb02fbae079b2a220965a8"
     },
     {
       "id": "site-red-3ef250e33c",
@@ -6042,6 +6102,21 @@
       "height": 800,
       "bytes": 133753,
       "sha256": "3783730da571786bbe67d214e4a9e1fcc855b48615660daa6c027f07d5841924"
+    },
+    {
+      "id": "site-red-824fe58d4e",
+      "mediaPath": "/social/library/photos/site-red-824fe58d4e.jpg",
+      "credit": "Weslam123 / Wikimedia Commons (CC BY-SA 4.0)",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg/1280px-Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg",
+      "alt": "Taylor Swift: The Red Tour closes as the highest-grossing country tour of all time",
+      "tags": [
+        "red",
+        "site-photo"
+      ],
+      "width": 1332,
+      "height": 2048,
+      "bytes": 282540,
+      "sha256": "f37ef687295450037c7720bc616ae2a3f72c6c0ac314daef56d92b174dc71c77"
     },
     {
       "id": "site-red-84622fe2c8",
