@@ -38,7 +38,7 @@ describe('proxy utm campaign counter (#4719)', () => {
       expect(waited).toHaveLength(1);
       proxy(new NextRequest('http://localhost/?utm_medium=email&utm_campaign=thread:x'), event);
       expect(waited).toHaveLength(1);
-      expect(calls).toEqual([JSON.stringify({ p_scope: 'utm-visit:thread' })]);
+      expect(calls).toEqual([JSON.stringify({ p_scope: 'utm-visit:thread:other' })]);
     } finally {
       globalThis.fetch = real;
       delete process.env.NEXT_PUBLIC_SUPABASE_URL;
