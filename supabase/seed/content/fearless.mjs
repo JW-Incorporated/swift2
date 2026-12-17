@@ -2015,11 +2015,21 @@ export default {
         // Commons photo dated to the Nov. 11, 2008 release week or the
         // Nov. 12 CMA Awards was found. Left reviewed-sparse at one photo
         // (the album cover) rather than pad with an unverifiable frame.
+        // 2026-12-16: + a credited press photo of her from two months before
+        // the release (guardrails row 2), for the Blank Spaces series; the
+        // photographer is read from the file itself (Getty 83504168).
         photos: [
           {
             url: 'https://upload.wikimedia.org/wikipedia/en/8/86/Taylor_Swift_-_Fearless.png',
             credit: 'Big Machine Records',
             focalPoint: '40% 32%',
+          },
+          {
+            url: 'https://cdn.mos.cms.futurecdn.net/8N2qn3bRJZLnapvpqdCs6h.jpg',
+            focalPoint: '50% 20%',
+            credit: 'Jeff Kravitz/FilmMagic, via Marie Claire',
+            caption: 'Taylor on the red carpet of the 2008 MTV Video Music Awards, two months before Fearless came out.',
+            kind: 'primary',
           },
         ],
       },
