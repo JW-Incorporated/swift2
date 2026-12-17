@@ -14,13 +14,15 @@ import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
 import { capitalsIn, carriesClaim, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
 
-/** The last slide asks one of these and points to the site. */
+/** The last slide says one of these and points to the site. It asks nothing: a question to the reader reads as a quiz. */
 export const END_LINES = [
-  'Which one were you there for?',
-  'Which one do you still think about?',
-  'Which one still gives you chills?',
-  'Which one should we tell next?',
+  'There are more where these came from.',
+  'Each of these has a longer story.',
+  'More of these are on the way.',
+  'The small details are the good part.',
 ];
+/** The questions the last slide used to ask, still taken on a carousel that was made with one. Never chosen again. */
+const RETIRED_END_LINES = ['Which one were you there for?', 'Which one do you still think about?', 'Which one still gives you chills?', 'Which one should we tell next?'];
 export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
 export const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
@@ -99,7 +101,7 @@ export function carouselFactIssues(item, archive) {
     last = when;
   }
   const end = item.slides.at(-1);
-  if (!END_LINES.includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
+  if (![...END_LINES, ...RETIRED_END_LINES].includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
 
   const cover = item.slides[0];
   const told = stories.map(toldBy).join(' ');

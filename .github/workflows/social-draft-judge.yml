@@ -147,6 +147,10 @@ jobs:
       PR: ${{ needs.resolve.outputs.pr }}
       HEAD_REF: ${{ needs.resolve.outputs.head_ref }}
       RESOLVED_SHA: ${{ needs.resolve.outputs.head_sha }}
+      # A story's or carousel's pictures are Git LFS objects (the PR worktree holds only pointers) and are
+      # not on main yet: lib/image-ledger.mjs fetches them, sha256-checked, from GitHub's media endpoint at
+      # this commit. The pin step refuses any head other than this one. Data only, nothing from the PR runs.
+      LFS_MEDIA_REF: ${{ needs.resolve.outputs.head_sha }}
     steps:
       - uses: actions/checkout@v7
         with:

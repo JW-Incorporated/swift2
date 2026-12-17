@@ -1,0 +1,54 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-2011-2026-12-23",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-23T20:00:00Z",
+  "title": "Eighteen months on her own",
+  "body": "i think about mean winning two grammys on the same night a lot. she wrote it by herself, an answer to the critics, and then it won twice in one night 💜\n\nthat happened right in the middle of her eighteen months on her own, while she was out on the speak now world tour. on longlivets.com mean sits in that stretch of her timeline, next to long live and enchanted.\n\ni still put it on whenever someone tells me i can't do something.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #speaknow #speaknowtaylorsversion",
+  "media": [
+    "/social/library/reels/blank-spaces-single-2011-2026-12-23.jpg"
+  ],
+  "video": {
+    "sha256": "e4be65f018c49ba9532c52ef51db832c4861217782405741a3a582525babde67",
+    "bytes": 3850778,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "18 months on her own.",
+    "On her own, to scale.",
+    "Three songs filed here.",
+    "Mean won two Grammys in it.",
+    "A world tour, and every song hers.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-speak-now-mean-wins-two-grammys-the-same-night",
+    "vault-speak-now-long-live-a-love-song-to-her-band"
+  ],
+  "campaign": "reel:blank-spaces-single-2011",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. The songs the site files there, and what she did in those months. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then the stretch, to scale, on the real page. The songs the site files there, and what she did in those months. Weak spot: the next stretch on the bar is not named, so the film speaks of the tour instead.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

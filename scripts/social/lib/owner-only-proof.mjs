@@ -22,14 +22,16 @@ export function chapterText(id, extra = []) {
   ].filter(Boolean).join('\n');
 }
 
-/** The chapters this reel may name and her own words behind what it says, or '' for every other reel. */
+/** The whole map in numbers, the list the film shows, and the chapters this reel names, or '' for every other reel. */
 export function ownerOnlyProof(item) {
   const reel = OWNER_ONLY_REELS[ownerOnlyReel(item)];
   if (!reel) return '';
-  const { proof, chapters, sources = {} } = reel;
+  const { chapters, rows, sources = {} } = reel;
+  const all = [...CHAPTERS.values()].sort((a, b) => a.start.localeCompare(b.start));
+  const songs = all.reduce((sum, chapter) => sum + chapter.songs.length, 0);
   return [
-    `The site's "Blank Spaces" timeline has ${CHAPTERS.size} chapters. In ${SINGLE_PERIODS.length} of them she was single: the blank spaces.`,
+    `"Blank Spaces" is the site's timeline of her relationships, named after her song: who, when, how long, the stretches she was single, and the songs the site files in each. It has ${RELATIONSHIPS.length} relationships, ${SINGLE_PERIODS.length} single stretches and ${songs} songs.`,
+    rows && `The list the film shows: ${all.slice(all.findIndex(({ id }) => id === rows)).map(({ name, start, end }) => `${name ?? 'Solo'} ${start} to ${end ?? 'today'}`).join('; ')}`,
     ...chapters.map((id) => chapterText(id, sources[id])),
-    proof && `CHECKED SOURCE for "${proof.says}": "${proof.quote}" (${proof.by}; ${proof.date}; ${proof.url})`,
   ].filter(Boolean).join('\n\n');
 }

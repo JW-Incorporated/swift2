@@ -1,0 +1,56 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-styles-2027-01-18",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-18T20:00:00Z",
+  "title": "Three songs, all on 1989",
+  "body": "1989 sold 1.287 million copies in its first week and i genuinely think about that number all the time 🩷\n\nit outsold the next 106 albums on that week's chart combined. and all three songs in this slice of her timeline, style, out of the woods and i know places, came out on it.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #1989 #style",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-styles-2027-01-18.jpg"
+  ],
+  "video": {
+    "sha256": "6e442dfdc3c60aaab3c94bfe7e0aeb7ca389da14a18b5fe8ed09885839d2c329",
+    "bytes": 3560818,
+    "durationSec": 12.8,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "Three songs, all on 1989.",
+    "Harry Styles, to scale.",
+    "Style is filed here.",
+    "1989 sold 1.287 million in a week.",
+    "Next on the bar: two years single.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-1989-1989-becomes-her-third-million-copy-opening-week",
+    "vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha",
+    "vault-red-128-costumes-for-the-red-tour-hand-built-in-three-weeks",
+    "vault-red-carrying-kitten-olivia-benson-down-the-street-instead-of-usi"
+  ],
+  "campaign": "reel:blank-spaces-rel-styles",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, where on the bar, and the three songs the site files there; no length, because the sources disagree on when it began. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising true thing about this chapter, then where it sits on the real bar. Who, where on the bar, and the three songs the site files there; no length, because the sources disagree on when it began. Weak spot: a past partner's stretch is shown, so it gives dates and songs only and says nothing of why anything ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

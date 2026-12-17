@@ -4,14 +4,14 @@ import { useEffect } from 'react';
 import { X, Heart, Star, Music, BookText } from 'lucide-react';
 import { useAppActions } from '../../store';
 import { getEra } from '@swift2/experience';
-import { durationLabel, monthsBetween, soloLeadIn, type LoveStoryEntry } from '../lib/love-story';
+import { durationLabel, monthsBetween, soloLeadIn, yearOf, type LoveStoryEntry } from '../lib/love-story';
 import { useReader } from '@swift2/ui';
 import { useResolveUrl } from '../../../host/context';
 import { trackKey } from '@swift2/experience';
 import { FromTheEras } from '../FromTheEras';
 
 function fmtYear(iso: string): string {
-  return new Date(iso).getFullYear().toString();
+  return yearOf(iso).toString();
 }
 
 function entryColor(entry: LoveStoryEntry): string {

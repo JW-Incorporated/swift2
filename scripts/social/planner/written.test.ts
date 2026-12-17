@@ -15,7 +15,7 @@ import { DAY_SCRIPTS } from './written/on-this-day.mjs';
 const source = story('vault-debut-x', 'Our Song becomes her first No. 1', '2007-12-22', { body: 'She wrote it for her ninth-grade talent show. It stayed six weeks.' });
 const script = (extra = {}) => {
   const own = {
-    seal: '', ask: 'can you still sing it?', told: 'she wrote it for a show, and it went to No. 1.',
+    seal: '', ask: 'the school song, all grown up', told: 'she wrote it for a show, and it went to No. 1.',
     lines: [['she wrote it for *school*', 'body', 'for her ninth-grade talent show', 'close'], ['years', 'close'], ['and stayed *six weeks*', 'body', 'stayed six weeks', 'page']],
     ...extra,
   };
@@ -39,7 +39,8 @@ describe('a script written by hand', () => {
     ['a number from nowhere', lineOf('she wrote *12* songs', 'body', 'She wrote it', 'close'), /"\*?12/],
     ['a name from nowhere', lineOf('she wrote it with *Adele*', 'body', 'She wrote it', 'close'), /Adele/],
     ['a long line', lineOf('she wrote it for a talent *show*', 'body', 'She wrote it', 'close'), /words long/],
-    ['a question with a fact in it', script({ ask: 'best of the 14?' }), /the question says/],
+    ['a tease with a fact in it', script({ ask: 'best of the 14 shows' }), /the tease says/],
+    ['a question to the viewer', script({ ask: 'can you still sing it?' }), /without a question/],
     ['a caption line with a name from nowhere', script({ told: 'she wrote it with Adele for a school show.' }), /caption says "Adele"/],
     ['a script without a caption line', script({ told: undefined }), /caption line/],
     ['a script that opens on a count', script({ lines: [['years', 'close'], ['and stayed *six weeks*', 'body', 'stayed six weeks', 'page'], ['she wrote it', 'body', 'She wrote it', 'close']] }), /not on a hook/],
