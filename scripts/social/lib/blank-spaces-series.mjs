@@ -234,7 +234,7 @@ export const SERIES = Object.freeze({
     accent: '#ff6b78',
     ink: '58,6,16',
     photos: {
-      hook: { era: 'red', item: 'vault-red-taking-over-times-square-on-good-morning-america-one-day-aft', picture: 'site-red-18949c493a', x: 0.5, y: 0.18 },
+      hook: { era: 'red', item: 'vault-red-taking-over-times-square-on-good-morning-america-one-day-aft', picture: 'site-red-18949c493a', x: 0.5, y: 0.3 },
       turn: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-307b4a2e29', x: 0.45, y: 0.3 },
       crumb: { era: 'red', item: 'vault-red-the-circus-themed-grammy-opener', x: 0.5, y: 0.3 },
     },
@@ -250,13 +250,13 @@ export const SERIES = Object.freeze({
     ],
     bar: { lines: ['The Red rollout,', '*to* *scale.*'] },
     card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'single-2012', fact: 'songs' }] },
-    // "each night she ends the song by handing that hat to one pre-chosen fan"
+    // "Thirteen of the 17 songs came from Red"
     turn: {
-      lines: ['*22* on Eras:', 'her *hat*, for *one* fan.'],
+      lines: ['*Red* *Tour* opener:', '*13* of *17* from Red.'],
       size: 98,
       claims: [
-        { says: '22', story: 'vault-red-the-22-video-her-actual-friends-an-actual-party', field: 'body' },
-        { says: 'one', story: 'vault-red-the-22-video-her-actual-friends-an-actual-party', field: 'body' },
+        { says: '13', story: RED_TOUR_OPENS, field: 'body' },
+        { says: '17', story: RED_TOUR_OPENS, field: 'summary' },
       ],
     },
     crumb: { lines: ['Next on the bar:', '*three* songs.'], size: 106, claims: [{ says: 'three songs', chapter: 'rel-styles', fact: 'songs' }] },
@@ -267,7 +267,7 @@ export const SERIES = Object.freeze({
       ],
       'rel-styles': STYLES_SOURCES,
     },
-    films: [],
+    films: ['d97e2c1bf6db855e9932351363e92f6fff08a6987f1eb8755acb5ba0b9454660'],
     retired: [],
   },
   // His card and songs, without a length (STYLES_SOURCES).
@@ -308,7 +308,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*two* *years* single.'], size: 106, claims: [{ says: 'two years', chapter: 'single-2013', fact: 'years' }] },
     sources: { 'rel-styles': STYLES_SOURCES },
-    films: [],
+    films: ['ec891237e57297657cb7fbe9b7a339ead20dcd19dbe6b704c1765322d991f972'],
     retired: [],
   },
   'blank-spaces-single-2013': {
@@ -321,19 +321,20 @@ export const SERIES = Object.freeze({
     accent: '#8fd3ff',
     ink: '6,28,48',
     photos: {
-      hook: { era: 'red', item: 'vault-red-the-red-tour-closes-as-the-highest-grossing-country-tour-of-', picture: 'site-red-824fe58d4e', x: 0.5, y: 0.25 },
-      turn: { era: '1989', item: TOUR_1989_OPENS, picture: 'site-1989-64c3043463', x: 0.5, y: 0.3 },
+      hook: { era: 'red', item: 'vault-red-the-red-tour-closes-as-the-highest-grossing-country-tour-of-', picture: 'site-red-824fe58d4e', x: 0.4, y: 0.05 },
+      turn: { era: '1989', item: TOUR_1989_OPENS, picture: 'site-1989-64c3043463', x: 0.62, y: 0.1 },
       crumb: { era: '1989', item: 'vault-1989-kobe-bryant-raises-a-banner-for-her-at-staples-center', x: 0.5, y: 0.4 },
     },
     hook: [
       { lines: ['*Two* *years*', 'single.'], claims: [{ says: 'Two years', chapter: 'single-2013', fact: 'years' }] },
-      { lines: ['And the song the map', 'is *named* *after.*'] },
+      { lines: ['And the song the map', 'is *named* *after.*'], size: 88 },
     ],
     bar: { lines: ['Single,', '*to* *scale.*'] },
-    card: { lines: ['*Three* songs filed here.'], size: 92, claims: [{ says: 'Three songs', chapter: 'single-2013', fact: 'songs' }] },
+    card: { lines: ['*Three* songs filed here.'], size: 86, claims: [{ says: 'Three songs', chapter: 'single-2013', fact: 'songs' }] },
     // "knocked "Shake It Off" out of No. 1 in its third week"
     turn: {
       lines: ['It took *No.* *1*', 'from *Shake* *It* *Off.*'],
+      size: 106,
       claims: [{ says: 'No. 1', story: 'vault-1989-blank-space-and-the-joke-half-the-audience-missed', field: 'body' }],
     },
     crumb: { lines: ['Next on the bar:', '*15* *months.*'], size: 106, claims: [{ says: '15 months', chapter: 'rel-harris', fact: 'months' }] },
@@ -360,9 +361,9 @@ export const SERIES = Object.freeze({
       { lines: ['Her *first* *No.* *1*', 'is in them.'], claims: [{ says: 'first No. 1', story: 'vault-debut-our-song-becomes-her-first-no-1', field: 'title' }] },
     ],
     bar: { lines: ['Before any name,', '*to* *scale.*'] },
-    card: { lines: ['*Three* songs filed here.'], size: 92, claims: [{ says: 'Three songs', chapter: 'single-early', fact: 'songs' }] },
+    card: { lines: ['*Three* songs filed here.'], size: 86, claims: [{ says: 'Three songs', chapter: 'single-early', fact: 'songs' }] },
     // "she sang "Tim McGraw" at the 42nd ACM Awards with the song's namesake sitting in the front row"
-    turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 100 },
+    turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 86 },
     crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     sources: { 'rel-jonas': JONAS_SOURCES },
     films: [],

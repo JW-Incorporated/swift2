@@ -136,3 +136,16 @@ it('runs three a week from the teaser on, never two days running', () => {
   days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
   days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));
 });
+
+it('says no length of Harry Styles, nor of the stretch before him, while the sources disagree on when he began', () => {
+  for (const id of ['blank-spaces-single-2012', 'blank-spaces-rel-styles']) {
+    const reel = SERIES[id as keyof typeof SERIES] as Reel;
+    const said = [...reel.hook, reel.bar, reel.card, reel.turn, reel.crumb];
+    const own = said.flatMap(({ claims = [] }: Reel) => claims).filter((claim: Reel) => claim.chapter === id.replace('blank-spaces-', ''));
+    expect(said.flatMap(({ claims = [] }: Reel) => claims).length).toBeGreaterThan(2);
+    expect(own.filter(({ fact }: Reel) => fact === 'months' || fact === 'years')).toEqual([]);
+    expect(JSON.stringify(reel.sources)).toMatch(/October 2012/);
+  }
+  const before = SERIES['blank-spaces-single-2012' as keyof typeof SERIES] as Reel;
+  expect([...before.hook, before.bar, before.card, before.turn].flatMap(({ lines }: Reel) => lines).join(' ')).not.toMatch(/single|solo/i);
+});
