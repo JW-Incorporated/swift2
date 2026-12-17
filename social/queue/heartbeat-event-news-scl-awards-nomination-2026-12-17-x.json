@@ -14,7 +14,7 @@
   "media": [
     "/social/library/photos/taylor-folklore-inglewood-2023-4-ig45.jpg"
   ],
-  "body": "i'm grinning at my phone!! Taylor's \"I Knew It, I Knew You\" is an SCL Awards nominee for Outstanding Original Song for a Comedy or Musical, sharing the field with Jon Batiste and Damon Albarn 🥹 winners named Feb 4 in LA https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "body": "grinning at my phone like a fool!! \"I Knew It, I Knew You\" got an SCL Awards nod in the original song for a comedy or musical category, and she's sharing it with Jon Batiste and Damon Albarn?? my girl 🥹 Feb 4 in LA can't come fast enough https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
   "why": "Event draft for intake #7854: the 8th annual SCL Awards nominations (announced Dec 16, 2026) list \"I Knew It, I Knew You\" from Toy Story 5 (credited to Taylor Swift) among six nominees for Outstanding Original Song for a Comedy or Musical, alongside Damon Albarn, Jon Batiste and others; ceremony Feb 4, 2027 in Los Angeles. Sources read: Film Music Reporter and Awards Radar (both Dec 16, 2026, full category list and ceremony date).",
   "critique": {
     "v": 1,
@@ -31,6 +31,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-17T15:52:25.539Z",
+      "fromBodyHash": "sha256:57d3657db6de30f22c066638fbc6bf48b5b17baf9a5c465062adb4b48925706c",
+      "changes": "I rewrote the middle so it sounds like a fan talking instead of a news brief. The judge's onVoice note said that part read like a news brief.\n\n- **Category name:** the full official name read like a press release, so I worked it into the sentence in lowercase (\"in the original song for a comedy or musical category\"). It's still the same category.\n- **Other nominees:** I kept Jon Batiste and Damon Albarn but framed them as a happy reaction (\"she's sharing it with... ?? my girl 🥹\").\n- **Ending:** \"winners named Feb 4 in LA\" became \"Feb 4 in LA can't come fast enough\". The date and city are still there.\n\nThe facts and the link are the same. The caption uses one emoji and opens with a short version of the original fan reaction. It avoids frames like \"not X, it's Y\", tag-a-friend lines, em dashes and aphorisms, so the formula score should hold. To keep it different from the Instagram version, I didn't use \"OMG\", \"ANOTHER award\" or \"refreshing all night\". It comes to about 260 weighted characters; X counts the link as 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T15:52:33.797Z",
+      "bodyHash": "sha256:767ca32c89f8dde7c1e86e481e98efa2821edf57cb6eb6db0b35dc3d330421df",
+      "sig": "9e228c06a38b88b9097186de5db21304cf21ba065acf5bf2ee9d5b91d9a4e0b7"
+    }
   }
 }
