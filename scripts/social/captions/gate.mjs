@@ -3,7 +3,7 @@
 // to name the passage it stands on, and stock phrases, made-up memories, lyrics and repeats are refused. The judge comes after this.
 import { ngramOverlap } from '../../../packages/shared/src/voice/style-checks.ts';
 import { checkOpeners, checkVoice, isWarningFinding } from '../check-drafts.mjs';
-import { ALWAYS_NAMED, mixedUp } from '../lib/carousel-facts.mjs';
+import { ALWAYS_NAMED, ERA_NAMES, mixedUp } from '../lib/carousel-facts.mjs';
 import { claimsIn, namesIn, numbersIn, wordsOf } from '../lib/carousel-words.mjs';
 import { captionText, checkVoiceStyle } from '../lib/voice-gates.mjs';
 import { CAPTION_FRAMES } from '../planner/captions.mjs';
@@ -24,7 +24,7 @@ const STOCK = [
   /(?:that'?s|this is) (?:the whole|what|why|how) \w+ (?:is|was|means)|the rest is history|and the rest|a reminder that|here'?s (?:the|your) reminder|let that sink in|say it with me|read that again/i,
 ];
 /** A line about the post itself ("the word i love most on the Fearless slide", "in this video"): talk about the thing. */
-const META = /\b(?:this|that) (?:video|film|reel|clip|post|carousel|edit)\b|\b(?:the|this|that|each|every|first|last|next)(?: [\w'-]+)? slides?\b|\bon (?:the )?screen\b|\bin (?:the|this) (?:video|reel|clip|post)\b/i;
+const META = new RegExp(`\\b(?:this|that) (?:video|reel|clip|post|carousel|edit)(?![\\w-])|\\bthe (?:${[...new Set(ERA_NAMES.values())].map(escapeRe).join('|')}) slides?\\b`, 'i');
 /** The account is a fan and no person: it has opinions and no past, no family and no diary. */
 const BIOGRAPHY = [
   /\b(?:i|we) (?:was|were|went|saw|bought|cried|screamed|got|found|watched|made|typed|searched|spent|lost|woke|wore|drove|paid|stood|sang|grew|met|knew|had (?:a|the|my|tickets)|remember|used to)\b/i,

@@ -1,15 +1,17 @@
 // A caption is about what the viewer SEES in this film or on these slides: the film's shots go to the writer, and the
 // gate holds the caption's main detail to the words on screen, the headlines shown, the pictures and the story the
 // film opens (docs/social/captions.md). No call leaves this suite.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadArchive } from '../links/stories.mjs';
 import { makeWorld } from '../planner/fixture';
 import { filmBeats } from '../planner/film-beats.mjs';
 import { makePlan } from '../planner/plan.mjs';
 import { queueItem } from '../planner/record.mjs';
+import { asksOnScreen } from '../planner/words-gate.mjs';
+import { rewriteAfterJudge } from './after-judge.mjs';
 import { briefOf } from './brief.mjs';
 import { captionFaults } from './gate.mjs';
-import { writerMessage } from './write.mjs';
+import { withCaption, writerMessage } from './write.mjs';
 
 type Loose = ReturnType<typeof JSON.parse>;
 const archive = await loadArchive();
@@ -89,9 +91,10 @@ describe('what the viewer sees', () => {
 });
 
 it('refuses a line about the post itself, and keeps the music video of a song', async () => {
-  for (const meta of ['the word i love most on the Fearless slide is non-consecutive', 'high-waisted shorts in this video are the whole point', 'the shorts on screen are a whole mood'])
+  for (const meta of ['the word i love most on the Fearless slide is non-consecutive', 'high-waisted shorts in this video are the whole point', 'that reel ends on the shorts and i approve'])
     expect(await faultsOf(cut(), lines([meta, 'Both Jingle Balls that December saw the shorts again']))).toMatch(/talks about the post itself/);
-  expect(await faultsOf(cut(), lines(['high-waisted shorts at both jingle balls, in december', 'Both Jingle Balls that December saw the shorts again']))).not.toMatch(/post itself/);
+  for (const fine of ['high-waisted shorts at both jingle balls, in december', 'that post-folklore glow but in high-waisted shorts', 'in the video she wears high-waisted shorts', 'high-waisted shorts on the water slide', 'the shorts slides in at the jingle balls', 'shorts on screen at both jingle balls'])
+    expect(await faultsOf(cut(), lines([fine, 'Both Jingle Balls that December saw the shorts again'])), fine).not.toMatch(/post itself/);
 });
 
 describe('the shots of a planned reel', () => {
@@ -115,4 +118,18 @@ describe('the shots of a planned reel', () => {
     expect(two).toMatchObject({ shows: 'the card of a story: its headline', stories: [SHORTS] });
     expect(two.at).toBeGreaterThan(0);
   });
+});
+
+it('a question in a headline of the archive is no question of ours', () => {
+  expect(asksOnScreen([{ text: 'Is this the best Grammys look ever?', story: SHORTS, field: 'title' }])).toEqual([]);
+  expect(asksOnScreen([{ text: 'what did i skip?', frame: 'era-0' }, { text: 'can you still sing it?', written: SHORTS, line: 'ask' }])).toHaveLength(2);
+});
+
+it('the rewrite after a refusal gets the film shot by shot, and the same check on what is seen', async () => {
+  const mean = { captions: [{ lines: [{ text: 'cream lace and a banjo for Mean is my whole personality now', from: 'She played Mean on a banjo in a cream lace dress' }] }] };
+  const claude = vi.fn().mockResolvedValue({ status: 'ok', data: mean });
+  const item = { ...withCaption({ ...cut(), madeBy: 'planner' } as never, { body: 'the old words', calls: 1 }), critique: { judge: { scores: { onVoice: 4, specific: 3, formula: 4, notEmbarrassed: 3 } } } };
+  const r = await rewriteAfterJudge(item as never, { claude, reasons: { specific: 'the video never shows it' }, around: async () => ({ archive, recent: [], posted: [], openers: [] }), brief: (it: object) => briefOf(it as never, { read } as never) } as never) as Loose;
+  expect(claude.mock.calls[0][0].user).toMatch(/shot by shot:[\s\S]*<judge>[\s\S]*the video never shows it/);
+  expect(r.outcome).toMatchObject({ status: 'rejected', reason: expect.stringContaining('never sees') });
 });
