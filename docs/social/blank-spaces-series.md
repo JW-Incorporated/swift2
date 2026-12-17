@@ -106,16 +106,27 @@ node scripts/social/series-drafts.mjs stage --item <item.json> --video <film.mp4
 checks the item and its film (the sha256 must be in the reel's `films`, and not retired),
 uploads the film, and writes the two files, which go to main through an ordinary PR.
 
-`social-series-drafts.yml` (hourly, and on the home clock) opens each one **30 hours before
-its `scheduledAt`**, through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`,
-as one `tree/draft/reel-<id>` PR labelled `social-draft`. From there it is a hand-opened
-draft: the judge, the message, and only the owner's own tick. It never opens one that had
-a draft before, open, merged or closed, nor under `SOCIAL_FREEZE`; it is red for one whose
-film the series does not list, or whose slot passed 12 hours ago without a draft.
+`social-series-drafts.yml` (hourly, and on the home clock; only while `SOCIAL_VIDEO_ENABLED` is
+`true`, never under `SOCIAL_FREEZE`) opens each one **30 hours before its `scheduledAt`**,
+through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`, as one
+`tree/draft/reel-<id>` PR created with the label `social-draft`. From there it is a
+hand-opened draft: the judge, the message, and only the owner's own tick.
+
+It never opens one that had a draft before, open, merged or closed, or that is queued,
+posted or failed, so nothing goes red after the series. A run that pushed the branch and
+died before the PR is picked up by the next one, which opens the PR only when the branch
+is exactly this draft. It is red for a film the series does not list, an open draft
+without its label, a branch that is not exactly the draft, or a slot that passed 12 hours
+ago without a draft.
 
 Why 30 hours: the poster waits for `scheduledAt` and then takes the next free reel slot
 (one a day, `reels.maxPerPlatformPerWeek` a week, the earliest `scheduledAt` first); an
 evergreen reel stays postable for 14 days after it. A draft without the owner's tick is
 closed 48 hours after it opened (`retire-stale-drafts.mjs`), and the approval message must
 stay among the channel's last 100. So the owner has a day before the slot, and 18 hours
-after it, to tick. Delete `social/scheduled/` when the series is over.
+after it, to tick.
+
+The reel planner counts the waiting reels in `social/scheduled/` as taken days in its
+memory (`readScheduledItems`), so with three series reels a week it plans at most one
+reel of its own there, on another day. Delete `social/scheduled/` when the series is over,
+so that `store-reel.mjs prune` can remove the films.

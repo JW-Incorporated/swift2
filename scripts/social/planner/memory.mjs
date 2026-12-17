@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seriesTrack } from '../lib/blank-spaces-series.mjs';
-import { DRAFT_PREFIX, draftBranches, draftItem, madeByRuns, readItems, runGh } from '../lib/piece-memory.mjs';
+import { DRAFT_PREFIX, draftBranches, draftItem, madeByRuns, readItems, readScheduledItems, runGh } from '../lib/piece-memory.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const DAY_MS = 86_400_000;
@@ -70,7 +70,7 @@ export const entryFromItem = (item, counts = true) => ({
 });
 
 /** Every reel there was, oldest first. A refused draft is kept with `counts: false`: it never returns, and takes no place in its week. */
-export function recall({ items, branches, made, readDraft, today }) {
+export function recall({ items, branches, made, readDraft, today, scheduled = [] }) {
   const entries = new Map();
   for (const { data } of [...items.queue, ...items.posted, ...items.failed]) if (data.mediaKind === 'reel') entries.set(data.reelId, entryFromItem(data));
   const drafts = branches.filter(({ ref }) => ref.startsWith(BRANCH)).sort((a, b) => (a.state === 'CLOSED') - (b.state === 'CLOSED'));
@@ -85,6 +85,8 @@ export function recall({ items, branches, made, readDraft, today }) {
     const id = name.slice(ARTIFACT.length);
     if (!entries.has(id)) entries.set(id, entryFromId(id, date));
   }
+  // Last, so that a draft of it, open or closed, speaks for it: a series reel that waits for its draft holds its day.
+  for (const { data } of scheduled) if (!entries.has(data.reelId)) entries.set(data.reelId, entryFromItem(data));
   const all = [...entries.values()];
   const bad = all.find(({ id, date, stories }) => !id || Number.isNaN(Date.parse(date)) || !Array.isArray(stories));
   if (bad) throw new Error(`an earlier reel cannot be read: ${JSON.stringify(bad).slice(0, 200)}`);
@@ -95,7 +97,7 @@ export function recall({ items, branches, made, readDraft, today }) {
 export function readMemory({ root = ROOT, today, repo = process.env.GITHUB_REPOSITORY, gh = runGh } = {}) {
   const name = repo || JSON.parse(gh(['repo', 'view', '--json', 'nameWithOwner'])).nameWithOwner;
   const made = madeByRuns({ workflow: WORKFLOW, prefix: ARTIFACT, repo: name, gh });
-  const entries = recall({ items: readItems(path.resolve(root)), branches: draftBranches(gh), made, today, readDraft: (draft) => draftItem({ ...draft, repo: name, gh }) });
+  const entries = recall({ items: readItems(path.resolve(root)), scheduled: readScheduledItems(path.resolve(root)), branches: draftBranches(gh), made, today, readDraft: (draft) => draftItem({ ...draft, repo: name, gh }) });
   return { entries, madeToday: made.filter(({ date }) => date === today).map(({ name: artifact }) => artifact.slice(ARTIFACT.length)) };
 }
 

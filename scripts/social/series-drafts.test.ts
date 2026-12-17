@@ -7,7 +7,10 @@ import { parse } from 'yaml';
 import { SERIES } from './lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS } from './lib/owner-only-reels.mjs';
 import { HOUR, REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
-import { OPEN_LATE_HOURS, OPEN_LEAD_HOURS, plan, putDraft, seriesFault, stage } from './series-drafts.mjs';
+import { createHash } from 'node:crypto';
+import { laneSwitch } from '../ops/lane-pause.mjs';
+import { readScheduledItems } from './lib/piece-memory.mjs';
+import { OPEN_LATE_HOURS, OPEN_LEAD_HOURS, branchFault, output, plan, putDraft, seriesFault, stage } from './series-drafts.mjs';
 import { SCHEDULED_DIR } from './store-reel.mjs';
 
 const SERIES_ID = 'blank-spaces-rel-harris';
@@ -74,6 +77,19 @@ describe('plan', () => {
     expect(plan({ root, now: at(10), gh, env: {} }).rows[0]).toMatchObject({ state: 'done', why: expect.stringContaining('#9 CLOSED') });
     writeFileSync(path.join(root, 'social/queue', `${item.reelId}.json`), JSON.stringify(item));
     expect(plan({ root, now: at(10), gh: noPrs, env: {} }).rows[0].state).toBe('done');
+  });
+  it('names an open draft without its label as broken, so its message is not silently missing', () => {
+    const item = seriesItem();
+    schedule(item);
+    const gh = (labels: string) => () => `[{"number":4,"state":"OPEN","labels":${labels}}]`;
+    expect(plan({ root, now: at(10), gh: gh('[]'), env: {} }).rows[0]).toMatchObject({ state: 'broken', why: expect.stringContaining('#4 has no social-draft label') });
+    expect(plan({ root, now: at(10), gh: gh('[{"name":"social-draft"}]'), env: {} }).rows[0].state).toBe('done');
+  });
+  it('ignores a reel that was posted, long after its slot, so nothing goes red after the series', () => {
+    const item = seriesItem();
+    schedule(item);
+    writeFileSync(path.join(root, 'social/posted', `${item.reelId}--instagram.json`), JSON.stringify({ reelId: item.reelId, platform: 'instagram' }));
+    expect(plan({ root, now: SLOT + 30 * 24 * HOUR, gh: noPrs, env: {} }).rows[0].state).toBe('done');
   });
   it('names a broken one: a film not listed, or a poster that is only an LFS pointer', () => {
     schedule(seriesItem({ video: { ...seriesItem().video, sha256: 'b'.repeat(64) } }));
@@ -152,19 +168,78 @@ describe('social-series-drafts.yml', () => {
     expect(wf.jobs.due.if).toMatch(/vars\.SOCIAL_FREEZE == ''/);
     expect(wf.jobs.open.needs).toBe('due');
   });
+  it("obeys the reel lane's switch, and the home clock reads it as the lane's", () => {
+    expect(wf.jobs.due.if).toMatch(/^vars\.SOCIAL_VIDEO_ENABLED == 'true' && /);
+    expect(laneSwitch(text)).toBe('SOCIAL_VIDEO_ENABLED');
+  });
+  it('puts the label on with the PR, and checks a branch that is already pushed before it opens a PR for it', () => {
+    const step = wf.jobs.open.steps.find((s: { name?: string }) => s.name === 'Open its draft PR').run as string;
+    expect(step).toMatch(/gh pr create [^\n]*--label social-draft/);
+    const lines = step.split('\n');
+    const same = lines.findIndex((l) => /series-drafts\.mjs same --id "\$ID" --ref FETCH_HEAD/.test(l));
+    expect(same).toBeGreaterThan(lines.findIndex((l) => /git ls-remote --exit-code --heads origin "\$BRANCH"/.test(l)));
+    expect(same).toBeLessThan(lines.findIndex((l) => /^\s*else/.test(l)));
+    expect(step).toMatch(/set -euo pipefail/);
+  });
   it('writes nothing with its own token, never merges and never approves', () => {
     expect(wf.permissions).toEqual({ contents: 'read' });
     for (const job of Object.values(wf.jobs) as { permissions: Record<string, string> }[]) expect(Object.values(job.permissions)).not.toContain('write');
     expect(text).not.toMatch(/gh pr merge|social-tree-approve|social-poster|post-queue|"approval"/);
-    const pr = wf.jobs.open.steps.find((s: { uses?: string }) => s.uses === './.github/actions/commit-and-pr');
-    expect(pr.with['auto-merge']).toBe('false');
+    expect(text).not.toMatch(/commit-and-pr|--auto/);
   });
   it('opens a PR only after the series check, check-drafts and the rehearsal', () => {
     const names = wf.jobs.open.steps.map((s: { run?: string; uses?: string }) => s.run ?? s.uses ?? '');
     const index = (re: RegExp) => names.findIndex((n: string) => re.test(n));
     expect(index(/series-drafts\.mjs put/)).toBeLessThan(index(/check-drafts\.mjs/));
     expect(index(/check-drafts\.mjs/)).toBeLessThan(index(/rehearse-reel\.mjs "social/));
-    expect(index(/rehearse-reel\.mjs "social/)).toBeLessThan(index(/commit-and-pr/));
+    expect(index(/rehearse-reel\.mjs "social/)).toBeLessThan(index(/gh pr create/));
     expect(names.join('\n')).not.toMatch(/--upload|--judge/);
+  });
+});
+
+describe('branchFault: a branch pushed by a run that died before its PR', () => {
+  const item = seriesItem();
+  const id = item.reelId;
+  const posterSha = createHash('sha256').update(JPEG).digest('hex');
+  const files = [{ filename: `social/queue/${id}.json` }, { filename: `apps/web/public/social/library/reels/${id}.jpg` }];
+  const good = {
+    id, item, posterSha,
+    compare: { ahead_by: 1, files, commits: [{ commit: { author: { name: 'github-actions[bot]' } } }] },
+    queueText: `${JSON.stringify(item, null, 2)}\n`,
+    posterText: `version https://git-lfs.github.com/spec/v1\noid sha256:${posterSha}\nsize 8\n`,
+  };
+  it('lets exactly this draft through', () => expect(branchFault(good)).toBeNull());
+  it('refuses anything more or other', () => {
+    expect(branchFault({ ...good, compare: { ...good.compare, ahead_by: 2 } })).toMatch(/2 commits/);
+    expect(branchFault({ ...good, compare: { ...good.compare, files: [...files, { filename: 'social/queue/other.json' }] } })).toMatch(/not only/);
+    expect(branchFault({ ...good, compare: { ...good.compare, commits: [{ commit: { author: { name: 'someone' } } }] } })).toMatch(/not this workflow/);
+    expect(branchFault({ ...good, queueText: JSON.stringify({ ...item, approval: { v: 5 } }) })).toMatch(/not the scheduled one/);
+    expect(branchFault({ ...good, queueText: 'x' })).toMatch(/not JSON/);
+    expect(branchFault({ ...good, posterText: good.posterText.replace(posterSha, 'c'.repeat(64)) })).toMatch(/poster/);
+  });
+});
+
+describe('output', () => {
+  it('writes one line, and refuses a value with a line break', () => {
+    const file = path.join(root, 'out.txt');
+    output('title', 'one line', { log: () => {}, file });
+    expect(readFileSync(file, 'utf8')).toBe('title=one line\n');
+    expect(() => output('title', 'one\nids=["x"]', { log: () => {}, file })).toThrow(/line break/);
+    expect(() => output('title', 'one\rtwo', { log: () => {}, file })).toThrow(/line break/);
+    expect(readFileSync(file, 'utf8')).toBe('title=one line\n');
+  });
+  it('gives a title of one line even when the item has a line break in it', () => {
+    const item = seriesItem({ title: 'The song\nwith the fake name' });
+    schedule(item);
+    expect(putDraft({ root, id: item.reelId, env: {} }).title).toBe('Tree: reel draft for 2026-12-23, The song with the fake name');
+  });
+});
+
+describe('readScheduledItems, for the planners', () => {
+  it('gives the waiting reels and leaves out what cannot be read', () => {
+    const item = seriesItem();
+    schedule(item);
+    writeFileSync(path.join(root, SCHEDULED_DIR, 'broken.json'), '{');
+    expect(readScheduledItems(root).map(({ data }) => data.reelId)).toEqual([item.reelId]);
   });
 });

@@ -24,6 +24,7 @@ import { isMain } from '../lib/is-main.mjs';
 import { branchOf } from './formats/history.mjs';
 import { SERIES_ORDER } from './lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS, ownerOnlyReel } from './lib/owner-only-reels.mjs';
+import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { readItems } from './lib/piece-memory.mjs';
 import { REEL_ID_RE, isReelItem, reelPosterPath, validateReelItem } from './lib/reel-item.mjs';
 import { REEL_REPO } from './lib/reel-store.mjs';
@@ -83,7 +84,7 @@ export function readScheduled(root) {
 
 /** Every PR there was for this branch, open, merged or closed. Throws when GitHub cannot be read. */
 const prsOf = (gh, branch) => {
-  const prs = JSON.parse(gh(['pr', 'list', '--repo', process.env.GITHUB_REPOSITORY || REEL_REPO, '--head', branch, '--state', 'all', '--json', 'number,state']));
+  const prs = JSON.parse(gh(['pr', 'list', '--repo', process.env.GITHUB_REPOSITORY || REEL_REPO, '--head', branch, '--state', 'all', '--json', 'number,state,labels']));
   if (!Array.isArray(prs)) throw new Error(`GitHub gave no list of PRs for ${branch}`);
   return prs;
 };
@@ -103,6 +104,9 @@ export function plan({ root, now = Date.now(), gh = runGh, env = process.env }) 
     const opens = new Date(at - OPEN_LEAD_HOURS * HOUR_MS).toISOString();
     if (known.has(id)) return { id, state: 'done', why: 'it is already queued, posted or failed' };
     const prs = prsOf(gh, branchOf(item));
+    // Without its label the approval message is never sent, so an open one without it has to be seen.
+    const unlabelled = prs.find((p) => p.state === 'OPEN' && !(p.labels ?? []).some((l) => l.name === DRAFT_LABEL));
+    if (unlabelled) return { id, state: 'broken', why: `its draft #${unlabelled.number} has no ${DRAFT_LABEL} label; add it` };
     if (prs.length) return { id, state: 'done', why: `it had a draft: ${prs.map((p) => `#${p.number} ${p.state}`).join(', ')}` };
     if (now < at - OPEN_LEAD_HOURS * HOUR_MS) return { id, state: 'waiting', why: `its draft opens at ${opens}` };
     if (now > at + OPEN_LATE_HOURS * HOUR_MS) return { id, state: 'missed', why: `its draft should have opened at ${opens}; give it a new scheduledAt` };
@@ -131,7 +135,7 @@ export function putDraft({ root, id, env = process.env }) {
   return {
     branch: branchOf(item),
     paths: `${queueFile} ${posterFile}`,
-    title: `Tree: reel draft for ${day}, ${item.title ?? id}`,
+    title: `Tree: reel draft for ${day}, ${item.title ?? id}`.replace(/\s+/g, ' ').trim(),
     body: `TL;DR: the Blank Spaces series reel for ${day}, opened on time by social-series-drafts.yml from social/scheduled/. Its film is one the series lists, so only the owner's own tick approves it. --- ${item.why ?? ''} Nobody merges this by hand: that would kill the draft.`.replace(/\s+/g, ' '),
   };
 }
@@ -152,13 +156,49 @@ export async function stage({ root, item: itemFile, video, poster, store = add, 
   return [`${SCHEDULED_DIR}/${item.reelId}.json`, `${SCHEDULED_DIR}/${item.reelId}.jpg`];
 }
 
-function output(name, value) {
-  console.log(`${name}: ${value}`);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
+/**
+ * Why a branch that is already pushed is not exactly this reel's draft, or null. A run that pushed and then died
+ * before the PR left it: the next run opens the PR for it only when it holds one commit of ours with the queue item
+ * and the poster and nothing else. `compare` is GitHub's main...branch, the texts are the files at the branch.
+ */
+export function branchFault({ id, item, posterSha, compare, queueText, posterText }) {
+  const want = [`social/queue/${id}.json`, `apps/web/public${reelPosterPath(id)}`].sort();
+  const files = (compare?.files ?? []).map((f) => f.filename).sort();
+  if (compare?.ahead_by !== 1) return `its branch is ${compare?.ahead_by} commits ahead of main, not one`;
+  if (JSON.stringify(files) !== JSON.stringify(want)) return `its branch changes ${files.join(', ') || 'nothing'}, not only the queue item and the poster`;
+  if (compare.commits?.[0]?.commit?.author?.name !== 'github-actions[bot]') return 'its branch has a commit that is not this workflow\'s';
+  let queued;
+  try {
+    queued = JSON.parse(queueText);
+  } catch {
+    return 'the queue item on its branch is not JSON';
+  }
+  if (JSON.stringify(queued) !== JSON.stringify(item)) return 'the queue item on its branch is not the scheduled one';
+  const oid = /^oid sha256:([0-9a-f]{64})$/m.exec(posterText ?? '')?.[1];
+  return oid === posterSha ? null : 'the poster on its branch is not the scheduled one';
+}
+
+/** Reads what branchFault needs from GitHub and git, and throws with its answer. */
+function sameBranch({ root, id, ref, gh = runGh, git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }) }) {
+  if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
+  const item = JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8'));
+  const compare = JSON.parse(gh(['api', `repos/${process.env.GITHUB_REPOSITORY || REEL_REPO}/compare/main...${branchOf(item)}`]));
+  const posterSha = createHash('sha256').update(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.jpg`))).digest('hex');
+  const show = (file) => { try { return git(['show', `${ref}:${file}`]); } catch { return ''; } };
+  const fault = branchFault({ id, item, posterSha, compare, queueText: show(`social/queue/${id}.json`), posterText: show(`apps/web/public${reelPosterPath(id)}`) });
+  if (fault) throw new Error(`${id}: ${fault}. Delete the branch, and the next run opens the draft again.`);
+  console.log(`series-drafts: ${branchOf(item)} is exactly this draft; its PR is opened.`);
+}
+
+/** A step output is one line: a newline in a value could set another output. */
+export function output(name, value, { log = console.log, file = process.env.GITHUB_OUTPUT } = {}) {
+  if (/[\r\n]/.test(String(value))) throw new Error(`the output ${name} holds a line break`);
+  log(`${name}: ${value}`);
+  if (file) appendFileSync(file, `${name}=${value}\n`);
 }
 
 async function main() {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { id: { type: 'string' }, item: { type: 'string' }, video: { type: 'string' }, poster: { type: 'string' } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { id: { type: 'string' }, ref: { type: 'string' }, item: { type: 'string' }, video: { type: 'string' }, poster: { type: 'string' } } });
   const [mode] = positionals;
   if (mode === 'due') {
     const { frozen, rows } = plan({ root: ROOT });
@@ -169,10 +209,12 @@ async function main() {
     output('bad', bad.map((r) => r.id).join(' '));
   } else if (mode === 'put' && values.id) {
     for (const [name, value] of Object.entries(putDraft({ root: ROOT, id: values.id }))) output(name, value);
+  } else if (mode === 'same' && values.id && values.ref) {
+    sameBranch({ root: ROOT, id: values.id, ref: values.ref });
   } else if (mode === 'stage' && values.item && values.video && values.poster) {
     const files = await stage({ root: ROOT, item: path.resolve(values.item), video: path.resolve(values.video), poster: path.resolve(values.poster) });
     console.log(`series-drafts: film stored; commit ${files.join(' and ')} to main through a PR.`);
-  } else throw new Error('usage: series-drafts.mjs due | put --id <id> | stage --item <json> --video <mp4> --poster <jpg>');
+  } else throw new Error('usage: series-drafts.mjs due | put --id <id> | same --id <id> --ref <ref> | stage --item <json> --video <mp4> --poster <jpg>');
 }
 
 if (isMain(import.meta.url, process.argv[1])) runMain(main, { name: 'series-drafts' });

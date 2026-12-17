@@ -10,10 +10,13 @@
 # opened by hand. From there the judge, the Discord message and the owner's own tick take over: a series reel is
 # owner-only (lib/owner-only-reels.mjs), so no stamp of Tree's counts for it.
 #
-# SAFE TO REPEAT. A reel that had a draft PR, open, merged or closed, is never opened again, and the push of an
-# existing branch fails. Runs wait for each other.
+# SAFE TO REPEAT. Runs wait for each other (one concurrency group, for the cron and the home clock alike), and a
+# reel that had a draft PR, open, merged or closed, is never opened again. A run that pushed the branch and died
+# before the PR leaves the branch: the next run opens the PR for it only when the branch is exactly this draft
+# (series-drafts.mjs same), and is red otherwise. The label goes on with the PR; an open one without it is red.
 #
-# OFF under SOCIAL_FREEZE, and with nothing in social/scheduled/. RED when a waiting reel is broken or was missed
+# OFF unless SOCIAL_VIDEO_ENABLED is exactly `true` (the reel lane's own switch: a draft of a lane that is off would
+# only run out of time), under SOCIAL_FREEZE, and with nothing in social/scheduled/. RED when a waiting reel is broken or was missed
 # (its slot passed 12 hours ago without a draft): give it a new scheduledAt, or delete it.
 #
 # RETIRE WHEN the series is over: delete social/scheduled/ and this file.
@@ -33,7 +36,7 @@ concurrency:
 
 jobs:
   due:
-    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_FREEZE == '' || vars.SOCIAL_FREEZE == 'false' || vars.SOCIAL_FREEZE == '0')
+    if: vars.SOCIAL_VIDEO_ENABLED == 'true' && github.ref == 'refs/heads/main' && (vars.SOCIAL_FREEZE == '' || vars.SOCIAL_FREEZE == 'false' || vars.SOCIAL_FREEZE == '0')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -106,21 +109,26 @@ jobs:
         run: node scripts/social/rehearse-reel.mjs "social/queue/$ID.json"
 
       - name: Open its draft PR
-        uses: ./.github/actions/commit-and-pr
-        with:
-          token: ${{ secrets.SOCIAL_POSTER_PAT }}
-          paths: ${{ steps.put.outputs.paths }}
-          branch: ${{ steps.put.outputs.branch }}
-          commit-message: ${{ steps.put.outputs.title }}
-          pr-title: ${{ steps.put.outputs.title }}
-          pr-body: ${{ steps.put.outputs.body }}
-          auto-merge: 'false'
-
-      - name: Label it as a draft
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           BRANCH: ${{ steps.put.outputs.branch }}
-        run: gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --add-label social-draft
+          PATHS: ${{ steps.put.outputs.paths }}
+          TITLE: ${{ steps.put.outputs.title }}
+          BODY: ${{ steps.put.outputs.body }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --no-tags --depth=1 origin "refs/heads/$BRANCH"
+            node scripts/social/series-drafts.mjs same --id "$ID" --ref FETCH_HEAD
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email 'github-actions[bot]@users.noreply.github.com'
+            git checkout -b "$BRANCH"
+            git add $PATHS
+            git commit -m "$TITLE"
+            git push origin "$BRANCH"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "$TITLE" --body "$BODY" --label social-draft
 
   # Red on purpose: a reel of the series that cannot open has to be seen.
   bad:

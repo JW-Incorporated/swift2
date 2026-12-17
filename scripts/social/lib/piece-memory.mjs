@@ -2,7 +2,8 @@
 // of its own on main (docs/social/reel-planner.md, "Never the same twice"):
 //   1. the items in social/{queue,posted,failed};
 //   2. the draft PRs, open, merged or closed: the branch names the piece, and its head still holds the item;
-//   3. the artifacts of the last runs, for a piece that has no PR yet.
+//   3. the artifacts of the last runs, for a piece that has no PR yet;
+//   4. the series reels that wait in social/scheduled/ for their draft (readScheduledItems).
 // A closed draft is remembered too: a piece the owner turned down does not come back.
 // Whatever cannot be read throws. A planner that guesses would repeat itself.
 // Shared by the reel planner and the planner of stories and carousels. Node's own modules only, so a
@@ -31,6 +32,23 @@ export function readItems(root) {
     const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
     return [name, files.map((f) => ({ file: path.join(dir, f), data: JSON.parse(readFileSync(path.join(dir, f), 'utf8')) }))];
   }));
+}
+
+/**
+ * The series reels that wait in social/scheduled/ for their draft (series-drafts.mjs), as `{ file, data }`. They hold
+ * their day and their week already, so that a planner leaves them free. An unreadable one is left out: it is red there.
+ */
+export function readScheduledItems(root) {
+  const dir = path.join(root, 'social', 'scheduled');
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+  return files.flatMap((f) => {
+    try {
+      const data = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
+      return data?.mediaKind === 'reel' && typeof data.reelId === 'string' && !Number.isNaN(Date.parse(data.scheduledAt)) ? [{ file: path.join(dir, f), data }] : [];
+    } catch {
+      return [];
+    }
+  });
 }
 
 /** Every draft PR there was: `{ number, ref, state, date }`, `state` OPEN, MERGED or CLOSED. */
