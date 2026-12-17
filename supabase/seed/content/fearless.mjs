@@ -2029,7 +2029,6 @@ export default {
             focalPoint: '50% 20%',
             credit: 'Jeff Kravitz/FilmMagic, via Marie Claire',
             caption: 'Taylor on the red carpet of the 2008 MTV Video Music Awards, two months before Fearless came out.',
-            kind: 'primary',
           },
         ],
       },
