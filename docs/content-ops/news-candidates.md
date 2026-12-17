@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 101
 
 ## Taylor Swift Confirms Pregnancy Through Unexpected Announcement
 
@@ -859,19 +859,3 @@ Stories: 103
 - summary: InStyle highlights Taylor Swift's $1,995 boots that elongate her legs, along with seven similar style options available at lower prices starting from $45.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-knee-high-boots-get-the-look-12364746
-
-## Taylor Swift Celebrates 37th Birthday with Throwback Photo
-
-- first seen: 2026-12-14 11:36 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift shares her biggest birthday wish on her 37th birthday and showcases a throwback photo with golden curls. The celebrations are taking place this weekend at Cleveland's Rock & Roll Hall of Fame.
-- sources:
-  - [established] People — https://people.com/taylor-swift-shares-childhood-photo-of-herself-as-she-celebrates-her-37th-birthday-12377428
-
-## Rumors Surrounding Taylor Swift's Pregnancy Intensify
-
-- first seen: 2026-12-14 11:36 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Recent discussions have sparked intense rumors about Taylor Swift's potential pregnancy, with some fans expressing disappointment. The situation has drawn considerable attention and commentary from various sources.
-- sources:
-  - [established] The Independent — https://www.independent.co.uk/life-style/taylor-swift-pregnant-travis-kelce-lily-allen-hailey-bieber-b3102215.html
