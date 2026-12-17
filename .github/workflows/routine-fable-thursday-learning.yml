@@ -15,8 +15,14 @@
 #   scorecard plain, `social-brief` environment (main-only): posts the week's numbers,
 #             and the optional best 3 / worst 3, to Tree's channel through the weekly
 #             brief's webhook (DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL). Needs only collect.
-#   run       the agent (routine-template.yml): read-only tools, no write token, a
-#             $12 cap. It writes `.scratch/out/thursday-decisions.json` and nothing else.
+#   run       the agent (routine-template.yml), $12 cap. It writes
+#             `.scratch/out/thursday-decisions.json` and nothing else. It holds no PAT,
+#             but routine-template.yml gives every agent the job's GITHUB_TOKEN as
+#             GH_TOKEN, and the template's own `issues: write` (which every caller must
+#             grant; check-routine-workflows.mjs) cannot be lowered for this job alone.
+#             So the run denies the tools that write to GitHub (`gh issue`/`gh pr`
+#             writes, `gh api`, `curl`) in disallowed_tools, and the prompt forbids
+#             filing. Tickets are filed only by apply, inside its cap of 3.
 #   apply     plain, checkout pinned to main: checks the decisions against the bounds
 #             kept in code (never in the prompt), writes only social/lessons.md,
 #             social/strategy-params.json and social/learning/**, opens one
@@ -46,6 +52,8 @@ on:
           - claude-fable-5-2
           - claude-fable-5
 
+# Workflow level: what routine-template.yml requires of its caller (the `run` job).
+# Every plain job declares its own, smaller set; only `apply` gets `issues: write`.
 permissions:
   contents: read
   issues: write
@@ -61,6 +69,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       phase: ${{ steps.phase.outputs.phase }}
     steps:
@@ -157,7 +167,7 @@ jobs:
       prompt_file: docs/agents/runner-prompts/fable-thursday-learning.md
       model: ${{ inputs.model || 'claude-fable-5-2' }}
       allowed_tools: "Bash,Read,Grep,Glob"
-      disallowed_tools: "Write Edit NotebookEdit Task"
+      disallowed_tools: "Write Edit NotebookEdit Task Bash(gh issue create:*) Bash(gh issue comment:*) Bash(gh issue edit:*) Bash(gh issue close:*) Bash(gh pr create:*) Bash(gh pr comment:*) Bash(gh pr edit:*) Bash(gh pr merge:*) Bash(gh api:*) Bash(gh workflow:*) Bash(curl:*) Bash(wget:*)"
       timeout_minutes: 40
       max_turns: 70
       max_budget_usd: 12

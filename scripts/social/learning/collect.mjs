@@ -14,8 +14,8 @@ import { isoWeek } from './bounds.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DAY_MS = 86_400_000;
 export const SCHEMA = 1;
-/** utm_source values the counter may record; anything else counts as `other`. */
-export const VISIT_CHANNELS = ['instagram', 'facebook', 'x', 'tiktok', 'threads', 'reddit', 'discord', 'other'];
+/** utm_source values the counter records (CAMPAIGN_SOURCES in apps/web/lib/campaign-visit.ts); anything else counts as `other`. */
+export const VISIT_CHANNELS = ['instagram', 'x', 'facebook', 'tiktok', 'threads', 'youtube', 'reddit', 'other'];
 const SEARCH_RE = /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex|startpage|search\.brave)\./i;
 const PIECE_NUMBERS = { reach: 'reach', views: 'views', avgWatchSec: 'avg_watch_sec', held3sPct: 'held_3s_pct', shares: 'shares', saves: 'saved', follows: 'follows', likes: 'like_count', comments: 'comments_count' };
 const BLIND_DAYS = 14;
@@ -33,37 +33,38 @@ const inside = (iso, w) => {
 };
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
-function channelOf(row) {
-  const named = [row?.channel, row?.utm_source, row?.source].find((v) => typeof v === 'string' && v);
-  if (named) return VISIT_CHANNELS.includes(named.toLowerCase()) ? named.toLowerCase() : 'other';
-  const tail = typeof row?.campaign === 'string' ? row.campaign.split(':').at(-1).toLowerCase() : '';
-  return row?.campaign?.includes(':') && VISIT_CHANNELS.includes(tail) ? tail : null;
-}
-
 /**
- * First-party counter rows (`fetchCampaignVisits`) → `{ total, byChannel, byFamily, note }`.
- * The channel comes from a `channel` (or `utm_source`) field when the counter records one;
- * until it does, `byChannel` is null and the total still counts.
+ * First-party counter (`fetchCampaignVisits`: `{ rows: [{ campaign, pageviews }], bySource: [{ source, pageviews }], note }`)
+ * → `{ total, byChannel, byFamily, note }`. `byChannel` comes from `bySource`: a source outside
+ * VISIT_CHANNELS counts as `other`, `unknown` (a visit recorded before the counter kept the
+ * channel) stays `unknown`. Without `bySource` it is null and the total still counts.
  */
 export function socialVisits(result) {
   const rows = Array.isArray(result?.rows) ? result.rows : null;
   if (!rows) return { total: null, byChannel: null, byFamily: null, note: result?.note ?? 'Campaign visits were not collected.' };
-  const byFamily = {};
-  const byChannel = {};
+  const byFamily = Object.create(null);
   let total = 0;
-  let named = 0;
   for (const row of rows) {
     const n = num(Number(row?.pageviews));
     if (n === null) continue;
     total += n;
     const family = String(row.campaign ?? 'other').split(':')[0] || 'other';
     byFamily[family] = (byFamily[family] ?? 0) + n;
-    const channel = channelOf(row);
-    if (channel) named += 1;
-    byChannel[channel ?? 'unknown'] = (byChannel[channel ?? 'unknown'] ?? 0) + n;
   }
-  const note = named ? result.note : `${result.note ?? ''} The counter does not record the channel yet, so visits are not split by channel.`.trim();
-  return { total, byChannel: named ? byChannel : null, byFamily, note };
+  const sources = Array.isArray(result?.bySource) ? result.bySource : null;
+  let byChannel = null;
+  if (sources) {
+    byChannel = Object.create(null);
+    for (const s of sources) {
+      const n = num(Number(s?.pageviews));
+      if (n === null) continue;
+      const raw = typeof s?.source === 'string' ? s.source.toLowerCase() : 'unknown';
+      const channel = raw === 'unknown' || VISIT_CHANNELS.includes(raw) ? raw : 'other';
+      byChannel[channel] = (byChannel[channel] ?? 0) + n;
+    }
+  }
+  const note = sources ? result.note : `${result.note ?? ''} The counter gave no split by channel, so visits are not split by channel.`.trim();
+  return { total, byChannel: byChannel && { ...byChannel }, byFamily: { ...byFamily }, note };
 }
 
 /** growth-data's `traffic` → the site block. Search = referrers that are search engines. */

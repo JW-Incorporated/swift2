@@ -7,7 +7,7 @@
 //   node scripts/social/learning/scorecard.mjs --weekly <weekly.json>
 import { readFileSync } from 'node:fs';
 
-const CHANNEL_NAMES = { instagram: 'Instagram', facebook: 'Facebook', x: 'X', tiktok: 'TikTok', threads: 'Threads', reddit: 'Reddit', discord: 'Discord', other: 'other', unknown: 'unknown' };
+const CHANNEL_NAMES = { instagram: 'Instagram', facebook: 'Facebook', x: 'X', tiktok: 'TikTok', threads: 'Threads', youtube: 'YouTube', reddit: 'Reddit', discord: 'Discord', other: 'other', unknown: 'unknown' };
 const n = (v) => (v === null || v === undefined ? 'not measured' : String(v));
 const plain = (text, most = 70) => {
   const line = String(text ?? '').replace(/[`*_~|<>[\]@\\]/g, '').replace(/\s+/g, ' ').trim();

@@ -20,7 +20,7 @@ Format: date, decision, why, alternatives considered, who approved.
 - **What replaces the owner's yes/no:** his vetoes (each one a lesson, quoted word for word), the Opus reviewer's rejections, a blind Fable re-judge of up to 10 posted pieces (each disagreement with the Opus judge becomes a lesson and a line of one calibration ticket), and audience numbers once a format has 5 pieces with 50 views each.
 - **Monday Tree** treats Thursday's decisions as binding. **Sunday Marjorie** stays the whole-business review and stops tuning social. (Her review runs on Opus, `claude-opus-5-5`; older docs called it Fable.)
 - **Schedule.** The first run, Thursday 2026-12-31, is report-only: no PR, no ticket. Apply is allowed from 2027-01-07. Both dates are constants in `bounds.mjs`.
-- **Model.** `claude-fable-5-2`, switchable to the proven `claude-fable-5` on a manual run; $12 cap, read-only tools, no write token.
+- **Model.** `claude-fable-5-2`, switchable to the proven `claude-fable-5` on a manual run; $12 cap, no write tool, no PAT. The agent shell still carries the job's `GITHUB_TOKEN` (routine-template.yml requires `issues: write` of every caller), so the GitHub-writing tools (`gh` issue/PR writes, `gh api`, `curl`) are denied in the run, and only apply files tickets.
 
 Alternatives: keeping the owner's ✅/❌ as the learning signal (he no longer approves posts, 2026-12-17 entry below); letting Sunday's review tune social too (two writers per file, and one deep run a week cannot both run the business and judge every post). Approved by: the owner.
 

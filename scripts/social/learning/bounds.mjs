@@ -3,6 +3,12 @@
 // limits, and they live HERE, in code, never in the prompt: the plain `apply`
 // job checks every decision against them before anything is written, and the
 // agent cannot edit this file (it is outside the paths apply may write).
+// Every lookup below is an own-key check (`own`), never a bare `table[key]`, so
+// a name like "constructor" or "__proto__" is never a bound. Every string Fable
+// supplies leaves checkDecisions as one cleaned line (`cleanText`).
+// The phases: before FIRST_RUN nothing runs; in the report weeks collect still
+// lands its numbers-only PR (intended: the week is measured from the first run),
+// and only apply writes nothing; from APPLY_FROM apply writes too.
 // Pure, Node's own modules only.
 import { validateStrategyParams, mergeParams } from '../lib/strategy-params.mjs';
 import { MIX_FORMATS } from '../lib/reel-formats.mjs';
@@ -24,7 +30,7 @@ export const WRITABLE_PATHS = ['social/lessons.md', 'social/strategy-params.json
 export const CHANGE_KINDS = ['lesson', 'param', 'channel-count', 'priorities', 'experiment', 'mix-nudge'];
 /** The numbers a change may say it moves (keys of social/metrics/weekly/<week>.json). */
 export const METRICS = [
-  'visits.total', 'visits.instagram', 'visits.facebook', 'visits.x', 'visits.tiktok',
+  'visits.total', 'visits.instagram', 'visits.facebook', 'visits.x', 'visits.tiktok', 'visits.threads', 'visits.youtube', 'visits.reddit',
   'site.visitors', 'site.pageviews', 'site.searchPageviews',
   'pieces.reach', 'pieces.views', 'pieces.avgWatchSec', 'pieces.held3sPct', 'pieces.shares', 'pieces.saves', 'pieces.follows',
   'followers.instagram', 'followers.facebook', 'followers.x', 'followers.tiktok',
@@ -58,6 +64,9 @@ export const CHANNEL_KINDS = {
   story: { min: 0, capFrom: 'stories.maxPerPlatformPerWeek' },
 };
 
+/** True only for a key the table itself holds: never an inherited name such as "constructor", "toString" or "__proto__". */
+export const own = (table, key) => typeof key === 'string' && Object.hasOwn(table, key);
+
 const ONE_OF_A_KIND = ['priorities', 'experiment', 'mix-nudge'];
 const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 const dayMs = (v) => Date.parse(`${v}T00:00:00Z`);
@@ -79,27 +88,32 @@ export function isoWeek(ms) {
   return `${year}-W${String(week).padStart(2, '0')}`;
 }
 
-/** One line of text for a repo file or an issue: no control characters, no pings, capped. `null` when empty or too long. */
+/**
+ * One line of text for a repo file or an issue: every run of whitespace (tabs, \r, \n,
+ * U+2028, U+2029 and the rest) becomes one space, control characters go, and `@name`
+ * cannot ping. So no Fable text can start a line, a heading or a lesson of its own.
+ * `null` when empty or longer than `max`.
+ */
 export function cleanText(value, max) {
   if (typeof value !== 'string') return null;
   // eslint-disable-next-line no-control-regex
-  const text = value.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').replace(/@(?=\w)/g, '@​').trim();
+  const text = value.replace(/[\s\u0085\u2028\u2029]+/gu, ' ').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').trim();
   if (!text || text.length > max) return null;
-  return text;
+  return text.replace(/@(?=\w)/g, '@\u200b');
 }
 
 const getPath = (obj, dotted) => dotted.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), obj);
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 
 function checkParam(change, params) {
+  if (!own(PARAM_BOUNDS, change.field)) return `field ${JSON.stringify(change.field)} is not one Thursday may move`;
   const bound = PARAM_BOUNDS[change.field];
-  if (!bound) return `field ${JSON.stringify(change.field)} is not one Thursday may move`;
   const current = getPath(mergeParams(params), change.field);
   if (bound.append) {
     const add = change.value;
     if (!Array.isArray(add) || add.length === 0 || add.length > bound.append) return `bannedOpeners takes 1 to ${bound.append} new openers`;
     for (const opener of add) {
-      if (typeof opener !== 'string' || opener !== opener.trim().toLowerCase() || !opener || opener.length > bound.maxLength) return `opener ${JSON.stringify(opener)} must be lowercase text of at most ${bound.maxLength} characters`;
+      if (typeof opener !== 'string' || opener !== opener.toLowerCase() || cleanText(opener, bound.maxLength) !== opener || opener.length > bound.maxLength) return `opener ${JSON.stringify(opener)} must be lowercase text of at most ${bound.maxLength} characters`;
       if (current.includes(opener)) return `opener ${JSON.stringify(opener)} is already banned`;
     }
     return null;
@@ -119,8 +133,8 @@ function checkParam(change, params) {
 
 function checkChannelCount(change, params) {
   if (!CHANNELS.includes(change.platform)) return `platform ${JSON.stringify(change.platform)} is not a channel Thursday may plan`;
+  if (!own(CHANNEL_KINDS, change.mediaKind)) return `mediaKind ${JSON.stringify(change.mediaKind)} has no weekly count`;
   const kind = CHANNEL_KINDS[change.mediaKind];
-  if (!kind) return `mediaKind ${JSON.stringify(change.mediaKind)} has no weekly count`;
   const max = kind.capFrom ? getPath(mergeParams(params), kind.capFrom) : kind.max;
   if (!Number.isInteger(change.value) || change.value < kind.min || change.value > max) return `value must be a whole number from ${kind.min} to ${max}`;
   return null;
@@ -167,6 +181,25 @@ function checkOne(change, ctx) {
     default:
       return 'unknown kind';
   }
+}
+
+/** Text caps per field; everything Fable wrote leaves here as one cleaned line. */
+const CAPS = { why: 400, title: 80, soI: 600, evidence: 300, quote: 300, name: 60, hypothesis: 300, variant: 200, body: 2000 };
+const LIST_CAPS = { hooks: 80, topics: 80, value: 40 };
+/** The only keys that survive: an unknown one (`__proto__` included) is dropped. */
+const KNOWN_KEYS = ['kind', 'field', 'value', 'moves', 'checkOn', 'platform', 'mediaKind', 'hooks', 'topics', 'from', 'to', 'until', ...Object.keys(CAPS)];
+
+/** A copy of an accepted change, a ticket or a re-judge lesson with every string cleaned (`cleanText`). */
+export function cleaned(obj) {
+  const out = {};
+  for (const k of KNOWN_KEYS) {
+    if (!Object.hasOwn(obj, k)) continue;
+    const v = obj[k];
+    if (typeof v === 'string') out[k] = cleanText(v, own(CAPS, k) ? CAPS[k] : 120) ?? '';
+    else if (Array.isArray(v)) out[k] = v.map((x) => (typeof x === 'string' ? cleanText(x, own(LIST_CAPS, k) ? LIST_CAPS[k] : 80) ?? '' : x));
+    else out[k] = v;
+  }
+  return out;
 }
 
 function keyOf(change) {
@@ -218,11 +251,11 @@ export function checkDecisions(raw, ctx) {
     else if (key && used.has(key)) out.refused.push({ change, reason: `a second ${key} change in one week` });
     else {
       if (key) used.add(key);
-      out.accepted.push(change);
+      out.accepted.push(cleaned(change));
     }
   }
-  out.tickets = tickets;
-  out.rejudge = rejudge;
+  out.tickets = tickets.map((t) => cleaned({ title: t.title, body: t.body }));
+  out.rejudge = rejudge.map((r) => ({ id: r.id, scores: r.scores, ...(r.lesson === undefined ? {} : { lesson: cleaned({ title: r.lesson.title, soI: r.lesson.soI }) }) }));
   return out;
 }
 
@@ -232,7 +265,7 @@ const passes = (scores) => JUDGE_DIMENSIONS.every((d) => scores[d] >= JUDGE_MIN_
 export function compareRejudge(rejudge, opusById) {
   const compared = [];
   for (const r of rejudge) {
-    const opus = opusById[r.id];
+    const opus = own(opusById, r.id) ? opusById[r.id] : null;
     if (!opus) continue;
     const apart = JUDGE_DIMENSIONS.filter((d) => Math.abs(r.scores[d] - opus[d]) >= 2).map((d) => ({ dimension: d, fable: r.scores[d], opus: opus[d] }));
     const flip = passes(r.scores) !== passes(opus);
