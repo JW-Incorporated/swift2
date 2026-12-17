@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 104
+
+## Travis Kelce Shares Thoughts on Fatherhood Amid Taylor Swift Pregnancy Speculation
+
+- first seen: 2026-12-17 13:33 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has made comments regarding fatherhood as rumors about Taylor Swift's potential pregnancy circulate. These discussions come amidst ongoing public interest in their relationship.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/travis-kelce-drops-hint-fatherhood-taylor-swift-pregnancy-rumors
+
+## Taylor Swift Approaches Elusive Award Recognition
+
+- first seen: 2026-12-17 13:33 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift moves closer to achieving an award that has previously eluded her, as reported by Forbes.
+- sources:
+  - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/17/taylor-swift-is-one-step-closer-to-an-award-that-has-always-eluded-her/
+
+## Mother of KC Chief and Taylor Swift Dancer Shares Insights
+
+- first seen: 2026-12-17 13:33 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article discusses a mother who has raised both a Kansas City Chief player and a dancer for Taylor Swift, detailing her experiences and insights. It highlights her unique perspective on nurturing talent in sports and entertainment.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318589207.html
 
 ## Taylor Swift's Former Mansion Sells for $6.9 Million
 
@@ -860,11 +884,3 @@ Stories: 102
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
   - [unverified] ELLE India — https://elle.in/fashion/taylor-swifts-birthday-dress-is-an-easter-egg-12910260
-
-## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
-
-- first seen: 2026-12-14 12:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: InStyle highlights Taylor Swift's $1,995 boots that elongate her legs, along with seven similar style options available at lower prices starting from $45.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-knee-high-boots-get-the-look-12364746
