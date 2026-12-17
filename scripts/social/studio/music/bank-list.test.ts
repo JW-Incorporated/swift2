@@ -22,7 +22,8 @@ describe('the approved bank', () => {
   it('names a family for every piece, and has 3 to 5 in each of the four', () => {
     for (const { family } of BANK) expect(FAMILIES).toContain(family);
     for (const family of FAMILIES) expect(BANK.filter((e) => e.family === family).length).toBeGreaterThanOrEqual(3);
-    expect(BANK.length).toBe(18);
+    // piano-and-cello is left out: its cut is refused as dull (nothing above 2.5 kHz), and no real round-up fits its bars.
+    expect(BANK.length).toBe(17);
   });
 
   it('gives every format at least four pieces that are long enough for a reel', () => {
