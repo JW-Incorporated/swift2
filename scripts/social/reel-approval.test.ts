@@ -89,14 +89,13 @@ describe('in Tree\'s workflow', () => {
   const record = (r: { reelId: string }) => writeFileSync(path.join(root, `social/posted/${r.reelId}--instagram.json`), JSON.stringify(r));
   const stamp = (options = {}) => stampTreeAuto([FILE], { pr: 9, at: new Date().toISOString(), key: KEY, judgeKey: 'j', root, checkDraftsImpl: () => ({ ok: true, output: '' }), readMediaImpl: () => Buffer.from('p'), ...options } as never);
 
-  it('waits for the owner before the fifth, without a red run, and then for the judge', () => {
+  it('no longer waits for the owner\'s first ones: with the peer review it waits only for the judge, without a red run', () => {
     five.slice(0, 4).forEach(record);
-    expect(stamp()).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringMatching(/waiting for the owner.*4 of them/) });
+    expect(stamp()).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('waiting for the judge') });
     const said: string[] = [];
     expect(runCli(['--pr', '9', FILE], { env: { SOCIAL_JUDGE_KEY: 'j' }, stampImpl: () => stamp(), log: (l: string) => said.push(l) } as never)).toBe(0);
-    expect(said.join()).toContain('waiting for the owner');
-    record(five[4]);
-    expect(stamp()).toMatchObject({ pending: true, reason: expect.stringContaining('waiting for the judge') });
+    expect(said.join()).toContain('waiting for the judge');
+    expect(said.join()).not.toContain('waiting for the owner');
     writeFileSync(path.join(root, FILE), JSON.stringify(reelItem({ scheduledAt: new Date(Date.now() - 15 * 86_400_000).toISOString() })));
     expect(stamp()).toMatchObject({ ok: false, reason: expect.stringContaining('expired') });
     plan.accepted = false;

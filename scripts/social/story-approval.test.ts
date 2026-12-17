@@ -110,8 +110,11 @@ it('its stamp signs the still', async () => {
   expect(approvalSigPayload(approval)).toContain(`|${approval.still}|`);
 });
 
-it('the judge sends its message too', () => {
-  expect(readFileSync('.github/workflows/social-draft-judge.yml', 'utf8')).toContain('"mediaKind": *"(reel|carousel|story)"');
+it('the judge sends its message too: the heads-up goes out for every draft that passed, a story included', () => {
+  const wf = readFileSync('.github/workflows/social-draft-judge.yml', 'utf8');
+  const step = wf.slice(wf.indexOf('- name: Send the owner the heads-up'));
+  expect(step.slice(0, step.indexOf('\n      - name:', 1))).toContain('gh workflow run social-approval-notify.yml');
+  expect(step.slice(0, step.indexOf('\n      - name:', 1))).not.toContain('mediaKind');
 });
 
 const hasJq = (() => { try { execFileSync('jq', ['--version']); return true; } catch { return false; } })();

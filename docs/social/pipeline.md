@@ -26,7 +26,9 @@ the founder lifts it (founder decision 2026-10-06). As of 2026-10-09 (owner deci
 for IG/X goes through `social-tree-approve.yml`, which Tree dispatches with
 his draft PR number (it requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs the trusted
 `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails); before that
-date it required a founder's ✅ reaction, which now remains only as a transition fallback). `social-poster.yml` stays
+date it required a founder's ✅ reaction, which now remains only as a manual override). Since 2026-12-17 (owner
+decision, `docs/decisions.md`) the stamp is kind `peer-review` and is minted only after the Opus peer review passes —
+see "Peer review instead of the owner's ✅" below. `social-poster.yml` stays
 clock-dispatched and is never dispatched by an agent. From there,
 `isDue` still just checks `scheduledAt`, so an approved item posts when its
 `scheduledAt` arrives with no further per-item check. `approvedBy`/
@@ -336,6 +338,49 @@ posted perfectly well, and it summed all platforms, hiding a dark channel
 behind an active one. It now reports `postsLast24h` per platform
 (`X 1/IG 1/FB 0`). A brief showing `X 0` for **followers** is a genuine read
 from the X API, not a bug: the account really does have ~0 followers.
+
+## Peer review instead of the owner's ✅ (2026-12-17, owner decision)
+
+Every IG/X/Facebook-Page item in `social/queue/` (reels, carousels, stories, Tree's drafts, news, the series)
+posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: a human presses Post.
+
+1. **Judge + review** (`social-draft-judge.yml` → `judge-drafts.mjs`, rules in `lib/peer-review.mjs`). Before
+   judging, the workflow lays the poster's rolling records over main (`rolling-view.mjs`) and lists every other
+   open draft PR's queue files (`judge-target.mjs others`). Each draft gets the four judge scores, then the
+   peer review, stored as `critique.judge.review` and signed with the scores (`SOCIAL_JUDGE_KEY`):
+   - **duplicate** — deterministic first: same source id (`?item=` link, a piece's `sources`), same media file,
+     film or slide hash (library photos and `/eras/` art excluded: check-drafts' reuse rules cover those), or a
+     caption with word-bigram Jaccard ≥ `CAPTION_NEAR_IDENTICAL` (0.8), against posted records of the last
+     `DUPLICATE_LOOKBACK_DAYS` (60), main's queue, other open draft PRs and the PR's own other files. The other
+     half of the same post (same campaign, other platform) never counts. A hit fails with no model call.
+     Otherwise Opus sees the `NEAREST_FOR_MODEL` (5) closest posts and answers `sameAsPast`.
+   - **engaging** — Opus `engaging` ≥ `ENGAGING_MIN` (4) and the judge's `specific` ≥ 4.
+   - **voice** — Opus `swiftieVoice` ≥ `VOICE_MIN` (4), `speaksAsTaylor` false, and the judge's `onVoice` ≥ 4.
+   Pass = all three plus every judge score ≥ 4; it is recomputed from the stored facts every time
+   (`failedPeerChecks`). A model error or timeout fails the step, so nothing is dispatched. The rewrite pass,
+   the two-runs-per-draft cap and "a changed body is judged again" are unchanged; a signed record from before
+   the review is judged again.
+2. **Heads-up, then approval.** A clean sweep dispatches `social-approval-notify.yml` first (the message now
+   opens with "passed peer review, posts at <time>; reply or ❌ to stop it"; `filterAlreadyStamped` keeps a
+   peer-review stamped draft so the heads-up is not lost to the stamp), then `social-tree-approve.yml`.
+3. **Stamp** (`stamp-tree-auto.mjs`, main-only `social` environment). With `SOCIAL_JUDGE_KEY` set it requires a
+   passing review on every file, re-runs the deterministic duplicate check against main as it is now, refuses
+   under `SOCIAL_FREEZE`, keeps the 48h-ahead, allowed-files and check-drafts refusals, and mints
+   `{ v: 4, kind: 'peer-review', by: 'judge:peer-review', verdict: verdictHash(critique.judge), … }`, HMAC-signed
+   with `SOCIAL_APPROVAL_KEY` (`approvalSigPayload` appends `verdict` for this kind only; `tree-auto` stamps
+   verify as before). The workflow merges it. A claim backed by quotes and an owner-only exception reel still
+   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp.
+4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
+   judge record on the item, and that its review passes. Caps and staleness are unchanged.
+5. **Veto.** A reply or ❌ before the merge: the poll's existing reject path removes the file from the PR
+   branch, which makes the approve run close the PR. After the merge: the poll writes the same `reject` row to
+   the feedback ledger on `social-ledger`, and the poster (`lib/peer-veto.mjs`) drops a peer-review item with a
+   reject row for its PR and file, quietly, before it can post.
+6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
+   (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
+
+The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
+dispatch the poster.
 
 ## The appearance-discovery fast-lane gap (2026-08-31, kanban `t_895c2ba8` — closed by T6, 2026-09-12)
 

@@ -11,6 +11,7 @@ import { REEL_TARGETS, SHOWN, hasOwnLane, reelAssetName, reelDeadline, validateR
 import { ownerOnlyReel } from './owner-only-reels.mjs';
 import { OWNER_APPROVES_FIRST, REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { downloadReel } from './reel-store.mjs';
+import { headsUpLine } from './approval-post.mjs';
 import { validateStoryItem } from './story-item.mjs';
 
 /** What differs between the formats. `files` = what the owner gets to see, as Discord must hold it; no name twice. A new format needs an entry here and in SHOWN. */
@@ -60,12 +61,15 @@ export function ownerApproved(record, key) {
 /**
  * Null when Tree may approve a piece of this `kind` now, else `{ reason, wait }`; `wait` = nothing is wrong, it is
  * the owner's turn. `posted` are the records of social/posted on main. A piece on three platforms counts once, and only for its own format.
+ * `peerReviewed`: the stamp will be a peer-review one (docs/decisions.md 2026-12-17), which replaces the owner's first approvals;
+ * a claim and a hand-made exception still wait for him.
  */
-export function treeReelRefusal({ kind = 'reel', claims = false, ownerOnly = false, posted, key, judgeKey }) {
+export function treeReelRefusal({ kind = 'reel', claims = false, ownerOnly = false, posted, key, judgeKey, peerReviewed = false }) {
   if (!REEL_PLAN_ACCEPTED) return { wait: false, reason: `a ${kind} is not approved by this workflow; nobody has decided yet that it may be` };
   if (!judgeKey) return { wait: false, reason: `a ${kind} needs the independent judge, and SOCIAL_JUDGE_KEY is missing` };
   if (claims) return { wait: true, reason: 'waiting for the owner: it backs a big claim with quotes, and only he may approve that' };
   if (ownerOnly) return { wait: true, reason: `waiting for the owner: this ${kind} was made by hand under an exception, and only he may approve it` };
+  if (peerReviewed) return null;
   // His yes to a hand-made exception says nothing about what the planner makes, so it does not bring Tree's turn closer.
   const pieces = new Set(posted.filter((r) => r.mediaKind === kind && !ownerOnlyReel(r) && ownerApproved(r, key)).map(FORMATS[kind].idOf));
   if (pieces.size >= OWNER_APPROVES_FIRST[kind]) return null;
@@ -122,7 +126,9 @@ export function buildReelMessage(draft, pr, { headSha }) {
   if (!/^[0-9a-f]{40}$/.test(String(headSha))) throw new Error('approval post needs a 40-hex head sha');
   const plain = (text) => neutralizeRefLikeLines(escapeFences(neutralizeMentions(text)));
   const when = (ms) => `<t:${Math.floor(ms / 1000)}:f>`; // Discord shows it in the reader's own time
+  const headsUp = headsUpLine([item], { from: noun !== 'story' });
   const content = [
+    ...(headsUp ? [headsUp] : []),
     `${noun.toUpperCase()}, ${format.size(item)}, for ${item.targets.join(', ')}`,
     (format.times ?? ((from, until) => `Goes out in the first free slot from ${from}. Valid until ${until}; after that it is never posted.`))(when(Date.parse(item.scheduledAt)), when(reelDeadline(item))),
     '```', plain(item.body), '```',

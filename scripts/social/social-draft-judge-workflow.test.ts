@@ -61,9 +61,10 @@ describe('social-draft-judge.yml', () => {
     expect(wf).not.toMatch(/Dispatch social-tree-approve[\s\S]{0,200}steps\.rewrite/);
   });
 
-  it('asks the owner about a reel only after the commit with the scores, because his ✅ counts for the commit his message names', () => {
-    const step = wf.slice(wf.indexOf('- name: Send the owner the message of a judged reel'));
-    expect(wf.indexOf('- name: Send the owner the message of a judged reel')).toBeGreaterThan(wf.indexOf('id: push'));
+  it('sends the heads-up only after the commit with the scores, and before the approval, so the PR is still open', () => {
+    const step = wf.slice(wf.indexOf('- name: Send the owner the heads-up'));
+    expect(wf.indexOf('- name: Send the owner the heads-up')).toBeGreaterThan(wf.indexOf('id: push'));
+    expect(wf.indexOf('- name: Send the owner the heads-up')).toBeLessThan(wf.indexOf('- name: Dispatch social-tree-approve'));
     expect(step).toMatch(/^[^\n]+\n\s+if: steps\.push\.outputs\.pushed == 'true' && \(steps\.judge\.outputs\.all_pass == 'true'/);
     expect(step).toContain('gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"');
   });
@@ -98,6 +99,8 @@ describe('social-draft-judge.yml', () => {
       'scripts/social/judge-target.mjs',
       'scripts/social/rescue-refused-draft.mjs',
       'scripts/social/rewrite-drafts.mjs',
+      'scripts/social/rolling-view.mjs',
+      'scripts/social/withheld-notice.mjs',
     ]);
     expect(wf).not.toContain('"approval"');
   });

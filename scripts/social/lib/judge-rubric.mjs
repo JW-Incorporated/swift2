@@ -3,6 +3,7 @@
 // 2026-11-08 "Shared voice system"). Pure and dependency-free so the
 // trusted plain-node check-drafts and the judge CLI share one definition.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { failedPeerChecks } from './peer-review.mjs';
 import { judgedContent } from './reel-item.mjs';
 
 export const JUDGE_MODEL = 'claude-opus-5-5';
@@ -80,10 +81,11 @@ export function parseJudgeOutput(data) {
   return { scores, reasons };
 }
 
-/** Canonical bytes a judge signature covers: fixed key order, scores in rubric order, bound to the queue file name. */
+/** Canonical bytes a judge signature covers: fixed key order, scores in rubric order, bound to the queue file name. The peer
+ * review (lib/peer-review.mjs) is signed with it when present; a record without one signs exactly what it always did. */
 export function judgeSigPayload(judge, file) {
   const scores = Object.fromEntries(JUDGE_DIMENSIONS.map((d) => [d, judge?.scores?.[d]]));
-  return `judge-v1:${JSON.stringify({ model: judge?.model, scores, at: judge?.at, bodyHash: judge?.bodyHash, file })}`;
+  return `judge-v1:${JSON.stringify({ model: judge?.model, scores, at: judge?.at, bodyHash: judge?.bodyHash, file, review: judge?.review ?? undefined })}`;
 }
 
 export function signJudge(judge, file, key) {
@@ -105,9 +107,10 @@ export function buildJudgeRecord({ model, scores, body, at }) {
  * when `required`; a present one is always validated (shape, model, scores >=
  * JUDGE_MIN_SCORE, bound to the current body so a later edit voids it). With a
  * `key` the HMAC signature (bound to `file`) must also verify, so a record the
- * drafter wrote itself is refused.
+ * drafter wrote itself is refused. With `requireReview` the peer review must also pass all three checks
+ * (lib/peer-review.mjs; docs/decisions.md 2026-12-17).
  */
-export function checkJudge(item, { required = false, key = '', file = '' } = {}) {
+export function checkJudge(item, { required = false, key = '', file = '', requireReview = false } = {}) {
   const judge = item?.critique?.judge;
   if (judge === undefined || judge === null) {
     return required
@@ -142,6 +145,7 @@ export function checkJudge(item, { required = false, key = '', file = '' } = {})
       findings.push(`judge: ${dim} is ${scores[dim]}, needs ${JUDGE_MIN_SCORE} (independent social judge).`);
     }
   }
+  if (requireReview) for (const f of failedPeerChecks(judge)) findings.push(`peer review: ${f.check} failed — ${f.why}.`);
   return findings;
 }
 

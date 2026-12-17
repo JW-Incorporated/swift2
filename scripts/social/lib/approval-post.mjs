@@ -8,6 +8,7 @@
 import { neutralizeMentions } from '../../community/discord-delivery.mjs';
 import { mediaUrlsFor, MEDIA_BASE_URL } from './queue.mjs';
 import { isVideoItem } from './video-item.mjs';
+import { peerReviewPassed } from './peer-review.mjs';
 import {
   DISCORD_MESSAGE_HARD_CAP,
   asArray,
@@ -53,6 +54,18 @@ export function groupPosts(drafts) {
     for (let i = 0; i < ordered.length; i += MAX_FILES_PER_POST) posts.push(ordered.slice(i, i + MAX_FILES_PER_POST));
   }
   return posts;
+}
+
+/**
+ * The heads-up line for drafts that passed peer review and post without a ✅ (docs/decisions.md 2026-12-17):
+ * when they go out and how to stop them. Null unless every draft in the post passed. `from` = a wording for
+ * a piece that goes out in the first free slot.
+ */
+export function headsUpLine(drafts, { from = false } = {}) {
+  if (!drafts.length || !drafts.every((d) => d?.critique?.judge && peerReviewPassed(d.critique.judge))) return null;
+  const times = drafts.map((d) => Date.parse(d.scheduledAt)).filter(Number.isFinite);
+  if (times.length === 0) return null;
+  return `passed peer review, posts ${from ? 'from' : 'at'} <t:${Math.floor(Math.min(...times) / 1000)}:f>; reply or ❌ to stop it`;
 }
 
 function preparedBody(draft) {
@@ -117,7 +130,9 @@ export function buildPostMessage(post, pr, { headSha, videos = [] }) {
     return { label, text: preparedBody(draft), isX: draft.platform === 'x' };
   });
 
+  const headsUp = headsUpLine(post);
   const render = (budgets) => [
+    ...(headsUp ? [headsUp] : []),
     ...videoLines,
     ...blocks.flatMap((b, i) => [...(pair ? [b.label] : []), '```', clip(b.text, budgets[i]), '```']),
   ].join('\n');

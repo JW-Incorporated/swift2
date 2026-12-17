@@ -86,6 +86,7 @@ import { unprovenJudge } from './lib/made-by.mjs';
 import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { isQueueJson, makeGitState, parseJson, short, stampHealth } from './lib/stamp-health.mjs';
 import { confirmRejection } from './lib/reject-confirm.mjs';
+import { isPeerReviewStamp } from './lib/peer-veto.mjs';
 import { parseRefUrl } from './lib/approval-text.mjs';
 import { stampFiles } from './stamp-approval.mjs';
 import { checkDraft, isWarningFinding, POSTED_DIR, QUEUE_DIR, readJsonDir, recentInstagramPosted, recentPostedOpeners } from './check-drafts.mjs';
@@ -1179,7 +1180,17 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         }
         for (const [key, c] of classified) {
           if (key === '*' || c.action !== 'reject') continue;
-          if (gitState.show(prView.headRefOid, key) !== null) continue; // still there at the PR's final head — this ❌ was never acted on
+          const atHead = gitState.show(prView.headRefOid, key);
+          if (atHead !== null) {
+            // Still there at the final head. On a PR merged by a peer-review stamp this is the veto (lib/peer-veto.mjs):
+            // the same reject row, which the poster reads before posting. Any other kind: this ❌ was never acted on.
+            const merged = prView.state === 'MERGED' ? parseJson(atHead) : null;
+            if (isPeerReviewStamp(merged)) {
+              prLedgerRows.push(rejectRow(pr, key, c, merged, runResolvedAt));
+              await confirmReject(c);
+            }
+            continue;
+          }
           prLedgerRows.push(rejectRow(pr, key, c, itemAtAnchors(gitState, c.anchors, key), runResolvedAt));
           await confirmReject(c); // same: the post's ❌ confirmation retries after the PR closes too
         }

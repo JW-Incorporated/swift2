@@ -34,6 +34,12 @@
 #     immediately before the merge, which pins --match-head-commit;
 #   - if anything fails after the stamp is pushed, the stamp commit is reverted
 #     (or the PR closed) so no valid stamp is left on an unmerged branch.
+# Peer review (docs/decisions.md 2026-12-17): with SOCIAL_JUDGE_KEY set the stamp is kind `peer-review`
+# (lib/queue.mjs PEER_REVIEW_KIND), minted only when every draft's signed judge record passes the peer
+# review too (lib/peer-review.mjs) and the deterministic duplicate check passes again against the
+# poster's newest posted records and main's queue; it signs the judge record's verdict hash. This is
+# the path that replaces the owner's ✅ for every queue item. stamp-tree-auto.mjs also refuses under
+# SOCIAL_FREEZE itself.
 # Content auto-merge (auto-merge-content.yml) still declines every queue PR;
 # this workflow is the only thing that merges a `tree/draft/*` one.
 name: social-tree-approve
@@ -141,6 +147,10 @@ jobs:
           node scripts/social/tree-approve-gate.mjs gate --pr "$PR" --actor "$ACTOR" \
             --meta "$RUNNER_TEMP/meta.json" --base "$MERGE_BASE" --head "$HEAD_SHA" --out "$RUNNER_TEMP/gate"
 
+      # The poster's newest posted records over main's, for the duplicate check at stamp time (data only).
+      - name: Lay the poster's posted records over main
+        run: node scripts/social/rolling-view.mjs social-poster/state-rolling
+
       # Data only: blobs from the pinned head commit, written over main's checkout
       # so the trusted check-drafts sees exactly what would merge.
       - name: Materialise the PR's files as data
@@ -163,6 +173,7 @@ jobs:
           LFS_MEDIA_REF: ${{ steps.pin.outputs.head_sha }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
         run: |
           set -euo pipefail
           mapfile -t QUEUE < "$RUNNER_TEMP/gate/queue-files.txt"
