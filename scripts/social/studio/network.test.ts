@@ -1,9 +1,9 @@
 // A daily run meets slow servers and dead photos; it retries, then names what failed.
-import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadPublished } from './archive.mjs';
 import { deadPhoto } from './page-check.mjs';
@@ -137,20 +137,46 @@ describe('a photo', () => {
 
 describe('a photo of our own library', () => {
   const site = 'https://www.longlivets.com';
-  const library = JSON.parse(readFileSync(path.resolve('social/photo-library.json'), 'utf8'));
-  const stored = library.photos.find(({ id }: { id: string }) => id === 'site-red-18949c493a');
+  const mediaPath = '/social/library/photos/site-test.jpg';
+  // The sha256 of the bytes "our photo", fixed here so no checkout or LFS pointer can stand in for it.
+  const library = { photos: [{ id: 'site-test', mediaPath, sha256: 'a7696a409b31c5da946b24a07815ff629dab6426056c3285f1572e30744d5702' }] };
+  const checkout = () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-own-'));
+    folders.push(dir);
+    mkdirSync(path.join(dir, 'social/library/photos'), { recursive: true });
+    writeFileSync(path.join(dir, mediaPath), 'our photo');
+    return pathToFileURL(`${dir}/`);
+  };
 
   it('is read from this checkout when it holds the bytes the library lists', async () => {
-    // Whatever this checkout holds (a runner may hold only the LFS pointer), listed with its own hash.
-    const file = readFileSync(path.resolve('apps/web/public', `.${stored.mediaPath}`));
-    const listed = { photos: [{ ...stored, sha256: createHash('sha256').update(file).digest('hex') }] };
-    expect((await ownPhoto(`${site}${stored.mediaPath}`, listed))?.equals(file)).toBe(true);
+    expect(String(await ownPhoto(`${site}${mediaPath}`, library, checkout()))).toBe('our photo');
   });
 
-  it('is left to the site when the bytes differ, the library has no such photo, or it is not one', async () => {
-    const other = { photos: [{ ...stored, sha256: 'f'.repeat(64) }] };
-    expect(await ownPhoto(`${site}${stored.mediaPath}`, other)).toBeNull();
-    expect(await ownPhoto(`${site}/social/library/photos/none.jpg`, library)).toBeNull();
-    expect(await ownPhoto(`${site}/_next/static/a.jpg`, library)).toBeNull();
+  it('is left to the site when the bytes differ, the library has no such photo, it is not one, or it is not ours', async () => {
+    const root = checkout();
+    writeFileSync(new URL(`.${mediaPath}`, root), 'version https://git-lfs.github.com/spec/v1');
+    expect(await ownPhoto(`${site}${mediaPath}`, library, root)).toBeNull();
+    expect(await ownPhoto(`${site}/social/library/photos/none.jpg`, library, checkout())).toBeNull();
+    expect(await ownPhoto(`${site}/_next/static/a.jpg`, library, checkout())).toBeNull();
+    expect(await ownPhoto(`https://upload.wikimedia.org${mediaPath}`, library, checkout())).toBeNull();
+  });
+
+  it('is what the stage serves in place of the site, without asking it', async () => {
+    let handler: (route: object) => Promise<void> = async () => {};
+    const root = checkout();
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-test-'));
+    folders.push(dir);
+    await cacheNetwork({ route: async (_: RegExp, run: typeof handler) => void (handler = run) }, dir, {
+      own: (url: string) => ownPhoto(url, library, root),
+    });
+    const route = {
+      request: () => ({ method: () => 'GET', url: () => `${site}${mediaPath}`, resourceType: () => 'image' }),
+      fetch: vi.fn(),
+      fulfill: vi.fn(async () => {}),
+      abort: vi.fn(async () => {}),
+    };
+    await handler(route);
+    expect(route.fetch).not.toHaveBeenCalled();
+    expect(route.fulfill).toHaveBeenCalledWith({ status: 200, headers: { 'content-type': 'image/jpeg' }, body: Buffer.from('our photo') });
   });
 });

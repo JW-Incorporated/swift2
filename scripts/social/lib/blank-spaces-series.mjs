@@ -374,7 +374,7 @@ export const SERIES = Object.freeze({
     photos: {
       hook: { era: '1989', item: 'vault-1989-pulls-her-entire-catalog-from-spotify', x: 0.5, y: 0.3 },
       turn: { era: 'red', item: 'vault-red-welcome-to-new-york-with-the-proceeds-going-to-the-citys-sch', x: 0.5, y: 0.3 },
-      crumb: { era: '1989', item: 'vault-1989-kobe-bryant-raises-a-banner-for-her-at-staples-center', x: 0.5, y: 0.4 },
+      crumb: { era: '1989', item: 'vault-1989-polaroids-and-pastel', x: 0.5, y: 0.4 },
     },
     hook: [
       { lines: ['*Two* *years*', 'single.'], claims: [{ says: 'Two years', chapter: 'single-2013', fact: 'years' }] },
@@ -390,7 +390,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*15* *months.*'], size: 106, claims: [{ says: '15 months', chapter: 'rel-harris', fact: 'months' }] },
     sources: { 'rel-harris': HARRIS_SOURCES },
-    films: ['179e344d51b481c2ac7b2a64fc2d343a84972f002c504c96d63c135690feb8c7'],
+    films: ['ad2521ed9699944abe71ca56b705ccaef235a5f80318e2934f35901c35f1f5c3'],
     retired: [],
   },
   'blank-spaces-single-early': {
@@ -405,7 +405,7 @@ export const SERIES = Object.freeze({
     photos: {
       hook: { era: 'debut', item: 'vault-debut-hi-im-taylor-sung-at-tim-mcgraw-then-said-to-him', x: 0.45, y: 0.3 },
       turn: { era: 'debut', item: 'vault-debut-our-song-becomes-her-first-no-1', picture: 'site-debut-16b3c96e38', x: 0.45, y: 0.3 },
-      crumb: { era: 'debut', item: 'vault-debut-an-all-day-meet-and-greet-marathon-at-cma-fests-fan-fair', x: 0.5, y: 0.35 },
+      crumb: { era: 'debut', item: 'vault-debut-wins-her-first-cma-award-the-horizon-award', x: 0.5, y: 0.3 },
     },
     hook: [
       { lines: ['The bar opens', 'with *30* *months.*'], claims: [{ says: '30 months', chapter: 'single-early', fact: 'months' }] },
@@ -417,7 +417,7 @@ export const SERIES = Object.freeze({
     turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 86 },
     crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     sources: { 'rel-jonas': JONAS_SOURCES },
-    films: ['a32ca448f19682f758b0d923b08e05ac95ba363ab6175ebc8dfa0b150f0cd95e'],
+    films: ['69e1ea845acd18354fce9e7b4b2f8811addd9a52f1c4d8c63d49891c3406851a'],
     retired: [],
   },
   'blank-spaces-single-2023': {

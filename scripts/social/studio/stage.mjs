@@ -45,12 +45,12 @@ const LIBRARY_PHOTO = /^\/social\/library\/photos\/[^/]+$/;
  * added on a branch is read from here; the bytes must be the ones the library lists, never an LFS pointer or a stand-in.
  */
 let LIBRARY;
-export async function ownPhoto(url, library) {
-  const { pathname } = new URL(url);
-  if (!LIBRARY_PHOTO.test(pathname)) return null;
+export async function ownPhoto(url, library, root = PUBLIC) {
+  const { hostname, pathname } = new URL(url);
+  if (!/(^|\.)longlivets\.com$/.test(hostname) || !LIBRARY_PHOTO.test(pathname)) return null;
   library ??= await (LIBRARY ??= readFile(new URL('../../../social/photo-library.json', import.meta.url), 'utf8').then(JSON.parse));
   const entry = library.photos.find(({ mediaPath }) => mediaPath === pathname);
-  const file = new URL(`.${pathname}`, PUBLIC);
+  const file = new URL(`.${pathname}`, root);
   if (!entry || !existsSync(file)) return null;
   const body = await readFile(file);
   return createHash('sha256').update(body).digest('hex') === entry.sha256 ? body : null;
@@ -60,13 +60,13 @@ export async function ownPhoto(url, library) {
  * Serves every GET from a folder after the first request, so filming a scene ten times asks the live site once.
  * A photo has its own time limit and one more try; a dead one goes into `lost`, its address to the reason.
  */
-export async function cacheNetwork(context, dir, { lost = new Map(), wait } = {}) {
+export async function cacheNetwork(context, dir, { lost = new Map(), wait, own: ours = ownPhoto } = {}) {
   mkdirSync(dir, { recursive: true });
   await context.route(/^https?:/, async (route) => {
     const request = route.request();
     if (request.method() !== 'GET') return route.abort();
     const photo = request.resourceType() === 'image';
-    const own = photo && (await ownPhoto(request.url()));
+    const own = photo && (await ours(request.url()));
     if (own)
       return route
         .fulfill({ status: 200, headers: { 'content-type': /\.png$/i.test(request.url()) ? 'image/png' : 'image/jpeg' }, body: own })
