@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 102
 
 ## Taylor Swift Expressed Affection for Jason Isbell in 2019
 
@@ -869,19 +869,3 @@ Stories: 104
 - summary: Blake Lively has reacted to the recent public incident involving Taylor Swift, amid speculation regarding her involvement. The situation has garnered attention due to the nature of the rumors surrounding their relationship.
 - sources:
   - [unverified] Heatworld — https://heatworld.com/celebrity/news/blake-livelys-surprising-reaction-to-taylor-swifts-public-humiliation-and-the-rumours-she-was-behind-it/
-
-## Taylor Swift Shares Rare Childhood Photo for 37th Birthday
-
-- first seen: 2026-12-14 05:55 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has posted a rare childhood photo of herself as part of her 37th birthday celebrations. The photo showcases her golden shoulder-length curls, and she is set to celebrate her birthday this weekend at the Rock & Roll Hall of Fame in Cleveland.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-posts-adorable-rare-021851861.html
-
-## Taylor Swift Shares Message Following Chiefs' Loss to Bengals
-
-- first seen: 2026-12-14 05:55 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift sent a message after the Chiefs' loss against the Bengals, coinciding with significant personal news. The details surrounding the personal news were not specified in the snippet.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sends-message-chiefs-052802445.html
