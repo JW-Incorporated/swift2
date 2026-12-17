@@ -22,29 +22,29 @@ const WAYS = {
   week: ['this week in Taylor', 'your week in Taylor', 'a week of Taylor'],
   inside: ['the whole story is here', 'there is more inside', 'with dates and sources', 'go read the rest', 'all of it is in here'],
   // The words over the first picture of a site cut. `thing` is what that picture shows, in the words of its headline.
-  thing: ['justice for {thing}', 'bring back {thing}', 'would you wear {thing}?', 'i would steal {thing}', 'defend {thing} with me'],
-  enter: ['{era} people, explain yourselves', 'say something bad about {era}', 'your {era} song, go', 'who skipped {era}? be honest', 'is {era} underrated?'],
+  thing: ['justice for {thing}', 'bring back {thing}', 'look closer at {thing}', 'i would steal {thing}', 'defend {thing} with me'],
+  enter: ['{era} people, explain yourselves', 'say something bad about {era}', 'your {era} song, go', 'nobody skips {era} here', '{era} is underrated'],
   hero: ['{era} slander ends here', 'still defending {era}', 'the case for {era}', '{era} did not miss', 'we take {era} seriously'],
   name: ['team {era}', 'the case for {era}', '{era} would like a word', 'in this corner: {era}'],
-  proof: ['which would you steal?', 'somebody rank these', 'keep just the best', 'you forgot about this', 'you zoomed in, right?', 'now pick a favorite'],
+  proof: ['i would steal from these', 'somebody rank these', 'keep just the best', 'you forgot about this', 'zoom in on the details', 'now pick a favorite'],
   open: ['the good part is inside', 'there is a story to this', 'now read the small print', 'it gets better inside', 'the details, though', 'this is why we read'],
-  word: ['what do i type next?', 'give me a harder word', 'your word, go', 'what would you type?', 'which word breaks it?'],
-  era: ['what did i skip?', 'too much or not enough?', 'now tell me i am wrong', 'did i get it right?', 'what would you add?'],
-  or: ['{era} or {other}?', 'you have to pick: {era} or {other}?', 'you can only keep {era} or {other}', 'delete {era} or {other}?'],
+  word: ['a harder word next time', 'give me a harder word', 'your word, go', 'every word finds something', 'no word breaks it'],
+  era: ['and that is only the start', 'all of it, a whole era', 'now tell me i am wrong', 'the whole era, in order', 'there is more on the page'],
+  or: ['{era} against {other}', 'you have to pick: {era} or {other}', 'you can only keep {era} or {other}', 'keep {era} or keep {other}'],
   change: ['now the other side', 'changing sides', 'wait, hear them out', 'the other side speaks'],
-  side: ['pick a side', 'so, which is it?', 'choose carefully', 'where do you stand?', 'defend your pick'],
+  side: ['pick a side', 'this is closer than it looks', 'choose carefully', 'i know where i stand', 'defend your pick'],
   look: ['do not search “{query}”', 'never type “{query}” at night', 'i only typed “{query}”', 'go on, type “{query}”'],
   // Pays off at once: the next picture types the word.
-  guess: ['guess what i typed', 'guess the word i typed', 'what did i search for?'],
+  guess: ['guess what i typed', 'guess the word i typed', 'a word did all of this'],
   theme: ['rank {theme}, i dare you', 'we need to rank {theme}', '{theme}: pick a winner'],
-  wins: ['which era wins?', 'so who wins?', 'which would you defend?', 'what did i skip?'],
+  wins: ['the winner is in here', 'the winner is obvious', 'i would defend them all', 'and there are more'],
   dots: ['somebody mapped her clues', 'every dot is a clue', 'the red string, but tidy', 'this is what clowning built'],
   // The dot tapped here is one that came true (site-cut.mjs `WEBS`).
   follow: ['this dot came true', 'follow the line', 'see where it goes', 'now tap this dot'],
   // Both clues shown here are confirmed ones.
-  plants: ['you scrolled past this', 'she hid it right here', 'did you catch this?', 'spot it before i do'],
+  plants: ['you scrolled past this', 'she hid it right here', 'it was here all along', 'spot it before i do'],
   decode: ['and it came true', 'so it was a clue', 'and this is what it meant', 'told you'],
-  lost: ['which did you call?', 'which clue got you?', 'what are we missing now?', 'who saw it coming?'],
+  lost: ['some of you called it', 'this clue fooled me', 'the next clue is out there', 'i did not see it coming'],
 };
 for (const [pool, ways] of Object.entries(WAYS)) ways.forEach((words, i) => { LINES[`${pool}-${i}`] = words; });
 

@@ -72,9 +72,16 @@ async function shownAs(img, [src]) {
   await img.decode();
 }
 
+/** The photo and every box around it take its own shape, so nothing of it is cut away. Runs in the page. */
+function uncut(img) {
+  for (let el = img; el && !el.matches('[data-ll-item]'); el = el.parentElement)
+    Object.assign(el.style, { height: 'auto', maxHeight: 'none', aspectRatio: 'auto', overflow: 'visible' });
+  Object.assign(img.style, { objectFit: 'fill', width: '100%' });
+}
+
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. `picture`: in place of the card's own photo, another photo of the same story, by its id in our photo library. `sharp` is the most a photo under two lines of words may be enlarged. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false, picture, sharp }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. `picture`: in place of the card's own photo, another photo of the same story, by its id in our photo library. `whole`: the photo is shown uncut, where the card crops it to its own shape. `sharp` is the most a photo under two lines of words may be enlarged. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false, picture, whole = false, sharp }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
@@ -93,6 +100,7 @@ export const STORY_SCENES = {
           ? [libraryPhoto(picture).mediaPath]
           : photoSizes(originalImageUrl(await img.evaluate((el) => el.currentSrc)));
         await img.evaluate(picture ? shownAs : ownSize, sizes);
+        if (whole) await img.evaluate(uncut);
         const size = await img.evaluate((el) => [el.naturalWidth, el.naturalHeight]);
         if (sharp && enlarged(...size) > sharp)
           throw new Error(

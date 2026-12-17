@@ -5196,6 +5196,21 @@
       "sha256": "a86b37a92649de76a147451b42deebaa43d58d3dbf816eeef371e1a2acdec995"
     },
     {
+      "id": "site-fearless-748fe470f5",
+      "mediaPath": "/social/library/photos/site-fearless-748fe470f5.jpg",
+      "credit": "Jeff Kravitz/FilmMagic, via Marie Claire",
+      "source": "https://cdn.mos.cms.futurecdn.net/8N2qn3bRJZLnapvpqdCs6h.jpg",
+      "alt": "Taylor on the red carpet of the 2008 MTV Video Music Awards, two months before Fearless came out.",
+      "tags": [
+        "fearless",
+        "site-photo"
+      ],
+      "width": 1191,
+      "height": 2048,
+      "bytes": 399215,
+      "sha256": "80d69e4d5b714a6b1aac2012826ad3094d75cb281ce75afd368c6e339cf8d950"
+    },
+    {
       "id": "site-fearless-7495b2b28a",
       "mediaPath": "/social/library/photos/site-fearless-7495b2b28a.jpg",
       "credit": "Soth Loeu / Wikimedia Commons, CC BY-SA 3.0",
@@ -5269,6 +5284,21 @@
       "height": 1152,
       "bytes": 199843,
       "sha256": "a8223c30aedf64a88f1d941150ce7e7a72b19ab506a89d3e91f2ba92b2b1ec84"
+    },
+    {
+      "id": "site-fearless-a06f56732a",
+      "mediaPath": "/social/library/photos/site-fearless-a06f56732a.jpg",
+      "credit": "Getty Images, via Grazia",
+      "source": "https://images.bauerhosting.com/legacy/media/5dee/6528/df31/0617/c452/d824/GettyImages-84665712.jpg",
+      "alt": "Taylor on the red carpet of the 2008 American Music Awards, two weeks after Fearless came out.",
+      "tags": [
+        "fearless",
+        "site-photo"
+      ],
+      "width": 1386,
+      "height": 2048,
+      "bytes": 342051,
+      "sha256": "8600f7e6ed54f6ac2a18231403de0adc8de4ffbe87cc102810815a3b399231f4"
     },
     {
       "id": "site-folklore-096c7dd6c6",

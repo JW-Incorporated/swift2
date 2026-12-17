@@ -12,7 +12,7 @@ import {
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { getEra } from '@swift2/experience';
 import { RELATIONSHIPS, SINGLE_PERIODS } from '@swift2/experience';
-import { allocateHitRanges, durationLabel, mergedTimeline, monthsBetween, type LoveStoryEntry } from '../lib/love-story';
+import { allocateHitRanges, durationLabel, mergedTimeline, monthsBetween, yearOf, type LoveStoryEntry } from '../lib/love-story';
 import { useBackDismiss } from '../../lib/useBackDismiss';
 import { EntryDetail } from './EntryDetail';
 
@@ -31,7 +31,7 @@ function pct(ms: number): number {
   return ((ms - TIMELINE_START) / TOTAL_MS) * 100;
 }
 function fmtYear(iso: string): string {
-  return new Date(iso).getFullYear().toString();
+  return yearOf(iso).toString();
 }
 
 function entryColor(entry: LoveStoryEntry): string {

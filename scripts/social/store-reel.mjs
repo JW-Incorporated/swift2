@@ -24,6 +24,8 @@ import { MAX_MEDIA_BYTES } from './tree-approve-gate.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const REPO = ['--repo', REEL_REPO];
+/** Series reels waiting for their draft: inert, read by series-drafts.mjs only. */
+export const SCHEDULED_DIR = 'social/scheduled';
 
 function ensureRelease(gh) {
   try {
@@ -58,10 +60,12 @@ export function neededIds({ gh = runGh, root = ROOT } = {}) {
   // Every open PR, whatever its branch is called; this ref also works for one from a fork.
   const branches = ['main', ...prs.map((pr) => `refs/pull/${pr.number}/head`)];
   gh(['api', `repos/${REEL_REPO}/branches/social-ledger`, '--jq', '.name']); // so that a 404 below can only mean "no open reels"
-  const local = path.join(root, 'social', 'queue');
-  const queued = [...branches.flatMap((ref) => listOn(gh, ref, 'social/queue')), ...(existsSync(local) ? readdirSync(local) : [])];
+  const here = (folder) => (existsSync(path.join(root, folder)) ? readdirSync(path.join(root, folder)) : []);
+  const queued = [...branches.flatMap((ref) => listOn(gh, ref, 'social/queue')), ...here('social/queue')];
+  // A series reel whose draft opens later (series-drafts.mjs) is uploaded weeks before: it is needed too.
+  const scheduled = [...listOn(gh, 'main', SCHEDULED_DIR), ...here(SCHEDULED_DIR)];
   const open = listOn(gh, 'social-ledger', `social/${REEL_STATE_DIR}`);
-  return new Set([...queued.map((f) => f.replace(/\.json$/, '')), ...open.map((f) => f.split('--')[0])]);
+  return new Set([...[...queued, ...scheduled].filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')), ...open.map((f) => f.split('--')[0])]);
 }
 
 export function prune({ gh = runGh, root = ROOT, now = Date.now(), log = console.log } = {}) {

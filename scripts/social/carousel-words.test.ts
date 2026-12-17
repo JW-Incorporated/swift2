@@ -229,3 +229,5 @@ describe('the draft gates', () => {
     expect(mediaUrlFor(carouselItem().media[0])).toContain('media.githubusercontent.com');
   });
 });
+
+it('the last slide of a carousel asks the reader nothing', () => expect(END_LINES.filter((line) => line.includes('?'))).toEqual([]));

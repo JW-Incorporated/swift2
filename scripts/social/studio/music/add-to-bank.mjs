@@ -22,7 +22,7 @@ const KINDS = ['week', 'clue', 'on-this-day', 'site-cut'];
 const LIST = fileURLToPath(new URL('./bank.json', import.meta.url));
 
 /** The entry of a piece from its bytes and sound. Throws with everything that is wrong with it. */
-export function entryFor({ bytes, bus, name, title, feel, kinds, bpm, bar }) {
+export function entryFor({ bytes, bus, name, title, family, feel, kinds, bpm, bar }) {
   const wrong = [];
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name ?? '')) wrong.push('--name is small words and hyphens');
   if (!(bpm >= 50 && bpm <= 180)) wrong.push('--bpm is 50 to 180');
@@ -35,7 +35,7 @@ export function entryFor({ bytes, bus, name, title, feel, kinds, bpm, bar }) {
     throw new Error(`--bar ${bar} is not on a beat: the first is at ${start}, and one is ${(60 / bpm).toFixed(3)} s`);
   const seconds = Math.floor((bus.l.length / SR) * 100) / 100;
   const sha256 = createHash('sha256').update(bytes).digest('hex');
-  const entry = { name, title, feel, kinds, bpm, start, ...(bar && { bar }), seconds, bytes: bytes.length, sha256 };
+  const entry = { name, title, ...(family && { family }), feel, kinds, bpm, start, ...(bar && { bar }), seconds, bytes: bytes.length, sha256 };
   const heard = listen({ bus, seconds, beat: 60 / bpm });
   wrong.push(...bankFaults(heard));
   if (bankBeats(entry, 16) < 16) wrong.push('it is too short for a reel');
@@ -46,7 +46,7 @@ export function entryFor({ bytes, bus, name, title, feel, kinds, bpm, bar }) {
 async function main() {
   const text = { type: 'string' };
   const { values } = parseArgs({
-    options: { file: text, name: text, bpm: text, kinds: text, title: text, feel: text, bar: text, 'out-dir': text },
+    options: { file: text, name: text, bpm: text, kinds: text, title: text, family: text, feel: text, bar: text, 'out-dir': text },
   });
   if (!values.file || !values['out-dir']) throw new Error('--file and --out-dir are required');
   const bytes = await readFile(values.file);
@@ -61,6 +61,7 @@ async function main() {
       bus: channels(await readFile(raw)),
       name: values.name,
       title,
+      family: values.family,
       feel: values.feel ?? title,
       kinds: (values.kinds ?? '').split(',').filter(Boolean),
       bpm: Number(values.bpm),

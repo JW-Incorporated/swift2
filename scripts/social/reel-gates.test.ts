@@ -179,10 +179,7 @@ describe('the judge', () => {
     const read = async (change = {}) => (await reelEvidence(sound(change), parts as never)).sourceText;
     expect(await read()).toBe('the stories');
     expect(await read({ reelId: 'blank-spaces-2026-12-15' })).toMatch(/^the stories\n\n[\s\S]*single-2013[^\n]*she was single, 2013-01-07 to 2015-03-01\n[^\n]*Shake It Off, Blank Space, Bad Blood/);
-    for (const [reelId, reel] of Object.entries(SERIES)) {
-      const who = 'name' in reel ? `with ${reel.name}` : 'she was single';
-      expect(ownerOnlyProof(sound({ reelId }) as never)).toMatch(new RegExp(`${who}, [\\s\\S]*Sources: `));
-    }
+    for (const [reelId, { name }] of Object.entries(SERIES)) expect(ownerOnlyProof(sound({ reelId }) as never)).toMatch(new RegExp(`${name ? `with ${name}` : 'she was single'}, [\\s\\S]*Sources: `));
   });
 
   it('takes what stands behind a hand-made reel from main only, whatever else its draft says', async () => {
