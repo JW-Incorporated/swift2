@@ -23,7 +23,7 @@ describe('words on screen', () => {
     ['a story that is not in the piece', [told('Our Song', 'title', 'vault-red-x')], /not in this piece/],
     ['a free sentence with no source', [{ text: 'she wrote it in ten minutes' }], /names no source/],
     ['a made-up frame', [{ text: 'huge news', frame: 'huge' }], /no line we know/],
-    ['a frame whose words were changed', [{ ...own('proof-0'), text: 'which would she steal?' }], /is not "which would you steal\?"/],
+    ['a frame whose words were changed', [{ ...own('proof-0'), text: 'i would steal from those' }], /is not "i would steal from these"/],
     ['a thing that no headline of the piece names', [own('thing-0', { thing: 'the plaid corset' })], /thing "the plaid corset" does not follow/],
   ])('refuses %s', (_name, said, why) => {
     expect(gateScreen(said, facts).join('\n')).toMatch(why);
@@ -42,10 +42,11 @@ describe('words on screen', () => {
   });
 
   it('takes a line of a script only as it was written', () => {
-    const script = { seal: '', ask: 'can you still sing it?', lines: [['it went to *No. 1*', 'title', 'her first No. 1', 'close']] };
+    const script = { seal: '', ask: 'the school song, all grown up', lines: [['it went to *No. 1*', 'title', 'her first No. 1', 'close']] };
     const said = (text: string, at: number | string = 0, id = song.id) => gateScreen([{ text, written: id, line: at }], { ...facts, script }).filter((found: string) => found.startsWith('"'));
     expect(said('it went to No. 1')).toEqual([]);
-    expect(said('can you still sing it?', 'ask')).toEqual([]);
+    expect(said('the school song, all grown up', 'ask')).toEqual([]);
+    expect(said('can you still sing it?', 'ask').join()).toMatch(/asks the viewer a question/);
     expect(said('it went to No. 2').join()).toMatch(/not what the script says/);
     expect(said('it went to No. 1', 4).join()).toMatch(/from no script/);
     expect(said('it went to No. 1', 0, 'vault-red-x').join()).toMatch(/from no script/);
