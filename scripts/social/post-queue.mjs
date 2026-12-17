@@ -116,6 +116,7 @@ import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
 import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { PEER_REVIEW_HOLD_MINUTES, peerReviewHeld, readRejectRows, vetoStatus } from './lib/peer-veto.mjs';
 import { hasOwnLane, isReelItem, validateReelItem } from './lib/reel-item.mjs';
 import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
 import { isOver, isStoryItem, validateStoryItem } from './lib/story-item.mjs';
@@ -368,6 +369,8 @@ export async function main() {
   // comparison against NaN is false — meaning such an item would otherwise
   // never be "due" AND never be "stale," making it permanently invisible to
   // everything below (see isValidScheduledAt's docstring in lib/queue.mjs).
+  // A reply or ❌ on a peer-review heads-up, recorded by the poll after the merge (lib/peer-veto.mjs).
+  const rejectRows = readRejectRows(root);
   const validQueued = [];
   const reels = [];
   const drawn = { carousel: [], story: [] };
@@ -393,6 +396,18 @@ export async function main() {
     // full stop, whether it never had a key or its content changed since.
     // readMedia: a v4 tree-auto stamp signs a digest of the media BYTES, re-computed here.
     const readMedia = mediaReader(root);
+    const veto = vetoStatus(entry.data, entry.file, rejectRows);
+    if (veto) {
+      // His decision, not a failure: no record and no alarm, the same as a story nobody wanted.
+      await rm(entry.full);
+      console.log(`social-poster: ${entry.file} was not sent and is removed from the queue — ${veto.reason}.`);
+      continue;
+    }
+    if (peerReviewHeld(entry.data, now)) {
+      // Its veto window: the owner can still stop it with a reply on the heads-up. Not due yet, no attempt spent.
+      console.log(`social-poster: ${entry.file} passed peer review less than ${PEER_REVIEW_HOLD_MINUTES} minutes ago — held for the owner's veto window.`);
+      continue;
+    }
     const approval = approvalStatus(entry.data, { approvers: SOCIAL_APPROVERS, key: process.env.SOCIAL_APPROVAL_KEY ?? '', readMedia });
     if (!approval.ok) {
       const over = isStoryItem(entry.data) && isOver(entry.data, now);
