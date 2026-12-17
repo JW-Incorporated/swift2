@@ -72,6 +72,7 @@ const LAUTNER_SOURCES = [
  * `turn`, `crumb`: the words, each `{ lines, size?, claims? }`. `next`: the chapter the crumb speaks of, the one
  * that follows on the bar; null where that one has no reel, or this is the last on the bar, and the crumb speaks of the bar.
  * `sources`: what stands behind the dates of a chapter the site gives no source for.
+ * `until`: the last day the words of a chapter that has not ended are true, so the last day it may be posted.
  * `films`: sha256 of each finished file that may be queued; a new render adds its own. `retired`: those that may not any more.
  */
 export const SERIES = Object.freeze({
@@ -110,6 +111,32 @@ export const SERIES = Object.freeze({
     sources: { 'rel-gyllenhaal': SERIES_SOURCES_GYLLENHAAL },
     films: ['34916d053a53fca3f40824f078442806b9714ca0ba0634069e4c846e18b6d2de'],
     retired: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81', '21fda29a5a5456aa4156747fd5807532b53f0c1c3855ea559bd664c636e5a0b5'],
+  },
+  // The bar goes on to a stretch that is not named, so the crumb speaks of the bar.
+  'blank-spaces-single-2011': {
+    title: 'Eighteen months on her own',
+    chapter: 'single-2011',
+    next: null,
+    song: 'Mean',
+    zoom: 1.5,
+    track: 'bank.moody-guitar-beat.24',
+    accent: '#c992e0',
+    ink: '32,8,44',
+    photos: {
+      hook: { era: 'speak-now', item: 'vault-speak-now-a-gold-reem-acra-gown-and-side-ponytail-at-the-american-musi', whole: true, x: 0.5, y: 0.1, zoom: 1.5 },
+      turn: { era: 'speak-now', item: 'vault-speak-now-mean-wins-two-grammys-the-same-night', x: 0.45, y: 0.3 },
+    },
+    hook: [{ lines: ['*18* *months*', 'on her own.'], claims: [{ says: '18 months', chapter: 'single-2011', fact: 'months' }] }],
+    bar: { lines: ['On her own,', '*to* *scale.*'] },
+    card: { lines: ['*Three* songs filed here.'], size: 86, claims: [{ says: 'Three songs', chapter: 'single-2011', fact: 'songs' }] },
+    turn: {
+      lines: ['*Mean* won *two*', '*Grammys* in it.'],
+      claims: [{ says: 'two', story: 'vault-speak-now-mean-wins-two-grammys-the-same-night', field: 'title' }],
+    },
+    // The site's own note on these months: "The Speak Now World Tour, fully solo."
+    crumb: { lines: ['A world tour, and', 'every song *hers.*'], size: 100 },
+    films: ['b84984b44754ca43d3972e56948a5486299caf7ecb93f984462149bc30de9789'],
+    retired: [],
   },
   'blank-spaces-rel-harris': {
     title: 'The song with the fake name',
@@ -159,6 +186,31 @@ export const SERIES = Object.freeze({
     },
     films: ['336294e84dbb363d49a6a55a10c601d03da3d995898fb85d9e3a13a89cfc0894'],
     retired: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
+  },
+  // After him the bar goes on to a stretch with no reel, so the crumb speaks of the bar.
+  'blank-spaces-rel-hiddleston': {
+    title: 'Three months, one song',
+    chapter: 'rel-hiddleston',
+    next: null,
+    name: 'Tom Hiddleston',
+    song: 'Getaway Car',
+    zoom: 1.9,
+    track: 'bank.gentle-piano.20',
+    accent: '#d9d9e3',
+    ink: '18,18,24',
+    photos: {
+      hook: { era: '1989', item: 'vault-1989-the-1989-world-tour-closes-in-melbourne-85-shows-250-7-milli', x: 0.5, y: 0.35 },
+      turn: { era: '1989', item: 'vault-1989-one-show-in-2017-super-saturday-night-in-houston', x: 0.5, y: 0.3 },
+    },
+    hook: [{ lines: ['*Three* *months*', 'on the bar.'], claims: [{ says: 'Three months', chapter: 'rel-hiddleston', fact: 'calendar' }] }],
+    bar: { lines: ['Tom Hiddleston,', '*to* *scale.*'] },
+    card: { lines: ['*One* song filed here.'], size: 92, claims: [{ says: 'One song', chapter: 'rel-hiddleston', fact: 'songs' }] },
+    turn: { lines: ['*Getaway* *Car*,', 'on *reputation.*'] },
+    // The site's own note: "Getaway Car" and reputation were already loading.
+    crumb: { lines: ['It was already', 'on its *way.*'], size: 104 },
+    sources: { 'rel-hiddleston': HIDDLESTON_SOURCES },
+    films: [],
+    retired: [],
   },
   'blank-spaces-rel-alwyn': {
     title: 'The one that does not fit on the screen',
@@ -238,12 +290,14 @@ export const SERIES = Object.freeze({
         { name: 'WSJ. Magazine', url: 'https://www.wsj.com/style/travis-kelce-interview-taylor-swift-chiefs-9d7943ac', says: 'his own words, November 2023: they are together' },
         { name: 'TODAY', url: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990', says: 'the same interview' },
       ] },
-    films: ['8c7d2b89e27fb5c0292f8380804947e75af830d2bdb0c8979e0c171c76409678'],
+    films: ['b388a2acb50b41f29c3f96126be2c8f7726fc9b5663204307f12dcc9ec3d83d5'],
     retired: [],
   },
   'blank-spaces-rel-kelce': {
     title: 'Three years so far',
     chapter: 'rel-kelce',
+    // "3 years" from 2023-09-24: four on 2027-09-24.
+    until: '2027-09-23',
     next: null,
     name: 'Travis Kelce',
     song: 'So High School',
@@ -269,7 +323,7 @@ export const SERIES = Object.freeze({
         { name: 'WSJ. Magazine', url: 'https://www.wsj.com/style/travis-kelce-interview-taylor-swift-chiefs-9d7943ac', says: 'his own words, November 2023: they are together' },
         { name: 'TODAY', url: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990', says: 'the same interview' },
       ] },
-    films: ['224e10e4914332b38e9d5b767a8418448e7a70a7f3e0eee6d2e1c81213d3122b'],
+    films: ['164f66c5afdc0cc42ad34263d535901ca8514c02774d9687a67cbe1fdb195882'],
     retired: [],
   },
   'blank-spaces-single-2008': {
@@ -277,7 +331,7 @@ export const SERIES = Object.freeze({
     chapter: 'single-2008',
     next: 'rel-lautner',
     song: 'You Belong with Me',
-    zoom: 1.5,
+    zoom: 2.1,
     track: 'bank.gentle-piano.20',
     accent: '#f2cd6b',
     ink: '46,30,6',
@@ -354,7 +408,7 @@ export const SERIES = Object.freeze({
       'single-2010': SERIES_SOURCES_GYLLENHAAL,
       'rel-gyllenhaal': SERIES_SOURCES_GYLLENHAAL,
     },
-    films: ['0a01a83fa27ce9a3fda9bfac10dc5b9eec8a7b35176dd12e24ac4f3a1a125361'],
+    films: ['64fd9d6e9c0c03a637b9ece12d5b3f32c93cc88530b33788e61684fa02ab5f2b'],
     retired: [],
   },
   'blank-spaces-rel-jonas': {
@@ -369,10 +423,10 @@ export const SERIES = Object.freeze({
     ink: '40,10,30',
     photos: {
       // The card keeps the album cover; the film shows the red-carpet photo of the same story.
-      hook: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', picture: 'site-fearless-748fe470f5', whole: true, x: 0.5, y: 0.17, zoom: 1.5 },
+      hook: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', picture: 'site-fearless-748fe470f5', whole: true, x: 0.56, y: 0.15, zoom: 1.8 },
       turn: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', x: 0.5, y: 0.3 },
     },
-    hook: [{ lines: ['*3* *months*', 'in the summer.'], claims: [{ says: '3 months', chapter: 'rel-jonas', fact: 'months' }] }],
+    hook: [{ lines: ['*3* *months*,', 'that summer and fall.'], size: 92, claims: [{ says: '3 months', chapter: 'rel-jonas', fact: 'months' }] }],
     bar: { lines: ['Joe Jonas,', '*to* *scale.*'] },
     card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     turn: {
@@ -382,7 +436,7 @@ export const SERIES = Object.freeze({
     // As the site's own card counts it: October to September.
     crumb: { lines: ['Next on the bar:', '*11* months single.'], size: 106, claims: [{ says: '11 months', chapter: 'single-2008', fact: 'calendar' }] },
     sources: { 'rel-jonas': JONAS_SOURCES, 'single-2008': [...JONAS_SOURCES, ...LAUTNER_SOURCES] },
-    films: ['7689d355541ebddd107541e41ad39c4500b2ab14195c60428a7916ce3b2df5dc'],
+    films: ['a8d2d0f2ddebc093632dce07d25ac4cb2fbcc46d57ea77431a06084864ec2816'],
     retired: [],
   },
 });
@@ -410,7 +464,8 @@ const wordsOf = ({ hook, bar, card, turn, crumb }) => [
 ];
 
 /** The exception of one series reel, in the form of lib/owner-only-reels.mjs. */
-export const seriesException = ({ chapter, next, name, track, seed, photos, hook, sources, films, retired, ...words }) => ({
+export const seriesException = ({ chapter, next, name, track, seed, photos, hook, sources, films, retired, until, ...words }) => ({
+  until,
   track,
   seed,
   tells: [...new Set([...hook, words.bar, words.card, words.turn, words.crumb].flatMap(({ claims = [] }) => claims.flatMap(({ story }) => story ?? [])))],

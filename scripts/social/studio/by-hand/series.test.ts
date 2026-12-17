@@ -1,7 +1,8 @@
 // The "Blank Spaces" series: what its exception opens, what stays shut, and its calendar.
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { SERIES, SERIES_ORDER, seriesSchedule, seriesTrack } from '../../lib/blank-spaces-series.mjs';
-import { OWNER_ONLY_REELS } from '../../lib/owner-only-reels.mjs';
+import { OWNER_ONLY_REELS, ownerOnlyFault } from '../../lib/owner-only-reels.mjs';
 import { loadArchive } from '../archive.mjs';
 import { reelFindings } from '../check-reel.mjs';
 import { loadTree } from '../../../lib/seed-moments.mjs';
@@ -113,6 +114,22 @@ it('counts months, years, songs and albums itself', () => {
   expect(found.join()).toMatch(/15 months/);
 });
 
+it('may be posted only while the count of a chapter that has not ended is still true', () => {
+  const open = Object.entries(SERIES).filter(([, { chapter }]) => !archive.chapters.get(chapter)?.end);
+  expect(open.map(([id]) => id)).toEqual(['blank-spaces-rel-kelce']);
+  for (const [id, { until }] of open as [string, { until?: string }][]) {
+    expect(until).toBeDefined();
+    const last = { ...archive, today: until } as never;
+    const next = { ...archive, today: new Date(Date.parse(`${until}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) } as never;
+    expect(reelFindings(seriesReel(id), last, { byHand: true }).join()).toBe('');
+    expect(reelFindings(seriesReel(id), next, { byHand: true }).join()).not.toBe('');
+    const item = { mediaKind: 'reel', reelId: `${id}-2027-01-04`, title: 'x', body: 'x', video: { sha256: 'a' } };
+    expect(ownerOnlyFault({ ...item, scheduledAt: `${until}T20:00:00Z` })).toBeNull();
+    expect(ownerOnlyFault({ ...item, scheduledAt: '2027-09-24T20:00:00Z' })).toMatch(/true only up to 2027-09-23/);
+    expect(ownerOnlyFault(item)).toMatch(/true only up to/);
+  }
+});
+
 it('counts a chapter that has not ended to the day, and never as if it had', () => {
   const later = { ...archive, today: '2027-09-24' } as never;
   expect(reelFindings(seriesReel('blank-spaces-rel-kelce'), later, { byHand: true }).join()).toMatch(/rel-kelce has 4 years/);
@@ -160,4 +177,19 @@ it('runs three a week from the teaser on, never two days running', () => {
   const days = plan.map(({ day }) => Date.parse(day) / 86_400_000);
   days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
   days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));
+});
+
+it('gives the days of the plan, from the teaser on Friday 18 December, as the doc lists them', () => {
+  const plan = Object.fromEntries(seriesSchedule('2026-12-18').map(({ id, day }) => [id, day]));
+  const doc = readFileSync('docs/social/blank-spaces-series.md', 'utf8');
+  const MONTHS = { Dec: '2026-12', Jan: '2027-01' } as Record<string, string>;
+  const rows = [...doc.matchAll(/^\| \d+ \| (\S+)[^|]*\| \w{3} (\d+) (Dec|Jan) \|/gm)];
+  expect(rows).toHaveLength(SERIES_ORDER.length);
+  for (const [, chapter, date, month] of rows) {
+    const id = chapter === 'the' ? 'blank-spaces' : `blank-spaces-${chapter}`;
+    expect(plan[id]).toBe(`${MONTHS[month!]}-${date!.padStart(2, '0')}`);
+  }
+  expect(plan['blank-spaces-single-2011']).toBe('2026-12-23');
+  expect(plan['blank-spaces-rel-hiddleston']).toBe('2026-12-28');
+  expect(plan['blank-spaces-single-2010']).toBe('2027-01-13');
 });
