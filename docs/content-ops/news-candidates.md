@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 108
+
+## Brittany Mahomes Posts New Photo with Taylor Swift
+
+- first seen: 2026-12-17 02:43 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Brittany Mahomes has shared a new photo featuring her and Taylor Swift, which comes amid ongoing speculation about a potential baby announcement. This rare glimpse highlights the friendship between the two.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-rare-photo-005922492.html
+
+## Taylor Swift Hints at Pregnancy During Birthday Celebration
+
+- first seen: 2026-12-17 02:43 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A report indicates that Taylor Swift may have suggested a pregnancy clue during her 37th birthday party. Further details on this development are yet to be clarified.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-clue-birthday-party/
 
 ## Taylor Swift's Former Mansion Sold for $6.9 Million
 
