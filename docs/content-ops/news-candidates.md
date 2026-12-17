@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 109
+
+## Taylor Swift's Former Mansion Sold for $6.9 Million
+
+- first seen: 2026-12-17 01:13 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's former mansion has been sold for $6.9 million, according to reports from TMZ.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/16/taylor-swifts-former-los-angeles-home-sells/
+
+## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
+
+- first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
 
 ## Travis Kelce Discusses Future Parenting Plans Amid Rumors
 
