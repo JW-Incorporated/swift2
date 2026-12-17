@@ -25,7 +25,16 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 102
+
+## Taylor Swift's Former Mansion Sells for $6.9 Million
+
+- first seen: 2026-12-17 12:33 UTC | category: business | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A mansion in Beverly Hills where Taylor Swift recorded an iconic album has been sold for $6.9 million. The property holds significance in her music career.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16375807/taylor-swift-former-beverly-hills-mansion-iconic-album-sold.html
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/17/taylor-swift-s-former-mansion-where-she-recorded-her-iconic-1989-album-sells-in-record-time-for-6-9-million.html
 
 ## Taylor Swift Confirms Pregnancy Through Unexpected Announcement
 
