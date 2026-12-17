@@ -61,7 +61,6 @@ const STYLES_SOURCES = [
 const RED_WEEK = 'vault-red-red-sells-1-2-million-copies-the-biggest-week-in-a-decade';
 const WEEK_1989 = 'vault-1989-1989-becomes-her-third-million-copy-opening-week';
 const RED_TOUR_OPENS = 'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha';
-const TOUR_1989_OPENS = 'vault-1989-the-1989-world-tour-opens-with-two-sold-out-nights-in-tokyo';
 /** Behind Jake Gyllenhaal's dates, which the site gives no source for. */
 const SERIES_SOURCES_GYLLENHAAL = [
   { name: 'CBS News', url: 'https://www.cbsnews.com/news/taylor-swift-and-jake-gyllenhaal-split-report', says: 'the split, reported in the first days of January 2011' },
@@ -282,7 +281,6 @@ export const SERIES = Object.freeze({
     retired: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
   },
   // No length, and never called single: the sources disagree on when the stretch after it began (STYLES_SOURCES).
-  // Held: the site's own card for this stretch reads "2 months solo", a length and a word the sources do not support. No film is listed until it does not.
   'blank-spaces-single-2012': {
     title: 'Red came out right here',
     chapter: 'single-2012',
@@ -320,11 +318,10 @@ export const SERIES = Object.freeze({
       ],
       'rel-styles': STYLES_SOURCES,
     },
-    films: [],
+    films: ['5cd632aebd60db22e4819a47c04cbd692677e225e1f6fac20a17f362ec1b814f'],
     retired: [],
   },
   // His card and songs, without a length (STYLES_SOURCES).
-  // Held: the site's own card for this chapter shows a length ("1mo") no stored source supports. No film is listed until it does not.
   'blank-spaces-rel-styles': {
     title: 'Three songs, all on 1989',
     chapter: 'rel-styles',
@@ -337,7 +334,7 @@ export const SERIES = Object.freeze({
     ink: '46,8,30',
     photos: {
       hook: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-0589bbc8a9', x: 0.5, y: 0.3 },
-      turn: { era: '1989', item: TOUR_1989_OPENS, x: 0.5, y: 0.35 },
+      turn: { era: 'red', item: 'vault-red-128-costumes-for-the-red-tour-hand-built-in-three-weeks', picture: 'site-red-1c8aacb193', x: 0.45, y: 0.3 },
       crumb: { era: 'red', item: 'vault-red-carrying-kitten-olivia-benson-down-the-street-instead-of-usi', x: 0.5, y: 0.3 },
     },
     hook: [
@@ -362,7 +359,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*two* *years* single.'], size: 106, claims: [{ says: 'two years', chapter: 'single-2013', fact: 'years' }] },
     sources: { 'rel-styles': STYLES_SOURCES },
-    films: [],
+    films: ['6e442dfdc3c60aaab3c94bfe7e0aeb7ca389da14a18b5fe8ed09885839d2c329'],
     retired: [],
   },
   'blank-spaces-single-2013': {
@@ -393,7 +390,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*15* *months.*'], size: 106, claims: [{ says: '15 months', chapter: 'rel-harris', fact: 'months' }] },
     sources: { 'rel-harris': HARRIS_SOURCES },
-    films: ['9bc25a823cc51135328f6b96061d3ca6f196e8bd3ec55e843279faf252210754'],
+    films: ['179e344d51b481c2ac7b2a64fc2d343a84972f002c504c96d63c135690feb8c7'],
     retired: [],
   },
   'blank-spaces-single-early': {
@@ -420,7 +417,7 @@ export const SERIES = Object.freeze({
     turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 86 },
     crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     sources: { 'rel-jonas': JONAS_SOURCES },
-    films: ['37ffc0b56037a83a0bb647867142eb8236c8f75bae57224480acfc38ef169a36'],
+    films: ['a32ca448f19682f758b0d923b08e05ac95ba363ab6175ebc8dfa0b150f0cd95e'],
     retired: [],
   },
   'blank-spaces-single-2023': {
