@@ -1,6 +1,21 @@
 # TikTok through Zernio
 
-Posts one finished video to **@long.live.taylor2**. Built 2026-12-13; **nothing calls it yet and nothing has been posted with it.** Channel policy and crisis stop: `docs/decisions.md`, 2026-12-13 "TikTok becomes a channel". Zernio's docs: <https://docs.zernio.com/platforms/tiktok/posts.md>.
+Posts one finished video to **@long.live.taylor2**. Built 2026-12-13. The reel poster calls it (`tiktokAdapter` in `lib/platforms-reel.mjs`, run by the reel lane in `social-poster.yml`). As of 2026-12-17 **nothing has been posted with it yet**. Channel policy and crisis stop: `docs/decisions.md`, 2026-12-13 "TikTok becomes a channel". When it starts: the 2026-12-17 entry "Reels go to TikTok automatically".
+
+## When reels go there
+
+A dated switch in code, `lib/tiktok-rollout.mjs`. No new variable.
+
+| From (UTC) | What goes to TikTok |
+|---|---|
+| before 2026-12-22 | nothing |
+| 2026-12-22 | one reel: the first approved one the lane reaches. The rest of that week go to Instagram and Facebook only and leave no TikTok record |
+| 2026-12-28 | every reel |
+
+- **The planner** (`planner/record.mjs`) names `tiktok` in `targets` for every piece planned for 12-22 or later. The approval signs `targets`, so the stamp that lets a piece out covers TikTok too, peer-review stamps included.
+- **The reel lane** (`lib/reel-lane.mjs`) holds TikTok back by date and, in the first week, while another piece already has a TikTok record. It sends TikTok in a run of its own, after Instagram and Facebook are recorded, so a TikTok failure never holds them back. The reel slot counts for TikTok too: one a day and four a week.
+- **Same video, same caption** as on Instagram, with its fan-made line, and the "Promotional content" label below. `SOCIAL_VIDEO_ENABLED`, `media.allowedKinds` and `SOCIAL_FREEZE` stop it like every reel.
+- **Comments:** the owner answers them in the app. Nothing tells anyone about a new comment yet (#7862). Zernio's docs: <https://docs.zernio.com/platforms/tiktok/posts.md>.
 
 ## How to call it
 
@@ -65,7 +80,7 @@ TikTok requires commercial content to be disclosed and counts content "that prom
 
 The key is the secret `ZERNIO_API_KEY` in the GitHub environment `social`, limited to the Long Live profile. Limited keys start with `zrk_`, so no code checks a prefix.
 
-`social-tiktok-rehearsal.yml` (by hand, `main` only, no inputs) runs steps 1 to 4 with a test clip. It cannot post: the script has no switch for it, and its network layer refuses any create call that is not a dry run. Run it after the key or the connection changes. It ends within 8 minutes; the job has 15.
+`social-tiktok-rehearsal.yml` (by hand, and by itself on 12-21 at 14:41 UTC, the day before the first real post; `main` only, no inputs) runs steps 1 to 4 with a test clip. It cannot post: the script has no switch for it, and its network layer refuses any create call that is not a dry run. Run it after the key or the connection changes. It ends within 8 minutes; the job has 15.
 
 **If it fails with `ACCOUNT_MISMATCH`**, the message says whether Zernio supplied no profile address at all or one we cannot read, and what else could confirm the account. The docs describe `profileUrl` for every account but show no TikTok example. The other witnesses they offer are `platformUserId` (TikTok's fixed id for the account, which we would have to record first) and the addresses of the account's latest TikTok videos (empty until there is one).
 

@@ -4,8 +4,9 @@ import { FORMAT_NAMES } from './mix.mjs';
 import { addDays } from './due.mjs';
 import { filmBeats } from './film-beats.mjs';
 import { madeWith, reelIdOf } from './memory.mjs';
+import { plannedTargets } from '../lib/tiktok-rollout.mjs';
 
-/** TikTok joins when its sender and key are there (docs/social/switching-on.md). */
+/** Every piece goes here. TikTok joins by date (lib/tiktok-rollout.mjs). */
 export const TARGETS = ['instagram', 'facebook'];
 /** First moment a piece may go out, UTC: late morning in New York for a dated one, so "today" is true everywhere in the States. */
 const HOUR = { week: 'T17:00:00Z', 'on-this-day': 'T15:00:00Z', clue: 'T20:00:00Z', 'site-cut': 'T20:00:00Z' };
@@ -24,14 +25,15 @@ const wordsShown = ({ text, shots, scenes }) => [...text, ...shots.flatMap(({ at
 
 export function queueItem({ candidate, choice, reel, facts, caption, opening }, video) {
   const reelId = reelIdOf(reel.id);
+  const scheduledAt = candidate.date + HOUR[candidate.kind];
   return {
     mediaKind: 'reel',
     reelId,
     // Without it the piece is measured but teaches the weekly mix nothing (docs/social/results.md).
     format: FORMAT_NAMES[candidate.kind],
-    targets: TARGETS,
+    targets: plannedTargets(TARGETS, scheduledAt),
     timing: candidate.timing,
-    scheduledAt: candidate.date + HOUR[candidate.kind],
+    scheduledAt,
     ...(candidate.timing === 'dated' ? { expiresAt: endOf(candidate) } : {}),
     title: reel.title,
     body: caption.body,
