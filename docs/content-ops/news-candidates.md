@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 94
 
 ## Rumors Arise Regarding Taylor Swift and Jason Isbell
 
@@ -69,14 +69,6 @@ Stories: 98
 - sources:
   - [unverified] Metropolitan News-Enterprise — http://www.metnews.com/articles/2026/copyrightcase_121726.htm
 
-## Taylor Swift Showcases Versatile Bag for Various Events
-
-- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift demonstrates the versatility of a handbag that can be used for different occasions, from Knicks games to holiday parties, as highlighted in Harper's BAZAAR.
-- sources:
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74731989/taylor-swift-dior-cigale-bag-rewear-holiday-party-photos/
-
 ## Taylor Swift Spotted in Make-Up Free Moments
 
 - first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
@@ -92,6 +84,14 @@ Stories: 98
 - summary: Taylor Swift's former Beverly Hills estate, significant in her career, has been sold for nearly $7 million. The sale marks a notable event in the real estate market related to the singer.
 - sources:
   - [unverified] InStyle — https://www.aol.com/articles/taylor-swift-former-beverly-hills-155813000.html
+
+## Taylor Swift Showcases Versatile Bag for Various Events
+
+- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift demonstrates the versatility of a handbag that can be used for different occasions, from Knicks games to holiday parties, as highlighted in Harper's BAZAAR.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74731989/taylor-swift-dior-cigale-bag-rewear-holiday-party-photos/
 
 ## Taylor Swift Spotted With Brittany Mahomes
 
@@ -234,11 +234,12 @@ Stories: 98
 ## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
 
 - first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-brittany-mahomes-christmas-party-chiefs-wags-1236409084/
   - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
+  - [unverified] The Sun — https://www.the-sun.com/sport/17460633/taylor-swift-baby-bump-brittany-mahomes-party/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
 
@@ -803,35 +804,3 @@ Stories: 98
 - summary: The Academy will reveal its Oscar shortlist on December 15, with contenders including Taylor Swift and Saoirse Ronan expected to compete for nominations. Critics groups have already begun awarding prizes this season.
 - sources:
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/oscars-shortlist-predictions-2027-odyssey-la-bola-negra-1236974028/
-
-## Taylor Swift Celebrates Birthday with Minidress and Diamond Earrings
-
-- first seen: 2026-12-14 19:26 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift showcased a festive birthday minidress paired with $23,000 De Beers diamond earrings, highlighting her glamorous style for the occasion.
-- sources:
-  - [established] People — https://people.com/taylor-swift-birthday-diamond-jewelry-details-12377850
-
-## Taylor Swift Shows New Eyeliner Style at Birthday Dinner
-
-- first seen: 2026-12-14 19:26 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At her recent birthday dinner, Taylor Swift, 37, showcased a fresh look with icy blue eyeliner hues. This marks a notable upgrade in her makeup style.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-blue-eyeliner-birthday-dinner-1239497125/
-
-## Taylor Swift Marks Her 37th Birthday with Dinner in NYC
-
-- first seen: 2026-12-14 19:26 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift celebrated her 37th birthday with a festive dinner in New York City, as reported by NBC New York. The gathering highlights her continued presence in the public eye as she marks this personal milestone.
-- sources:
-  - [unverified] NBC New York — https://www.nbcnewyork.com/entertainment/entertainment-news/taylor-swift-celebrates-37th-birthday-dinner-new-york-city/6584728/
-
-## Taylor Swift pays tribute to Massachusetts singer with Parkinson’s
-
-- first seen: 2026-12-14 19:26 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has shared an emotional tribute to a beloved singer from Massachusetts who is currently battling Parkinson’s disease. The tribute highlights the significance of their relationship and the impact the singer has had.
-- sources:
-  - [unverified] MassLive.com — https://www.masslive.com/entertainment/2026/12/taylor-swift-shares-emotional-tribute-to-beloved-mass-singer-battling-parkinsons.html
