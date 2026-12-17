@@ -11,8 +11,9 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Decision (the owner, in chat, 2026-12-17: "I want tiktok, IG, X, and all our facebook group posts all going out automatically"; the dates come from Fable's plan, which the owner approved the same day).** Every reel goes to TikTok as well as Instagram and Facebook. It goes under the same judge, the same peer review and the same signed stamp. A dated switch in code (`scripts/social/lib/tiktok-rollout.mjs`) sets when:
 
-- **Before 2026-12-22 (UTC):** no TikTok. The planner leaves TikTok out of a piece's `targets`, and the reel lane never sends one there.
-- **2026-12-22 to 2026-12-27:** exactly one reel. The planner names TikTok for every piece from 12-22, because the stamp signs `targets` and cannot change later. The lane sends the first such piece to TikTok, and only that one: it does so while no TikTok record of another piece exists. The other pieces of that week go to Instagram and Facebook without TikTok and leave no TikTok record.
+- **Days begin at midnight Pacific** (the owner's time zone; 08:00 UTC).
+- **Before 2026-12-22:** no TikTok. The planner leaves TikTok out of a piece's `targets`, and the reel lane never sends one there.
+- **2026-12-22 to 2026-12-27:** exactly one reel. The planner names TikTok for every piece from 12-22, and so does the series opener when it opens a Blank Spaces draft, because the stamp signs `targets` and cannot change later. The lane sends the first such piece to TikTok, and only that one: it does so while no TikTok record of another piece exists. The other pieces of that week go to Instagram and Facebook without TikTok and leave no TikTok record. A failed first try uses up that week, on purpose.
 - **From 2026-12-28:** every reel.
 
 - **Claude picks the first video, not the owner.** This replaces "The owner picks the first video" in the 2026-12-13 TikTok entry, because the owner's all-automatic call settles it. The first video is the lane's own pick: the first approved reel, in posting order, on or after 12-22.

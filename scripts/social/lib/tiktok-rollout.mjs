@@ -4,12 +4,14 @@
 // first week back, because only its ledger knows whether the one reel has already gone.
 
 export const TIKTOK = 'tiktok';
-/** The first day a reel may go to TikTok (UTC). */
+/** The first day a reel may go to TikTok, from midnight Pacific (the owner's time zone, 08:00 UTC in winter). */
 export const TIKTOK_FIRST_DAY = '2026-12-22';
-/** From this day (UTC) every reel goes to TikTok. */
+/** From this day, midnight Pacific, every reel goes to TikTok. */
 export const TIKTOK_EVERY_REEL_FROM = '2026-12-28';
 
-const start = (day) => Date.parse(`${day}T00:00:00Z`);
+/** Midnight Pacific as UTC. Both days are in winter time (UTC-8). */
+export const DAY_STARTS_UTC = 'T08:00:00Z';
+const start = (day) => Date.parse(`${day}${DAY_STARTS_UTC}`);
 
 /** `off` before the first day, `one` in the first week, `all` after it. */
 export function tiktokPhase(at) {
@@ -18,8 +20,11 @@ export function tiktokPhase(at) {
   return ms >= start(TIKTOK_EVERY_REEL_FROM) ? 'all' : 'one';
 }
 
-/** The planner's targets for a piece that may first go out at `scheduledAt`. */
-export const plannedTargets = (base, scheduledAt) => (tiktokPhase(scheduledAt) === 'off' ? [...base] : [...base, TIKTOK]);
+/** The targets of a piece that may first go out at `scheduledAt`: `base` without TikTok, and TikTok last from the first day on. Used when a draft is made or opened, before the judge and the stamp. */
+export function plannedTargets(base, scheduledAt) {
+  const rest = base.filter((t) => t !== TIKTOK);
+  return tiktokPhase(scheduledAt) === 'off' ? rest : [...rest, TIKTOK];
+}
 
 /**
  * May the lane send this piece to TikTok at `now`? `others` = how many TikTok records (posted, failed or

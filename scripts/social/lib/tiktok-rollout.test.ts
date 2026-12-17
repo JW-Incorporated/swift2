@@ -9,10 +9,10 @@ import { validateReelItem } from './reel-item.mjs';
 
 describe('the dates', () => {
   it.each([
-    ['2026-12-21T23:59:59Z', 'off'],
-    ['2026-12-22T00:00:00Z', 'one'],
-    ['2026-12-27T23:59:59Z', 'one'],
-    ['2026-12-28T00:00:00Z', 'all'],
+    ['2026-12-22T07:59:59Z', 'off'], // still the 21st in the owner's time zone
+    ['2026-12-22T08:00:00Z', 'one'], // midnight Pacific
+    ['2026-12-28T07:59:59Z', 'one'],
+    ['2026-12-28T08:00:00Z', 'all'],
     ['2027-03-01T12:00:00Z', 'all'],
     ['not a date', 'off'],
   ])('%s is %s', (at, phase) => expect(tiktokPhase(at)).toBe(phase));
@@ -21,13 +21,16 @@ describe('the dates', () => {
     expect(plannedTargets(['instagram', 'facebook'], '2026-12-21T20:00:00Z')).toEqual(['instagram', 'facebook']);
     expect(plannedTargets(['instagram', 'facebook'], '2026-12-22T15:00:00Z')).toEqual(['instagram', 'facebook', 'tiktok']);
     expect(plannedTargets(['instagram', 'facebook'], '2026-12-30T17:00:00Z')).toEqual(['instagram', 'facebook', 'tiktok']);
+    // Never twice, and never before the first day, whatever the staged item said.
+    expect(plannedTargets(['instagram', 'tiktok', 'facebook'], '2026-12-30T17:00:00Z')).toEqual(['instagram', 'facebook', 'tiktok']);
+    expect(plannedTargets(['instagram', 'tiktok'], '2026-12-21T20:00:00Z')).toEqual(['instagram']);
   });
 
   it('the lane lets one piece through in the first week and every piece after it', () => {
     expect(mayGoToTikTok({ now: new Date('2026-12-21T12:00:00Z'), others: 0 })).toBe(false);
     expect(mayGoToTikTok({ now: new Date('2026-12-22T12:00:00Z'), others: 0 })).toBe(true);
     expect(mayGoToTikTok({ now: new Date('2026-12-23T12:00:00Z'), others: 1 })).toBe(false);
-    expect(mayGoToTikTok({ now: new Date('2026-12-28T00:00:00Z'), others: 5 })).toBe(true);
+    expect(mayGoToTikTok({ now: new Date('2026-12-28T08:00:00Z'), others: 5 })).toBe(true);
   });
 });
 
@@ -65,6 +68,20 @@ describe('the reel lane on those dates', () => {
     await run(on('2026-12-29'));
     expect(kinds(await run(on('2026-12-29')))).toEqual({ tiktok: 'posted' });
     expect(await names('posted')).toContain('second-one--tiktok.json');
+  });
+
+  it('a failed first TikTok try uses up the first week\'s one slot: no other piece goes to TikTok before 12-28 (the safe way)', async () => {
+    adapters.tiktok.publish.mockRejectedValue(Object.assign(new Error('refused'), { code: 'POST_REFUSED' }));
+    await queue(piece('first-one', '2026-12-22'));
+    await run(on('2026-12-22'));
+    expect(kinds(await run(on('2026-12-22')))).toEqual({ tiktok: 'retrying' });
+    await queue(piece('second-one', '2026-12-23'));
+    await run(on('2026-12-23')); // the second piece to Instagram and Facebook
+    await run(on('2026-12-23')); // the first piece's TikTok retry
+    await run(on('2026-12-24'));
+    expect(adapters.tiktok.publish.mock.calls.map(([ctx]) => (ctx as { item: { reelId: string } }).item.reelId).every((id) => id === 'first-one')).toBe(true);
+    expect(await names('posted')).toEqual(['first-one--facebook.json', 'first-one--instagram.json', 'second-one--facebook.json', 'second-one--instagram.json']);
+    expect([...(await names('reel-state')), ...(await names('failed'))].filter((n) => n.startsWith('second-one'))).toEqual([]);
   });
 
   it('a TikTok failure never holds back Instagram or Facebook, of this piece or the next', async () => {
