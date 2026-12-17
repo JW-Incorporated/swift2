@@ -74,6 +74,12 @@ describe('postVideoToInstagram — Reels', () => {
     expect(JSON.parse(calls[3].body as string)).toEqual({ creation_id: 'reel-1', access_token: 'ig-token' });
   });
 
+  it('sends site links tagged for Instagram', async () => {
+    const calls = stub(igRoute());
+    await postVideoToInstagram({ ...item, body: 'more: https://www.longlivets.com/?era=red&utm_campaign=thread' }, igCreds, SITE, noWait);
+    expect(JSON.parse(calls[0].body as string).caption).toBe('more: https://www.longlivets.com/?era=red&utm_campaign=thread&utm_source=instagram&utm_medium=social');
+  });
+
   it('gives a Reel a longer processing ceiling than an image, without changing the image default', () => {
     expect(REELS_POLL_DEFAULTS.timeoutMs).toBeGreaterThan(CONTAINER_POLL_DEFAULTS.timeoutMs);
     expect(REELS_POLL_DEFAULTS).toEqual({ timeoutMs: 300_000, intervalMs: 60_000 });
@@ -188,6 +194,12 @@ describe('postVideoToX — chunked upload', () => {
     expect(calls[2].headers['Content-Type']).toBeUndefined(); // fetch sets the multipart boundary itself
     expect(JSON.parse(calls[8].body as string)).toEqual({ id: '777', metadata: { alt_text: { text: 'The Red card opening.' } } });
     expect(JSON.parse(calls[9].body as string)).toEqual({ text: 'the card opens.', media: { media_ids: ['777'] } });
+  });
+
+  it('sends site links tagged for X', async () => {
+    const calls = stub(xRoute({ finalize: jsonResponse(200, { data: { id: '777' } }) }));
+    await postVideoToX({ ...item, body: 'more: https://www.longlivets.com/?era=red&utm_campaign=thread' }, xCreds, SITE, noWait);
+    expect(JSON.parse(calls.find((c) => c.url === X_TWEETS)!.body as string).text).toBe('more: https://www.longlivets.com/?era=red&utm_campaign=thread&utm_source=x&utm_medium=social');
   });
 
   it('a FINALIZE with no processing_info is ready at once (no STATUS poll)', async () => {

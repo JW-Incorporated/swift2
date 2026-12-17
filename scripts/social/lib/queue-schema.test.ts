@@ -462,6 +462,12 @@ ${url}`;
       expect(findingFor({ ...validIg, body: 'x'.repeat(2201) }, 'body:')).toBeDefined();
     });
 
+    it('measures an Instagram caption with its links tagged, as it is sent', () => {
+      const link = ' https://www.longlivets.com/story/a';
+      expect(findingFor({ ...validIg, body: `${'x'.repeat(2200 - link.length)}${link}` }, 'body:')).toBeDefined();
+      expect(findingFor({ ...validIg, body: `${'x'.repeat(2160 - link.length)}${link}` }, 'body:')).toBeUndefined();
+    });
+
     it('rejects an empty or missing body', () => {
       expect(findingFor({ ...validX, body: '   ' }, 'body:')).toBeDefined();
       expect(findingFor({ platform: 'x', scheduledAt: validX.scheduledAt }, 'body:')).toBeDefined();

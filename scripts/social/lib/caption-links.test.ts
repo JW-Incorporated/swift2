@@ -1,7 +1,10 @@
 // Every site link a poster sends carries the outlet it goes to, so the site
 // counter (apps/web/lib/campaign-visit.ts) can tell the channels apart.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { captionMatches, tagCaptionLinks } from './caption-links.mjs';
+import { tagCaptionLinks, taggedCaptionLength } from './caption-links.mjs';
+import { captionMatches, validateReelItem } from './reel-item.mjs';
+import { validateCarouselItem } from './carousel-item.mjs';
+import { carouselItem } from './carousel-test-item.ts';
 import { postToFacebookPage } from './platforms.mjs';
 import { facebook as reelFacebook } from './platforms-reel.mjs';
 import { facebook as carouselFacebook } from './platforms-carousel.mjs';
@@ -32,6 +35,37 @@ describe('tagCaptionLinks', () => {
     expect(tagCaptionLinks('more at longlivets.com.', 'facebook')).toBe('more at longlivets.com.');
     expect(tagCaptionLinks('https://example.com/?utm_source=instagram', 'facebook')).toBe('https://example.com/?utm_source=instagram');
     expect(tagCaptionLinks(undefined, 'facebook')).toBeUndefined();
+  });
+
+  it.each([
+    ['an emoji', 'see https://www.longlivets.com/era✨ now', 'see https://www.longlivets.com/era?utm_source=x&utm_medium=social✨ now'],
+    ['an ellipsis', 'see longlivets.com/era…', 'see longlivets.com/era?utm_source=x&utm_medium=social…'],
+    ['an em-dash', 'see https://www.longlivets.com/story/a—then', 'see https://www.longlivets.com/story/a?utm_source=x&utm_medium=social—then'],
+    ['a full stop', 'see https://www.longlivets.com/story/a.', 'see https://www.longlivets.com/story/a?utm_source=x&utm_medium=social.'],
+    ['a closing paren', '(see https://www.longlivets.com/story/a)', '(see https://www.longlivets.com/story/a?utm_source=x&utm_medium=social)'],
+    ['three dots and a comma', 'https://www.longlivets.com/a..., then', 'https://www.longlivets.com/a?utm_source=x&utm_medium=social..., then'],
+    ['a query string', 'https://www.longlivets.com/?lens=fashion&utm_source=instagram&utm_medium=social&utm_campaign=thread!', 'https://www.longlivets.com/?lens=fashion&utm_source=x&utm_medium=social&utm_campaign=thread!'],
+    ['a fragment', 'https://www.longlivets.com/story/a?x=1#part-2.', 'https://www.longlivets.com/story/a?x=1&utm_source=x&utm_medium=social#part-2.'],
+  ])('ends the link before %s', (_n, body, want) => {
+    expect(tagCaptionLinks(body, 'x')).toBe(want);
+  });
+
+  it('measures a caption as sent on its longest outlet', () => {
+    const body = 'see https://www.longlivets.com/story/a';
+    expect(taggedCaptionLength(body, ['facebook', 'instagram'])).toBe(tagCaptionLinks(body, 'instagram').length);
+    expect(taggedCaptionLength('no link here', ['instagram'])).toBe(12);
+  });
+
+  it('a reel or carousel caption that only fits untagged is refused', () => {
+    const link = ' https://www.longlivets.com/story/a';
+    const tooLong = `${'a'.repeat(2200 - link.length)}${link}`;
+    const fits = `${'a'.repeat(2160 - link.length)}${link}`;
+    expect(tooLong.length).toBe(2200);
+    const body = (p: string[]) => p.filter((x) => x.startsWith('body:'));
+    expect(body(validateReelItem(reelItem({ body: tooLong })))).toHaveLength(1);
+    expect(body(validateReelItem(reelItem({ body: fits })))).toEqual([]);
+    expect(body(validateCarouselItem(carouselItem({ body: tooLong })))).toHaveLength(1);
+    expect(body(validateCarouselItem(carouselItem({ body: fits })))).toEqual([]);
   });
 
   it('produces links the site counter files under the right channel', () => {

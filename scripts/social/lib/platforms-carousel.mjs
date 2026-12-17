@@ -14,7 +14,8 @@ import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './
 import { graphGet, graphPost, igAuth, listSince, missingOf, pageToken, settleContainer, settled } from './platforms-reel.mjs';
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { mediaUrlFor } from './queue.mjs';
-import { captionMatches, tagCaptionLinks } from './caption-links.mjs';
+import { tagCaptionLinks } from './caption-links.mjs';
+import { captionMatches } from './reel-item.mjs';
 import { scrub } from './reply-sources.mjs';
 
 const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;

@@ -18,7 +18,8 @@ import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { mediaUrlFor } from './queue.mjs';
-import { captionMatches, tagCaptionLinks } from './caption-links.mjs';
+import { tagCaptionLinks } from './caption-links.mjs';
+import { captionMatches } from './reel-item.mjs';
 import { downloadReel, reelDirectUrl, withReelFile } from './reel-store.mjs';
 import { makeGraph, scrub } from './reply-sources.mjs';
 

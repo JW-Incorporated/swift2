@@ -6,16 +6,19 @@
 // utm_source from a closed list. `utm_campaign` is kept as drafted, never
 // invented. Only real links are touched: a URL with a scheme, or a bare domain
 // followed by a path or query. The bare text "longlivets.com" is left alone.
-import { sameCaption } from './reel-item.mjs';
+// A link ends at the first character outside RFC 3986 (an emoji, an ellipsis,
+// a dash, a quote), and sentence punctuation after it stays outside it.
+// Leaf module: the caption-length checks in reel-item, carousel-item and
+// queue-schema import it.
 
-const LINK =/(?<![\w.@/-])(?:https?:\/\/)?(?:www\.)?longlivets\.com(?:[/?][^\s<>"']*)?/gi;
+const LINK = /(?<![\w.@/-])(?:https?:\/\/)?(?:www\.)?longlivets\.com(?:[/?#][A-Za-z0-9\-._~:/?#[\]@!$&()*+,;=%]*)?/gi;
 const TRAILING = /[.,!?;:)\]}]+$/;
 
 function tagOne(raw, platform) {
   const tail = TRAILING.exec(raw)?.[0] ?? '';
   const link = tail ? raw.slice(0, -tail.length) : raw;
   const schemed = /^https?:\/\//i.test(link);
-  if (!schemed && !/longlivets\.com[/?]/i.test(link)) return raw;
+  if (!schemed && !/longlivets\.com[/?#]/i.test(link)) return raw;
   let url;
   try {
     url = new URL(schemed ? link : `https://${link}`);
@@ -35,5 +38,7 @@ export function tagCaptionLinks(body, platform) {
   return body.replace(LINK, (m) => tagOne(m, platform));
 }
 
-/** Is `posted` this item's caption on `platform`, tagged or as drafted (a post sent before tagging)? */
-export const captionMatches = (posted, body, platform) => sameCaption(posted, tagCaptionLinks(body, platform)) || sameCaption(posted, body);
+/** The caption's length as sent, on the outlet that makes it longest: what a length cap must check. */
+export function taggedCaptionLength(body, outlets) {
+  return Math.max(String(body ?? '').length, ...outlets.map((o) => String(tagCaptionLinks(body, o) ?? '').length));
+}
