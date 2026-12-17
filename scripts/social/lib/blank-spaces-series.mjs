@@ -4,7 +4,7 @@
 //
 // Leaf module: the approval, the studio and the planner may all read it.
 
-/** Every reel in order, the teaser with the whole map first. Where it can, a reel is followed by the one next to it on the bar. One without an entry in SERIES is planned and cannot be rendered. */
+/** Every reel in order, the teaser with the whole map first. `rel-kennedy`, `single-2016` and `rel-mayer` have none: neither of them has said in public that they dated. Where it can, a reel is followed by the one next to it on the bar. One without an entry in SERIES is planned and cannot be rendered. */
 export const SERIES_ORDER = Object.freeze([
   { id: 'blank-spaces', chapter: null },
   { id: 'blank-spaces-rel-gyllenhaal', chapter: 'rel-gyllenhaal' },
@@ -17,7 +17,6 @@ export const SERIES_ORDER = Object.freeze([
   { id: 'blank-spaces-rel-jonas', chapter: 'rel-jonas' },
   { id: 'blank-spaces-single-2008', chapter: 'single-2008' },
   { id: 'blank-spaces-rel-lautner', chapter: 'rel-lautner' },
-  { id: 'blank-spaces-rel-mayer', chapter: 'rel-mayer' },
   { id: 'blank-spaces-single-2010', chapter: 'single-2010' },
   { id: 'blank-spaces-single-2012', chapter: 'single-2012' },
   { id: 'blank-spaces-rel-styles', chapter: 'rel-styles' },

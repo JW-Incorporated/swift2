@@ -109,9 +109,10 @@ it('says the fake name on a story of the archive that calls it one', () => {
 it('never opens the two chapters the owner left out, and no reel plays what the one before it played', () => {
   const chapters = SERIES_ORDER.map(({ chapter }) => chapter);
   expect(chapters[0]).toBeNull();
-  expect(new Set(chapters).size).toBe(17);
+  expect(new Set(chapters).size).toBe(16);
   expect(chapters).not.toContain('rel-kennedy');
   expect(chapters).not.toContain('single-2016');
+  expect(chapters).not.toContain('rel-mayer');
   expect(SERIES_ORDER.map(({ id }) => id)).toEqual(expect.arrayContaining(ids));
   const ready = SERIES_ORDER.filter(({ id }) => Object.hasOwn(OWNER_ONLY_REELS, id));
   const pieces = ready.map(({ id }) => OWNER_ONLY_REELS[id as keyof typeof OWNER_ONLY_REELS].track.split('.')[1]);
@@ -128,7 +129,7 @@ it('knows what a queued reel of the series plays, by its name', () => {
 it('runs three a week from the teaser on, never two days running', () => {
   const plan = seriesSchedule('2026-12-19');
   expect(plan[0]).toEqual({ id: 'blank-spaces', chapter: null, day: '2026-12-21' });
-  expect(plan).toHaveLength(17);
+  expect(plan).toHaveLength(16);
   const days = plan.map(({ day }) => Date.parse(day) / 86_400_000);
   days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
   days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));

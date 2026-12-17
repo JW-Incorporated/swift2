@@ -38,6 +38,9 @@ stretch has the same shape: how long, and what she made or released in it.
 - No lyrics. Warm or funny, never mean.
 - The hook photo is sharp at full screen (enlarged 1.4 times at most), from that time,
   without print on it. The render refuses a smaller one.
+- `rel-mayer` gets no reel (2026-12-16): neither of them has said in their own words that
+  they dated, and the press only reports it. The single stretch after it is shown without
+  a length, because its start is his end.
 - `rel-kennedy` and `single-2016` get no reel. Kennedy is not named either; his stretch
   is on the bar without a name and he is one of the ten.
 - `single-2023` is not called single: the site's own note on those months names a
@@ -84,9 +87,8 @@ planner does not call it yet. An id without an entry in `SERIES` cannot be rende
 | 8 | rel-jonas | | 13 |
 | 9 | single-2008 | | 5 |
 | 10 | rel-lautner | | 11 |
-| 11 | rel-mayer | | 8 |
-| 12 | single-2010 | | 2 |
-| 13 | single-2012 | | 7 |
-| 14 | rel-styles | | 4 |
-| 15 | single-2013 | | the old teaser |
-| 16 | single-early | | 12 |
+| 11 | single-2010 | | 2 |
+| 12 | single-2012 | | 7 |
+| 13 | rel-styles | | 4 |
+| 14 | single-2013 | | the old teaser |
+| 15 | single-early | | 12 |
