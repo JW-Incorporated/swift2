@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 96
+
+## Taylor Swift’s Odds for Oscars Nomination Discussed
+
+- first seen: 2026-12-17 17:31 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Time Magazine analyzes the chances of Taylor Swift receiving a nomination at the Oscars. The article provides insights into her potential win odds based on current industry trends and reactions.
+- sources:
+  - [unverified] Time Magazine — https://time.com/partner-content/prediction-markets/taylor-swift-has-a-75-chance-to-land-her-first-oscar-nomination/
+
+## Comedian Files Lawsuit Against Taylor Swift Over Sketches Video
+
+- first seen: 2026-12-17 17:31 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A comedian has initiated a lawsuit against Taylor Swift regarding a video related to comedy sketches. The legal action draws attention to the intersection of celebrity and comedy content.
+- sources:
+  - [unverified] Metropolitan News-Enterprise — http://www.metnews.com/articles/2026/copyrightcase_121726.htm
 
 ## Taylor Swift Showcases Versatile Bag for Various Events
 
@@ -802,28 +818,3 @@ Stories: 97
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/
   - [established] Elle — https://www.elle.com/culture/celebrities/a74698712/taylor-swift-37th-birthday-dinner-celeb-guests-friendship-history-explained/
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
-
-## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
-
-- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Allure highlights Taylor Swift's striking ice blue eyeliner in a recent feature, showcasing her makeup look with accompanying photos.
-- sources:
-  - [established] Allure — https://www.allure.com/story/taylor-swift-baby-blue-eyeliner
-
-## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
-
-- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift showcased her birthday fashion by wearing a $120 necklace paired with a $10,000 Prada dress, blending both affordable and high-end styles. Her outfit maintains a striking balance between luxury and accessibility.
-- sources:
-  - [unverified] Marie Claire — https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-2026-birthday-party-prada-dress/
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-without-kelce-baby-bump-prada-dress-celeb-packed-birthday-outing
-
-## Taylor Swift Matches Aquazzura Shoes with Birthday Dress
-
-- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has paired Aquazzura shoes with her icy blue Prada birthday dress. The combination highlights her fashion sense and attention to detail.
-- sources:
-  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
