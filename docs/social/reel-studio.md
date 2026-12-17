@@ -81,7 +81,9 @@ Each entry also names its `family` (calm round-up, cosy indie-folk, warm country
 
 A reel begins on `--bar`, the piece's first clear bar, when its length still fits, and
 else on the first beat; a bar that is not on a beat is refused. The last bar is struck
-and fades out. The command measures the piece, writes its entry and leaves a copy under the right name in
+and fades out. The cut lasts whole frames, as many as the picture has. It is played at
+-14 LUFS: a quiet piece with sharp peaks gets there through a lookahead limiter that holds
+its peaks 1 dB under full scale. The listed bytes are never changed. The command measures the piece, writes its entry and leaves a copy under the right name in
 `<dir>`. It uploads nothing. **Upload first, then merge the entry**: the planner uses
 what is listed. The release is public, so an uploaded piece can be downloaded by anyone.
 
