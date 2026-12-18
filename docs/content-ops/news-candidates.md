@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift Attends Holiday Party Amid Pregnancy Rumors
+
+- first seen: 2026-12-18 03:27 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift attended a Chiefs WAGs’ holiday party where she attempted to conceal her alleged pregnancy, leading to further speculation. Photos from the event have sparked increased interest in her personal life.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5076977163541-taylor-swift-did-her-best-to-try-hide-her-pregnancy-at-chiefs-wags-holiday-party-and-it-only-sparked-more-rumors-photos
+
+## Fans Speculate on Taylor Swift's IG Bio Amid Pregnancy Rumors
+
+- first seen: 2026-12-18 03:27 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's fans are interpreting a change in her Instagram bio as a hint related to pregnancy, fueling ongoing speculation about the singer's personal life. This comes amid heightened buzz regarding her potential pregnancy.
+- sources:
+  - [unverified] BollywoodShaadis — https://www.bollywoodshaadis.com/articles/taylor-swift-87750
 
 ## Rumors of Jason Isbell Producing Taylor Swift’s New Album
 
@@ -829,11 +845,3 @@ Stories: 98
 - summary: Taylor Swift's recent birthday dress has sparked new ideas for winter neutrals, with inspired styles available starting at $32. The icy design is influencing seasonal fashion choices.
 - sources:
   - [established] People — https://people.com/taylor-swift-blue-birthday-dress-december-2026-12266346
-
-## Taylor Swift Stuns in $10K Dress at 37th Birthday Celebration
-
-- first seen: 2026-12-15 03:06 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased a stunning $10,000 blue dress at her star-studded 37th birthday bash, celebrating with friends and celebrities. The event highlighted Swift's style and presence in the entertainment industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-10k-blue-180922179.html
