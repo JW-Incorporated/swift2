@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 104
+
+## Taylor Swift Celebrates 37th Birthday with Surprise Celebrity Guests
+
+- first seen: 2026-12-18 15:36 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's 37th birthday party featured a guest list that included several famous personalities, surprising some fans with the attendees. The event showcased Swift's connections in the celebrity world.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/entertainment/taylor-swifts-37th-birthday-guest-list-was-full-of-famous-faces-including-one-fans-didnt-expect
+
+## Taylor Swift's Rhode Island mansion seawall rebuild raises shoreline access concerns
+
+- first seen: 2026-12-18 15:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's mansion in Rhode Island underwent a seawall rebuild following Hurricane Sandy damage, involving boulders placed on sand historically regarded as public beach, raising issues related to state shoreline access laws.
+- sources:
+  - [unverified] The Watchers - Watching the world evolve and transform — https://watchers.news/2026/12/18/taylor-swifts-rhode-island-mansion-had-its-seawall-damaged-by-hurricane-sandy-the-state-approved-rebuild-put-boulders-on-sand-long-treated-as-public-beach-in-a-state-whose-constitution-guarantees/
+
+## Taylor Swift and Tree Paine Linked to Simu Liu's Proposal
+
+- first seen: 2026-12-18 15:36 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and her manager Tree Paine played a role in Simu Liu’s recent proposal, as reported by Cinemablend. Details on their involvement have caught the attention of fans and media alike.
+- sources:
+  - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/taylor-swift-tree-paine-involved-simu-liu-proposal
 
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
@@ -859,20 +883,3 @@ Stories: 103
 - summary: This week, Taylor Swift and Oprah were among the celebrities spotted at various restaurants, highlighting their public appearances. Details on the specific locations or occasions were not provided in the report.
 - sources:
   - [unverified] Belleville News-Democrat — https://www.bnd.com/entertainment/article318560207.html
-
-## Gigi Hadid Seen with Card from Taylor Swift's Birthday Party
-
-- first seen: 2026-12-15 15:13 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Gigi Hadid was observed carrying a hand-drawn card that originated from Taylor Swift's birthday celebration.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74707344/gigi-hadid-taylor-swift-birthday-card/
-
-## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
-
-- first seen: 2026-12-15 15:13 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift is highlighted as a significant topic in conversations surrounding Travis Kelce's latest career milestone. This connection has garnered attention within the sports community and beyond.
-- sources:
-  - [unverified] TheDailyNewsOnline.com — https://www.thedailynewsonline.com/news/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/article_2e41b924-d005-4aec-a7e0-5fb36e9a458e.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
