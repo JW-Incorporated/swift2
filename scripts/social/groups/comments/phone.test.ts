@@ -169,6 +169,48 @@ describe('late marks and failed pushes', () => {
     expect(dayOf(at).pushed).toBe(true);
   });
 
+  describe('a day with counts that are not on main', () => {
+    const put = (at: ReturnType<typeof home>, date: string, body: Loose) => {
+      writeFileSync(path.join(at.dir, 'phone', `${date}.json`), JSON.stringify({ date, cards: [], ...body }));
+      return path.join(at.dir, 'phone', `${date}.json`);
+    };
+    const old = (days: number) => new Date(NOW - days * 86_400_000).toLocaleDateString('en-CA');
+
+    it('keeps a day aged 9 days and still offers it for pushing', async () => {
+      const at = home(only);
+      saveCards(at.dir, DAY, []);
+      const date = old(9);
+      const file = put(at, date, { counts: { ...counts, date }, pushed: false });
+      const { gh, calls } = fakeGh();
+      expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, gh })).toMatch(/1 days counted, 1 sent to the repo/);
+      expect(existsSync(file)).toBe(true);
+      expect(putContents(calls).map(({ path: p }) => p).some((p) => p.includes(countPath(date)))).toBe(true);
+    });
+
+    it('drops a day aged 31 days with one log line', async () => {
+      const at = home(only);
+      saveCards(at.dir, DAY, []);
+      const date = old(31);
+      const file = put(at, date, { counts: { ...counts, date }, pushed: false });
+      const lines: string[] = [];
+      await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, gh: fakeGh().gh, log: (line: string) => lines.push(line) });
+      expect(existsSync(file)).toBe(false);
+      expect(lines.filter((line) => line.startsWith('dropped'))).toEqual([`dropped ${date}: counts never landed`]);
+    });
+
+    it('still drops an uncounted day older than 8 days, and a pushed one', async () => {
+      const at = home(only);
+      saveCards(at.dir, DAY, []);
+      const uncounted = put(at, old(9), { counts: null, pushed: false });
+      const pushed = put(at, old(10), { counts: { ...counts, date: old(10) }, pushed: true });
+      const lines: string[] = [];
+      await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, gh: fakeGh().gh, log: (line: string) => lines.push(line) });
+      expect(existsSync(uncounted)).toBe(false);
+      expect(existsSync(pushed)).toBe(false);
+      expect(lines.filter((line) => line.startsWith('dropped'))).toEqual([]);
+    });
+  });
+
   it('deletes a branch whose pull request could not be opened, and leaves days out of an open one waiting', async () => {
     const broken = fakeGh(false, { fails: (args) => args.includes('PUT') });
     await expect(pushCounts([counts], { gh: broken.gh, stamp: 7 })).rejects.toThrow();

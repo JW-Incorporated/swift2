@@ -26,6 +26,8 @@ const HOOK = /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\
 export const HOOK_KEY = 'GROUP_COMMENTS_WEBHOOK_URL';
 /** Long enough for a PC that was off for some days; then a day is "no data". */
 const KEEP_DAYS = 8;
+/** Counts that never reached main are kept this long, then dropped. */
+const LOST_DAYS = 30;
 /** A ✅ often comes in the evening or the day after: a day is counted when it is this many days old. */
 export const COUNT_AFTER_DAYS = 2;
 const GAP_MS = 1200;
@@ -121,7 +123,17 @@ export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh
   const today = localDate(new Date(now()));
   const ripe = localDate(new Date(now() - COUNT_AFTER_DAYS * 86_400_000));
   const oldest = localDate(new Date(now() - KEEP_DAYS * 86_400_000));
-  for (const date of daysOf(dir)) if (date < oldest) rmSync(dayFile(dir, date), { force: true });
+  const lost = localDate(new Date(now() - LOST_DAYS * 86_400_000));
+  for (const date of daysOf(dir)) {
+    if (date >= oldest) continue;
+    const day = readDay(dir, date);
+    // Counts that are not on main yet stay until they land; only after LOST_DAYS are they given up.
+    if (day?.counts && day.pushed !== true) {
+      if (date >= lost) continue;
+      log(`dropped ${date}: counts never landed`);
+    }
+    rmSync(dayFile(dir, date), { force: true });
+  }
   const sent = hook ? await sendDay(dir, today, hook) : 0;
   if (!hook) log('no webhook in phone.env: the cards stay on the page only, and no day is counted');
   let events = null;
