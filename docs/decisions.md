@@ -22,6 +22,14 @@ Going back: revert the change; titles are regenerated on every request and the n
 
 ---
 
+## 2026-12-18 — Fan-group comments reach the phone by a private Discord webhook; counts land from the PC
+
+**Decision (Fable's plan, row "Week of 01-04", which the owner asked to have executed, 2026-12-18; reversible).** The cards of the daily comments page (group, link, comments) go to a Discord channel only the owner sees, through that channel's webhook; the owner marks each ✅ posted or ❌ skipped. The PC reads the marks back through the same webhook and lands counts only (`social/metrics/groups/<day>.json`: offered, pressed, removals, warnings) by an auto-merging PR through the owner's own `gh`. This relaxes 2026-12-14's "group names stay on the PC" for that private channel alone; the repo still gets numbers only, enforced in `countsOnly`. Nothing posts on Facebook.
+
+**Alternatives considered:** a bot token on the PC (none is there, and it would be a new secret with wider reach than one channel's webhook); a LAN page served from the PC (needs the phone on home Wi-Fi and a firewall rule); a GitHub workflow that sends the cards (the repo is public, so dispatch inputs and logs would show group names). Details: `docs/social/group-comments.md`.
+
+---
+
 ## 2026-12-18 — Era links go to the era page; planner and Blank Spaces captions link their page
 
 **Decision (Claude, reversible in code; the follow-up the `?item=` entry below left open, on the same plan of the owner's).** (1) `checkStoryLink` also fails an `?era=<id>` link to a real era and prints `https://www.longlivets.com/era/<id>`. 17 of 78 posts in the 30 days to 12-18 linked `?era=`, which opens the reader, whose canonical is `/`; the era page is indexed and carries the same era. A reader who taps it lands on the era's page instead of inside the reader on that era: that is the routing call, and a revert of this check undoes it. (2) The reel and carousel captions end on a page code picks (`pageOf`, `scripts/social/captions/brief.mjs`): an era page for a piece about one era, else the story page of the story it is about. (3) A Blank Spaces reel's caption links `/?lens=love-story`, the series' page (`checkSeriesLink`).
