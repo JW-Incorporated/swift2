@@ -218,7 +218,8 @@ export function newOnSiteFeed(intents) {
     file: latest.file,
     date: NEW_ON_SITE_RE.exec(latest.file)[1],
     count: moments.length,
-    moments: moments.slice(0, NEW_ON_SITE_MAX).map(({ id, title, significance, deepLink, mediaKind }) => ({ id, title, significance, deepLink, mediaKind })),
+    // `storyLink` is the link a post uses (social-strategy.md Rule 6b); `deepLink` only when it is null.
+    moments: moments.slice(0, NEW_ON_SITE_MAX).map(({ id, title, significance, deepLink, storyLink = null, mediaKind }) => ({ id, title, significance, storyLink, deepLink, mediaKind })),
   };
 }
 

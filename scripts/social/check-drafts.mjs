@@ -125,6 +125,7 @@ import { loadStrategyParams, KNOWN_MEDIA_KINDS } from './lib/strategy-params.mjs
 import { cardSidecarPath, checkCardMedia, checkExperiment, photoMixWarning } from './lib/draft-taste.mjs';
 import { validateVideoItem } from './lib/video-item.mjs';
 import { asImageItem, checkVideoReuse, imageMediaOf, loadVideoLibrary, recordedPosterSize, validateVideoBinding } from './lib/video-library.mjs';
+import { storyPagesForItemLinks } from './lib/site-item-reference.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // S2 (docs/decisions.md 2026-10-01): the TASTE thresholds below — media kinds,
@@ -1025,6 +1026,19 @@ export function checkCritique(item, { activeLessonIds = [] } = {}) {
   return findCritiqueIssues(item, { activeLessonIds });
 }
 
+/**
+ * A caption that links a site story by `?item=` must link the story's own
+ * page instead (docs/marketing/social-strategy.md Rule 6b). `?item=` opens the
+ * reader, whose canonical is `/`, so a visit through it teaches search engines
+ * nothing; `/story/<slug>` is the indexed address. A live-news uuid has no page
+ * yet and keeps `?item=`. The finding names the exact page, so the fix is a paste.
+ */
+export async function checkStoryLink(item, options) {
+  return (await storyPagesForItemLinks(item?.body, options)).map(
+    ({ name, page }) => `link: "?item=${name}" is a site story with its own page. Link ${page} instead (keep the utm tags); a ?item= link counts for nothing in search (social-strategy.md Rule 6b).`,
+  );
+}
+
 // The window has to cover every consumer of this tail — photo reuse, photo
 // mix AND the first-word diversity cap (#6747) — or the widest of them
 // silently gets a short history.
@@ -1210,6 +1224,7 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     ...checkFastLaneDisplacement(target.file, target.data, allQueue),
     ...checkNewsExtra(target.file, target.data, allQueue, allPosted),
     ...checkLength(target.data, params),
+    ...(await checkStoryLink(target.data)),
     ...(await checkMedia(target.file, target.data, recentIg, allQueue, params, videoLibrary)),
     ...checkPhotoReuse(target.file, target.data, allQueue, allPosted, [...PHOTO_LIBRARY_BY_ID.values()], params.photoReuse),
     ...checkVideoReuse(target.file, target.data, allQueue, allPosted),

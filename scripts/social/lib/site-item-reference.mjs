@@ -86,3 +86,27 @@ export async function siteItemText(name, options) {
 export async function siteItemTextForBody(body, options) {
   return (await siteItemReference(body, options)).text;
 }
+
+/** Story pages live on the canonical host (docs/specs/2026-12-12-findable-pages.md §3.1). */
+export const STORY_ORIGIN = 'https://www.longlivets.com';
+
+/**
+ * Every `?item=<name>` link in a caption whose name is a site story, paired
+ * with that story's own page: `[{ name, page }]`. A live-news uuid and a name
+ * that opens nothing have no page and are left out. A covered story's address
+ * still answers: the site sends it on to the story that covers it.
+ */
+export async function storyPagesForItemLinks(body, { root = ROOT } = {}) {
+  const names = [...new Set([...String(body ?? '').matchAll(new RegExp(ITEM_PARAM.source, 'g'))].map((m) => m[1]))];
+  const out = [];
+  for (const name of names) {
+    if (LIVE_ID.test(name)) continue;
+    try {
+      const moment = (await namesUnder(root)).resolve(name);
+      if (moment?.slug) out.push({ name, page: `${STORY_ORIGIN}/story/${moment.slug}` });
+    } catch {
+      // No seed, no page to point at: the reference stays silent, as above.
+    }
+  }
+  return out;
+}

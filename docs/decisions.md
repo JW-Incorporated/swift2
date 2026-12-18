@@ -7,6 +7,14 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — A draft that links a site story by `?item=` fails check-drafts
+
+**Decision (Claude, reversible in code; carries out Fable's traffic plan, which the owner set going on 2026-12-18: "every post links to a story page").** `check-drafts.mjs` gains `checkStoryLink`: a photo, card or video draft whose caption links `?item=<name>`, where the name opens a site story, is a hard finding that prints `https://www.longlivets.com/story/<slug>` to paste instead. Rule 6b (2026-12-14) already asked for this, but the 30 days to 12-18 show 78 posted items with 4 story-page links and 27 `?item=` links; Tree's inputs dropped the feed's `storyLink`, and the runner prompts still listed `?item=` as the link for a moment. Both are fixed in the same change.
+
+**Why a gate and not a send-time rewrite.** Rewriting the caption at send time would post text the judge and peer review never saw. A gate keeps the drafted text the posted text, and the finding is a paste, so a drafter fixes it in one step. **Left alone:** a live-news uuid (no page yet), a name that opens nothing, `?era=` and `?lens=` links (the era page is indexable too, but sending era links there changes where a reader lands, a desk call), and the reel, carousel and story planners, whose captions name the bare domain only.
+
+---
+
 ## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
 
 **Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**

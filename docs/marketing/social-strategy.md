@@ -599,6 +599,13 @@ search can index is free and compounds. The judge can read a `/story/` link as
 of slice 2a (`scripts/social/lib/site-item-reference.mjs` resolves id, slug,
 alias and `/story/`), so nothing about caption checking changes.
 
+*Enforced since 2026-12-18:* `check-drafts.mjs` (`checkStoryLink`) fails a
+photo, card or video draft whose caption links a site story by `?item=`, and the
+finding prints the story page to paste instead. A live-news uuid and a name that
+opens nothing are left alone. Tree's daily inputs now carry each new-on-site
+row's `storyLink` (`scripts/social/lib/draft-inputs.mjs`), and the daily and
+weekly runner prompts name the story page as the link.
+
 **Rule 7 — mind X's real length limit, and it's weighted, not raw characters.**
 X counts any autolinked URL (including a bare domain like
 `longlivets.com/?utm=...`) as exactly **23** characters regardless of its real
