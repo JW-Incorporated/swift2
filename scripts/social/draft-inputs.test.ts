@@ -335,9 +335,16 @@ describe('buildDraftInputs', () => {
     const inputs = buildDraftInputs({ ...base, intents });
     expect(inputs.newOnSite).toMatchObject({ file: 'new-on-site-2026-10-15.json', date: '2026-10-15', count: 2 });
     expect(inputs.newOnSite.moments.map((m: { id: string }) => m.id)).toEqual(['new-a', 'new-b']);
+    expect(inputs.newOnSite.moments.map((m: { storyLink: string | null }) => m.storyLink)).toEqual([null, null]);
     expect(inputs.inbox).toEqual([]);
     expect(summarizeInputs(inputs)).toContain('new on site (2026-10-15): 2 moment(s)');
     expect(buildDraftInputs(base).newOnSite).toBeNull();
+  });
+
+  it("hands each new-on-site row's story page to the drafter, the link a post about it uses", () => {
+    const row = { id: 'vault-1989-a', title: 'A', significance: 'notable', slug: 'a-story', deepLink: 'https://longlivets.com/?item=a-story', storyLink: 'https://www.longlivets.com/story/a-story', mediaKind: 'photo', media: 'https://x.test/a.jpg' };
+    const inputs = buildDraftInputs({ ...base, intents: [{ file: 'new-on-site-2026-12-18.json', data: { kind: 'new-on-site', moments: [row] } }] });
+    expect(inputs.newOnSite.moments[0]).toEqual({ id: 'vault-1989-a', title: 'A', significance: 'notable', storyLink: 'https://www.longlivets.com/story/a-story', deepLink: 'https://longlivets.com/?item=a-story', mediaKind: 'photo' });
   });
 });
 
