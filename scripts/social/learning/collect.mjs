@@ -9,7 +9,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isoWeek } from './bounds.mjs';
+import { isoWeek, milestoneFor } from './bounds.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DAY_MS = 86_400_000;
@@ -197,6 +197,8 @@ async function main(argv = process.argv.slice(2)) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(path.join(outDir, 'weekly.json'), text);
   writeFileSync(path.join(outDir, 'blind.json'), `${JSON.stringify({ week: weekly.week, pieces: blindSet(posted, nowMs) }, null, 2)}\n`);
+  const milestone = milestoneFor(nowMs);
+  if (milestone) writeFileSync(path.join(outDir, 'milestone.json'), `${JSON.stringify(milestone, null, 2)}\n`);
   console.log(`thursday collect: ${weekly.week}, ${weekly.pieces.length} measured piece rows, visits from social ${weekly.visits.total ?? 'not measured'}.`);
   if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `week=${weekly.week}\n`, { flag: 'a' });
   return 0;
