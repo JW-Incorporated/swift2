@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 107
+
+## Taylor Swift and Travis Kelce Plan Private Celebration
+
+- first seen: 2026-12-18 23:01 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift and Travis Kelce are set to have their own celebration after Kelce missed Swift's 37th birthday bash. The details of their private plans remain under wraps.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-own-120011137.html
+
+## Randy Newman Discusses Taylor Swift's Response to His Song
+
+- first seen: 2026-12-18 23:01 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Randy Newman has shared insights into Taylor Swift's reaction to his song that references her. The details highlight their artistic interaction and Swift's perspective on the piece.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105628/randy-newman-new-song-inspired-by-taylor-swift/
 
 ## Taylor Swift's Sourdough Cookie Recipe Leaked by Yahoo
 
@@ -158,10 +174,11 @@ Stories: 106
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
+  - [established] Entertainment Weekly — https://ew.com/randy-newman-new-song-about-taylor-swift-12393902
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/
   - [unverified] VICE — https://www.vice.com/en/article/why-one-of-the-greatest-songwriters-of-all-time-compared-taylor-swift-to-paul-mccartney-and-bruce-springsteen/
@@ -888,11 +905,3 @@ Stories: 106
 - summary: Travis Kelce has sparked speculation regarding Taylor Swift's potential pregnancy due to his silence on a viral comment. The lack of response from Kelce has fueled ongoing rumors among fans and media.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-fuels-taylor-swift-224500310.html
-
-## Oscar Shortlists Include Taylor Swift Among Other Films
-
-- first seen: 2026-12-15 22:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: The Oscar shortlists have been announced, featuring notable entries such as Taylor Swift alongside titles like 'Digger' and 'Dune: Part Three'. The announcement highlights significant films in contention for the awards.
-- sources:
-  - [unverified] U.S. News & World Report — https://www.usnews.com/news/entertainment/articles/2026-12-15/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey
