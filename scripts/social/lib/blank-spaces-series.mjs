@@ -611,6 +611,27 @@ export const seriesTrack = (reelId) => {
 /** On every last picture: where this is, and who made it. */
 export const SERIES_FOOT = ['longlivets.com', 'made by fans'];
 
+/** Is this reel one of the series? A piece is named after its entry, with the day it goes out behind it. */
+export const isSeriesReel = (reelId) => SERIES_ORDER.some(({ id }) => reelId === id || String(reelId ?? '').startsWith(`${id}-`));
+/** The series' own page on the site: Blank Spaces is the thread `love-story` (supabase/seed/lenses/threads.mjs), opened by `?lens=`. Every caption from 2026-12-18 on links it. */
+export const SERIES_PAGE = 'https://www.longlivets.com/?lens=love-story';
+export const SERIES_PAGE_LINK = /longlivets\.com\/\?lens=love-story(?![\w-])/i;
+/** Captions written before that with the bare name only: staged in social/scheduled or open as a draft, so never edited (a signature covers the body). Shrink-only. */
+export const SERIES_BARE_NAME = Object.freeze([
+  'blank-spaces-map-2026-12-18',
+  'blank-spaces-rel-alwyn-2026-12-30',
+  'blank-spaces-rel-gyllenhaal-2026-12-21',
+  'blank-spaces-rel-harris-2026-12-25',
+  'blank-spaces-rel-jonas-2027-01-06',
+  'blank-spaces-rel-kelce-2027-01-04',
+  'blank-spaces-rel-styles-2027-01-18',
+  'blank-spaces-single-2010-2027-01-13',
+  'blank-spaces-single-2011-2026-12-23',
+  'blank-spaces-single-2013-2027-01-20',
+  'blank-spaces-single-2023-2027-01-01',
+  'blank-spaces-single-early-2027-01-22',
+]);
+
 export const plain = (lines) => lines.join(' ').replaceAll('*', '');
 
 /** Every word the reel adds, in the order studio/by-hand/series.mjs lays them out. */
