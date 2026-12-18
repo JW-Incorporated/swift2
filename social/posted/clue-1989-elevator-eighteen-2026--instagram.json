@@ -2,10 +2,6 @@
   "mediaKind": "reel",
   "reelId": "clue-1989-elevator-eighteen-2026",
   "format": "clue-file",
-  "targets": [
-    "instagram",
-    "facebook"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-17T20:00:00Z",
   "title": "The elevator button 18",
@@ -154,5 +150,9 @@
     "message": "1583242041901453364",
     "contentHash": "sha256:18c20c878e1af2de99f55f5a386acad71fd04a89b05f739d7ec5781e935ae41e",
     "sig": "hmac-sha256:6c4b79a5d229f2483ae1cf4c720e9c16e3d82911991335b23ec974203dbe5e62"
-  }
+  },
+  "platform": "instagram",
+  "postedAt": "2026-12-18T20:16:46.162Z",
+  "platformPostId": "18142898290659988",
+  "url": "https://www.instagram.com/reel/DhGl2KUns6m/"
 }
