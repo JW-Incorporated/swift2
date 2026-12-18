@@ -17,7 +17,7 @@
 
 **Worked if:** we know whether the account can be recommended to non-followers.
 
-## #190 🟢 [UPGRADE] Paste three tracking links into our bios (~5 min)
+## #190 🟢 [UPGRADE] Paste two tracking links into our bios, on your phone (~5 min)
 <!-- ha filed=2026-12-17 -->
 
 **Why:** Instagram and TikTok captions can't hold clickable links, so the bio link is how those visitors reach the site. A tagged link lets the weekly numbers show which channel sent each visit.
@@ -26,7 +26,7 @@
 1. Instagram app, Long Live account: Edit profile → Links → set the link to `https://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
 2. TikTok app, @long.live.taylor2: Edit profile → Website → `https://www.longlivets.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
 3. If TikTok shows no Website field: Settings and privacy → Account → Switch to Business account, then repeat step 2.
-4. Facebook Page: Edit Page info → Website → `https://www.longlivets.com/?utm_source=facebook&utm_medium=social&utm_campaign=bio`
+4. The Facebook Page link is already set (Claude did it in Chrome on 12-18). Both of these are phone-only.
 
 **Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
 
