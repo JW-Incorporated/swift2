@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 96
 
 ## Taylor Swift's Baggy Jeans Featured as Winter Style
 
@@ -820,11 +820,3 @@ Stories: 97
 - summary: NBC News highlights a year in culture that includes Taylor Swift's wedding and a significant Hollywood megadeal. This overview covers key events that shaped the cultural landscape over the past year.
 - sources:
   - [established] NBC News — https://www.nbcnews.com/pop-culture/pop-culture-news/year-in-culture-2026-top-moments-rcna611380
-
-## Classic Christmas Songs Remain Popular Year After Year
-
-- first seen: 2026-12-15 10:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article discusses how traditional Christmas songs like 'Last Christmas' continue to dominate holiday playlists, with fewer new tracks gaining similar prominence. It highlights the consistency of seasonal music preferences.
-- sources:
-  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/arts/music/why-no-new-holiday-song-hits.html
