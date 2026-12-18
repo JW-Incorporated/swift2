@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 100
+
+## Rumors Surface About Taylor Swift's Pregnancy with Travis Kelce
+
+- first seen: 2026-12-18 04:26 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A Hollywood insider has sparked rumors that Taylor Swift is pregnant with Travis Kelce's child, following hints dropped by Kelce regarding fatherhood. The speculation has attracted attention across multiple media outlets.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/everyone-happy-taylor-travis-longtime-031236984.html
 
 ## Taylor Swift Attends Holiday Party Amid Pregnancy Rumors
 
