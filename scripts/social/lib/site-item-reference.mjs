@@ -10,6 +10,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadTree, resolver } from '../../lib/seed-moments.mjs';
+import { eraIdOf } from '../../lib/story-slug.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const NAME = '([A-Za-z0-9][A-Za-z0-9._-]*)';
@@ -85,4 +86,50 @@ export async function siteItemText(name, options) {
 /** Default judge lookup: the caption body in, the linked item's text (or '') out. */
 export async function siteItemTextForBody(body, options) {
   return (await siteItemReference(body, options)).text;
+}
+
+/** Story pages live on the canonical host (docs/specs/2026-12-12-findable-pages.md §3.1). */
+export const STORY_ORIGIN = 'https://www.longlivets.com';
+
+/**
+ * Every `?item=<name>` link in a caption whose name is a site story, paired
+ * with that story's own page: `[{ name, page }]`. A live-news uuid and a name
+ * that opens nothing have no page and are left out. A covered story's address
+ * still answers: the site sends it on to the story that covers it.
+ */
+export async function storyPagesForItemLinks(body, { root = ROOT } = {}) {
+  const names = [...new Set([...String(body ?? '').matchAll(new RegExp(ITEM_PARAM.source, 'g'))].map((m) => m[1]))];
+  const out = [];
+  for (const name of names) {
+    const page = await storyPageOf(name, { root });
+    if (page) out.push({ name, page });
+  }
+  return out;
+}
+
+/** The own page of the site story an id, slug or alias names, or null: a live-news uuid, a name that opens nothing, no seed. */
+export async function storyPageOf(name, { root = ROOT } = {}) {
+  if (typeof name !== 'string' || !name || LIVE_ID.test(name)) return null;
+  try {
+    const moment = (await namesUnder(root)).resolve(name);
+    return moment?.slug ? `${STORY_ORIGIN}/story/${moment.slug}` : null;
+  } catch {
+    // No seed, no page to point at: the reference stays silent, as above.
+    return null;
+  }
+}
+
+let eraIds;
+/** The ids of the era pages (apps/web/app/era/[eraId], one per era), from the seed so plain node can read them; none when it is not there. */
+const eraIdsOf = () => (eraIds ??= import('../../../supabase/seed/eras-data.mjs').then(({ eras }) => new Set(eras.map((era) => eraIdOf(era.slug))), () => new Set()));
+const ERA_PARAM = /[?&]era=([A-Za-z0-9-]+)/g;
+
+/** An era's own page, the address search engines index, or null for an id that is no era. */
+export const eraPageOf = async (id) => ((await eraIdsOf()).has(id) ? `${STORY_ORIGIN}/era/${id}` : null);
+
+/** Every `?era=<id>` link in a caption whose id is an era, paired with that era's own page: `[{ id, page }]`, each era once. */
+export async function eraPagesForEraLinks(body) {
+  const ids = [...new Set([...String(body ?? '').matchAll(ERA_PARAM)].map((m) => m[1]))];
+  const known = await eraIdsOf();
+  return ids.filter((id) => known.has(id)).map((id) => ({ id, page: `${STORY_ORIGIN}/era/${id}` }));
 }
