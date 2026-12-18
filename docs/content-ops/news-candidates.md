@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 98
+
+## Rumors of Jason Isbell Producing Taylor Swift’s New Album
+
+- first seen: 2026-12-18 02:26 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: There are speculations regarding Jason Isbell's involvement in producing Taylor Swift's upcoming album, as reported by Countrytown. Further details about the album and official confirmations have yet to be released.
+- sources:
+  - [unverified] Countrytown — https://countrytown.com/news/is-jason-isbell-producing-taylor-swift-new-album/ik4wnJ-egYA/18-12-26
 
 ## Taylor Swift's Makeup Artist Reveals Favorite Beauty Gifts
 
@@ -221,7 +229,7 @@ Stories: 97
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift has received exciting news as the Kansas City Chiefs make a push in the playoffs. Details about the nature of the news were not disclosed.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-gets-exciting-news-080255000.html
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-exciting-new-patriots-playoffs/
 
 ## Reevaluation Needed for Taylor Swift's 24-Hour Holiday Merch Drops
 
@@ -290,11 +298,12 @@ Stories: 97
 ## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
 
 - first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-brittany-mahomes-christmas-party-chiefs-wags-1236409084/
   - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
+  - [unverified] The Mirror US — https://www.themirror.com/sport/american-football/chiefs-brittany-mahomes-taylor-swift-2137387
   - [unverified] The Sun — https://www.the-sun.com/sport/17460633/taylor-swift-baby-bump-brittany-mahomes-party/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
