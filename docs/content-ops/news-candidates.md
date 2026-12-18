@@ -27,6 +27,14 @@ so far".
 
 Stories: 106
 
+## Taylor Swift's Upcoming Album May Reflect Her Early Career
+
+- first seen: 2026-12-18 19:36 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Yahoo reports that Taylor Swift's next album might revisit themes or styles from her beginnings as an artist. Fans may anticipate a nostalgic return to her roots with this forthcoming release.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-next-album-could-182228222.html
+
 ## Taylor Swift Discusses Past Pregnancy Rumors
 
 - first seen: 2026-12-18 18:36 UTC | category: relationship | importance: 5
@@ -102,11 +110,12 @@ Stories: 106
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/
 
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
@@ -893,11 +902,3 @@ Stories: 106
 - sources:
   - [established] Billboard — https://www.billboard.com/pro/taylor-swift-life-of-a-showgirl-trademark-feud-new-lawsuit/
   - [unverified] Bloomberg Law News — https://news.bloomberglaw.com/california-brief/taylor-swift-sued-again-by-showgirl-trademark-rival-over-posts
-
-## Showgirl Files Lawsuit Against Taylor Swift
-
-- first seen: 2026-12-15 19:13 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A Las Vegas showgirl has filed a new lawsuit against Taylor Swift. The details of the lawsuit have not been disclosed in the report.
-- sources:
-  - [established] Reuters — https://www.reuters.com/legal/litigation/las-vegas-showgirl-files-new-lawsuit-against-taylor-swift-2026-12-15/
