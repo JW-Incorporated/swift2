@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift's Birthday Look Features Unique Holiday Color Pairing
+
+- first seen: 2026-12-18 13:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's birthday outfit showcases an unexpected color combination ideal for holiday parties. The look moves away from traditional red and sequins, offering fans a fresh inspiration for festive attire.
+- sources:
+  - [unverified] Yahoo — https://shopping.yahoo.com/style/clothing/article/not-red-or-sequins--taylor-swifts-birthday-look-is-the-unexpected-holiday-party-color-pairing-to-copy-173449831.html
+
+## Impact of 2027 Mega-Events on U.S. Tourism Discussed
+
+- first seen: 2026-12-18 13:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from Skift explores how the absence of significant events like the World Cup and Taylor Swift's performances in 2027 might affect U.S. tourism. The discussion centers on the implications for the industry and what this means for future event planning.
+- sources:
+  - [unverified] Skift — https://skift.com/2026/12/18/megaevents-calendar-2027-us-inbound-tourism/
 
 ## Taylor Swift Dons New LBD at Chiefs’ WAGS Holiday Party
 
@@ -828,11 +844,3 @@ Stories: 98
 - sources:
   - [unverified] TheDailyNewsOnline.com — https://www.thedailynewsonline.com/news/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/article_2e41b924-d005-4aec-a7e0-5fb36e9a458e.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
-
-## Taylor Swift Adds Bow to Birthday Outfit, Sparking Easter Egg Speculation
-
-- first seen: 2026-12-15 13:17 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's birthday outfit featured another bow, leading to speculation among fans about its potential significance as an Easter egg. The detail caught the attention of media outlets, prompting discussions on its meaning.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-incorporated-another-bow-131445444.html
