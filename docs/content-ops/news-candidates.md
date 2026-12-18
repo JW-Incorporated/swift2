@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 106
+
+## Taylor Swift Discusses Past Pregnancy Rumors
+
+- first seen: 2026-12-18 18:36 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift reflected on her previous experiences with pregnancy rumors, expressing discomfort while discussing the topic. This resurfacing of her statements highlights ongoing interest in her personal life.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/i-m-pretty-uncomfortable-talking-about-that-now-taylor-swift-s-past-experience-with-pregnancy-rumors-resurfaces-as-travis-kelce-stays-silent-12484494
 
 ## Betting Odds on Possible Pregnancy Announcement for Travis Kelce and Taylor Swift
 
@@ -893,19 +901,3 @@ Stories: 107
 - summary: A Las Vegas showgirl has filed a new lawsuit against Taylor Swift. The details of the lawsuit have not been disclosed in the report.
 - sources:
   - [established] Reuters — https://www.reuters.com/legal/litigation/las-vegas-showgirl-files-new-lawsuit-against-taylor-swift-2026-12-15/
-
-## Taylor Swift Discusses Handling Criticism
-
-- first seen: 2026-12-15 18:13 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent discussion, Taylor Swift shared her thoughts on managing criticism, emphasizing that developing thicker skin is not the best approach. Her insights offer a perspective on emotional resilience and dealing with public scrutiny.
-- sources:
-  - [unverified] Inc.com — https://www.inc.com/colleen-batchelder/taylor-swift-criticism-thicker-skin/91451350
-
-## Details of Taylor Swift's $10,000 Prada Birthday Dress Revealed
-
-- first seen: 2026-12-15 18:13 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article discusses the specifics behind Taylor Swift's $10,000 Prada dress she wore for her birthday. Insights into the design and details of the dress are shared.
-- sources:
-  - [unverified] Holler Country — https://holler.country/news/breaking/behind-the-details-of-taylor-swifts-10000-prada-birthday-dress
