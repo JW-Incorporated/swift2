@@ -58,8 +58,9 @@
 # file, so a re-triggered run cannot spend a second rewrite.
 #
 # This job SKIPS when the PR's head commit is one of this machinery's own
-# commits (#6890): a judge commit, a rewrite commit, or social-tree-approve's
-# `tree-auto` stamp. Judging again on top of a stamp is what darkened the
+# commits (#6890): a judge commit, a rewrite commit, social-tree-approve's
+# `tree-auto`/peer-review stamp, or social-approval-poll's ✅ stamp
+# ("social-approval: stamp", PR #7853). Judging again on top of a stamp is what darkened the
 # account from 2026-11-10 (PRs #6766, #6804, #6839, and runs 42877756902 /
 # 43080112682 / 43483894115) — the judge pushed a fresh record on the
 # `synchronize` the stamp commit fired, the PR head moved out from under the
@@ -199,8 +200,11 @@ jobs:
           # out from under its build wait and kills the draft.
           HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")
           HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")
-          if [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
-            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; then
+          # The poll's ✅ stamp commits as the plainer bot address; judging on it voids the stamp (PR #7853).
+          if { [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
+            || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
             echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
             echo "count=0" >> "$GITHUB_OUTPUT"
             exit 0
