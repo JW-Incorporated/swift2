@@ -7,6 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — Search titles: lead with what was searched; Blank Spaces gets its own page
+
+**Decision (Claude, reversible; the orchestrator's brief from Fable's traffic plan).** Search Console (last 3 months, read 2026-12-18): 3 clicks from 1,820 impressions, average position 11.9; the home page shown mostly for "long live" and "long live taylor swift"; story pages at positions 5-8 with no clicks. A result has to say at once what it is.
+
+- **Home** (`lib/longlive/home-meta.ts`): `Long Live: a Taylor Swift fan site, every era and story`; the description says unofficial and fan-made, and what is there.
+- **Story pages** (`storyPageMeta`): `[Unconfirmed: ]<headline> (<year>) — Long Live`. A headline that opens on her pronoun names her ("Her masters…" → "Taylor Swift’s masters…", `searchHeadline`); a headline that never names her opens with `Taylor Swift — `. "Another Taylor" (Elizabeth Taylor, Taylor Lautner) does not count as naming her (`namesHer`). "She'd/She'll/She've" and a non-possessive "Her" ("Her and…") are not rewritten. The headline part is cut on a word so the whole title stays within 70 characters (`MAX_TITLE`), and a headline that names her only past the cut takes the prefix. The description is the stored summary, opened by `Taylor Swift` when its first 100 characters do not name her and by the date when they do not carry the year. The preview titles (`og:title`, `twitter:title`) keep the plain headline. No words are added beyond her name and the date.
+- **Era pages** (`eraPageMeta`): title unchanged (`Taylor Swift’s <era> (<years>) — Long Live`); the description opens with what the page holds, in the hero's own words: `Taylor Swift’s <era>, <years>: N sourced moments and a K-song track guide, fan-made.`, then the tagline and intro.
+- **Blank Spaces** gets `/blank-spaces`, a server-rendered page titled `Taylor Swift Dating Timeline: Who She Dated and When — Long Live`, listed in the sitemap through `findableEntries()`. It prints the reader's own relationship and single-stretch data, says the dates are approximate and the song links are fan readings, and never calls one stretch "a blank space". Story pages link the Love Story thread there; the reader's `/?lens=love-story` is unchanged. (The findable-pages spec had thread pages out of scope; this is the first, for the one thread search asks about.)
+
+Alternatives: rewriting every "The …" headline to "Taylor Swift’s …" (not true for all of them); dropping "— Long Live" from titles (it is the name people search for the home page); a page per thread at once (each needs its own content review).
+
+Going back: revert the change; titles are regenerated on every request and the new route has no data of its own.
+
+---
+
 ## 2026-12-18 — Fan-group comments reach the phone by a private Discord webhook; counts land from the PC
 
 **Decision (Fable's plan, row "Week of 01-04", which the owner asked to have executed, 2026-12-18; reversible).** The cards of the daily comments page (group, link, comments) go to a Discord channel only the owner sees, through that channel's webhook; the owner marks each ✅ posted or ❌ skipped. The PC reads the marks back through the same webhook and lands counts only (`social/metrics/groups/<day>.json`: offered, pressed, removals, warnings) by an auto-merging PR through the owner's own `gh`. This relaxes 2026-12-14's "group names stay on the PC" for that private channel alone; the repo still gets numbers only, enforced in `countsOnly`. Nothing posts on Facebook.

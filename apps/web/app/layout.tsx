@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import { Analytics } from '@vercel/analytics/next';
 import fontManifest from '@swift2/ui/fonts/fonts.manifest.json';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/longlive/home-meta';
 import { inAppPlatformFromUserAgent } from '@/lib/longlive/in-app';
 import { WebHostProvider } from '@/lib/host-adapter-provider';
 import '@/lib/longlive/vault-wiring';
@@ -15,9 +16,8 @@ import './globals.css';
 // domain (docs/deploy.md — www is the real production host).
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.longlivets.com'),
-  title: 'Long Live — a time machine through Taylor Swift’s eras',
-  description:
-    'An interactive, unofficial fan journey through every era of Taylor Swift’s career — the music, fashion, tours, lore, and Easter eggs.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: '/',
   },
@@ -73,8 +73,7 @@ const jsonLd = {
       '@type': 'WebSite',
       name: 'Long Live',
       url: 'https://www.longlivets.com/',
-      description:
-        'An interactive, unofficial fan journey through every era of Taylor Swift’s career — the music, fashion, tours, lore, and Easter eggs.',
+      description: HOME_DESCRIPTION,
     },
     {
       '@type': 'Organization',
