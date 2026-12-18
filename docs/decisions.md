@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — The plan's dated milestones: two Thursday verdicts in code, and the Grammys week planned in advance
+
+**Decision (Fable's posting and traffic plan, which the owner approved on 2026-12-17 and told the fleet to execute on 2026-12-18).** Three dated items of the plan are now in code, each on a mechanism that already existed.
+
+- **Thu 2027-01-21, four-week reel verdict, and Thu 2027-02-11, eight-week review.** `MILESTONES` in `scripts/social/learning/bounds.mjs`, next to `FIRST_RUN` and `APPLY_FROM`. On a run in the ISO week of one of them, `collect` hands Fable the question (`milestone.json`), and the decisions file must carry a `verdict` (`scripts/social/learning/verdict.mjs`); on any other week it must not. A missing or malformed verdict refuses the whole file, like every other whole-file problem. The reel verdict names a finding from a closed list (`reach-almost-no-one` is the plan's trigger: "the account itself is the problem, and effort moves to search and Facebook"). The eight-week review calls keep, cut or double on every channel. **Fable decides; it does not switch.** A verdict writes only a report page under `social/learning/verdicts/` (the 02-11 one is the owner's plain-language page) and, when it recommends moving effort beyond the weekly bounds, one issue of up to 3 recommendations in HUMAN-ACTIONS form (Why / Steps / Worked if). Every bounded change still goes through `checkDecisions` unchanged.
+- **Grammys, Sun 2027-02-07.** `scripts/social/lib/event-plan.mjs`. That week's round-up moves from its Sunday to Monday 02-08, the UTC day the results exist, and opens on a stored story that names the Grammys, dated from the ceremony on. The same Monday is handed to Tree as a scheduled event (intake #6921) for the news slot. **This changes how the planner chooses** that week: the Sunday rule ("made that day, or Monday when Sunday brought none") gives way to the event's day, and the event's stories are ranked first. The date and the nominations come only from the stored vault story `showgirl-2027-grammy-nominations`; no result, prediction or nomination claim exists before a stored source holds it.
+- **Side fix.** A scheduled event (calendar line or event plan) is covered only by an item of its own day or later. Before, any post ever made that shared two capitalised words with the headline covered it, so a December post about a Grammys dress would have hidden the 2027 ceremony.
+
+Alternatives: a `SCHEDULED EVENT` line in `social/calendar.md` alone (Tree rewrites that file every Monday and only for a two-week window, so it would not be ready in advance, and it cannot move the round-up); writing Grammys template posts now (would need facts that do not exist yet). Approved by: the owner (the plan).
+
+Going back: delete the two `MILESTONES` entries or the `EVENT_PLAN` entry; everything else falls back to the ordinary week.
+
+---
+
 ## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
 
 **Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**

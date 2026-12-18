@@ -14,7 +14,7 @@ Both need the content bundle (`npm run sync:content`).
 | Format | Made from | Ways to tell it | When |
 |---|---|---|---|
 | On this day | One vault story with a script in `written/on-this-day.mjs` | As its script says | Its own date |
-| This week in Taylor | Three or four stories of the last seven days that have a real photo and that a fan is happy about | `straight-in`, `answer-last`, `day-by-day` | Sunday, made that day, or Monday when Sunday brought none |
+| This week in Taylor | Three or four stories of the last seven days that have a real photo and that a fan is happy about | `straight-in`, `answer-last`, `day-by-day` | Sunday, made that day, or Monday when Sunday brought none; in an event week, the event's day ("Event weeks") |
 | Clue file | One confirmed pair with a script in `written/clues.mjs` | As its script says | Once a week |
 | Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
 
@@ -50,6 +50,16 @@ The owner's rule (13 and 14 December 2026): it is there to be read. It opens on 
 - the music is a piece of the bank listed for `week`, or the mood `slow-morning`: picked guitar, felt piano and a pad at 72 beats a minute, no drums.
 
 The checks for a frozen picture and for movement in the first second hold frames a second apart against each other, because a drift is too slow to see from one frame to the next.
+
+## Event weeks
+
+A big dated event is planned in code, in advance (`scripts/social/lib/event-plan.mjs`, `docs/decisions.md` 2026-12-18). Today there is one: the 69th Grammy Awards, Sunday 7 February 2027, in Los Angeles. The date and her five nominations come from the stored vault story `showgirl-2027-grammy-nominations` (grammy.com among its sources), and from nothing else.
+
+- **The round-up waits for the results.** That week's round-up is not made on the Sunday, which is open to the other formats. It is made on `roundUpOn`, Monday 8 February, the UTC day the results exist, and that day is kept for it. It is still the ordinary round-up: the house title, the week's stories, the same checks. Only the order changes: a stored story whose headline names the Grammys, dated from the ceremony on, comes first and opens it when it can. Without one it is the ordinary round-up of the week.
+- **The news slot goes to it.** The same Monday is handed to Tree as a scheduled event (intake #6921, the nominations; `withPlanned` in `scripts/social/lib/draft-inputs.mjs`), the same path as a `SCHEDULED EVENT` line in `social/calendar.md`. It is surfaced from 8 to 10 February, first among the events, so the news extra of one of those days goes to it. A scheduled event is now covered only by a post of its own day or later, so an old post that named another Grammys does not hide it.
+- **Nothing is claimed before it is stored.** No prediction, no "is up for" beyond the stored nominations, no result until the vault or the live feed holds it. A live-feed story is shown with its outlet on the card, as always.
+
+To add an event: one entry in `EVENT_PLAN`, with its stored source and the intake issue that sourced it.
 
 ## Words
 
