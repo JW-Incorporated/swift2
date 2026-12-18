@@ -46,7 +46,8 @@ function disabledBy(answer) {
 }
 
 /** The comments on our recent TikTok videos as notifier items. Throws TikTokPostError or SourceDisabledError. */
-export async function collectTikTokComments(deps, { onWarn = () => {} } = {}) {
+/** `onNote` gets lines worth seeing that do not make the read unclean. */
+export async function collectTikTokComments(deps, { onWarn = () => {}, onNote = () => {} } = {}) {
   const client = createZernioClient(deps);
   client.limit(TT_TIME_MS);
   const account = await findAccount(client);
@@ -102,6 +103,7 @@ export async function collectTikTokComments(deps, { onWarn = () => {} } = {}) {
       }
       cursor = answer.json.pagination?.hasMore ? answer.json.pagination.cursor : null;
       if (!cursor) break;
+      if (page === TT_MAX_PAGES) onNote(`one video has more than ${TT_MAX_PAGES} pages of comments; only the first ${TT_MAX_PAGES} were read`);
     }
   }
   return items;
@@ -129,7 +131,12 @@ export async function runTikTokSource(env, { fetchImpl = fetch, now = Date.now()
     log(`reply-notifier: ${TT_SOURCE}: ${message}`);
   };
   try {
-    const items = await collectTikTokComments({ fetch: fetchImpl, apiKey: env.ZERNIO_API_KEY, ...deps }, { onWarn });
+    const onNote = (message) => log(`reply-notifier: ${TT_SOURCE}: ${message}`);
+    const items = await collectTikTokComments({ fetch: fetchImpl, apiKey: env.ZERNIO_API_KEY, ...deps }, { onWarn, onNote });
+    // planNotifications sends an item of unknown age; on the seeding run that could be every old comment at once.
+    if (!ledger?.seeded?.[TT_SOURCE]) {
+      for (const item of items) if (Number.isNaN(Date.parse(item.timestamp ?? ''))) item.timestamp = new Date(0).toISOString();
+    }
     if (ledger) delete ledger.disabledLogged[TT_SOURCE];
     return { items, clean: warned ? [] : [TT_SOURCE] };
   } catch (err) {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ACCOUNT_ID, KEY, PUBLIC_URL, fakeZernio, type Reply } from './fake-zernio.test-helper';
-import { emptyLedger, formatItem } from './reply-notify.mjs';
+import { emptyLedger, formatItem, planNotifications } from './reply-notify.mjs';
 import { TT_SOURCE, collectTikTokComments, runTikTokSource, tiktokStarted } from './reply-tiktok.mjs';
 import { runNotifier } from '../reply-notifier.mjs';
 
@@ -123,6 +123,33 @@ describe('runTikTokSource', () => {
     expect(logs).toHaveLength(1);
     await runTikTokSource(env, { now: NOW + 25 * 3_600_000, deps: z.deps, ledger, log });
     expect(logs).toHaveLength(2);
+  });
+
+  it('logs one note, without comment text, when comments go past the last page read, and stays clean', async () => {
+    const z = fakeZernio({
+      commented: commented([row()]),
+      thread: [thread([comment('a1')], { hasMore: true, cursor: 'n1' }), thread([comment('a2')], { hasMore: true, cursor: 'n2' })],
+    });
+    const logs: string[] = [];
+    const out = await runTikTokSource(env, { now: NOW, deps: z.deps, ledger: emptyLedger(), log: (l: string) => logs.push(l) });
+    expect(z.sent('thread')).toHaveLength(2);
+    expect(logs).toHaveLength(1);
+    expect(logs[0]).toContain('more than 2 pages');
+    expect(logs[0]).not.toContain('comment a');
+    expect(out.clean).toEqual([TT_SOURCE]);
+  });
+
+  it('records a comment with no time silently on the seeding run, and notifies one after it', async () => {
+    const z = fakeZernio({ commented: commented([row()]), thread: thread([comment('t1', { createdTime: undefined })]) });
+    const ledger = emptyLedger();
+    const first = await runTikTokSource(env, { now: NOW, deps: z.deps, ledger, log: () => {} });
+    const firstPlan = planNotifications(first.items, ledger, NOW);
+    expect(firstPlan.toNotify).toEqual([]);
+    expect(firstPlan.silent.map((i: { id: string }) => i.id)).toEqual(['tt-comment:t1']);
+    ledger.seeded[TT_SOURCE] = new Date(NOW).toISOString();
+    const later = await runTikTokSource(env, { now: NOW + 3_600_000, deps: z.deps, ledger, log: () => {} });
+    expect(later.items[0].timestamp).toBeNull();
+    expect(planNotifications(later.items, ledger, NOW + 3_600_000).toNotify).toHaveLength(1);
   });
 
   it('keeps the other videos when one thread fails, and is then not clean', async () => {

@@ -482,9 +482,13 @@ Every run does the connector's account check first (`findAccount`: exactly
 one account named @long.live.taylor2 whose profile address agrees) and reads
 only rows on that account; the Zernio workspace also holds another brand. It
 makes GET calls only: never a reply, like, hide, pin or DM. Comments by our own
-account (`from.isOwner` or our handle) are skipped. Each top-level comment
-brings its first three replies inline (Zernio's limit on TikTok); a fourth
-reply onward is not read. Ledger ids are `tt-comment:<id>`, source
+account (`from.isOwner` or our handle) are skipped. What is NOT read, on
+purpose: only the newest 8 videos that have comments are read each run; on each
+of them only the first 100 top-level comments (2 pages of 50; a video with more
+logs one line saying so); and only the first 3 replies under each comment
+(Zernio carries 3 inline on TikTok, and the rest are not paged). A comment with
+no time is recorded silently on the source's first run, so seeding cannot send
+old comments in a burst. Ledger ids are `tt-comment:<id>`, source
 `tt_comments`, with the same first-run and 7-day rules as the other sources.
 Zernio's lists are cached up to 10 minutes. Two answers disable the source (logged
 once a day, retried hourly): 403 `INBOX_REQUIRED` (the plan lacks Zernio's
