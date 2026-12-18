@@ -31,6 +31,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-18T15:53:55.038Z",
+      "bodyHash": "sha256:075c88a6c5f9ed4a1dc87995115e95439475f2cc8684413e1ff67b009a2808d6",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This is new news: Randy Newman released a studio song about the premiere night. The past posts covered Taylor presentin…",
+          "engaging": "A legend writing a song about his night with Taylor is a sweet hook, and fans can stream it right now. It's a bit niche…",
+          "voice": "It's warm and mostly lowercase, with \"i'm melting 🥹\" and a specific detail about the June premiere. It reads like a re…"
+        }
+      },
+      "sig": "3e1c58a325f995232632900461aa04d94dd72040158eed8a22f04afefef45316"
+    }
   }
 }
