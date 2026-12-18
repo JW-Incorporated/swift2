@@ -1,0 +1,79 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/the-incredible-amount-taylor-swift-gonna-owe-new-york-new-taxes",
+  "altText": [
+    "Close-up of Taylor Swift smiling softly beside a wood-textured microphone, in a sheer red dress with leaf-shaped embroidery and dark red lipstick, her long hair over one shoulder, against a dark background."
+  ],
+  "scheduledAt": "2026-12-18T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:randy-newman-take-me-back-2026-12-18",
+  "photoId": "press-24889fcea7dd",
+  "media": [
+    "/social/library/photos/press-24889fcea7dd.jpg"
+  ],
+  "body": "my heart is so full 🥹 Randy Newman took his night of singing with Taylor and turned it into a song, and as of today \"Take Me Back (My Night of Glory)\" is a real studio single!!\n\ni still think about that June premiere for Toy Story 5, the two of them sharing one mic on his Toy Story classic. and that same movie has her own song \"I Knew It, I Knew You\" in it, which makes this whole thing feel even sweeter to me.\n\nuntil now i'd been living off shaky lo-fi live clips, including his Food On Foot benefit set in LA last week with Taylor sitting right there in the crowd. finally hearing it clean feels unreal.\n\nit's streaming everywhere and i'm giving it my entire weekend.\n\n📷 via CinemaBlend\n\nhttps://www.longlivets.com/era/tloas?utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7882: Randy Newman released a studio recording of \"Take Me Back (My Night of Glory)\" to digital platforms on Dec 18, 2026, after performing it only live (first at a Food On Foot benefit set at Largo in LA the week before, with Taylor in the audience); the song is inspired by the June 2026 Toy Story 5 premiere where he and Taylor sang \"You've Got a Friend in Me\" (the film also features her \"I Knew It, I Knew You\"). Sources read: Stereogum and Best Classic Bands (both Dec 18, 2026); NME and Stereogum on the Largo debut.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Leads with the gush (a legend's song about singing with Taylor is out today), then the checkable trail: the June premiere duet, her own Toy Story 5 song, the Largo benefit debut with Taylor in the crowd. Photo is a warm close-up of Taylor at a mic, on theme but not from that night.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-18T15:54:29.975Z",
+      "fromBodyHash": "sha256:2e19be96b200211b5b5900638b0466e8394068fca6a0bc6a563f6b9d4a885488",
+      "changes": "I rewrote the middle, which had read like a news recap, as first-person memory and feeling (\"i still think about that June premiere\", \"i'd been living off shaky lo-fi live clips\", \"finally hearing it clean feels unreal\") to lift onVoice. Every fact, the CinemaBlend credit and the link are unchanged, and nothing new was added. To get under the 80% similarity limit, the caption now opens on \"my heart is so full\" instead of \"randy newman\", and it no longer uses the X post's phrases (\"dropped\", \"studio version\", \"melting\", \"anyone can stream\"). I still haven't run it through the similarity checker, so I can't promise it now passes. To stay clear of the formula rules, there are no em dashes, no contrast frames and no question openers, and the emoji is still the single 🥹."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-18T15:54:39.340Z",
+      "bodyHash": "sha256:4d8cdc5cfed2ce80dc8a98c72eae588f11a134e77870feb500b389e3421fce2c",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about Randy Newman putting out \"Take Me Back (My Night of Glory)\" as a studio single, a song he wrote abou…",
+          "engaging": "It's sweet news with a surprise in it: a legend wrote a song about his night with Taylor, and fans can stream it today.…",
+          "voice": "It's lowercase and warm, with a real fan's details like living off shaky lo-fi clips and giving it the whole weekend. T…"
+        }
+      },
+      "sig": "01f161a50aa26a3c0c41d15d2ce4a013201fcafdd908ef4382c7db94efcef1c8"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-18T15:55:55.798Z",
+    "pr": 7883,
+    "message": "social-tree-approve run 50331874400",
+    "contentHash": "sha256:4d9828b4ae9f72c3fa1e9ba816391803077eb69542d898e6a4e4e6a1bc8c84c4",
+    "mediaDigest": "sha256:8406d955a4d59afd535c8a8fa909baba7712b876609d78be30e13d111e60c723",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:6005fb22583cda74f197162b9690492b1bc8318166aed61a6558013f41dddd82",
+    "sig": "hmac-sha256:ed3e017c6c9a45f69d9fb01c43c1030dc5927c6b9889d0d1e06dea49b5d585e3"
+  }
+}
