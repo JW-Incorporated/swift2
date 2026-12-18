@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift's Baggy Jeans Featured as Winter Style
+
+- first seen: 2026-12-18 09:41 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article highlights Taylor Swift's baggy jeans that are approved by her stylist, suggesting they are versatile for winter outfits, particularly paired with boots. The featured jeans can be purchased starting at $31.
+- sources:
+  - [established] People — https://people.com/taylor-swift-wide-leg-jeans-amazon-december-2026-12388874
 
 ## Taylor Swift's Birthday Outfit Features Canadian Label
 
