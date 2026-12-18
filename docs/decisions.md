@@ -36,6 +36,8 @@ Going back: revert the change; titles are regenerated on every request and the n
 
 **Why one caption for every outlet.** A reel or carousel has one body for Instagram, Facebook and TikTok, and the judge, the owner and the signature see that body. Showing the bare name on Instagram and TikTok would need a send-time rewrite, which posts text nobody judged (the reason given below) and changes how the poster finds its own posts. So the page goes in the body: a link on Facebook, plain text on Instagram and TikTok, as a photo post's link already is. **Left alone:** every staged, queued or approved item (the twelve Blank Spaces captions are listed in `SERIES_BARE_NAME`; no queued or scheduled item on main and no open draft links `?era=`), the planners' stand-in captions (they never go out), the daily stories (no caption), `?era=` links the studio films open on screen, and Marjorie's `content-shipped.mjs` report links.
 
+**Amended 2026-12-18.** The series' page is now the indexable `https://www.longlivets.com/blank-spaces` (#7877): `SERIES_PAGE` prints it, and `SERIES_PAGE_LINK` still passes `?lens=love-story` so a caption drafted on it in between stays green.
+
 ---
 
 ## 2026-12-18 — A draft that links a site story by `?item=` fails check-drafts
