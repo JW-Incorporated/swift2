@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 107
+
+## Betting Odds on Possible Pregnancy Announcement for Travis Kelce and Taylor Swift
+
+- first seen: 2026-12-18 17:38 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Men's Journal reports on the betting odds regarding a potential pregnancy announcement from Travis Kelce and Taylor Swift. The odds suggest speculation about the timing of any announcement.
+- sources:
+  - [unverified] Men's Journal — https://www.mensjournal.com/sports/betting-odds-suggest-when-travis-kelce-taylor-swift-will-announce-pregnancy
+
+## Taylor Swift's 37th Birthday Celebration Includes Karlie Kloss
+
+- first seen: 2026-12-18 17:38 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently celebrated her 37th birthday with unexpected guests, notably including model Karlie Kloss. The event highlights Swift's connections and friendships within the celebrity community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-141500925.html
+
+## Randy Newman Discusses New Song Inspired by Taylor Swift
+
+- first seen: 2026-12-18 17:38 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman revealed he was inspired by Taylor Swift for his new song. He shared the details of this musical connection in a recent interview with People.com.
+- sources:
+  - [established] People — https://people.com/randy-newman-told-taylor-swift-new-song-inspired-by-her-12392657
 
 ## Randy Newman Praises Taylor Swift's Talent
 
@@ -70,9 +94,10 @@ Stories: 104
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
 
 ## Randy Newman Releases Song Inspired by Taylor Swift
