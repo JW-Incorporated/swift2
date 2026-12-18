@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 104
+
+## Taylor Swift's Former Beverly Hills Home Sells for $6.9 Million
+
+- first seen: 2026-12-18 20:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's former estate in Beverly Hills, known for being the place where she wrote '1989', has been sold for $6.9 million.
+- sources:
+  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/taylor-swift-former-beverly-hills-home-where-she-wrote-1989-sells/
+
+## Pajiba Highlights Major Celebrity and Pop Culture Stories for 2026
+
+- first seen: 2026-12-18 20:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Pajiba has compiled a list of the biggest celebrity and pop culture stories expected in 2026. The article showcases trends and significant events likely to impact the entertainment industry in the future.
+- sources:
+  - [unverified] Pajiba — https://www.pajiba.com/celebrities_are_better_than_you/taylor-swift-kelly-clarkson-world-cup-robert-pattinson-biggest-celebrity-pop-culture-stories-of-2026.php
+
+## Showgirl Files Second Lawsuit Against Taylor Swift
+
+- first seen: 2026-12-18 20:36 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A Las Vegas showgirl has initiated a second lawsuit against Taylor Swift. Details regarding the reasons for the lawsuit have not been disclosed in the brief news item.
+- sources:
+  - [unverified] KLAS 8 News Now — https://www.8newsnow.com/entertainment-news/las-vegas-showgirl-sues-taylor-swift-for-second-time/
 
 ## Taylor Swift's Upcoming Album May Reflect Her Early Career
 
@@ -110,12 +134,13 @@ Stories: 106
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/
+  - [unverified] VICE — https://www.vice.com/en/article/why-one-of-the-greatest-songwriters-of-all-time-compared-taylor-swift-to-paul-mccartney-and-bruce-springsteen/
 
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
@@ -857,48 +882,3 @@ Stories: 106
   - [unverified] NBC4 WCMH-TV — https://www.nbc4i.com/entertainment-news/ap-entertainment/ap-oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/movies/oscar-shortlist-odyssey-taylor-swift.html
   - [unverified] WTOP News — https://wtop.com/national/2026/12/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
-
-## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
-
-- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 5
-- summary: The shortlist for the Best Original Song at the 2027 Oscars has been revealed, featuring Taylor Swift alongside artists like Damon Albarn, Charli XCX, and Noah Kahan. The announcement highlights the diverse musical talent being recognized this year.
-- sources:
-  - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist/story?id=138950688
-  - [unverified] Consequence of Sound — https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/
-  - [unverified] Everett Post — https://www.everettpost.com/entertainment/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song/
-  - [unverified] Good Morning America — https://www.goodmorningamerica.com/culture/story/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist-138950688
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/films/news/taylor-swift-oscars-shortlist-toy-story-b3103353.html
-
-## Taylor Swift's 'I Knew It, I Knew You' Nominated for 2027 Oscars
-
-- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's song 'I Knew It, I Knew You' has been shortlisted for the Best Original Song category at the 2027 Oscars according to People.com. This recognition highlights her ongoing influence in the music industry.
-- sources:
-  - [established] People — https://people.com/taylor-swift-makes-2027-oscars-shortlist-best-original-song-12378385
-
-## Taylor Swift's 'La Bola Negra' Makes Oscar Shortlist for Original Song
-
-- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's song 'La Bola Negra' has been included in the shortlist for the Oscar for Best Original Song, according to Deadline. This recognition highlights Swift's impact and contribution to music in film.
-- sources:
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/taylor-swift-la-bola-negra-eisenberg-oscar-original-song-1237250964/
-
-## Jason Isbell Joins Taylor Swift's Birthday Dinner, Sparking TS13 Theories
-
-- first seen: 2026-12-15 20:14 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Jason Isbell's presence at Taylor Swift's birthday dinner has led fans to speculate about potential meanings related to her upcoming projects, particularly TS13. The fan theories have generated significant buzz online.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74711613/taylor-swift-jason-isbell-collaboration-rumors/
-
-## Taylor Swift Facing Another Lawsuit Over Trademark Issues
-
-- first seen: 2026-12-15 20:14 UTC | category: business | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: A new lawsuit has been filed against Taylor Swift by a rival claiming trademark infringement over her recent posts. The lawsuit adds to the ongoing legal challenges Swift faces related to the 'Showgirl' trademark.
-- sources:
-  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-life-of-a-showgirl-trademark-feud-new-lawsuit/
-  - [unverified] Bloomberg Law News — https://news.bloomberglaw.com/california-brief/taylor-swift-sued-again-by-showgirl-trademark-rival-over-posts
