@@ -8,7 +8,7 @@ import {
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
-import { eraPath, eraPhrase, storyPath } from './findable-paths';
+import { BLANK_SPACES_PATH, eraPath, eraPhrase, storyPath } from './findable-paths';
 import { clampOnWord, resolveShareTarget } from './share-target';
 import {
   coverOf,
@@ -27,11 +27,13 @@ import './vault-wiring';
 // so a page cannot be listed without existing or exist without being listed.
 
 export {
+  BLANK_SPACES_PATH,
   eraExperiencePath,
   eraPath,
   eraPhrase,
   storyExperiencePath,
   storyPath,
+  threadPath,
 } from './findable-paths';
 export { eraPageMoments, type EraPageMoment } from './era-page-moments';
 
@@ -57,9 +59,20 @@ const MAX_DESCRIPTION = 155;
 
 export function eraPageMeta(era: Era): EraPageMeta {
   const share = resolveShareTarget({ era: era.id });
+  // What the page holds, in the words its own hero uses, before the era's tagline: a result
+  // that says what a click gets wins more of them than a mood line (docs/decisions.md 2026-12-18).
+  const moments = contentForEra(era.id).length;
+  const tracks = tracksForEra(era.id).length;
+  const holds = [
+    `${moments} sourced ${moments === 1 ? 'moment' : 'moments'}`,
+    ...(tracks > 0 ? [`${indefiniteArticle(tracks)} ${tracks}-song track guide`] : []),
+  ].join(' and ');
   return {
     title: `Taylor Swift’s ${eraPhrase(era)} (${era.yearLabel}) — Long Live`,
-    description: clampOnWord(`${era.yearLabel}: ${era.tagline} ${era.intro}`, MAX_DESCRIPTION),
+    description: clampOnWord(
+      `Taylor Swift’s ${eraPhrase(era)}, ${era.yearLabel}: ${holds}, fan-made. ${era.tagline} ${era.intro}`,
+      MAX_DESCRIPTION,
+    ),
     path: eraPath(era.id),
     ogImage: {
       url: `/api/og?era=${encodeURIComponent(era.id)}`,
@@ -135,13 +148,15 @@ export interface FindableEntry {
 }
 
 /**
- * Every indexable page this module owns, in sitemap order: the eras, then
- * every story above the §4.1 floor. An era carries the newest day one of its
- * stories went live; a story with no `publishedOn` carries no date.
+ * Every indexable page this module owns, in sitemap order: the eras, the
+ * Blank Spaces timeline, then every story above the §4.1 floor. An era carries
+ * the newest day one of its stories went live; a story with no `publishedOn`
+ * and the timeline carry no date.
  */
 export function findableEntries(): FindableEntry[] {
   return [
     ...ERAS.map((era) => ({ path: eraPath(era.id), lastModified: newestPublishedOn(era.id) })),
+    { path: BLANK_SPACES_PATH },
     ...stories()
       .filter(isIndexableStory)
       .map((item) => ({ path: storyPath(storyKey(item)), lastModified: item.publishedOn })),

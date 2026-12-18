@@ -24,6 +24,14 @@ export function storyPath(slug: string): string {
   return `/story/${slug}`;
 }
 
+/** The Blank Spaces page: the Love Story thread's relationship timeline. */
+export const BLANK_SPACES_PATH = '/blank-spaces';
+
+/** Where a link to a thread goes: its own page when it has one, else the reader's `?lens=` deep link. */
+export function threadPath(threadId: string): string {
+  return threadId === 'love-story' ? BLANK_SPACES_PATH : `/?lens=${threadId}`;
+}
+
 /** The same moment inside the full experience (the reader's existing deep link). */
 export function storyExperiencePath(slug: string): string {
   return `/?item=${encodeURIComponent(slug)}`;
