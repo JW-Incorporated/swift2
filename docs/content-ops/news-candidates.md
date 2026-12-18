@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 97
+
+## Taylor Swift's Makeup Artist Reveals Favorite Beauty Gifts
+
+- first seen: 2026-12-18 00:12 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift’s makeup artist highlights her top beauty gifts including a favored body oil and an effective red light mask. These products are shared to showcase what inspires Swift's beauty regimen.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/17/style/taylor-swift-makeup-artist-lorrie-turk-shares-the-best-beauty-gifts/
+
+## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
 
 ## Frisco King Stars Discuss What Connects Swift and Sheridan
 
