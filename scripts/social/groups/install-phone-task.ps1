@@ -23,6 +23,10 @@ if ($Remove) {
   return
 }
 
+# The task reads the folder the way the tool does, so another one is only for a trial without it.
+$taskGroups = $(if ($env:GROUP_POSTS_DIR) { $env:GROUP_POSTS_DIR } else { Join-Path $env:USERPROFILE '.longlive\groups' })
+if (-not $WithoutTask -and [IO.Path]::GetFullPath($GroupsDir) -ne [IO.Path]::GetFullPath($taskGroups)) { throw "The task reads $taskGroups. Another -GroupsDir works only with -WithoutTask." }
+
 $node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
 $tool = Join-Path $Root 'code\scripts\social\groups\comments\phone.mjs'
 if (-not (Test-Path -LiteralPath $tool)) { throw 'The clone has no phone.mjs yet: run install-task.ps1 first.' }

@@ -9,7 +9,7 @@ import { home, model, NOW, post, writer } from './fixtures.test-helper';
 import { groupsBlock, weekWindowFor } from '../../learning/collect.mjs';
 import { COUNT_KEYS, countPath, countsOnly, dayCounts, pushCounts } from './counts.mjs';
 import { makeDay } from './make.mjs';
-import { countDay, discordHook, phoneDay, POSTED, readHook, saveCards, SKIPPED } from './phone.mjs';
+import { countDay, discordHook, phoneDay, POSTED, probe, readHook, saveCards, SKIPPED } from './phone.mjs';
 
 const DAY = '2026-12-16';
 const HOOK = 'https://discord.com/api/webhooks/123456789012345678/secret-part';
@@ -21,12 +21,15 @@ function fakeHook() {
   const marks = new Map<string, string[]>();
   return { sent, marks, hook: { send: async (text: string) => { sent.push(text); return String(sent.length); }, marks: async (id: string) => marks.get(id) ?? [], wait: async () => {} } };
 }
-/** gh as far as the tests know it: nothing on main yet. */
-function fakeGh(onMain = false) {
+/** gh as far as the tests know it: nothing on main yet, no pull request open, unless a test says so. */
+function fakeGh(onMain = false, { open = [] as Loose[], fails = (() => false) as (args: string[]) => boolean } = {}) {
   const calls: string[][] = [];
   const gh = async (args: string[]) => {
     calls.push(args);
+    if (fails(args)) throw Object.assign(new Error('gh failed'), { stderr: 'HTTP 502' });
     if (args[1]?.endsWith('?ref=main')) { if (onMain) return 'sha\n'; throw Object.assign(new Error('gh api failed'), { stderr: 'gh: Not Found (HTTP 404)' }); }
+    if (args[0] === 'pr' && args[1] === 'list') return JSON.stringify(open.map(({ headRefName, url }) => ({ headRefName, url })));
+    if (args[0] === 'pr' && args[1] === 'view') return `${open.find(({ url }) => url === args[2]).files.join('\n')}\n`;
     if (args[1]?.endsWith('/git/ref/heads/main')) return 'abc123\n';
     if (args[0] === 'pr' && args[1] === 'create') return 'https://github.com/JW-Incorporated/swift2/pull/1\n';
     return '';
@@ -65,7 +68,7 @@ describe('to main', () => {
   });
   it('opens nothing when the files are there, and stops on any other error', async () => {
     const { gh, calls } = fakeGh(true);
-    expect(await pushCounts([counts], { gh })).toEqual({ dates: [DAY], pr: null });
+    expect(await pushCounts([counts], { gh })).toEqual({ dates: [DAY], pr: null, armed: true });
     expect(calls).toHaveLength(1);
     await expect(pushCounts([counts], { gh: async () => { throw Object.assign(new Error('x'), { stderr: 'HTTP 502' }); } })).rejects.toThrow();
   });
@@ -75,7 +78,7 @@ describe('the phone', () => {
   const makeToday = (at: ReturnType<typeof home>) => makeDay({ groupsDir: at.groupsDir, page: at.page, now: () => NOW, ask: model().ask, claude: writer().claude, switches: () => [OFF], open: vi.fn() });
   const only = (groupId: string) => (groupId === 'open-porch' ? [post(1), post(2), post(3), post(4)] : []);
 
-  it('sends each card once, counts the day after it and lets no name or text reach the committed file', async () => {
+  it('sends each card once, counts the day two days later and lets no name or text reach the committed file', async () => {
     const at = home(only);
     expect(await makeToday(at)).toBe('3 posts on the page');
     const { hook, sent, marks } = fakeHook();
@@ -90,21 +93,22 @@ describe('the phone', () => {
     marks.set('1', [POSTED]);
     marks.set('4', [SKIPPED]);
     record(at.groupsDir, { event: 'removed', at: new Date(NOW + 3_600_000).toISOString(), groupId: 'open-porch' });
-    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, hook, gh })).toBe('0 cards sent, 1 days counted, 1 sent to the repo: https://github.com/JW-Incorporated/swift2/pull/1');
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, hook, gh })).toBe('0 cards sent, 0 days counted, 0 sent to the repo');
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, hook, gh })).toBe('0 cards sent, 1 days counted, 1 sent to the repo: https://github.com/JW-Incorporated/swift2/pull/1');
     const [file] = putContents(calls);
     expect(JSON.parse(file.text)).toEqual({ date: DAY, offered: 3, pressed: 1, removals: 1, warnings: 0 });
     const everything = JSON.stringify(calls);
     for (const secret of [...exampleList().groups.map(({ name: one }: Loose) => one), ...sent.slice(1, 3), 'facebook.com', 'elevator', 'secret-part']) expect(everything).not.toContain(secret);
     // The texts are gone from the PC once the day is counted, and nothing is sent twice.
     expect(readFileSync(path.join(at.dir, 'phone', `${DAY}.json`), 'utf8')).not.toContain(name);
-    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, hook, gh })).toBe('0 cards sent, 1 days counted, 0 sent to the repo');
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, hook, gh })).toBe('0 cards sent, 1 days counted, 0 sent to the repo');
   });
 
   it('counts nothing for a day whose cards never went out, or that the PC missed', async () => {
     const at = home(only);
     await makeToday(at);
     const { gh, calls } = fakeGh();
-    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, gh })).toBe('0 cards sent, 0 days counted, 0 sent to the repo');
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, gh })).toBe('0 cards sent, 0 days counted, 0 sent to the repo');
     expect(await countDay(at.dir, '2026-12-14', { events: [] })).toBeNull();
     expect(calls).toEqual([]);
     expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 9 * 86_400_000, hook: fakeHook().hook, gh })).toMatch(/0 days counted/);
@@ -115,7 +119,7 @@ describe('the phone', () => {
     const at = home(only);
     saveCards(at.dir, DAY, []);
     const { gh, calls } = fakeGh();
-    await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, gh });
+    await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, gh });
     expect(JSON.parse(putContents(calls)[0].text)).toEqual({ date: DAY, offered: 0, pressed: 0, removals: 0, warnings: 0 });
   });
 
@@ -129,6 +133,59 @@ describe('the phone', () => {
     writeFileSync(file, JSON.stringify(day));
     saveCards(at.dir, DAY, [card('3')]);
     expect(JSON.parse(readFileSync(file, 'utf8')).cards.map(({ id, messages }: Loose) => `${id}:${messages.length}`)).toEqual(['3:0', '1:1']);
+  });
+});
+
+describe('late marks and failed pushes', () => {
+  const makeToday = (at: ReturnType<typeof home>) => makeDay({ groupsDir: at.groupsDir, page: at.page, now: () => NOW, ask: model().ask, claude: writer().claude, switches: () => [OFF], open: vi.fn() });
+  const only = (groupId: string) => (groupId === 'open-porch' ? [post(1), post(2), post(3), post(4)] : []);
+  const dayOf = (at: ReturnType<typeof home>) => JSON.parse(readFileSync(path.join(at.dir, 'phone', `${DAY}.json`), 'utf8'));
+  const PR = 'https://github.com/JW-Incorporated/swift2/pull/1';
+
+  it('still counts a ✅ added the day after', async () => {
+    const at = home(only);
+    await makeToday(at);
+    const { hook, marks } = fakeHook();
+    const { gh, calls } = fakeGh();
+    await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, hook, gh });
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000, hook, gh })).toMatch(/0 days counted/);
+    marks.set('1', [POSTED]);
+    await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, hook, gh });
+    expect(JSON.parse(putContents(calls)[0].text)).toMatchObject({ offered: 3, pressed: 1 });
+  });
+
+  it('keeps a day unsent while auto-merge is not set, and arms the open pull request again instead of a second one', async () => {
+    const at = home(only);
+    saveCards(at.dir, DAY, []);
+    const lines: string[] = [];
+    const first = fakeGh(false, { fails: (args) => args[1] === 'merge' });
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, gh: first.gh, log: (line: string) => lines.push(line) })).toMatch(/auto-merge could not be set/);
+    expect(lines.filter((line) => line.startsWith('failed'))).toEqual([`failed: auto-merge could not be set on ${PR}; the next start tries again`]);
+    expect(dayOf(at).pushed).toBe(false);
+    const second = fakeGh(false, { open: [{ headRefName: 'groups-metrics/2026-12-16-1', url: PR, files: [countPath(DAY)] }] });
+    expect(await phoneDay({ groupsDir: at.groupsDir, now: () => NOW + 2 * 86_400_000, gh: second.gh })).toBe(`0 cards sent, 1 days counted, 1 sent to the repo: ${PR}`);
+    expect(second.calls.some((args) => args.includes(`repos/JW-Incorporated/swift2/git/refs`) || args[1] === 'create')).toBe(false);
+    expect(second.calls.at(-1)).toEqual(['pr', 'merge', PR, '--repo', 'JW-Incorporated/swift2', '--squash', '--auto', '--delete-branch']);
+    expect(dayOf(at).pushed).toBe(true);
+  });
+
+  it('deletes a branch whose pull request could not be opened, and leaves days out of an open one waiting', async () => {
+    const broken = fakeGh(false, { fails: (args) => args.includes('PUT') });
+    await expect(pushCounts([counts], { gh: broken.gh, stamp: 7 })).rejects.toThrow();
+    expect(broken.calls.at(-1)).toEqual(['api', '-X', 'DELETE', 'repos/JW-Incorporated/swift2/git/refs/heads/groups-metrics/2026-12-16-7', '--silent']);
+    const open = fakeGh(false, { open: [{ headRefName: 'feature/other', url: 'x', files: [] }, { headRefName: 'groups-metrics/2026-12-15-1', url: PR, files: [countPath('2026-12-15')] }] });
+    expect(await pushCounts([{ ...counts, date: '2026-12-15' }, counts], { gh: open.gh })).toEqual({ dates: ['2026-12-15'], pr: PR, armed: true });
+  });
+});
+
+describe('the probe', () => {
+  it('sends one test card, then says only how many reactions it has', async () => {
+    const at = home();
+    const { hook, sent, marks } = fakeHook();
+    expect(await probe(at.dir, hook)).toMatch(/^Sent a test card/);
+    marks.set('1', [POSTED, SKIPPED]);
+    expect(await probe(at.dir, hook)).toBe('Reactions found: 2');
+    expect(sent).toHaveLength(1);
   });
 });
 
@@ -166,5 +223,7 @@ describe('the installer of the phone task', () => {
     expect(text).toMatch(/-RunLevel Limited/);
     expect(text).toMatch(/Read-Host -AsSecureString/);
     expect(text).not.toMatch(/Write-(?:Output|Host)[^\n]*\$address/);
+    // The task reads the default folder, so another one is refused unless no task is made.
+    expect(text).toMatch(/if \(-not \$WithoutTask -and \[IO\.Path\]::GetFullPath\(\$GroupsDir\) -ne/);
   });
 });

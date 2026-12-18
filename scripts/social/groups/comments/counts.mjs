@@ -44,21 +44,37 @@ async function onMain(gh, date) {
 /**
  * Lands the files the way growth-snapshot.yml lands social/metrics: a branch, one pull request,
  * auto-merge once `build` is green. Through the owner's own `gh` on this PC, so no key is stored
- * here. Returns the dates that are on main or on their way, and the pull request (or null).
+ * here. One such pull request at a time: an open one is armed again instead of a second one.
+ * Returns the dates that are on main or in an armed pull request (only those are done), the pull
+ * request (or null), and whether auto-merge is set on it.
  */
 export async function pushCounts(days, { gh = runGh, stamp = Date.now() } = {}) {
+  const done = [];
   const fresh = [];
-  for (const counts of days) if (!(await onMain(gh, counts.date))) fresh.push(countsOnly(counts));
-  if (!fresh.length) return { dates: days.map(({ date }) => date), pr: null };
+  for (const counts of days) ((await onMain(gh, counts.date)) ? done : fresh).push(countsOnly(counts));
+  const result = (pr, armed, sent) => ({ dates: [...done, ...(armed ? sent : [])].map(({ date }) => date), pr, armed });
+  if (!fresh.length) return result(null, true, []);
+  const arm = (pr) => gh(['pr', 'merge', pr, '--repo', REPO, '--squash', '--auto', '--delete-branch']).then(() => true, () => false);
+  const open = JSON.parse(await gh(['pr', 'list', '--repo', REPO, '--state', 'open', '--limit', '100', '--json', 'headRefName,url'])).find(({ headRefName }) => headRefName.startsWith('groups-metrics/'));
+  if (open) {
+    const files = (await gh(['pr', 'view', open.url, '--repo', REPO, '--json', 'files', '--jq', '.files[].path'])).split(/\r?\n/);
+    // The days not in it wait until it has merged.
+    return result(open.url, await arm(open.url), fresh.filter(({ date }) => files.includes(countPath(date))));
+  }
   const dates = fresh.map(({ date }) => date).join(', ');
   const branch = `groups-metrics/${fresh.at(-1).date}-${stamp}`;
-  const sha = (await gh(['api', `repos/${REPO}/git/ref/heads/main`, '--jq', '.object.sha'])).trim();
-  await gh(['api', '-X', 'POST', `repos/${REPO}/git/refs`, '-f', `ref=refs/heads/${branch}`, '-f', `sha=${sha}`, '--silent']);
-  for (const counts of fresh) {
-    await gh(['api', '-X', 'PUT', `repos/${REPO}/contents/${countPath(counts.date)}`, '-f', `message=groups: counts of ${counts.date}`, '-f', `content=${Buffer.from(countText(counts)).toString('base64')}`, '-f', `branch=${branch}`, '--silent']);
+  let pr;
+  try {
+    const sha = (await gh(['api', `repos/${REPO}/git/ref/heads/main`, '--jq', '.object.sha'])).trim();
+    await gh(['api', '-X', 'POST', `repos/${REPO}/git/refs`, '-f', `ref=refs/heads/${branch}`, '-f', `sha=${sha}`, '--silent']);
+    for (const counts of fresh) {
+      await gh(['api', '-X', 'PUT', `repos/${REPO}/contents/${countPath(counts.date)}`, '-f', `message=groups: counts of ${counts.date}`, '-f', `content=${Buffer.from(countText(counts)).toString('base64')}`, '-f', `branch=${branch}`, '--silent']);
+    }
+    pr = (await gh(['pr', 'create', '--repo', REPO, '--base', 'main', '--head', branch, '--title', `groups: counts of ${dates}`, '--body', 'Daily counts of the fan-group comments from the PC: offered, posted by the owner, removals, warnings. Numbers only (docs/social/group-comments.md).'])).trim().split('\n').at(-1);
+  } catch (error) {
+    // No branch without its pull request: the next start begins again from main.
+    await gh(['api', '-X', 'DELETE', `repos/${REPO}/git/refs/heads/${branch}`, '--silent']).catch(() => {});
+    throw error;
   }
-  const pr = (await gh(['pr', 'create', '--repo', REPO, '--base', 'main', '--head', branch, '--title', `groups: counts of ${dates}`, '--body', 'Daily counts of the fan-group comments from the PC: offered, posted by the owner, removals, warnings. Numbers only (docs/social/group-comments.md).'])).trim().split('\n').at(-1);
-  // The pull request is open now: a second one tomorrow would only bring the same files again.
-  const armed = await gh(['pr', 'merge', pr, '--repo', REPO, '--squash', '--auto', '--delete-branch']).then(() => true, () => false);
-  return { dates: days.map(({ date }) => date), pr, armed };
+  return result(pr, await arm(pr), fresh);
 }

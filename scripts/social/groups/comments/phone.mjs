@@ -5,12 +5,13 @@
 //   1. sends the cards of today not sent yet to a private Discord channel, through its webhook: per
 //      post one message with the group and the link, then one message per comment, so that "Copy
 //      Text" copies just the comment. The webhook address stays in <groups>/phone.env
-//   2. reads the owner's ✅ (posted) and ❌ (skipped) on the cards of the days before, and keeps the
+//   2. reads the owner's ✅ (posted) and ❌ (skipped) on the cards of days two days old or more, and keeps the
 //      counts of each such day (counts.mjs); a day whose marks cannot be read waits for the next start
 //   3. sends the counts that are not on main yet, in one auto-merging pull request (counts.mjs)
 // Nothing here writes on Facebook. The log says numbers and codes: no name, text or address.
 //   phone.mjs           all three
 //   phone.mjs --check   is there a webhook address? Writes and sends nothing
+//   phone.mjs --probe   sends one test card; run again, it prints how many reactions it has
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -25,6 +26,8 @@ const HOOK = /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\
 export const HOOK_KEY = 'GROUP_COMMENTS_WEBHOOK_URL';
 /** Long enough for a PC that was off for some days; then a day is "no data". */
 const KEEP_DAYS = 8;
+/** A ✅ often comes in the evening or the day after: a day is counted when it is this many days old. */
+export const COUNT_AFTER_DAYS = 2;
 const GAP_MS = 1200;
 export const POSTED = '✅';
 export const SKIPPED = '❌';
@@ -116,13 +119,14 @@ const daysOf = (dir) => (existsSync(phoneDir(dir)) ? readdirSync(phoneDir(dir)).
 export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh, log = () => {} }) {
   const dir = commentsDir(groupsDir);
   const today = localDate(new Date(now()));
+  const ripe = localDate(new Date(now() - COUNT_AFTER_DAYS * 86_400_000));
   const oldest = localDate(new Date(now() - KEEP_DAYS * 86_400_000));
   for (const date of daysOf(dir)) if (date < oldest) rmSync(dayFile(dir, date), { force: true });
   const sent = hook ? await sendDay(dir, today, hook) : 0;
   if (!hook) log('no webhook in phone.env: the cards stay on the page only, and no day is counted');
   let events = null;
   const counted = [];
-  for (const date of daysOf(dir).filter((date) => date < today)) {
+  for (const date of daysOf(dir).filter((date) => date <= ripe)) {
     try {
       events ??= readLedger(groupsDir);
       if (await countDay(dir, date, { hook, events })) counted.push(date);
@@ -132,10 +136,23 @@ export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh
   let pr = null;
   if (waiting.length) {
     const pushed = await pushCounts(waiting.map(({ counts }) => counts), gh ? { gh } : {});
-    for (const day of waiting) writeDay(dir, { ...day, pushed: true });
-    pr = pushed.pr ? `${pushed.pr}${pushed.armed === false ? ' (auto-merge could not be set)' : ''}` : 'none needed';
+    for (const day of waiting) if (pushed.dates.includes(day.date)) writeDay(dir, { ...day, pushed: true });
+    // Not done: the next start arms the same pull request again.
+    if (!pushed.armed) log(`failed: auto-merge could not be set on ${pushed.pr}; the next start tries again`);
+    pr = pushed.pr ? `${pushed.pr}${pushed.armed ? '' : ' (auto-merge could not be set)'}` : 'none needed';
   }
   return `${sent} cards sent, ${counted.length} days counted, ${waiting.length} sent to the repo${pr ? `: ${pr}` : ''}`;
+}
+
+/** --probe: the first start sends one test card, each later one reads it back. Says only how many reactions it has. */
+export async function probe(dir, hook) {
+  const file = path.join(phoneDir(dir), 'probe.json');
+  if (!existsSync(file)) {
+    const id = await hook.send('Test card from the PC, nothing to post. React to it with anything, then run --probe again.');
+    writeWhole(file, `${JSON.stringify({ id })}\n`);
+    return 'Sent a test card. React to it, then run --probe again.';
+  }
+  return `Reactions found: ${(await hook.marks(JSON.parse(readFileSync(file, 'utf8')).id)).length}`;
 }
 
 if (isMain(import.meta.url, process.argv[1])) {
@@ -147,9 +164,12 @@ if (isMain(import.meta.url, process.argv[1])) {
       console.log(url ? 'The webhook address is there.' : 'There is no webhook address in phone.env yet.');
       process.exit(0);
     }
-    log(await phoneDay({ hook: url && discordHook(url), log }));
+    if (process.argv.includes('--probe')) {
+      if (!url) throw new Error('There is no webhook address in phone.env yet.');
+      console.log(await probe(commentsDir(dataDir()), discordHook(url)));
+    } else log(await phoneDay({ hook: url && discordHook(url), log }));
   } catch (error) {
-    if (process.argv.includes('--check')) console.error(error.message);
+    if (process.argv.includes('--check') || process.argv.includes('--probe')) console.error(error.message);
     else log(`failed: ${error.message}`);
     process.exitCode = 1;
   }
