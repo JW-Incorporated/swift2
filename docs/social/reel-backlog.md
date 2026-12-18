@@ -85,7 +85,7 @@ Together: one clowning, two features, one clue, one secret. Three can be made wi
 | Story pages | `/story/<name>` | yes | used in most |
 | Shop the look | on stories with a look | yes | part of 40 |
 | Threads | `/?mode=threads` | yes | through its threads |
-| Blank Spaces | `/?lens=love-story` | yes | 0, in work |
+| Blank Spaces | `/blank-spaces` (reader: `/?lens=love-story`) | yes | 0, in work |
 | End Game | `/?lens=the-proposal` | yes | **none**: her private life, and the studio refuses the page |
 | The Runway | `/?lens=fashion` | yes | 8 |
 | Taylor's Version | `/?lens=taylors-version` | yes | 14, end of 5 |

@@ -613,9 +613,9 @@ export const SERIES_FOOT = ['longlivets.com', 'made by fans'];
 
 /** Is this reel one of the series? A piece is named after its entry, with the day it goes out behind it. */
 export const isSeriesReel = (reelId) => SERIES_ORDER.some(({ id }) => reelId === id || String(reelId ?? '').startsWith(`${id}-`));
-/** The series' own page on the site: Blank Spaces is the thread `love-story` (supabase/seed/lenses/threads.mjs), opened by `?lens=`. Every caption from 2026-12-18 on links it. */
-export const SERIES_PAGE = 'https://www.longlivets.com/?lens=love-story';
-export const SERIES_PAGE_LINK = /longlivets\.com\/\?lens=love-story(?![\w-])/i;
+/** The series' own page on the site: `/blank-spaces`, the indexable page of the thread `love-story` (#7877). Every caption from 2026-12-18 on links it; the reader link `?lens=love-story` still passes for captions drafted on it in between. */
+export const SERIES_PAGE = 'https://www.longlivets.com/blank-spaces';
+export const SERIES_PAGE_LINK = /longlivets\.com\/(?:blank-spaces|\?lens=love-story)(?![\w-])/i;
 /** Captions written before that with the bare name only: staged in social/scheduled or open as a draft, so never edited (a signature covers the body). Shrink-only. */
 export const SERIES_BARE_NAME = Object.freeze([
   'blank-spaces-map-2026-12-18',

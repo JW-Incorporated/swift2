@@ -91,9 +91,9 @@ describe('what the viewer sees', () => {
 });
 
 it('refuses a line about the post itself, and keeps the music video of a song', async () => {
-  for (const meta of ['the word i love most on the Fearless slide is non-consecutive', 'high-waisted shorts in this video are the whole point', 'that reel ends on the shorts and i approve'])
+  for (const meta of ['the word i love most on the Fearless slide is non-consecutive', 'high-waisted shorts in this video are the whole point', 'this reel ends on the shorts and i approve'])
     expect(await faultsOf(cut(), lines([meta, 'Both Jingle Balls that December saw the shorts again']))).toMatch(/talks about the post itself/);
-  for (const fine of ['high-waisted shorts at both jingle balls, in december', 'that post-folklore glow but in high-waisted shorts', 'in the video she wears high-waisted shorts', 'high-waisted shorts on the water slide', 'the shorts slides in at the jingle balls', 'shorts on screen at both jingle balls'])
+  for (const fine of ['high-waisted shorts at both jingle balls, in december', 'that post-folklore glow but in high-waisted shorts', 'in the video she wears high-waisted shorts', 'high-waisted shorts on the water slide', 'the shorts slides in at the jingle balls', 'shorts on screen at both jingle balls', 'that video where she wears high-waisted shorts'])
     expect(await faultsOf(cut(), lines([fine, 'Both Jingle Balls that December saw the shorts again'])), fine).not.toMatch(/post itself/);
 });
 

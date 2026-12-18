@@ -608,7 +608,7 @@ row's `storyLink` (`scripts/social/lib/draft-inputs.mjs`), and the daily and
 weekly runner prompts name the story page as the link. The same check fails an
 `?era=<id>` link to an era and prints `https://www.longlivets.com/era/<id>`.
 The reel and carousel captions end on the page code picks for them, and a
-Blank Spaces reel links `/?lens=love-story` (`docs/social/captions.md`,
+Blank Spaces reel links `/blank-spaces` (`docs/social/captions.md`,
 `docs/social/blank-spaces-series.md`).
 
 **Rule 7 — mind X's real length limit, and it's weighted, not raw characters.**
