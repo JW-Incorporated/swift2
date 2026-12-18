@@ -90,6 +90,8 @@ const happy = () => ({
   create: { status: 201, body: { post: post() } } as Reply,
   read: ok({ post: post() }),
   stats: ok({}),
+  commented: ok({ data: [], pagination: { hasMore: false, nextCursor: null }, meta: { accountsQueried: 1, accountsFailed: 0, failedAccounts: [] } }),
+  thread: ok({ status: 'success', comments: [], pagination: { hasMore: false } }),
 });
 export type Routes = { [K in keyof ReturnType<typeof happy>]: Reply | Reply[] };
 
@@ -103,6 +105,8 @@ function routeOf({ method, url, path: at, body }: Call): keyof Routes | null {
   if (method === 'GET' && /^\/accounts\/\w+\/posts$/.test(at)) return 'videos';
   if (method === 'GET' && at.startsWith('/posts/')) return 'read';
   if (method === 'GET' && at === '/analytics') return 'stats';
+  if (method === 'GET' && at === '/inbox/comments') return 'commented';
+  if (method === 'GET' && at.startsWith('/inbox/comments/')) return 'thread';
   if (method === 'POST' && at === '/media/presign') return 'presign';
   if (method === 'POST' && at === '/posts') return body?.dryRun === true ? 'dryRun' : 'create';
   return null;

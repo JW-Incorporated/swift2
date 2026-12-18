@@ -425,6 +425,7 @@ posting path (the poster shares only its Page token exchange).
 | IG comments + replies | `/{ig}/media` (last 10 posts / 14 days) → `/{media}/comments?fields=…,replies{…}` | `instagram_manage_comments` |
 | IG mentions / tags | `/{ig}/tags` (once an hour) | `instagram_basic` |
 | IG DMs | `/{ig}/conversations?platform=instagram` (Page token from `/{page}?fields=access_token`, user token as fallback) | `instagram_manage_messages` |
+| TikTok comments + replies (#7862) | Zernio, not Graph: `GET /v1/inbox/comments?platform=tiktok&accountId=…&minComments=1` → `GET /v1/inbox/comments/{videoId}?accountId=…` (newest 8 videos, 2 pages of 50 each) | Zernio Inbox (`ZERNIO_API_KEY`) |
 | FB Page comments | `/{page}/posts` (last 10 posts) → `/{post}/comments?filter=stream` (Page token from `/{page}?fields=access_token`, shared with DMs, one call per run; user token as fallback) | `pages_read_engagement` |
 
 **Rate budget.** `IG_ACCESS_TOKEN` is shared with the live poster and Graph
@@ -473,11 +474,33 @@ ledger file is rewritten after every message, so a crash mid-run cannot resend
 what already went out; if the final ledger push fails after messages went out,
 the next run can repeat them (at-least-once beats a missed reply).
 
+**TikTok (2026-12-18, #7862).** `lib/reply-tiktok.mjs` reads our TikTok comments
+through Zernio's Comments API (docs.zernio.com/products/comments.md). It makes
+no call before 2026-12-22 08:00 UTC (`TIKTOK_FIRST_DAY` in
+`lib/tiktok-rollout.mjs`), the first moment a reel of ours can be on TikTok.
+Every run does the connector's account check first (`findAccount`: exactly
+one account named @long.live.taylor2 whose profile address agrees) and reads
+only rows on that account; the Zernio workspace also holds another brand. It
+makes GET calls only: never a reply, like, hide, pin or DM. Comments by our own
+account (`from.isOwner` or our handle) are skipped. Each top-level comment
+brings its first three replies inline (Zernio's limit on TikTok); a fourth
+reply onward is not read. Ledger ids are `tt-comment:<id>`, source
+`tt_comments`, with the same first-run and 7-day rules as the other sources.
+Zernio's lists are cached up to 10 minutes. Two answers disable the source (logged
+once a day, retried hourly): 403 `INBOX_REQUIRED` (the plan lacks Zernio's
+Inbox) and 400 `PLATFORM_LIMITATION` (the account was connected through
+TikTok's developer app, not the Business app). Any other TikTok failure is
+logged and the source is retried next run; it runs after the Graph sources in
+its own guard, so it can never stop Instagram or Facebook. Its 90-second
+budget covers 1 account call, 1 list call and up to 16 thread calls a run.
+The key's per-minute limit is shared with the poster and was not checked
+against the plan; a 429 is retried once, then that read counts as failed.
+
 **Operating it.** Kill switch: repo variable `REPLY_NOTIFIER_ENABLED=false`.
 `workflow_dispatch` with `dry_run` prints what would be sent and writes
 nothing. Credentials are `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`,
-`FB_PAGE_ID` (read via `environment: social`) and the repo secret
-`DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL`; no new secrets.
+`FB_PAGE_ID`, `ZERNIO_API_KEY` (read via `environment: social`) and the repo
+secret `DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL`; no new secrets.
 
 **Out of scope, and why.**
 - **X replies/mentions** — reading them is metered API spend (paid tier) and the
