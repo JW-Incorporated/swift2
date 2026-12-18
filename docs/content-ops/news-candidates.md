@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 103
+
+## Randy Newman Releases Song Inspired by Taylor Swift
+
+- first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
+- sources:
+  - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
+
+## Randy Newman Releases Song Inspired by Taylor Swift
+
+- first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman has released a new song titled "Take Me Back (My Night Of Glory)" that draws inspiration from Taylor Swift. The release adds to the ongoing discussion of Swift's influence on contemporary artists.
+- sources:
+  - [established] Stereogum — https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music
+
+## Taylor Swift's New York City Song Analyzed for Depth
+
+- first seen: 2026-12-18 14:36 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent discussion highlights how Taylor Swift's song about New York City, previously considered superficial, is being reevaluated for its deeper meanings.
+- sources:
+  - [unverified] Vocal — https://vocal.media/beat/taylor-swifts-song-about-new-york-city-used-to-seem-superficial
+
+## Taylor Swift's Oscar Campaign Highlighted by Los Angeles Times
+
+- first seen: 2026-12-18 14:36 UTC | category: business | importance: 8
+- verification_status: single_source | source_count: 1
+- summary: According to the Los Angeles Times, Taylor Swift is putting in significant effort in her campaign for an Oscar this season. The article notes her dedication and hard work towards achieving this prestigious award.
+- sources:
+  - [established] Los Angeles Times — https://www.latimes.com/entertainment-arts/awards/newsletter/2026-12-18/taylor-swift-toy-story-5-oscars-original-song
 
 ## Taylor Swift's Birthday Look Features Unique Holiday Color Pairing
 
