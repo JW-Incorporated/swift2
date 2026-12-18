@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 99
 
 ## Rumors Surface About Taylor Swift's Pregnancy with Travis Kelce
 
@@ -845,11 +845,3 @@ Stories: 100
 - summary: E! News highlights significant pop culture moments from 2026, reflecting on events that shaped the year.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438777/every-pop-culture-moment-of-2026
-
-## Taylor Swift's Birthday Dress Inspires Winter Fashion Trends
-
-- first seen: 2026-12-15 05:09 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's recent birthday dress has sparked new ideas for winter neutrals, with inspired styles available starting at $32. The icy design is influencing seasonal fashion choices.
-- sources:
-  - [established] People — https://people.com/taylor-swift-blue-birthday-dress-december-2026-12266346
