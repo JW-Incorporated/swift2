@@ -48,11 +48,14 @@ function claimIssues(item, cover, stories) {
     else bound.add(word);
   }
   const says = stories.map((s) => new Set(claimsIn(toldBy(s))));
-  for (const [where, text, backed] of [['the cover', cover, (c) => says.every((s) => s.has(c))], ['the caption', item.body, (c) => says.some((s) => s.has(c))]]) {
+  for (const [where, text, backed] of [['the cover', cover, (c) => says.every((s) => s.has(c))], ['the caption', wordsOfCaption(item.body), (c) => says.some((s) => s.has(c))]]) {
     for (const claim of claimsIn(text)) if (!bound.has(claim) && !(says.length && backed(claim))) issues.push(`${where}: the claim "${claim}" is not in ${where === 'the cover' ? 'every one' : 'any'} of the stories; say it otherwise or bind it in \`claims\``);
   }
   return issues;
 }
+
+/** The caption without its links: a page's address is code's, not a claim, and a slug or an era id holds numbers and words no story has to say. */
+const wordsOfCaption = (body) => String(body ?? '').replace(/https?:\/\/\S+|\blonglivets\.com\S*/gi, ' ');
 
 /** Is one still what its archive story says? Also used by the daily stories (lib/story-facts.mjs). */
 export function factSlideIssues(slide, story) {
@@ -107,7 +110,7 @@ export function carouselFactIssues(item, archive) {
   const told = stories.map(toldBy).join(' ');
   const numbers = new Set([...numbersIn(told), String(factSlides(item).length)]);
   const words = new Set(wordsOf(told));
-  for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', item.body]]) {
+  for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', wordsOfCaption(item.body)]]) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);

@@ -340,8 +340,8 @@ The five pillars survive. What changes is how the copy opens.
 | Pillar | `campaign` | Source | Link |
 |---|---|---|---|
 | On this day | `heartbeat:on-this-day` | any Vault moment dated today | `/?item=<momentId>` |
-| Era deep cut | `heartbeat:era-deep-cut` | Era Secrets, month items | `/?era=<eraId>` |
-| Track fact | `heartbeat:track-fact` | track dossiers | `/?item=<momentId>` or `/?era=<eraId>` |
+| Era deep cut | `heartbeat:era-deep-cut` | Era Secrets, month items | `/era/<eraId>` |
+| Track fact | `heartbeat:track-fact` | track dossiers | `/story/<slug>` or `/era/<eraId>` |
 | Symbol thread | `heartbeat:symbol-thread` | Invisible Strings motif atlas | `/?lens=easter-eggs` |
 | Product peek | `heartbeat:product-peek` | the site itself | the surface being shown |
 | Recent site moment | `heartbeat:site-moment` | any moment the site fronted in the last 14 days that no post covers — fan, fashion, beauty, business, not only news-shaped ones | `/?item=<momentId>` |
@@ -585,8 +585,9 @@ told the page is the homepage, so the link teaches them nothing.
   404; an id is not a slug.
 - **`/?item=` is still correct for a LIVE news story** — a live item has no
   slug, so its `storyLink` is `null` — and stays so until the item is promoted
-  into the vault. `/?era=`, `/?lens=` and `/?mode=mood` are untouched by this
-  rule.
+  into the vault. `/?lens=` and `/?mode=mood` are untouched by this rule.
+- **An era links its own page, `/era/<id>`, never `/?era=<id>`** (2026-12-18,
+  `docs/decisions.md`): `?era=` opens the reader, whose canonical is `/`.
 
 *Why:* in the week to 2026-12-14 the site drew 26 visitors against 36 the week
 before and exactly **1** search pageview, because until 12-13 the whole site was
@@ -604,7 +605,11 @@ photo, card or video draft whose caption links a site story by `?item=`, and the
 finding prints the story page to paste instead. A live-news uuid and a name that
 opens nothing are left alone. Tree's daily inputs now carry each new-on-site
 row's `storyLink` (`scripts/social/lib/draft-inputs.mjs`), and the daily and
-weekly runner prompts name the story page as the link.
+weekly runner prompts name the story page as the link. The same check fails an
+`?era=<id>` link to an era and prints `https://www.longlivets.com/era/<id>`.
+The reel and carousel captions end on the page code picks for them, and a
+Blank Spaces reel links `/?lens=love-story` (`docs/social/captions.md`,
+`docs/social/blank-spaces-series.md`).
 
 **Rule 7 — mind X's real length limit, and it's weighted, not raw characters.**
 X counts any autolinked URL (including a bare domain like

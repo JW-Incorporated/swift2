@@ -5,6 +5,8 @@ import { readSources } from '../lib/reel-judge.mjs';
 import { isCarouselItem, slideLines } from '../lib/carousel-item.mjs';
 import { ERA_NAMES } from '../lib/carousel-facts.mjs';
 import { isReelItem } from '../lib/reel-item.mjs';
+import { eraPageOf, storyPageOf } from '../lib/site-item-reference.mjs';
+import { CLUE_PAIRS } from '../../../supabase/seed/lenses/clue-pairs.mjs';
 
 /** Only these have a caption. The words of a daily story are drawn on it. */
 export const needsCaption = (item) => isReelItem(item) || isCarouselItem(item);
@@ -37,11 +39,37 @@ function yearsAgo(text, day) {
 const LABELS = { reel: ['fan-made video', 'a video made by fans', 'unofficial, fan-made video', 'just a fan-made video'], carousel: ['fan-made post', 'a post made by fans', 'unofficial, fan-made post', 'just a fan-made post'] };
 const TAGS = ['#taylorswift #swifties', '#swiftie #taylorswift', '#taylorswift', '#swifties #taylorswift'];
 
-/** The last line of a caption, made by code and fixed by the piece's name: that fans made it, and the tags. */
-export function signOff(item) {
+/**
+ * The end of a caption, made by code and fixed by the piece's name: the page it is about when it has one, then that
+ * fans made it, and the tags. One caption goes to every outlet; Facebook makes the page a link, and the outlet's utm tag
+ * is added when it is sent (lib/caption-links.mjs).
+ */
+export function signOff(item, page = null) {
   const turn = [...(item.pieceId ?? item.reelId)].reduce((sum, c) => (sum * 31 + c.codePointAt(0)) % 9973, 7);
   const labels = LABELS[item.mediaKind];
-  return `${labels[turn % labels.length]} ${TAGS[turn % TAGS.length]}`;
+  return `${page ? `${page}\n` : ''}${labels[turn % labels.length]} ${TAGS[turn % TAGS.length]}`;
+}
+
+/**
+ * The page a piece sends its reader to, which search engines index (docs/marketing/social-strategy.md Rule 6b): an era's
+ * own page for a piece about one era (a site cut of an era, a carousel whose stories are all of one), else the page of
+ * the story it is about, the one the film opens first, else the first of its stories that has a page, else the era page
+ * of the clue a clue film is about. Null when none has one (live news): the caption then names no page.
+ */
+export async function pageOf(item, lead = [], { story = storyPageOf, clues = CLUE_PAIRS } = {}) {
+  const eras = isCarouselItem(item) ? [...new Set(item.slides.filter((s) => s.kind === 'fact').map((s) => s.eraId))] : item.format === 'site-cut' && item.madeWith?.structure === 'era' ? item.madeWith.eras ?? [] : [];
+  const era = eras.length === 1 ? await eraPageOf(eras[0]) : null;
+  if (era) return era;
+  for (const id of [...new Set([...lead, ...item.sources])]) {
+    const page = await story(id);
+    if (page) return page;
+  }
+  for (const id of item.sources) {
+    const clue = clues.find((c) => c.id === id);
+    const page = clue && (await eraPageOf(clue.payoff?.eraId ?? clue.plant?.eraId));
+    if (page) return page;
+  }
+  return null;
 }
 
 const titleOf = ({ text }) => /^Title: (.+)$/m.exec(text)?.[1] ?? '';
@@ -95,7 +123,7 @@ const leadFirst = (sources, seen) => (seen ? [...sources.filter((s) => seen.lead
  * `{ shown, film, beats, seen, screen, sources, outlets, end }`. `sources` are `{ id, text, reported }`. Throws when a
  * story cannot be read: nothing is written about a story nobody can look up.
  */
-export async function briefOf(item, { archive, read = readSources } = {}) {
+export async function briefOf(item, { archive, read = readSources, page = pageOf } = {}) {
   if (isCarouselItem(item)) {
     const byId = new Map(archive.map((s) => [s.id, s]));
     const sources = item.sources.map((id) => {
@@ -103,7 +131,7 @@ export async function briefOf(item, { archive, read = readSources } = {}) {
       if (!story?.date || story.hold) throw new Error(`the story ${id} may not be used`);
       return { id, text: [`Title: ${story.title}`, `Date: ${dateLabel(story)}`, `Summary: ${story.lead}`].join('\n'), reported: false };
     });
-    return { shown: SHOWN.carousel, screen: slideLines(item), seen: seenOf(item, sources, null), sources, outlets: [], end: signOff(item) };
+    return { shown: SHOWN.carousel, screen: slideLines(item), seen: seenOf(item, sources, null), sources, outlets: [], end: signOff(item, await page(item)) };
   }
   const day = item.scheduledAt.slice(0, 10);
   const sources = [];
@@ -114,5 +142,5 @@ export async function briefOf(item, { archive, read = readSources } = {}) {
   }
   const film = filmOf(item, sources);
   const seen = seenOf(item, sources, film);
-  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), film, beats: beatsOf(item, sources), seen, screen: item.onScreenText, sources: leadFirst(sources, seen), outlets: outletsOf(item.onScreenText), end: signOff(item) };
+  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), film, beats: beatsOf(item, sources), seen, screen: item.onScreenText, sources: leadFirst(sources, seen), outlets: outletsOf(item.onScreenText), end: signOff(item, await page(item, seen?.lead ?? [])) };
 }

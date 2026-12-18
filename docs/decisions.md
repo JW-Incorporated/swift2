@@ -7,6 +7,14 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — Era links go to the era page; planner and Blank Spaces captions link their page
+
+**Decision (Claude, reversible in code; the follow-up the `?item=` entry below left open, on the same plan of the owner's).** (1) `checkStoryLink` also fails an `?era=<id>` link to a real era and prints `https://www.longlivets.com/era/<id>`. 17 of 78 posts in the 30 days to 12-18 linked `?era=`, which opens the reader, whose canonical is `/`; the era page is indexed and carries the same era. A reader who taps it lands on the era's page instead of inside the reader on that era: that is the routing call, and a revert of this check undoes it. (2) The reel and carousel captions end on a page code picks (`pageOf`, `scripts/social/captions/brief.mjs`): an era page for a piece about one era, else the story page of the story it is about. (3) A Blank Spaces reel's caption links `/?lens=love-story`, the series' page (`checkSeriesLink`).
+
+**Why one caption for every outlet.** A reel or carousel has one body for Instagram, Facebook and TikTok, and the judge, the owner and the signature see that body. Showing the bare name on Instagram and TikTok would need a send-time rewrite, which posts text nobody judged (the reason given below) and changes how the poster finds its own posts. So the page goes in the body: a link on Facebook, plain text on Instagram and TikTok, as a photo post's link already is. **Left alone:** every staged, queued or approved item (the twelve Blank Spaces captions are listed in `SERIES_BARE_NAME`; no queued or scheduled item on main and no open draft links `?era=`), the planners' stand-in captions (they never go out), the daily stories (no caption), `?era=` links the studio films open on screen, and Marjorie's `content-shipped.mjs` report links.
+
+---
+
 ## 2026-12-18 — A draft that links a site story by `?item=` fails check-drafts
 
 **Decision (Claude, reversible in code; carries out Fable's traffic plan, which the owner set going on 2026-12-18: "every post links to a story page").** `check-drafts.mjs` gains `checkStoryLink`: a photo, card or video draft whose caption links `?item=<name>`, where the name opens a site story, is a hard finding that prints `https://www.longlivets.com/story/<slug>` to paste instead. Rule 6b (2026-12-14) already asked for this, but the 30 days to 12-18 show 78 posted items with 4 story-page links and 27 `?item=` links; Tree's inputs dropped the feed's `storyLink`, and the runner prompts still listed `?item=` as the link for a moment. Both are fixed in the same change.
