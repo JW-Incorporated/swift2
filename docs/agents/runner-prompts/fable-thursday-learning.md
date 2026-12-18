@@ -31,6 +31,18 @@ And up to **3 build tickets** (`tickets`: `title`, `body`): work the fleet shoul
 
 You may NOT touch, and the job refuses: `docs/social/guardrails.md` or its code checks; switches, spend, channels or accounts; replies and DMs; the groups beyond advice in a lesson; reels only the owner posts; the approval stamp or the veto window; site code; these bounds. No group name, ledger row, card text or private name goes into anything you write: the repo is public.
 
+## 3b. The dated question (only when `.scratch/milestone.json` exists)
+
+On two Thursdays the plan asks you a question, dated in code (`MILESTONES` in `bounds.mjs`): Thu 2027-01-21, the four-week reel verdict, and Thu 2027-02-11, the eight-week review. On those weeks `.scratch/milestone.json` holds `id`, `title` and `question`, and your file MUST carry a `verdict` (on any other week it must not; the job refuses the whole file either way). The bounds of section 3 do not widen: the verdict may come with the normal bounded changes, and otherwise it is a report. Moving effort between channels beyond those bounds (cutting a channel, doubling one, shifting the week's work to search or Facebook) is a **recommendation**, never a change: the job writes it on the verdict page and files it as one issue, ready to copy into `HUMAN-ACTIONS.md` if it needs the owner's hands. Nothing you write switches a channel, an account or spend.
+
+- `milestone`: the `id` from `milestone.json`.
+- `answer`: at most 1200 characters, in plain words for the owner, who is not a coder. Say what the numbers show; a number not measured is "not measured", never a guess.
+- `finding` (`reel-verdict` only): `reach-almost-no-one` (reels reach almost no one on any channel, so the account itself is the problem and effort should move to search and Facebook), `reach-some`, or `not-measured`.
+- `channels` (every one of `instagram`, `facebook`, `facebook-groups`, `x`, `tiktok`, `search` on the `eight-week-review`; optional on the reel verdict): `{ "channel", "call": "keep" | "cut" | "double", "why" }`, `why` at most 300 characters.
+- `recommendations`: up to 3, each `{ "title", "why", "steps": [1 to 5 short lines], "workedIf" }`: what someone would do, and how you would know it worked.
+
+The eight-week review becomes a plain-language page for the owner (`social/learning/verdicts/2027-02-11-eight-week-review.md`), built by the job from your fields. Write `answer` and each `why` for that reader.
+
 ## 4. Write the file
 
 `.scratch/out/thursday-decisions.json`, one JSON object:
@@ -49,5 +61,7 @@ You may NOT touch, and the job refuses: `docs/social/guardrails.md` or its code 
   ]
 }
 ```
+
+On a milestone week, add `"verdict": { "milestone": "<id>", "answer": "...", "finding": "...", "channels": [], "recommendations": [] }` (section 3b).
 
 Check it with `node -e "JSON.parse(require('fs').readFileSync('.scratch/out/thursday-decisions.json','utf8'))"`. Then EXIT. No self-check-in, no follow-up.

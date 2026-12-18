@@ -4,7 +4,7 @@ import { SignificanceBadge } from '@swift2/ui/reader/era/SignificanceBadge';
 import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
-import { eraPath, eraPhrase, storyExperiencePath, storyPath } from '@/lib/longlive/findable';
+import { eraPath, eraPhrase, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
 import { StoryBody } from './StoryBody';
 import {
@@ -196,7 +196,7 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
                     <span key={thread.id}>
                       {i > 0 && ', '}
                       <Link
-                        href={`/?lens=${thread.id}`}
+                        href={threadPath(thread.id)}
                         prefetch={false}
                         className={`inline-block py-1 text-[color:var(--era-ink)] ${textLink}`}
                       >

@@ -38,6 +38,11 @@ export function tagCaptionLinks(body, platform) {
   return body.replace(LINK, (m) => tagOne(m, platform));
 }
 
+/** `body` with every longlivets.com link taken out, the sentence punctuation after it kept: what a check of the caption's own words reads. */
+export function withoutCaptionLinks(body) {
+  return String(body ?? '').replace(LINK, (m) => ` ${TRAILING.exec(m)?.[0] ?? ''}`);
+}
+
 /** The caption's length as sent, on the outlet that makes it longest: what a length cap must check. */
 export function taggedCaptionLength(body, outlets) {
   return Math.max(String(body ?? '').length, ...outlets.map((o) => String(tagCaptionLinks(body, o) ?? '').length));

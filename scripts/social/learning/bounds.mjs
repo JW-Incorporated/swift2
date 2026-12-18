@@ -20,6 +20,15 @@ const DAY_MS = 86_400_000;
 export const FIRST_RUN = '2026-12-31';
 /** Before this day every run is report-only: no PR, no issue. */
 export const APPLY_FROM = '2027-01-07';
+/**
+ * The plan's dated questions (docs/decisions.md 2026-12-18). A run in the ISO week of
+ * `on` hands Fable the question (collect writes .scratch/milestone.json) and its file
+ * must carry a `verdict` (./verdict.mjs). A verdict adds a report, never a switch.
+ */
+export const MILESTONES = [
+  { id: 'reel-verdict', on: '2027-01-21', title: 'Four-week reel verdict', question: 'Four weeks of reels: do they reach almost no one anywhere? If so, the account itself is the problem, and effort moves to search and Facebook.' },
+  { id: 'eight-week-review', on: '2027-02-11', title: 'Eight-week review', question: 'Eight weeks in: keep, cut or double each channel. You decide; the owner gets the result as a plain-language page.' },
+];
 
 export const MAX_CHANGES = 3;
 export const MAX_TICKETS = 3;
@@ -76,6 +85,11 @@ export function phaseFor(nowMs, event = 'schedule') {
   if (nowMs >= dayMs(APPLY_FROM)) return 'apply';
   if (nowMs >= dayMs(FIRST_RUN) || event === 'workflow_dispatch') return 'report';
   return 'off';
+}
+
+/** The milestone whose ISO week holds `nowMs`, or null. A re-run later that week still answers it. */
+export function milestoneFor(nowMs) {
+  return MILESTONES.find((m) => isoWeek(dayMs(m.on)) === isoWeek(nowMs)) ?? null;
 }
 
 /** ISO week label `YYYY-Www` of the UTC day of `ms`. */

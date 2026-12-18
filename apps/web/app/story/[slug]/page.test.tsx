@@ -115,7 +115,9 @@ describe('/story/[slug] metadata', () => {
     });
     expect(meta.twitter).toMatchObject({ card: 'summary_large_image', title: cover.title });
     expect(String(meta.title)).toContain(cover.title);
-    expect(meta.description).toContain(cover.dateLabel);
+    // The summary already says when ("In a Nov. 20, 2023 WSJ…"), so the date is not said twice.
+    expect(meta.description).toContain(cover.date.slice(0, 4));
+    expect(meta.description).not.toContain(cover.dateLabel);
     expect(meta.robots).toBeUndefined();
   });
 

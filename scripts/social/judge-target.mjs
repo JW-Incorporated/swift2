@@ -40,8 +40,13 @@ export const MAX_DISPATCHES = 3;
 // social-draft-judge-workflow.test.ts pins this against the workflow text.
 export const MACHINERY_EMAIL = '41898282+github-actions[bot]@users.noreply.github.com';
 export const MACHINERY_SUBJECT_RE = /^social: (independent judge scores|judge rewrite|tree-auto approval stamp) /;
+// social-approval-poll.mjs's ✅ stamp commit (PR #7853: a judge run on it rewrote the record the stamp had just
+// signed, so the poster refused the item as edited after approval). That script commits as this plainer address.
+export const POLL_STAMP_EMAIL = 'github-actions[bot]@users.noreply.github.com';
+export const POLL_STAMP_SUBJECT_RE = /^social-approval: stamp /;
 export function isMachineryCommit({ email, subject }) {
-  return email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(String(subject ?? ''));
+  const s = String(subject ?? '');
+  return (email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(s)) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
 }
 
 export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
