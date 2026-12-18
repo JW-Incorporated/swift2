@@ -61,6 +61,10 @@ describe('the Blank Spaces page', () => {
     expect(page).toContain('href="/?lens=love-story"');
     for (const r of RELATIONSHIPS) expect(page).toContain(r.name);
     expect(page).not.toMatch(/\ba blank space\b/i);
+    // A single stretch is never named a blank space, in any form ("Blank Space" the song may be listed).
+    for (const entry of blankSpacesEntries().filter((e) => e.kind === 'single')) {
+      expect(`${entry.name} ${entry.note}`, entry.id).not.toMatch(/blank[\s-]*spaces?/i);
+    }
   });
 
   it('reads durations aloud', () => {

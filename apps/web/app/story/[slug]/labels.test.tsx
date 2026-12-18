@@ -62,7 +62,11 @@ describe('a sub-confirmed story is labelled wherever its headline is printed', (
       };
       for (const title of [meta.title, meta.openGraph.title, meta.twitter.title]) {
         expect(title, storyKey(item)).toMatch(new RegExp(`^${qualifier}: `));
-        expect(title).toContain(title === meta.title ? searchHeadline(item.title) : item.title);
+        if (title === meta.title) {
+          // The page title cuts a long headline on a word (MAX_TITLE); what is left is its start.
+          const part = String(title).replace(/ \(\d{4}\) — Long Live$/, '').replace(/^\w+: /, '').replace(/^Taylor Swift — /, '').replace(/…$/, '');
+          expect(searchHeadline(item.title).startsWith(part), storyKey(item)).toBe(true);
+        } else expect(title).toContain(item.title);
       }
       for (const description of [
         meta.description,

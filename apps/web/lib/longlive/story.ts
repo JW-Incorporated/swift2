@@ -101,17 +101,21 @@ export interface StoryPageMeta {
 }
 
 const MAX_DESCRIPTION = 160;
+/** A result list cuts a longer title; the headline part is clamped on a word to fit. */
+export const MAX_TITLE = 70;
 
 /**
  * The headline as a search result reads it: one that opens on her pronoun names her instead
  * ("Her masters get sold again" → "Taylor Swift’s masters get sold again"), because a result
- * list is read without the page that says whose story it is. Every other headline is unchanged.
+ * list is read without the page that says whose story it is. "She'd"/"She'll"/"She've" and a
+ * "Her" that is not possessive ("Her and Travis…") are left alone and take the "Taylor Swift — "
+ * prefix instead. Every other headline is unchanged.
  */
 export function searchHeadline(title: string): string {
   return title
-    .replace(/^She['’]s\b/, 'Taylor Swift is')
-    .replace(/^She\b/, 'Taylor Swift')
-    .replace(/^Her\b/, 'Taylor Swift’s');
+    .replace(/^She['’]s(?=\s)/, 'Taylor Swift is')
+    .replace(/^She(?=\s)/, 'Taylor Swift')
+    .replace(/^Her(?=\s)(?!\s+(?:and|or|to|with|for|at)\b)/, 'Taylor Swift’s');
 }
 
 /**
@@ -132,7 +136,16 @@ export function storyPageMeta(item: ContentItem): StoryPageMeta {
   const label = confidenceLabel(item.confidence);
   const qualifier = confidenceQualifier(item.confidence);
   const named = searchHeadline(item.title);
-  const title = `${qualifier ? `${qualifier}: ` : ''}${namesHer(named) ? '' : 'Taylor Swift — '}${named} (${year}) — Long Live`;
+  const opening = qualifier ? `${qualifier}: ` : '';
+  const ending = ` (${year}) — Long Live`;
+  // clampOnWord can add one character (the ellipsis), so each budget leaves room for it.
+  const fit = (prefix: string) =>
+    clampOnWord(named, MAX_TITLE - opening.length - prefix.length - ending.length - 1);
+  // Her name must survive the clamp: a headline that only names her past the cut takes the prefix.
+  const bare = fit('');
+  const title = namesHer(bare)
+    ? `${opening}${bare}${ending}`
+    : `${opening}Taylor Swift — ${fit('Taylor Swift — ')}${ending}`;
   // The description is the stored summary, opened by her name when its opening never says it and by the
   // date when it does not already carry the year.
   const lead = [
