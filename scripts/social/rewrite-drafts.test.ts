@@ -126,8 +126,9 @@ describe('rewrite gate parity with checkDraft', () => {
   const GATED = ['checkVoice', 'checkOpeners', 'checkFirstWordDiversity', 'checkVoiceStyle'];
   // Caption-dependent, covered by the gate's own narrower check, not by the real function:
   // checkCrossPostCopy by the sibling-similarity check (this run's targets only, same threshold;
-  // a sibling outside the run is not compared, #7459), checkLength by the PLATFORM_RULES limit.
-  const APPROXIMATED = ['checkCrossPostCopy', 'checkLength'];
+  // a sibling outside the run is not compared, #7459), checkLength by the PLATFORM_RULES limit,
+  // checkStoryLink by the link-set lock (a rewrite keeps exactly the links the draft passed with).
+  const APPROXIMATED = ['checkCrossPostCopy', 'checkLength', 'checkStoryLink'];
   const NOT_CAPTION_DEPENDENT = [
     'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkFastLaneDisplacement',
     'checkNewsExtra', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',

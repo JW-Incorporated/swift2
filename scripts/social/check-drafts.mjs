@@ -125,6 +125,8 @@ import { loadStrategyParams, KNOWN_MEDIA_KINDS } from './lib/strategy-params.mjs
 import { cardSidecarPath, checkCardMedia, checkExperiment, photoMixWarning } from './lib/draft-taste.mjs';
 import { validateVideoItem } from './lib/video-item.mjs';
 import { asImageItem, checkVideoReuse, imageMediaOf, loadVideoLibrary, recordedPosterSize, validateVideoBinding } from './lib/video-library.mjs';
+import { eraPagesForEraLinks, storyPagesForItemLinks } from './lib/site-item-reference.mjs';
+import { SERIES_BARE_NAME, SERIES_PAGE, SERIES_PAGE_LINK, isSeriesReel } from './lib/blank-spaces-series.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // S2 (docs/decisions.md 2026-10-01): the TASTE thresholds below — media kinds,
@@ -1025,6 +1027,32 @@ export function checkCritique(item, { activeLessonIds = [] } = {}) {
   return findCritiqueIssues(item, { activeLessonIds });
 }
 
+/**
+ * A caption that links a site story by `?item=` must link the story's own
+ * page instead (docs/marketing/social-strategy.md Rule 6b). `?item=` opens the
+ * reader, whose canonical is `/`, so a visit through it teaches search engines
+ * nothing; `/story/<slug>` is the indexed address. A live-news uuid has no page
+ * yet and keeps `?item=`. An `?era=` link opens the same reader, so it links the
+ * era's own page, `/era/<id>`, instead (docs/decisions.md 2026-12-18). The finding
+ * names the exact page, so the fix is a paste.
+ */
+export async function checkStoryLink(item, options) {
+  return [
+    ...(await storyPagesForItemLinks(item?.body, options)).map(
+      ({ name, page }) => `link: "?item=${name}" is a site story with its own page. Link ${page} instead (keep the utm tags); a ?item= link counts for nothing in search (social-strategy.md Rule 6b).`,
+    ),
+    ...(await eraPagesForEraLinks(item?.body)).map(
+      ({ id, page }) => `link: "?era=${id}" opens the reader, which counts for nothing in search. Link the era's own page ${page} instead (keep the utm tags; social-strategy.md Rule 6b).`,
+    ),
+  ];
+}
+
+/** A Blank Spaces reel links the series' own page, not the bare name (docs/social/blank-spaces-series.md); the captions staged before 2026-12-18 stay as signed. */
+export function checkSeriesLink(item) {
+  if (!isSeriesReel(item?.reelId) || SERIES_BARE_NAME.includes(item.reelId) || SERIES_PAGE_LINK.test(String(item.body ?? ''))) return [];
+  return [`reel: a Blank Spaces caption links the series' page: put ${SERIES_PAGE} in it (Facebook makes it a link; the utm tag is added when it is sent).`];
+}
+
 // The window has to cover every consumer of this tail — photo reuse, photo
 // mix AND the first-word diversity cap (#6747) — or the widest of them
 // silently gets a short history.
@@ -1098,6 +1126,7 @@ export async function checkReelDraft(target, { allQueue, allPosted = [], allFail
   // The poster recognises a reel on a platform by its caption, so two reels may never share one.
   const echo = others.find((p) => sameCaption(p.data.body, data.body));
   if (echo) findings.push(`reel: the caption is the same as in ${echo.file}; every reel needs its own.`);
+  findings.push(...checkSeriesLink(data));
   return [...findings, ...(await checkPieceWords(target, { allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now }))];
 }
 
@@ -1210,6 +1239,7 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     ...checkFastLaneDisplacement(target.file, target.data, allQueue),
     ...checkNewsExtra(target.file, target.data, allQueue, allPosted),
     ...checkLength(target.data, params),
+    ...(await checkStoryLink(target.data)),
     ...(await checkMedia(target.file, target.data, recentIg, allQueue, params, videoLibrary)),
     ...checkPhotoReuse(target.file, target.data, allQueue, allPosted, [...PHOTO_LIBRARY_BY_ID.values()], params.photoReuse),
     ...checkVideoReuse(target.file, target.data, allQueue, allPosted),

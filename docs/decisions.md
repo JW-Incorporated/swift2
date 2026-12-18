@@ -15,6 +15,36 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — Era links go to the era page; planner and Blank Spaces captions link their page
+
+**Decision (Claude, reversible in code; the follow-up the `?item=` entry below left open, on the same plan of the owner's).** (1) `checkStoryLink` also fails an `?era=<id>` link to a real era and prints `https://www.longlivets.com/era/<id>`. 17 of 78 posts in the 30 days to 12-18 linked `?era=`, which opens the reader, whose canonical is `/`; the era page is indexed and carries the same era. A reader who taps it lands on the era's page instead of inside the reader on that era: that is the routing call, and a revert of this check undoes it. (2) The reel and carousel captions end on a page code picks (`pageOf`, `scripts/social/captions/brief.mjs`): an era page for a piece about one era, else the story page of the story it is about. (3) A Blank Spaces reel's caption links `/?lens=love-story`, the series' page (`checkSeriesLink`).
+
+**Why one caption for every outlet.** A reel or carousel has one body for Instagram, Facebook and TikTok, and the judge, the owner and the signature see that body. Showing the bare name on Instagram and TikTok would need a send-time rewrite, which posts text nobody judged (the reason given below) and changes how the poster finds its own posts. So the page goes in the body: a link on Facebook, plain text on Instagram and TikTok, as a photo post's link already is. **Left alone:** every staged, queued or approved item (the twelve Blank Spaces captions are listed in `SERIES_BARE_NAME`; no queued or scheduled item on main and no open draft links `?era=`), the planners' stand-in captions (they never go out), the daily stories (no caption), `?era=` links the studio films open on screen, and Marjorie's `content-shipped.mjs` report links.
+
+---
+
+## 2026-12-18 — A draft that links a site story by `?item=` fails check-drafts
+
+**Decision (Claude, reversible in code; carries out Fable's traffic plan, which the owner set going on 2026-12-18: "every post links to a story page").** `check-drafts.mjs` gains `checkStoryLink`: a photo, card or video draft whose caption links `?item=<name>`, where the name opens a site story, is a hard finding that prints `https://www.longlivets.com/story/<slug>` to paste instead. Rule 6b (2026-12-14) already asked for this, but the 30 days to 12-18 show 78 posted items with 4 story-page links and 27 `?item=` links; Tree's inputs dropped the feed's `storyLink`, and the runner prompts still listed `?item=` as the link for a moment. Both are fixed in the same change.
+
+**Why a gate and not a send-time rewrite.** Rewriting the caption at send time would post text the judge and peer review never saw. A gate keeps the drafted text the posted text, and the finding is a paste, so a drafter fixes it in one step. **Left alone:** a live-news uuid (no page yet), a name that opens nothing, `?era=` and `?lens=` links (the era page is indexable too, but sending era links there changes where a reader lands, a desk call), and the reel, carousel and story planners, whose captions name the bare domain only.
+
+---
+
+## 2026-12-18 — The plan's dated milestones: two Thursday verdicts in code, and the Grammys week planned in advance
+
+**Decision (Fable's posting and traffic plan, which the owner approved on 2026-12-17 and told the fleet to execute on 2026-12-18).** Three dated items of the plan are now in code, each on a mechanism that already existed.
+
+- **Thu 2027-01-21, four-week reel verdict, and Thu 2027-02-11, eight-week review.** `MILESTONES` in `scripts/social/learning/bounds.mjs`, next to `FIRST_RUN` and `APPLY_FROM`. On a run in the ISO week of one of them, `collect` hands Fable the question (`milestone.json`), and the decisions file must carry a `verdict` (`scripts/social/learning/verdict.mjs`); on any other week it must not. A missing or malformed verdict refuses the whole file, like every other whole-file problem. The reel verdict names a finding from a closed list (`reach-almost-no-one` is the plan's trigger: "the account itself is the problem, and effort moves to search and Facebook"). The eight-week review calls keep, cut or double on every channel. **Fable decides; it does not switch.** A verdict writes only a report page under `social/learning/verdicts/` (the 02-11 one is the owner's plain-language page) and, when it recommends moving effort beyond the weekly bounds, one issue of up to 3 recommendations in HUMAN-ACTIONS form (Why / Steps / Worked if). Every bounded change still goes through `checkDecisions` unchanged.
+- **Grammys, Sun 2027-02-07.** `scripts/social/lib/event-plan.mjs`. That week's round-up moves from its Sunday to Monday 02-08, the UTC day the results exist, and opens on a stored story that names the Grammys, dated 02-08 or later, or on 02-07 with words of an outcome (a preview never counts). The same Monday is handed to Tree as a scheduled event (intake #6921) for the news slot. **This changes how the planner chooses** that week: the Sunday rule ("made that day, or Monday when Sunday brought none") gives way to the event's day, and the event's stories are ranked first. The date and the nominations come only from the stored vault story `showgirl-2027-grammy-nominations`; no result, prediction or nomination claim exists before a stored source holds it.
+- **Coverage of a planned event.** An event of the event plan is covered only by an item of its own day or later; before, any post ever made that shared two capitalised words with the headline covered it, so a December post about a Grammys dress would have hidden the 2027 ceremony. A `SCHEDULED EVENT` calendar line keeps the old rule, so a teaser posted before its day still covers it and Tree drafts no duplicate.
+
+Alternatives: a `SCHEDULED EVENT` line in `social/calendar.md` alone (Tree rewrites that file every Monday and only for a two-week window, so it would not be ready in advance, and it cannot move the round-up); writing Grammys template posts now (would need facts that do not exist yet). Approved by: the owner (the plan).
+
+Going back: delete the two `MILESTONES` entries or the `EVENT_PLAN` entry; everything else falls back to the ordinary week.
+
+---
+
 ## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
 
 **Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**
