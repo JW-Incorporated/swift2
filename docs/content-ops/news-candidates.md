@@ -27,6 +27,22 @@ so far".
 
 Stories: 104
 
+## Randy Newman Praises Taylor Swift's Talent
+
+- first seen: 2026-12-18 16:41 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Randy Newman believes Taylor Swift's talent places her at the same level as Paul McCartney, noting it's fortunate that someone with such popularity also possesses genuine skill.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-says-taylor-swift-162134107.html
+
+## Taylor Swift Seen with Brittany Mahomes Amid Baby Rumors
+
+- first seen: 2026-12-18 16:41 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been spotted in new photos with Brittany Mahomes, leading to increased speculation about potential baby news. This sighting has generated buzz among fans and media alike.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-appears-in-new-brittany-mahomes-photos-as-baby-rumors-ramp-up
+
 ## Taylor Swift Celebrates 37th Birthday with Surprise Celebrity Guests
 
 - first seen: 2026-12-18 15:36 UTC | category: relationship | importance: 6
@@ -62,9 +78,10 @@ Stories: 104
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Randy Newman has released a new song titled "Take Me Back (My Night Of Glory)" that draws inspiration from Taylor Swift. The release adds to the ongoing discussion of Swift's influence on contemporary artists.
 - sources:
+  - [unverified] Consequence of Sound — https://consequence.net/2026/12/randy-newman-take-me-back-my-night-of-glory-song-about-taylor-swift-stream/
   - [established] Stereogum — https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music
 
 ## Taylor Swift's New York City Song Analyzed for Depth
@@ -867,19 +884,3 @@ Stories: 104
 - summary: An article discusses the specifics behind Taylor Swift's $10,000 Prada dress she wore for her birthday. Insights into the design and details of the dress are shared.
 - sources:
   - [unverified] Holler Country — https://holler.country/news/breaking/behind-the-details-of-taylor-swifts-10000-prada-birthday-dress
-
-## Gretchen Wilson Commends Taylor Swift's Poise and Grace
-
-- first seen: 2026-12-15 16:13 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Gretchen Wilson has publicly praised Taylor Swift for her poise and grace, highlighting the positive attributes of the pop star. This commendation reflects Swift's impact and reputation in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/news/videos/gretchen-wilson-praises-taylor-swifts-154114684.html
-
-## Taylor Swift and Oprah Seen Dining at Local Restaurants
-
-- first seen: 2026-12-15 16:13 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: This week, Taylor Swift and Oprah were among the celebrities spotted at various restaurants, highlighting their public appearances. Details on the specific locations or occasions were not provided in the report.
-- sources:
-  - [unverified] Belleville News-Democrat — https://www.bnd.com/entertainment/article318560207.html
