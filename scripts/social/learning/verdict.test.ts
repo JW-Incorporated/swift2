@@ -85,6 +85,7 @@ describe('what a verdict writes', () => {
     expect(JSON.parse(result.files['social/learning/log/2027-W06.json']).verdict.channels).toHaveLength(VERDICT_CHANNELS.length);
     expect(result.issues.map((i: { title: string }) => i.title)).toEqual(['Thursday verdict: Eight-week review (2027-02-11)']);
     expect(result.issues[0].body).toContain('ready to copy into HUMAN-ACTIONS.md');
+    expect(result.issues[0].body).toContain('Any link in this issue comes from Fable: check it before opening it.');
   });
   it('writes the reel verdict report and files nothing without a recommendation', () => {
     const result = run({ week: '2027-W03', summary: 's', noSignal: true, changes: [], verdict: { ...reelVerdict, finding: 'reach-some', recommendations: [] } }, REEL);

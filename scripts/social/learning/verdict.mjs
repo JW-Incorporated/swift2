@@ -106,7 +106,7 @@ export function verdictOutputs(verdict, milestone, { week, date, runUrl = '' }) 
   const page = `${VERDICTS_DIR}/${milestone.on}-${milestone.id}.md`;
   const files = { [page]: renderVerdictPage(verdict, milestone, { week, date, runUrl }) };
   const issues = verdict.recommendations.length
-    ? [{ title: `Thursday verdict: ${milestone.title} (${milestone.on})`, body: [`Fable's ${milestone.title.toLowerCase()} recommends moving effort beyond its weekly bounds. Nothing was switched. Each block is ready to copy into HUMAN-ACTIONS.md if it needs the owner's hands; otherwise the fleet can build it.`, '', `Page: ${page}`, '', ...verdict.recommendations.flatMap(recommendationBlock), runUrl ? `Run: ${runUrl}` : ''].join('\n').trimEnd() }]
+    ? [{ title: `Thursday verdict: ${milestone.title} (${milestone.on})`, body: [`Fable's ${milestone.title.toLowerCase()} recommends moving effort beyond its weekly bounds. Nothing was switched. Each block is ready to copy into HUMAN-ACTIONS.md if it needs the owner's hands; otherwise the fleet can build it.`, '', 'Any link in this issue comes from Fable: check it before opening it.', '', `Page: ${page}`, '', ...verdict.recommendations.flatMap(recommendationBlock), runUrl ? `Run: ${runUrl}` : ''].join('\n').trimEnd() }]
     : [];
   return { files, issues };
 }

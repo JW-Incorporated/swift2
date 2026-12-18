@@ -30,21 +30,26 @@ export const EVENT_PLAN = [
   },
 ];
 
+/** Words of an outcome. On the ceremony's own day a story counts only with one of them, so a preview ("how to watch") never opens the round-up. */
+const RESULT = /\b(?:wins?|won|winners?|takes? home|awarded|loses|lost|performs?|performed|takes? the stage)\b/i;
+
 /** The event whose round-up is made on `date`, or null. */
 export const roundUpEvent = (date) => EVENT_PLAN.find((e) => e.roundUpOn === date) ?? null;
 
-/** True for a stored story of `event` from the ceremony on, up to `date`: results, never the nominations or a forecast. */
+/** True for a stored story of `event` dated from `roundUpOn` up to `date`, or from the ceremony's day with words of an outcome: results, never the nominations, a forecast or a preview. */
 export function eventStory(event, story, date) {
   if (!event || !story?.date?.day || typeof story.title !== 'string') return false;
   const when = at(story.date);
-  return event.match.test(story.title) && when >= Date.parse(event.on) && when <= Date.parse(date);
+  if (!event.match.test(story.title) || when > Date.parse(date)) return false;
+  return when >= Date.parse(event.roundUpOn) || (when >= Date.parse(event.on) && RESULT.test(story.title));
 }
 
-/** The events as `uncoveredEvents` takes scheduled ones, dated on the day results exist. One the calendar already lists (same intake) is left to the calendar. */
+/** The events as `uncoveredEvents` takes scheduled ones, dated on the day results exist. One the calendar already lists (same intake) is left to the calendar. `planned` marks them for the coverage rule in uncoveredEvents. */
 export function scheduledFromPlan(besides = [], plan = EVENT_PLAN) {
   return plan.filter((e) => !besides.some((b) => b.intake === e.intake)).map((e) => ({
     date: e.roundUpOn,
     intake: e.intake,
-    headline: `${e.name} (${e.on}): results only from a stored source; nominations as stored in vault ${e.source.slug}`.slice(0, 140),
+    headline: `${e.name} ${e.on}: use only vault story ${e.source.slug} (not intake #${e.intake}'s title); results only once stored`.slice(0, 140),
+    planned: true,
   }));
 }

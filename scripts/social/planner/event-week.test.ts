@@ -35,6 +35,16 @@ describe('the event plan', () => {
     expect(eventStory(GRAMMYS, story('vault-tloas-b', 'Five nods for the 2027 Grammys', '2026-11-16'), '2027-02-08')).toBe(false);
     expect(eventStory(GRAMMYS, story('vault-tloas-c', 'Taylor opens a new tour date', '2027-02-07'), '2027-02-08')).toBe(false);
   });
+  it('never takes a preview of the ceremony day for a result', () => {
+    expect(eventStory(GRAMMYS, story('vault-tloas-d', 'How to watch the Grammys tonight', '2027-02-07'), '2027-02-08')).toBe(false);
+    expect(eventStory(GRAMMYS, story('vault-tloas-e', 'Taylor at the Grammys: the morning after', '2027-02-08'), '2027-02-08')).toBe(true);
+  });
+  it('points Tree at the stored vault story, never the intake title', () => {
+    const [{ headline }] = scheduledFromPlan();
+    expect(headline).toContain('use only vault story showgirl-2027-grammy-nominations');
+    expect(headline).not.toMatch(/Kendrick|record/i);
+    expect(headline.length).toBeLessThanOrEqual(140);
+  });
 });
 
 describe('the round-up of the Grammys week', () => {
@@ -72,5 +82,11 @@ describe('the news slot', () => {
     const due = (items: object[]) => uncoveredEvents([], items, Date.parse('2027-02-08T12:00:00Z'), { scheduled: withPlanned([]) }).uncovered;
     expect(due([posted('2026-12-05T10:00:00Z')])).toHaveLength(1);
     expect(due([posted('2027-02-08T09:00:00Z')])).toEqual([]);
+  });
+  it('keeps the old rule for a calendar line: a teaser before its day still covers it', () => {
+    const line = [{ date: '2027-02-08', intake: 1, headline: 'Grammy Awards night in Los Angeles' }];
+    const due = (items: object[]) => uncoveredEvents([], items, Date.parse('2027-02-08T12:00:00Z'), { scheduled: line }).uncovered;
+    expect(due([posted('2027-02-05T10:00:00Z')])).toEqual([]);
+    expect(due([])).toHaveLength(1);
   });
 });

@@ -171,7 +171,8 @@ export function recentRejections(closedPrs, nowMs, days = 14) {
  * booking announcement landed inside `hours`), so the two halves never list it twice.
  */
 export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVENT_WINDOW_HOURS, scheduled = [] } = {}) {
-  // A scheduled event is covered only by an item of its own day or later: an old post that named the same show is not this year's.
+  // An event of the event plan (event-plan.mjs) is covered only by an item of its own day or later: an old post that named the
+  // same show is not this year's. A calendar line keeps the old rule, so a teaser posted before its day still covers it.
   const since = (data, day) => !day || String(data?.postedAt ?? data?.scheduledAt ?? day).slice(0, 10) >= day;
   const coveredBy = (text, day) => socialItems.some(({ data }) => !isStoryItem(data) && since(data, day) && textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
   const events = (intakeIssues ?? [])
@@ -195,7 +196,7 @@ export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVEN
       createdAt: `${e.date}T00:00:00Z`,
       source: 'calendar-scheduled',
       scheduledFor: e.date,
-      covered: coveredBy(e.headline, e.date),
+      covered: coveredBy(e.headline, e.planned ? e.date : undefined),
     }))
     .sort((a, b) => (a.scheduledFor < b.scheduledFor ? 1 : a.scheduledFor > b.scheduledFor ? -1 : 0));
   const all = [...due, ...events];
