@@ -27,7 +27,17 @@ The words of at most 40 posts a day, Facebook's description of their picture, th
 
 ## What stays on the PC
 
-Everything else. `~/.longlive/groups/comments`: post text (deleted after two days, like the page), fingerprints of the posts he got with our own comments, and the newest post number of each export. The log has numbers and codes only. No post, name, group or address belongs in this repo, the database, a log or a pull request.
+Everything else. `~/.longlive/groups/comments`: post text (deleted after two days, like the page), fingerprints of the posts he got with our own comments, and the newest post number of each export. The log has numbers and codes only. No post, name, group or address belongs in this repo, the database, a log or a pull request. The one exception is the owner's own private Discord channel below, and the only thing that reaches the repo is the daily counts.
+
+## On the phone, and the counts
+
+`phone.mjs` (task "Long Live Facebook Comments Phone", 7:45, 10:30 and 12:30) sends the cards of the page to a private Discord channel that only the owner sees, through that channel's webhook. Per post: one message with the group, the link and how to mark it, then one message per comment, so that "Copy Text" on the phone copies just the comment. The owner opens the link, pastes, presses Post, and reacts ✅ on the first message when they posted it, ❌ when they skipped it. No pings, no preview of the post. Each card goes out once.
+
+The next start after a day is over reads those marks and keeps the counts of that day: comments offered, posted by the owner (✅), removals and warnings from the ledger. It then sends them to `social/metrics/groups/<YYYY-MM-DD>.json` in one pull request through the owner's own `gh` on this PC, with auto-merge on, the way `growth-snapshot.yml` lands `social/metrics`. Only five keys can be in that file, `date`, `offered`, `pressed`, `removals`, `warnings`, all numbers (`counts.mjs`, `countsOnly`). The Thursday step reads them (`scripts/social/learning/collect.mjs`, `groupsBlock`).
+
+A day gets no file, which Thursday shows as "no data", never as zero, when the PC did not make a page that day, when its cards never went out (no webhook), or when the marks could not be read within eight days. A day the PC was on with nothing to offer is a real zero. The cards with group names and comments stay in `~/.longlive/groups/comments/phone/` until the day is counted, at most eight days. The webhook address is in `~/.longlive/groups/phone.env` (`GROUP_COMMENTS_WEBHOOK_URL`) and is never logged.
+
+**Setting it up**, after `install-task.ps1`: in Discord, make a channel only the owner can see, then Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL. Then run `powershell -ExecutionPolicy Bypass -File scripts/social/groups/install-phone-task.ps1 -WebhookFromClipboard`, which takes the address from the clipboard and empties it (without the switch it asks for it, hidden). It needs `gh` signed in. `-NewWebhook` replaces the address, `-Remove` takes the task away.
 
 ## Setting it up, and updating it
 
@@ -44,3 +54,4 @@ A trial without writing or opening anything: `node scripts/social/groups/comment
 - **Names are found by a model**, so one can slip through to Claude.
 - **The checks read words, not meaning.** Code stops a number or a person that is not in the post. It does not stop a false claim without one, like "she wore it at the Eras opener". Only the prompt and the person who reads it do. A comment can also be flat or miss the joke.
 - **A comment he made on his own** is not known here, so such a post can turn up.
+- **A mark is a reaction**, read back through the webhook. One the owner forgets counts as offered, not posted. Anyone else in that channel would count too, so it must stay the owner's alone.

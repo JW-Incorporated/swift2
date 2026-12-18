@@ -24,6 +24,7 @@ import { stopReasons } from '../limits.mjs';
 import { loadGroups } from '../registry.mjs';
 import { OFF, switchReasons } from '../switches.mjs';
 import { pageHtml } from './page.mjs';
+import { saveCards } from './phone.mjs';
 import { choose, closedReason, MAX_COMMENTS, removedThere } from './pick.mjs';
 import { addOffered, commentsDir, fingerprint, forgetOldPosts, lastDay, lastExport, loadOffered, loadPosts, noteDay, writeWhole } from './store.mjs';
 import { fitsToday, pickTwo, sortPosts, writeComments, writeDay } from './write.mjs';
@@ -155,6 +156,7 @@ export async function makeDay({ groupsDir = dataDir(), page = PAGE, now = Date.n
     const rows = posts.map(({ url, groupId, options }) => ({ at, groupId, post: fingerprint(url), comments: options }));
     if (rows.length) addOffered(dir, rows, now());
     noteDay(dir, { day: today, posts: posts.length, at });
+    attempt('keeping the cards for the phone', () => saveCards(dir, today, posts));
     // A day without comments is shown once, however often it is tried.
     if (posts.length || before?.day !== today) open(page);
   };

@@ -7,6 +7,14 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-18 — Fan-group comments reach the phone by a private Discord webhook; counts land from the PC
+
+**Decision (Fable's plan, row "Week of 01-04", which the owner asked to have executed, 2026-12-18; reversible).** The cards of the daily comments page (group, link, comments) go to a Discord channel only the owner sees, through that channel's webhook; the owner marks each ✅ posted or ❌ skipped. The PC reads the marks back through the same webhook and lands counts only (`social/metrics/groups/<day>.json`: offered, pressed, removals, warnings) by an auto-merging PR through the owner's own `gh`. This relaxes 2026-12-14's "group names stay on the PC" for that private channel alone; the repo still gets numbers only, enforced in `countsOnly`. Nothing posts on Facebook.
+
+**Alternatives considered:** a bot token on the PC (none is there, and it would be a new secret with wider reach than one channel's webhook); a LAN page served from the PC (needs the phone on home Wi-Fi and a firewall rule); a GitHub workflow that sends the cards (the repo is public, so dispatch inputs and logs would show group names). Details: `docs/social/group-comments.md`.
+
+---
+
 ## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
 
 **Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**
