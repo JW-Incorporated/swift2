@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 98
+
+## Taylor Swift Dons New LBD at Chiefs’ WAGS Holiday Party
+
+- first seen: 2026-12-18 12:36 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was seen wearing a festive little black dress at a holiday party for the Chiefs' WAGS, signaling a shift from her previous iconic white dress era.
+- sources:
+  - [established] People — https://people.com/taylor-swift-black-holiday-dress-december-2026-12266347
+
+## Endometriosis Compared to Taylor Swift in Medical Discussion
+
+- first seen: 2026-12-18 12:36 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article from Newsweek explores the similarities between endometriosis and Taylor Swift in the context of medicine, highlighting the disease's rising awareness and advocacy movement.
+- sources:
+  - [established] Newsweek — https://www.newsweek.com/endometriosis-taylor-swift-medicine-12839052
+
+## Taylor Swift Faces New Lawsuit in 'The Life of a Showgirl' Case
+
+- first seen: 2026-12-18 12:36 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is facing another legal challenge as the lawsuit involving 'The Life of a Showgirl' intensifies. Details regarding the allegations and implications of the lawsuit are yet to be fully disclosed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-sued-again-life-113027189.html
 
 ## Taylor Swift's Baggy Jeans Featured as Winter Style
 
@@ -49,7 +73,7 @@ Stories: 96
 - verification_status: rumor | source_count: 1
 - summary: A Hollywood insider has sparked rumors that Taylor Swift is pregnant with Travis Kelce's child, following hints dropped by Kelce regarding fatherhood. The speculation has attracted attention across multiple media outlets.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/everyone-happy-taylor-travis-longtime-031236984.html
+  - [unverified] The Comeback — https://thecomeback.com/articles/everyone-is-so-happy-for-taylor-and-travis-longtime-hollywood-insider-reports-that-taylor-swift-is-pregnant.html
 
 ## Taylor Swift Attends Holiday Party Amid Pregnancy Rumors
 
@@ -812,11 +836,3 @@ Stories: 96
 - summary: Taylor Swift's birthday outfit featured another bow, leading to speculation among fans about its potential significance as an Easter egg. The detail caught the attention of media outlets, prompting discussions on its meaning.
 - sources:
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-incorporated-another-bow-131445444.html
-
-## Taylor Swift's Wedding and Hollywood Megadeal Highlight Year in Culture
-
-- first seen: 2026-12-15 11:56 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: NBC News highlights a year in culture that includes Taylor Swift's wedding and a significant Hollywood megadeal. This overview covers key events that shaped the cultural landscape over the past year.
-- sources:
-  - [established] NBC News — https://www.nbcnews.com/pop-culture/pop-culture-news/year-in-culture-2026-top-moments-rcna611380
