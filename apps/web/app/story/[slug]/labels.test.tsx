@@ -13,6 +13,7 @@ import { ogCardLayout } from '@/lib/longlive/og-card';
 import { resolveShareTarget } from '@/lib/longlive/share-target';
 import {
   coverOf,
+  searchHeadline,
   stories,
   storyKey,
   storyPageJsonLd,
@@ -61,7 +62,7 @@ describe('a sub-confirmed story is labelled wherever its headline is printed', (
       };
       for (const title of [meta.title, meta.openGraph.title, meta.twitter.title]) {
         expect(title, storyKey(item)).toMatch(new RegExp(`^${qualifier}: `));
-        expect(title).toContain(item.title);
+        expect(title).toContain(title === meta.title ? searchHeadline(item.title) : item.title);
       }
       for (const description of [
         meta.description,

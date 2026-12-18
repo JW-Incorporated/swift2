@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERAS, confidenceLabel, hasRealPrimaryImage } from '@swift2/experience';
+import { ERAS, confidenceLabel, confidenceQualifier, hasRealPrimaryImage } from '@swift2/experience';
 
 import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
@@ -11,7 +11,9 @@ import {
   coveredBy,
   findStory,
   isIndexableStory,
+  namesHer,
   newestPublishedOn,
+  searchHeadline,
   stories,
   storiesForEra,
   storyKey,
@@ -95,10 +97,42 @@ describe('story pages: every page is distinct', () => {
     ];
     expect(new Set(titles).size).toBe(titles.length);
     for (const { item, meta } of metas) {
-      expect(meta.title, item.id).toContain(item.title);
+      expect(meta.title, item.id).toContain(searchHeadline(item.title));
       expect(meta.title, item.id).toContain(item.date.slice(0, 4));
       expect(meta.title, item.id).toMatch(/Taylor.* — Long Live$/);
+      // A headline that never names her gets her name first, after a sub-confirmed story's label.
+      const label = confidenceQualifier(item.confidence);
+      if (!namesHer(searchHeadline(item.title))) {
+        expect(meta.title, item.id).toMatch(new RegExp(`^${label ? `${label}: ` : ''}Taylor Swift — `));
+      }
     }
+  });
+
+  it('names her instead of a pronoun at the start of a headline, and changes nothing else', () => {
+    expect(searchHeadline('Her masters get sold again')).toBe('Taylor Swift’s masters get sold again');
+    expect(searchHeadline('She trademarks "This Sick Beat"')).toBe('Taylor Swift trademarks "This Sick Beat"');
+    expect(searchHeadline("She's Time's 2023 Person of the Year")).toBe("Taylor Swift is Time's 2023 Person of the Year");
+    expect(searchHeadline('Shell game')).toBe('Shell game');
+    expect(searchHeadline('Here comes the bride')).toBe('Here comes the bride');
+    expect(searchHeadline('Gracie Abrams credits her')).toBe('Gracie Abrams credits her');
+  });
+
+  it('tells her name from another Taylor', () => {
+    expect(namesHer('Taylor Swift’s masters')).toBe(true);
+    expect(namesHer('and credits Taylor for the idea')).toBe(true);
+    expect(namesHer('Taylor’s Toy Story 5 song')).toBe(true);
+    expect(namesHer('drawing on Elizabeth Taylor’s 1950 wedding dress')).toBe(false);
+    expect(namesHer('Taylor Lautner on set')).toBe(false);
+  });
+
+  it('leads a story title with the plain headline and her name', () => {
+    const shamrock = metas.find(({ item }) => storyKey(item) === 'shamrock-masters-sale')!;
+    expect(shamrock.meta.title).toBe(
+      'Taylor Swift’s masters get sold again — this time to Shamrock Capital, for about $300 million (2020) — Long Live',
+    );
+    const gown = metas.find(({ item }) => storyKey(item) === 'wedding-gown-dior-anderson')!;
+    expect(gown.meta.title.startsWith('Taylor Swift — The wedding gown')).toBe(true);
+    expect(gown.meta.description.startsWith('Taylor Swift, July 3, 2026: ')).toBe(true);
   });
 
   it('gives every story and every era a description no other page has, of a useful length', () => {
@@ -109,8 +143,14 @@ describe('story pages: every page is distinct', () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
     for (const { item, meta } of metas) {
       const label = confidenceLabel(item.confidence);
-      const opening = `${label ? `${label}. ` : ''}${item.dateLabel}: `;
+      const lead = [
+        namesHer(item.summary.slice(0, 100)) ? '' : 'Taylor Swift',
+        item.summary.slice(0, 100).includes(item.date.slice(0, 4)) ? '' : item.dateLabel,
+      ].filter(Boolean).join(', ');
+      const opening = `${label ? `${label}. ` : ''}${lead ? `${lead}: ` : ''}`;
       expect(meta.description.startsWith(opening), item.id).toBe(true);
+      // Every description names her, and says when unless the summary already does.
+      expect(meta.description, item.id).toMatch(/Taylor/);
       expect(meta.description.length, item.id).toBeGreaterThanOrEqual(40);
       expect(meta.description.length, item.id).toBeLessThanOrEqual(161);
     }
@@ -171,6 +211,7 @@ describe('story pages: sitemap', () => {
   it('lists every era and every indexable story once, and nothing below the floor, covered or renamed', () => {
     expect(findablePaths()).toEqual([
       ...ERAS.map((era) => `/era/${era.id}`),
+      '/blank-spaces',
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);
     const storyUrls = urls.filter((url) => url.startsWith(`${CANONICAL_ORIGIN}/story/`));
