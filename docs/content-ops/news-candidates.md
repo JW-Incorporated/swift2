@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 97
 
 ## Taylor Swift's Baggy Jeans Featured as Winter Style
 
@@ -86,9 +86,10 @@ Stories: 99
 ## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
 - sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/18/taylor-swift-leaves-another-piece-of-her-single-life-behind-as-she-embraces-new-chapter-with-travis-kelce.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
 
 ## Frisco King Stars Discuss What Connects Swift and Sheridan
@@ -827,19 +828,3 @@ Stories: 99
 - summary: The article discusses how traditional Christmas songs like 'Last Christmas' continue to dominate holiday playlists, with fewer new tracks gaining similar prominence. It highlights the consistency of seasonal music preferences.
 - sources:
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/arts/music/why-no-new-holiday-song-hits.html
-
-## Celebrities Including Taylor Swift Seen at Restaurants
-
-- first seen: 2026-12-15 09:56 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Oprah were recently spotted dining at various restaurants, highlighting the presence of celebrities in the dining scene this week. The sightings have garnered attention from fans and media alike.
-- sources:
-  - [unverified] Centre Daily Times — https://www.centredaily.com/entertainment/article318560207.html
-
-## Taylor Swift Seen Dining Out with Other Celebrities
-
-- first seen: 2026-12-15 09:56 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted at a restaurant this week along with fellow celebrity Oprah. This occasion highlights the common practice of celebrities dining out publicly.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/food/dining/restaurants/2026/12/15/taylor-swift-oprah-among-celebrities-seen-at-us-restaurants-this-week/93231867007/
