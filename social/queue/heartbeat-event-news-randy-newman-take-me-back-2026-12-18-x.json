@@ -1,0 +1,73 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/the-incredible-amount-taylor-swift-gonna-owe-new-york-new-taxes",
+  "altText": [
+    "Close-up of Taylor Swift smiling softly beside a wood-textured microphone, in a sheer red dress with leaf-shaped embroidery and dark red lipstick, her long hair over one shoulder, against a dark background."
+  ],
+  "scheduledAt": "2026-12-18T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:randy-newman-take-me-back-2026-12-18",
+  "photoId": "press-24889fcea7dd",
+  "media": [
+    "/social/library/photos/press-24889fcea7dd.jpg"
+  ],
+  "body": "randy newman just dropped the studio version of \"Take Me Back (My Night of Glory)\" and i'm melting 🥹 he wrote it about the June night he and Taylor sang his Toy Story classic at the premiere, and now anyone can stream it https://www.longlivets.com/era/tloas?utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7882: Randy Newman released a studio recording of \"Take Me Back (My Night of Glory)\" to digital platforms on Dec 18, 2026, after performing it only live; the song is inspired by the June 2026 Toy Story 5 premiere where he and Taylor sang \"You've Got a Friend in Me\" (the film also features her \"I Knew It, I Knew You\"). Sources read: Stereogum and Best Classic Bands (both Dec 18, 2026).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Release-day gush with the checkable facts: the exact song title, out today as a studio track, written about the June Toy Story 5 premiere duet. Photo is a warm close-up of Taylor at a mic, on theme for a song about singing together but not from that night.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-18T15:53:55.038Z",
+      "bodyHash": "sha256:075c88a6c5f9ed4a1dc87995115e95439475f2cc8684413e1ff67b009a2808d6",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This is new news: Randy Newman released a studio song about the premiere night. The past posts covered Taylor presentin…",
+          "engaging": "A legend writing a song about his night with Taylor is a sweet hook, and fans can stream it right now. It's a bit niche…",
+          "voice": "It's warm and mostly lowercase, with \"i'm melting 🥹\" and a specific detail about the June premiere. It reads like a re…"
+        }
+      },
+      "sig": "3e1c58a325f995232632900461aa04d94dd72040158eed8a22f04afefef45316"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-18T15:55:55.798Z",
+    "pr": 7883,
+    "message": "social-tree-approve run 50331874400",
+    "contentHash": "sha256:acc5e5b01ac887825e4bfe79057a25e3a051f43d5af57bff49954eb4d13f7374",
+    "mediaDigest": "sha256:8406d955a4d59afd535c8a8fa909baba7712b876609d78be30e13d111e60c723",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:7358f49252c26d7eba78c6a0c8c3400b9eb9926a4d139e70e3b69a2dbdb49a42",
+    "sig": "hmac-sha256:7988e44ebad98cfef5509759e7b497caa1f8cf6f47107bea4edc9b61e975e5f1"
+  }
+}
