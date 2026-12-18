@@ -32,6 +32,11 @@
 #             tickets plus a judge-calibration ticket. A file that breaks a bound as
 #             a whole turns this job red and nothing lands.
 #
+# Dated questions: on the weeks of MILESTONES in bounds.mjs (2027-01-21 reel verdict,
+# 2027-02-11 eight-week review) collect also writes milestone.json into the agent's
+# artifact, Fable must answer with a `verdict`, and apply writes its page under
+# social/learning/verdicts/ plus one recommendations issue (scripts/social/learning/verdict.mjs).
+#
 # Model: `claude-fable-5-2` by default, switchable on a manual run. The proven ID in
 # this repo is `claude-fable-5` (routine-fable-strategy-update.yml,
 # routine-fable-taste-ruling.yml); 5-2 is unproven until a run of this routine is
