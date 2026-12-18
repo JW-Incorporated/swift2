@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 106
+
+## Taylor Swift's Sourdough Cookie Recipe Leaked by Yahoo
+
+- first seen: 2026-12-18 22:01 UTC | category: business | importance: 4
+- verification_status: single_source | source_count: 0
+- summary: A Yahoo article claims to have decoded Taylor Swift's recipe for sourdough brown butter chocolate chip cookies. The piece explores the potential inspiration behind the recipe and its appeal.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/food-drink/articles/taylor-swift-did-just-crack-174305240.html
+
+## Fans speculate on Taylor Swift's pregnancy based on bio clue
+
+- first seen: 2026-12-18 22:01 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Fans of Taylor Swift believe they have uncovered a clue regarding her potential pregnancy through a detail in her bio. The speculation has sparked discussions among Swifties about her personal life.
+- sources:
+  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi-wFBVV95cUxPbkh1TmZDNVV2WDhmelhhTGdJM2toX21pcXBBZHdKQTktRWlvQTFDdXFKdEE5LUJwSlNKLUVHYjFYMWxTLUFoUmxieGhWbFV4ZnpYdjFVZGxUNm11QXRwWnB1ZlR1RkdyR3JlbjJPTy1BSURuM2w5bHlfaXZkMl84bEtTMjRtSGc3cElFbTQ2OEdIaEx2dTdudVdVbWxCYWg4YWtMd1E4UGJON2ZPMmdsbDIycmIzUk9qdHVKYTBXRFY3Wk5EUDVKZTNkay1qMFhqY3Q0RlQ5ZGZvQnhWR3NJckwyNnpManp2cS1taklVVlBEVEpVajhLNEFSONIB-wFBVV95cUxPZ0pWTkJhYUV2RlhZT0tIaXhZVDBMWnRpNC04d1RhUnBBd3ZMOE5JZ3JjTzFMV2t5aUdlNFN1MXdGcFNHcVBtRUN2UXNsQ0FqSms2dThJa2FIbU42ZTJnNGpGQXpSY2xITkcyRUF2ZlNUZE1EQ3NKQmpEaWxkNHVORVpZUzI2OURnWnVVby1BdHRMRTRNSUVSM0c2b0FpLXUxclBoTzFfSHF0d2o1QVJoRmhTZWNpYkNYUGJtaUhqWkpNZWk0UzZLYk9fMTZaNmRQSXl6UWhHeHpma3lFa1FKMlpzNVJIQXU4bVVvRm5HUGlUWVFSSjJEQzZXZw?oc=5
+
+## Travis Kelce and Taylor Swift Share Moment Before Chiefs Game
+
+- first seen: 2026-12-18 22:01 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Ahead of the Chiefs-Patriots game, Travis Kelce and Taylor Swift were seen sharing a sweet moment. The pair's public appearances have fueled rumors, including speculation about pregnancy, which Kelce addressed subtly in recent comments.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-share-204239751.html
 
 ## Taylor Swift's Former Beverly Hills Home Sells for $6.9 Million
 
@@ -872,13 +896,3 @@ Stories: 104
 - summary: The Oscar shortlists have been announced, featuring notable entries such as Taylor Swift alongside titles like 'Digger' and 'Dune: Part Three'. The announcement highlights significant films in contention for the awards.
 - sources:
   - [unverified] U.S. News & World Report — https://www.usnews.com/news/entertainment/articles/2026-12-15/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey
-
-## Taylor Swift and 'The Odyssey' Recognized in Oscar Shortlists
-
-- first seen: 2026-12-15 21:13 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift's work has been acknowledged alongside 'The Odyssey' in the latest Oscar shortlists, as reported by The New York Times. This recognition highlights her contribution to the music and film industry.
-- sources:
-  - [unverified] NBC4 WCMH-TV — https://www.nbc4i.com/entertainment-news/ap-entertainment/ap-oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
-  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/movies/oscar-shortlist-odyssey-taylor-swift.html
-  - [unverified] WTOP News — https://wtop.com/national/2026/12/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
