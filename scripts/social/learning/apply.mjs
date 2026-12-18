@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { parseLessons, renderLessons, nextId } from '../lib/lessons.mjs';
 import { validateStrategyParams } from '../lib/strategy-params.mjs';
 import { readMix } from '../lib/mix-file.mjs';
-import { checkDecisions, cleanText, compareRejudge, isoWeek, phaseFor } from './bounds.mjs';
+import { cleanText, compareRejudge, isoWeek, milestoneFor, phaseFor } from './bounds.mjs';
+import { checkWithVerdict, verdictOutputs } from './verdict.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const PRIORITIES_FILE = 'social/learning/priorities.json';
@@ -77,7 +78,7 @@ export function plan({ decisions, blind, nowMs, root = ROOT, read = (p) => readF
   const week = isoWeek(nowMs);
   const date = day(nowMs);
   const params = JSON.parse(read(PARAMS_FILE));
-  const checked = checkDecisions(decisions, { nowMs, week, params, mix: readMix(root).mix, blindIds: (blind?.pieces ?? []).map((p) => p.id), vetoReasons });
+  const checked = checkWithVerdict(decisions, { nowMs, week, params, mix: readMix(root).mix, blindIds: (blind?.pieces ?? []).map((p) => p.id), vetoReasons });
   const rejudge = checked.problems.length ? { compared: 0, agreed: 0, disagreements: [] } : compareRejudge(checked.rejudge, opusById);
   const evidence = runUrl ? `[Thursday ${week}](${runUrl})` : `Thursday ${week}`;
   const files = {};
@@ -108,12 +109,17 @@ export function plan({ decisions, blind, nowMs, root = ROOT, read = (p) => readF
   if (nextParams !== params) files[PARAMS_FILE] = `${JSON.stringify(nextParams, null, 2)}\n`;
   const current = existsSync(path.join(root, PRIORITIES_FILE)) ? JSON.parse(read(PRIORITIES_FILE)) : null;
   if (accepted.length) files[PRIORITIES_FILE] = `${JSON.stringify(updatePriorities(current, accepted, { week, date }), null, 2)}\n`;
+  const milestone = milestoneFor(nowMs);
+  const fromVerdict = verdictOutputs(checked.verdict, milestone, { week, date, runUrl });
+  Object.assign(files, fromVerdict.files);
+  issues.push(...fromVerdict.issues);
   const log = {
     week, decidedAt: new Date(nowMs).toISOString(), runUrl: runUrl || null,
     summary: cleanText(decisions?.summary, 600), noSignal: decisions?.noSignal === true,
     problems: checked.problems, accepted, refused: refused.map((r) => ({ kind: r.change?.kind ?? null, reason: r.reason })),
     tickets: issues.map((i) => i.title),
     rejudge: { compared: rejudge.compared, agreed: rejudge.agreed, disagreements: rejudge.disagreements.map(({ id, flip, apart }) => ({ id, flip, apart })) },
+    ...(checked.verdict ? { verdict: checked.verdict } : {}),
   };
   if (!checked.problems.length) files[`social/learning/log/${week}.json`] = `${JSON.stringify(log, null, 2)}\n`;
   return { files, issues, log };
@@ -143,6 +149,7 @@ function render(phase, result) {
   for (const c of log.accepted) lines.push(`- accepted ${c.kind}: moves ${c.moves}, check on ${c.checkOn}`);
   for (const r of log.refused) lines.push(`- refused ${r.kind}: ${r.reason}`);
   lines.push(`- blind re-judge: ${log.rejudge.agreed} of ${log.rejudge.compared} agree with the Opus judge`);
+  if (log.verdict) lines.push(`- verdict (${log.verdict.milestone}): ${log.verdict.channels.map((c) => `${c.channel} ${c.call}`).join(', ') || log.verdict.finding}; ${log.verdict.recommendations.length} recommendation(s), no switch moved`);
   for (const t of log.tickets) lines.push(`- ticket: ${t}`);
   return lines.join('\n');
 }
