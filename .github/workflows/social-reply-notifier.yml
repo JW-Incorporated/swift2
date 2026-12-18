@@ -1,5 +1,6 @@
 # Social reply notifier — pings #longlive-tree when someone comments on, replies
-# under, tags, or DMs our Instagram / Facebook accounts. Replies and DMs stay
+# under, tags, or DMs our Instagram / Facebook accounts, or comments on our
+# TikTok videos (read through Zernio, from 2026-12-22). Replies and DMs stay
 # human (docs/social/guardrails.md row 6): this only READS and NOTIFIES, it
 # never replies to or posts on a platform. Design, scopes and what is out of
 # scope (X reads are paid and declined; Facebook DMs): docs/social/pipeline.md
@@ -10,7 +11,8 @@
 # the poster/approval/auto-merge workflows.
 #
 # `environment: social` (main-only deployment policy) — the same environment
-# social-poster.yml reads IG_ACCESS_TOKEN / IG_BUSINESS_ACCOUNT_ID / FB_PAGE_ID
+# social-poster.yml reads IG_ACCESS_TOKEN / IG_BUSINESS_ACCOUNT_ID / FB_PAGE_ID /
+# ZERNIO_API_KEY
 # from; the Discord webhook is a plain repo secret and resolves from there too.
 # Secrets reach only the one `run:` step that needs them. Checkout pins
 # `ref: main`: a secret-holding job never runs dispatch-chosen code.
@@ -73,6 +75,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
           REPLY_LEDGER_PATH: ${{ runner.temp }}/reply-ledger.json
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}

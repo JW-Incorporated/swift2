@@ -17,7 +17,7 @@ A dated switch in code, `lib/tiktok-rollout.mjs`. No new variable. A day begins 
 - **A failed first try uses up the first week.** Once a piece has a TikTok record (retrying, unclear or failed), no other piece goes to TikTok before 12-28; only that piece's own retries do. This is on purpose: a fault shows on one post, not on several. Tested in `tiktok-rollout.test.ts`.
 - **Pieces queued before this went live keep their old targets.** A regular planner piece that was already in `social/queue/` or in a draft PR without `tiktok` never goes to TikTok, because its signed targets cannot change. Only pieces planned after the merge get TikTok. Blank Spaces series reels are not affected: their targets are set when their draft opens.
 - **Same video, same caption** as on Instagram, with its fan-made line, and the "Promotional content" label below. `SOCIAL_VIDEO_ENABLED`, `media.allowedKinds` and `SOCIAL_FREEZE` stop it like every reel.
-- **Comments:** the owner answers them in the app. Nothing tells anyone about a new comment yet (#7862).
+- **Comments:** the owner answers them in the app. From 12-22 the reply notifier posts each new TikTok comment to the social Discord channel, read-only (#7862, `docs/social/pipeline.md` › Reply notifier).
 
 ## How to call it
 

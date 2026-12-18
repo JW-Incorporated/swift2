@@ -10,6 +10,7 @@ import { happy, misread } from '../topics.mjs';
 import { REEL_SECONDS } from '../../studio/schema.mjs';
 import { dayLabel, readingTime } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
+import { eventStory, roundUpEvent } from '../../lib/event-plan.mjs';
 import { mayPrint } from '../words-gate.mjs';
 
 export const KIND = 'week';
@@ -45,16 +46,21 @@ export function hers({ title, outlet, opensOnHers }) {
 const canOpen = (story) => hers(story) && !story.outlet && story.photos.length > 0 && !story.photos[0].flat && Boolean(hook(story.title)) && !misread(hook(story.title));
 const byWorth = (a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1);
 
-/** The seven days up to `date`. One candidate, or none: with fewer than three stories, or none to open on, the week has no round-up. */
+/**
+ * The seven days up to `date`. One candidate, or none: with fewer than three stories, or none to open on, the week has no round-up.
+ * On an event's round-up day (event-plan.mjs) the event's stored stories come first and one of them opens it, when one can.
+ */
 export function candidates({ vault, live }, date) {
   const end = Date.parse(date);
   const fresh = (s) => !s.hold && s.date?.day && at(s.date) <= end && at(s.date) > end - 7 * DAY_MS && s.interest >= BAR && happy(s) && s.photos.length > 0 && mayPrint(s);
   const told = oncePerEvent(vault.filter(fresh));
   for (const story of live.filter(fresh).sort(byWorth)) if (!told.some((other) => sameNews(other, story))) told.push(story);
-  const own = told.filter(hers).sort(byWorth);
+  const event = roundUpEvent(date);
+  const first = (a, b) => Number(eventStory(event, b, date)) - Number(eventStory(event, a, date)) || byWorth(a, b);
+  const own = told.filter(hers).sort(first);
   const opener = own.find(canOpen);
   // Somebody else's news that names her: one at most, and it comes last.
-  const guest = told.filter((s) => !hers(s)).sort(byWorth).slice(0, 1);
+  const guest = told.filter((s) => !hers(s)).sort(first).slice(0, 1);
   const best = [...new Set([opener, ...own])].slice(0, READY - guest.length);
   if (!opener || best.length + guest.length < LEAST) return [];
   return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'dated', date, stories: [...best, ...guest], score: 100, structures: ['straight-in', 'answer-last', 'day-by-day'] }];
