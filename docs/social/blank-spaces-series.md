@@ -35,8 +35,9 @@ stretch has the same shape: how long, and what she made or released in it.
 - The big photos are always of her. His name may stand over the bar and on the site's
   card, his small portrait only on the card. No other name may be on screen.
 - The end asks nothing: no question, no call to share or tag, no slogan.
-- The caption links the series' page, `https://www.longlivets.com/?lens=love-story` (Blank
-  Spaces is the thread `love-story`), not the bare name (2026-12-18). `check-drafts.mjs`
+- The caption links the series' page, `https://www.longlivets.com/blank-spaces` (the
+  indexable page of the thread `love-story`; the older `?lens=love-story` link still
+  passes), not the bare name (2026-12-18). `check-drafts.mjs`
   (`checkSeriesLink`) fails a series reel without it; the twelve captions staged or approved
   before then keep the bare name as signed (`SERIES_BARE_NAME`, shrink-only).
 - No lyrics. Warm or funny, never mean.
