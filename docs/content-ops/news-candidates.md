@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 98
 
 ## Rumors Surface About Taylor Swift's Pregnancy with Travis Kelce
 
@@ -837,11 +837,3 @@ Stories: 99
   - [unverified] ELLE Australia — https://www.elle.com.au/culture/celebrity/taylor-swift-birthday-dinner-guests/
   - [unverified] Red Carpet Fashion Awards — https://www.redcarpet-fashionawards.com/2026/12/15/what-taylor-swift-and-her-celebrity-friends-wore-to-her-37th-birthday-dinner/
   - [unverified] Whiskey Riff — https://www.whiskeyriff.com/2026/12/15/jason-isbell-attended-taylor-swifts-birthday-dinner-swifties-think-hes-producing-her-next-album/
-
-## Notable Pop Culture Highlights of 2026 Discussed
-
-- first seen: 2026-12-15 06:12 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: E! News highlights significant pop culture moments from 2026, reflecting on events that shaped the year.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438777/every-pop-culture-moment-of-2026
