@@ -10,6 +10,7 @@
 import { eras } from '../../../supabase/seed/eras-data.mjs';
 import { eraIdOf } from '../../lib/story-slug.mjs';
 import { blockedTopic } from '../links/topics.mjs';
+import { withoutCaptionLinks } from './caption-links.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
 import { capitalsIn, carriesClaim, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
@@ -55,7 +56,7 @@ function claimIssues(item, cover, stories) {
 }
 
 /** The caption without its links: a page's address is code's, not a claim, and a slug or an era id holds numbers and words no story has to say. */
-const wordsOfCaption = (body) => String(body ?? '').replace(/https?:\/\/\S+|\blonglivets\.com\S*/gi, ' ');
+const wordsOfCaption = withoutCaptionLinks;
 
 /** Is one still what its archive story says? Also used by the daily stories (lib/story-facts.mjs). */
 export function factSlideIssues(slide, story) {

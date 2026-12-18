@@ -40,6 +40,7 @@ describe('the page a planner piece links', () => {
       expect(end.split('\n')[0], rest.pieceId).toMatch(eras.size === 1 ? /^https:\/\/www\.longlivets\.com\/era\/[a-z0-9-]+$/ : /^https:\/\/www\.longlivets\.com\/story\/[a-z0-9-]+$/);
       expect(carouselFactIssues({ ...item, body: `i mean it\n\n${end}` }, pool.archive), rest.pieceId).toEqual([]);
       expect(carouselFactIssues({ ...item, body: 'i mean it\n\nhttps://www.longlivets.com/story/the-first-2099-night' }, pool.archive), rest.pieceId).toEqual([]);
+      expect(carouselFactIssues({ ...item, body: 'i mean it\n\nhttps://www.longlivets.com/era/red—2099 was the year' }, pool.archive), rest.pieceId).toContain('the caption: the number 2099 is in none of the stories');
     }
   });
 });
