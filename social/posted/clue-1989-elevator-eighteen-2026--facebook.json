@@ -1,0 +1,158 @@
+{
+  "mediaKind": "reel",
+  "reelId": "clue-1989-elevator-eighteen-2026",
+  "format": "clue-file",
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-17T20:00:00Z",
+  "title": "The elevator button 18",
+  "body": "an elevator button marked 18 is my favorite way anyone has ever said a new album is coming\nthe floor was the date. 1989 and Shake It Off were waiting up there\n\na video made by fans #swiftie #taylorswift",
+  "media": [
+    "/social/library/reels/clue-1989-elevator-eighteen-2026.jpg"
+  ],
+  "video": {
+    "sha256": "13245ee183b4b3382402bc02566cf2be3760d4f2f6506f73eb7cc3304559beae",
+    "bytes": 7821211,
+    "durationSec": 16.933,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "watch the button she keeps pressing",
+    "18",
+    "the button says 18",
+    "18",
+    "pressed again and again",
+    "18",
+    "her first clue",
+    "then came August 18",
+    "August 2014",
+    "August 2014",
+    "she announced 1989",
+    "the whole story is here",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 2.1,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "watch the button she keeps pressing"
+      ]
+    },
+    {
+      "at": 2.1,
+      "until": 4.9,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "the button says 18"
+      ]
+    },
+    {
+      "at": 4.9,
+      "until": 7.1,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "pressed again and again"
+      ]
+    },
+    {
+      "at": 7.1,
+      "until": 9.2,
+      "shows": "a clue and what it meant",
+      "stories": [],
+      "words": [
+        "her first clue"
+      ]
+    },
+    {
+      "at": 9.2,
+      "until": 11.3,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "then came August 18"
+      ]
+    },
+    {
+      "at": 11.3,
+      "until": 13.4,
+      "shows": "the tile of an era",
+      "stories": [],
+      "words": [
+        "she announced 1989"
+      ]
+    },
+    {
+      "at": 13.4,
+      "until": 16.9,
+      "shows": "a clue and what it meant",
+      "stories": [],
+      "words": [
+        "the whole story is here",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "clue-1989-elevator-eighteen"
+  ],
+  "campaign": "reel:clue",
+  "why": "Made by the reel planner: clue, told as \"script: asked\".",
+  "madeWith": {
+    "structure": "script",
+    "order": "asked",
+    "opening": "clue-button",
+    "mood": "bank.midnight-guitar-and-cello",
+    "track": "bank.midnight-guitar-and-cello.24",
+    "feeling": 11,
+    "ask": 7,
+    "sign": 26,
+    "question": 897,
+    "eras": [
+      "1989"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-17T15:29:34.019Z",
+    "tries": 1,
+    "bodyHash": "sha256:7adc05c4d2dff984b181ee68556e674613b6df1d3fcdb02962f2285ed997bfa0"
+  },
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T16:48:07.196Z",
+      "bodyHash": "sha256:ba149a8868886f3c08f660132e1dee8f1131c230c5a7d04b7a6fcac25db736e7",
+      "sig": "c57686a136d2a20fa7ae1c55a85e70a9856d37bbac84ef80d2a2dcead851daf4"
+    }
+  },
+  "approval": {
+    "v": 5,
+    "kind": "reel-video",
+    "video": "13245ee183b4b3382402bc02566cf2be3760d4f2f6506f73eb7cc3304559beae",
+    "by": "discord:338508192755482626",
+    "at": "2026-12-18T19:41:44.210Z",
+    "pr": 7853,
+    "sha": "79ee228bfae0a7255b9cf1a6bf36fe68c09f0cbd",
+    "message": "1583242041901453364",
+    "contentHash": "sha256:18c20c878e1af2de99f55f5a386acad71fd04a89b05f739d7ec5781e935ae41e",
+    "sig": "hmac-sha256:6c4b79a5d229f2483ae1cf4c720e9c16e3d82911991335b23ec974203dbe5e62"
+  },
+  "platform": "facebook",
+  "postedAt": "2026-12-18T20:16:46.162Z",
+  "platformPostId": "1970679524342797",
+  "url": "https://www.facebook.com/reel/1970679524342797"
+}
