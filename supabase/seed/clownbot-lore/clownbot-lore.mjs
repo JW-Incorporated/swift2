@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-12-12',
+  updatedOn: '2026-12-18',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -91,10 +91,11 @@ export default {
       // Rechecked 2026-12-08 (Vault Run): nominated for Best Original Song at the 84th Golden Globes on 7 Dec, her fifth Globe nomination (Billboard, Paul Grein; Stereogum; both read directly). On 6 Dec she did an awards Q&A in Los Angeles with the voice cast, moderated by Conan O'Brien, the day before preliminary Oscar voting opened (Billboard). Still no Oscar nomination; the shortlist is 15 Dec. Status unchanged.
       // Rechecked 2026-12-10 (Vault Run): campaign continues (THR: Toy Story 5 DGA Q&A, then a surprise Dec. 8 Academy Women's Luncheon appearance). Corrected the Globe count: fifth nomination for Best Original Song, sixth Globe nod overall, after "Carolina" (2023) and the Eras Tour film (2024) (NBC Los Angeles). Shortlist still due 15 Dec.
       // Rechecked 2026-12-12 (Vault Run): TheWrap (Steve Pond, Dec. 11, read directly) lists the song among the 67 that qualified for Best Original Song; members vote for up to 15 for the shortlist, and a January round picks five. Qualifying is eligibility, not a nomination. Status unchanged.
-      lastCheckedOn: '2026-12-12',
+      // Rechecked 2026-12-18 (Vault Run): made the Academy's 15-song Original Song shortlist on 15 Dec (Deadline, Antonia Blyth, read directly; Rolling Stone, Dec. 18, corroborates). Also nominated 16 Dec for Outstanding Original Song for a Comedy or Musical at the 8th SCL Awards, 4 Feb in Los Angeles (Deadline, Erik Pedersen, read directly). A shortlisting is not a nomination; nominations are 21 Jan 2027. Status unchanged.
+      lastCheckedOn: '2026-12-18',
       headline: 'The Oscar campaign for "I Knew It, I Knew You" goes public',
       detail:
-        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, on 4 December a Critics Choice nomination for Best Song, and on 7 December a Golden Globe nomination for Best Original Song, her fifth in that category and sixth Globe nod overall (she has never won one). The day before the Globe nominations she was back on the circuit at a Toy Story 5 awards Q&A in Los Angeles, the day before preliminary Oscar voting opened. On 11 December TheWrap\'s list of Oscar qualifiers put it among 67 songs eligible for Best Original Song. The Academy\'s shortlist lands 15 December. Nothing is decided yet.',
+        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Before this race Taylor had two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, on 4 December a Critics Choice nomination for Best Song, and on 7 December a Golden Globe nomination for Best Original Song, her fifth in that category and sixth Globe nod overall (she has never won one). The day before the Globe nominations she was back on the circuit at a Toy Story 5 awards Q&A in Los Angeles, the day before preliminary Oscar voting opened. On 11 December TheWrap\'s list of Oscar qualifiers put it among 67 songs eligible for Best Original Song, and on 15 December it made the Academy\'s 15-song shortlist, her third Oscar shortlisting. The next day it was nominated at the SCL Awards (Outstanding Original Song for a Comedy or Musical). Oscar nominations come out 21 January 2027. Nothing is decided yet.',
       sources: [
         {
           name: 'The Ankler',
@@ -127,6 +128,14 @@ export default {
         {
           name: 'The A.V. Club',
           url: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+        },
+        {
+          name: 'Deadline',
+          url: 'https://deadline.com/2026/12/taylor-swift-la-bola-negra-eisenberg-oscar-original-song-1237250964/',
+        },
+        {
+          name: 'Deadline',
+          url: 'https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/',
         },
         {
           name: 'Variety',
