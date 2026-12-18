@@ -25,8 +25,9 @@ describe('social-reply-notifier.yml', () => {
   });
 
   it('hands secrets to exactly one step, and never interpolates an expression into a script', () => {
-    expect((code.match(/\$\{\{ secrets\./g) ?? []).length).toBe(4);
+    expect((code.match(/\$\{\{ secrets\./g) ?? []).length).toBe(5);
     expect(code).toMatch(/Poll replies[\s\S]*IG_ACCESS_TOKEN: \$\{\{ secrets\.IG_ACCESS_TOKEN \}\}/);
+    expect(code).toMatch(/Poll replies[\s\S]*ZERNIO_API_KEY: \$\{\{ secrets\.ZERNIO_API_KEY \}\}/);
     const runLines = code.split('\n').filter((l) => /^\s+run: /.test(l));
     for (const line of runLines) expect(line).not.toContain('${{');
   });

@@ -1,12 +1,13 @@
 // Social reply/mention notifier — tells the owner, in #longlive-tree, whenever
 // someone comments on, replies under, tags, or DMs our Instagram / Facebook
-// accounts. Replies and DMs stay human (docs/social/guardrails.md row 6): this
+// accounts, and comments on our TikTok videos (lib/reply-tiktok.mjs, through
+// Zernio). Replies and DMs stay human (docs/social/guardrails.md row 6): this
 // script only READS and NOTIFIES; it never replies, likes, hides or posts to a
 // platform. Not on the posting path — see docs/social/pipeline.md › Reply
 // notifier for scopes, the ledger and what is out of scope (X, Facebook DMs).
 //
 // Env: IG_ACCESS_TOKEN, IG_BUSINESS_ACCOUNT_ID, FB_PAGE_ID (read-only Graph
-// calls), DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL, REPLY_LEDGER_PATH (the JSON the
+// calls), ZERNIO_API_KEY (TikTok comment reads), DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL, REPLY_LEDGER_PATH (the JSON the
 // workflow fetched from the `social-reply-ledger` branch), DRY_RUN=1 (print
 // the messages, send nothing, write no ledger).
 //
@@ -47,6 +48,7 @@ import {
   newBudget,
   scrub,
 } from './lib/reply-sources.mjs';
+import { runTikTokSource } from './lib/reply-tiktok.mjs';
 
 const DAY_MS = 86_400_000;
 const HOURLY_MS = 55 * 60_000;
@@ -133,7 +135,7 @@ export async function collectAll(
 
 export async function runNotifier(
   env,
-  { fetchImpl = fetch, now = Date.now(), log = console.log, warn = console.warn } = {},
+  { fetchImpl = fetch, now = Date.now(), log = console.log, warn = console.warn, tiktokDeps } = {},
 ) {
   const dryRun = env.DRY_RUN === '1';
   const ledger = readLedgerFile(env.REPLY_LEDGER_PATH);
@@ -141,6 +143,9 @@ export async function runNotifier(
     if (!dryRun && env.REPLY_LEDGER_PATH) writeFileSync(env.REPLY_LEDGER_PATH, serializeLedger(ledger, now));
   };
   const { items, clean } = await collectAll(env, { fetchImpl, now, log: warn, ledger });
+  const tiktok = await runTikTokSource(env, { fetchImpl, now, log: warn, ledger, deps: tiktokDeps });
+  items.push(...tiktok.items);
+  clean.push(...tiktok.clean);
   const { toNotify, silent } = planNotifications(items, ledger, now);
   const stamp = new Date(now).toISOString();
   for (const item of silent) ledger.seen[item.id] = stamp;
