@@ -1,0 +1,60 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-19T22:00:00Z",
+  "campaign": "heartbeat:site-moment:oscar-song-qualifies:2026-12-19",
+  "body": "i have been holding my breath since Dec. 15, when \"I Knew It, I Knew You\" made the Academy's 15-song shortlist for Best Original Song at the 2027 Oscars 🥹\n\nher Toy Story 5 song for Jessie, the one she wrote and basic-tracked in about eight hours after a screening gave her \"the songwriter zoomies,\" is still in the race, and five of those 15 go on to be nominated.\n\nthat's a big step and i'm so proud of it already. nominations land Jan. 21 and i will be refreshing like it's ticket day.\n\nthe whole story of the song, from that eight-hour day to its CMA nod, lives on its own page 💛\n\n📸 via Heavy.\n\nhttps://www.longlivets.com/story/i-knew-it-i-knew-you-oscar-buzz?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n#TaylorSwift #Swifties #IKnewItIKnewYou",
+  "why": "12-19 is NEWS RESERVE #1; events.uncovered[] is empty and event-status is normal, so this is the calendar's named fallback built on intake #7634 (half of Marjorie's ask #7751). Every fact is on the linked story page i-knew-it-i-knew-you-oscar-buzz (seed the-life-of-a-showgirl.mjs): shortlist announcement Dec. 15, 2026 and nominations Jan. 21, 2027 (Academy calendar); the 15-song shortlist itself is newer than the page: the Academy's Dec. 15, 2026 Best Original Song shortlist names it as one of 15 songs, five of which advance to nominations, reported independently by Good Morning America ('Taylor Swift, Noah Kahan, Lady Gaga make Oscar shortlist') and Khaleej Times ('Taylor Swift makes Oscars 2027 shortlist with Toy Story 5 song'); written from Jessie's point of view for Toy Story 5; written and basic-tracked in roughly eight hours after a screening left her with \"the songwriter zoomies\"; CMA Single of the Year nomination Sept. 10, 2026. Worded as qualified/eligible only, never a nomination or a prediction (owner decision 2026-12-13). Photo is the pre-computed beat pick, downloaded and viewed.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the held breath since Dec. 15, then earns it with the zoomies-to-eight-hours origin and the 15-song shortlist, and stops at the Jan. 21 date without implying a result. The red-carpet portrait suits awards season honestly.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-19T11:08:21.393Z",
+      "bodyHash": "sha256:c1139339e9d7d8a2798c2fb794c24cf5f06906cb2eb93024d9816cb391a80348",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "The past posts cover the Critics Choice, Golden Globes and SCL nominations and the CMA performance. This one is about t…",
+          "engaging": "An Oscar shortlist spot is big news for fans. The 'songwriter zoomies' detail, the eight-hour story and the Jan. 21 dat…",
+          "voice": "It's lowercase and warm, and 'refreshing like it's ticket day' is a real fan in-joke. A few lines read a bit stiff or l…"
+        }
+      },
+      "sig": "18dd0e7fd2829d7c7163420cc2396dfbb3a3b75b1079582e815f0413966ee400"
+    }
+  }
+}

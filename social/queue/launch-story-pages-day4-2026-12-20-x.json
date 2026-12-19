@@ -1,0 +1,66 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-20T22:00:00Z",
+  "campaign": "launch:story-pages:day4",
+  "body": "the softest thing i've seen all week: colin farrell on late-night tv saying thank you to taylor for the music in his doc The Slightest Touch 💛 a movie star stopping to credit her songs on air has me melting. clip's on the page\n\nhttps://www.longlivets.com/story/showgirl-colin-farrell-slightest-touch-song-license?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "launch:story-pages day +4, the example-output beat; a different moment from 12-16's anchor (Billboard year-end) as the calendar requires, slug pasted from the calendar's candidate list. Facts are on the linked page showgirl-colin-farrell-slightest-touch-song-license (seed the-life-of-a-showgirl.mjs): on Late Night with Seth Meyers, segment posted Dec. 11, 2026, Farrell thanked Taylor for letting The Slightest Touch, his documentary about his friendship with Emma Fogarty, use her music; the page embeds the Late Night YouTube clip as its source. No track named, matching the page. Photo is the pre-computed beat pick (press-2aed23b54ae7), downloaded and viewed; not claimed as from the show.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the calendar's relief-of-sourcing feeling, then lets one real page do the talking: Colin Farrell's Seth Meyers thank-you with the clip right under it. A warm smiling photo of Taylor carries the grid.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-19T11:09:43.342Z",
+      "fromBodyHash": "sha256:239d086204d9a61c729cee6dd648695afbe868091bbf88f6c16fe44b6cc55043",
+      "changes": "I cut the lines praising our own sourcing (\"every word points back to its source\", \"the clip is RIGHT there\"). Those are what made the judge read the post as a site promo and call it cringe. Now the gush is about Colin Farrell thanking Taylor, so the sweet moment leads instead of getting buried.\n\n- **Facts and link:** Same claims as before (late-night TV, his thank-you, the music in his doc The Slightest Touch, the clip on the page). The link is unchanged.\n- **Formula:** One em dash or fewer, no \"not X, it's Y\" contrast, no closing aphorism and no call to tag a friend.\n- **Sibling caption:** The opening and sentence structure are different from the Instagram version. I also left out its \"my heart is so full\" and \"made a point of\" phrasing.\n- **Length:** About 225 weighted characters, with the URL counting as 23, so it's under the 280 limit.\n\nOne thing to check: \"a movie star stopping to credit her songs on air\" isn't a new fact, but it does put his thank-you in my own words. If you want the caption to stick strictly to the reference wording, cut that part."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-19T11:10:07.834Z",
+      "bodyHash": "sha256:f8a423a4c6f4b9804a6a4623f6b96564f1b9eceafa4176c6b338a4810e024b9a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Colin Farrell thanking Taylor for the music in his documentary. The others are about the T…",
+          "engaging": "A sweet crossover moment with a celebrity that fans will like, but it's a small story and the caption doesn't add a hoo…",
+          "voice": "It's lowercase and warm, with \"softest thing\", \"has me melting\" and a 💛, so it reads like a real fan. \"clip's on the p…"
+        }
+      },
+      "sig": "daabaec0a99e72e8a2fcd2597ca51704feaf07b50cda26eaa6639041f9237eb9"
+    }
+  }
+}
