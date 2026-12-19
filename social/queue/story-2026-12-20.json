@@ -32,5 +32,32 @@
     }
   ],
   "sources": [],
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-19T09:35:47.503Z",
+      "bodyHash": "sha256:102fda23cf1eca97c82a112243bbad9a3561fefd5f8adc463dec04ec0a1acd60",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 2,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts is a this-or-that poll. They cover the Golden Globes press conference, IDWLF, the End Game ring …",
+          "engaging": "Style vs Cruel Summer and 1989 vs Lover are easy, fun picks that invite replies. But the format is generic, it has no h…",
+          "voice": "Title case, flat punctuation and the 'Reply with your pick' call to action read like a brand engagement template. It ha…"
+        }
+      },
+      "sig": "84e98dc0fbef94b837a52ae5cc6f7be10cfd990822651aaade326ce0b8bebd92"
+    }
+  }
 }
