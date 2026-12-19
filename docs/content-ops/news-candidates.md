@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 100
+
+## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
+
+- first seen: 2026-12-19 17:56 UTC | category: tour | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Mandy Moore has described her experience at Taylor Swift's Eras Tour as the 'coolest thing' she has ever done, highlighting the impact of the event. Her exclusive comments emphasize the significance of the tour in her perspective.
+- sources:
+  - [established] People — https://people.com/mandy-moore-says-taylor-swifts-eras-tour-was-coolest-thing-i-have-ever-done-exclusive-12391416
 
 ## Taylor Swift's Oscar Campaign Targets Key Songwriter for Support
 
@@ -468,9 +476,10 @@ Stories: 104
 ## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
 - sources:
+  - [unverified] Geo News — https://www.geo.tv/latest/695688-taylor-swifts-repoted-baby-policy-revealed-by-travis-kelce
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/18/taylor-swift-leaves-another-piece-of-her-single-life-behind-as-she-embraces-new-chapter-with-travis-kelce.html
   - [unverified] thecomeback.com — https://thecomeback.com/yahoo/shes-absolutely-pregnant-and-expect-it-to-be-announced-in-january-rob-shuter-cites-two-sources-on-taylor-swift-travis-kelce-pregnancy.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
@@ -837,46 +846,3 @@ Stories: 104
 - summary: Taylor Swift has been honored with a new award that places her alongside winners of the Academy Awards, highlighting her achievements in the music industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-latest-awards-honor-185021080.html
-
-## Taylor Swift Faces Copyright Allegations in 'Showgirl' Lawsuit
-
-- first seen: 2026-12-16 17:48 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A report details that Taylor Swift has been accused of threatening copyright action to suppress a lawsuit related to 'Showgirl.' The legal dispute is currently generating attention amid ongoing discussions about copyright issues in the music industry.
-- sources:
-  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-second-showgirl-lawsuit
-
-## Canadian Outerwear Brand Gains Popularity with Celebrities
-
-- first seen: 2026-12-16 17:48 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: A Canadian outerwear brand has become a go-to choice for celebrities like Taylor Swift and Emily Blunt, solidifying its status in the fashion industry. The brand's appeal among high-profile figures highlights its rising influence in celebrity fashion.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/shopping/news/taylor-swift-white-coat-birthday-shop-online-1236976649/
-
-## Taylor Swift Nominated for Society of Composers & Lyricists Awards
-
-- first seen: 2026-12-16 17:48 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift, alongside Guitarricadelafuente and Ludwig Göransson, has received nominations for the Society of Composers & Lyricists Awards. This recognition highlights her contributions to music composition and songwriting.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/awards/scl-awards-2027-nominees-list-taylor-swift-ludwig-goransson-1236407864/
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/scl-awards-2027-nominations-1236778313/
-  - [established] Variety — https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/
-
-## 2027 SCL Awards Nominees Announced
-
-- first seen: 2026-12-16 17:48 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The Society of Composers & Lyricists has revealed the nominees for its eighth annual SCL Awards, scheduled for February. The nominations include various categories in film and TV, highlighting outstanding original scores.
-- sources:
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/
-
-## Kylie Kelce's Gift Inspires New Pregnancy Speculation Around Taylor Swift
-
-- first seen: 2026-12-16 17:48 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Kylie Kelce received a Christmas gift from Jason and Travis, which has led to renewed speculation regarding Taylor Swift's potential pregnancy. The connection appears to have caught the attention of fans and media alike.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/16/kylie-kelce-s-christmas-gift-from-jason-and-travis-sparks-fresh-taylor-swift-pregnancy-speculation-video.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-poses-festive-little-192142700.html
