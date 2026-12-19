@@ -11343,6 +11343,7 @@ export default {
         'moment:vault-tloas-four-songs-in-the-adult-contemporary-top-10-a-first-in-the-c',
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
         'moment:vault-tloas-a-record-16th-no-1-i-knew-it-i-knew-you-tops-adult-pop-airpl',
+        'moment:vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r',
       ],
       year: 2026,
       month: 7,
@@ -18776,7 +18777,7 @@ export default {
       // no venue or home detail from the shoot or the interview setting.
       slug: 'showgirl-julia-roberts-thr-interview',
       significance: 'notable',
-      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden', 'moment:vault-tloas-julia-roberts-at-the-wedding-youre-the-only-one-i-really-car'],
       year: 2026,
       month: 12,
       day: 2,
@@ -19619,6 +19620,7 @@ export default {
       day: 27,
       publishedOn: '2026-12-13',
       category: 'music',
+      relatedIds: ['moment:vault-tloas-one-shy-of-rihanna-i-knew-it-i-knew-you-takes-her-29th-pop-a'],
       title: '"Patient Zero" climbs to No. 10 on Pop Airplay, tying Rihanna\'s record 30 top 10s',
       snippet:
         'Taylor\'s 30th Pop Airplay top 10 matched Rihanna for the most in the chart\'s history. The two are also level on total entries, 52 each, and she still holds the record for No. 1s.',
@@ -19832,6 +19834,137 @@ export default {
             reliability_score: 3,
             notes:
               'By Katie Fitzpatrick, Dec. 14, 2026; read directly. Independently confirms the Story, photo and caption, the 13th straight 50-catch season, and primary for the Chiefs\' "Something about the number 13" post.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-17 (intake #7636). SI and THR both
+      // read directly. People's WAG World page was 403 to the ticket's runner
+      // and wasn't retried; SI quotes it. Claire's mother is a private person,
+      // so she stays unnamed here.
+      slug: 'showgirl-julia-roberts-kittles-wedding-phone-number',
+      year: 2026,
+      month: 12,
+      day: 10,
+      publishedOn: '2026-12-17',
+      category: 'relationship',
+      relatedIds: ['moment:vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar'],
+      title: 'Julia Roberts at the wedding: "You\'re the only one I really cared to meet here tonight"',
+      snippet:
+        'Claire Kittle says Julia Roberts, a longtime 49ers fan, went looking for George Kittle at Taylor and Travis\'s wedding. With no phones allowed, the number swap took a pen and paper.',
+      sourceUrl: 'https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Julia Roberts told this one first, in her Hollywood Reporter cover interview with Taylor. When Taylor talked about the no-phones rule at the July wedding at Madison Square Garden, Roberts said the only time she missed hers was "when I met the Kittles" and wanted to swap numbers. "No offense, I\'m a 49er," she told Taylor, who answered: "Oh my God, I have to tell Claire you said that."\n\nOn Dec. 10, Claire Kittle, George Kittle\'s wife, told her side on People\'s "WAG World." She was with George, her mother and his parents when Roberts walked up. "I\'m so sorry. I just have to introduce myself. You\'re the only one I really cared to meet here tonight," Claire remembers her saying. George\'s reaction was "Us? Are you talking to me?" Claire admits she spent the conversation staring at Roberts\'s smile.\n\nThe Kittles invited her to watch a game from their suite, which left the phone problem. Claire\'s mother had brought a pen and paper, so Claire wrote down her number. "I wake up the next day with a text from Julia Roberts," she said. The invitation, she added on the show, still stands.',
+        // Downloaded and viewed 2026-12-17: HTTP 200, image/jpeg, 960px.
+        // Commons "George Kittle (cropped).jpg", CC BY-SA 2.0,
+        // AlexanderJonesi, 2019: Kittle in headphones and a neon-yellow
+        // long-sleeve tee in a stadium tunnel. No free image of the wedding
+        // exists (no-phones event).
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/George_Kittle_%28cropped%29.jpg/960px-George_Kittle_%28cropped%29.jpg',
+            credit: 'AlexanderJonesi, CC BY-SA 2.0, via Wikimedia Commons',
+            caption: 'Reference image: George Kittle with the 49ers in 2019, not from the July 2026 wedding.',
+            kind: 'reference',
+            focalPoint: '45% 20%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding',
+            source_title: 'Claire Kittle Reveals What Happened When Julia Roberts Approached Her at Taylor Swift\'s Wedding',
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Maggie MacKenzie, Dec. 10, 2026; read directly. Primary for Claire Kittle\'s WAG World account: who was with her, Roberts\'s quote, George\'s reaction, the suite invitation, the pen and paper, and the next-morning text. Intake #7636.',
+          },
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/',
+            source_title: 'Taylor Swift Interviewed by Julia Roberts',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'Re-read directly 2026-12-17. Primary for Roberts\'s own account ("I\'m a 49er," "when I met the Kittles") and Taylor\'s "I have to tell Claire you said that."',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-17 (intake #7854; current-tier row
+      // 5278aa05). Variety, Deadline and Billboard all read directly. The
+      // ticket named the category "Outstanding Original Song, Visual Media";
+      // all three outlets print "Outstanding Original Song for a Comedy or
+      // Musical", which is what this says. THR was not reloaded.
+      slug: 'showgirl-i-knew-it-i-knew-you-scl-awards-nomination',
+      year: 2026,
+      month: 12,
+      day: 16,
+      publishedOn: '2026-12-17',
+      category: 'music',
+      title: '"I Knew It, I Knew You" lands a Society of Composers & Lyricists nomination',
+      snippet:
+        'The Toy Story 5 song is up for Outstanding Original Song for a Comedy or Musical at the eighth SCL Awards on Feb. 4. Only Taylor is named, because Jack Antonoff isn\'t an SCL member.',
+      sourceUrl: 'https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Society of Composers & Lyricists named the nominees for its eighth annual SCL Awards on Dec. 16, 2026, and "I Knew It, I Knew You" from Toy Story 5 is one of six songs in Outstanding Original Song for a Comedy or Musical. That category takes in TV as well as film. The other five are "The Saddest Song" from Artificial (Damon Albarn), "Brothers Keep Goin\' Anyway" from Brother Verses Brother (Ethan Gold), "Same Ol\' Fool" from Focker-In-Law (Jon Batiste), "Mis Figuritas" from Hacks (David Stal and Carlos Rafael Rivera) and "The Devil You Know" from Spider-Noir (Warren Oak Felder, Sebastian Kole and Daniel Pemberton).\n\nThe nomination is credited to Taylor alone. Jack Antonoff co-wrote the song, but SCL nominees have to be members of the guild and he isn\'t one. The same rule left Lucas Duran off the nomination for "La Nieve," which is up in the drama or documentary song category.\n\n"I Knew It, I Knew You" is one of three songs on this list that also picked up a Golden Globe nomination on Dec. 7 and made the Academy\'s Original Song shortlist on Dec. 15. The other two are "La Nieve" from La Bola Negra and Jesse Eisenberg\'s "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut. Judith Owen hosts the ceremony in Los Angeles on Feb. 4, 2027.',
+        // Downloaded and viewed 2026-12-17: HTTP 200, image/jpeg, 1024x682.
+        // Billboard's lead image for the cited SCL article (also used on the
+        // song's Pop Airplay card): Taylor in an off-the-shoulder floral dress
+        // beside a costumed Jessie at the Toy Story 5 premiere backdrop. No
+        // watermark.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/06/taylor-swift-jessie-toy-story-5-premiere-2026-billboard-1800.jpg?w=1024',
+            credit: 'Kevin Mazur/Getty Images for TAS Rights Management (via Billboard)',
+            caption: 'Taylor with Jessie at the Toy Story 5 world premiere in Los Angeles, June 2026.',
+            kind: 'reference',
+            focalPoint: '72% 30%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/',
+            source_title: 'Taylor Swift, Guitarricadelafuente and Ludwig Göransson Lead Society of Composers & Lyricists Awards Nominations',
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Jazz Tangcay, Dec. 16, 2026; read directly. Primary for the category name, the full six-song slate with credits, the Feb. 4 Los Angeles ceremony and Judith Owen as host. Intake #7854.',
+          },
+          {
+            outlet: 'Deadline',
+            url: 'https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/',
+            source_title: 'Society of Composers & Lyricists Lays Down 2027 SCL Awards Nominations',
+            publisher: 'Deadline',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Erik Pedersen, Dec. 16, 2026; read directly. Independently confirms the eighth annual edition, the category and the five rival songs, that the category covers film and TV, and the Feb. 4 date and host.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/awards/scl-awards-2027-nominees-list-taylor-swift-ludwig-goransson-1236407864/',
+            source_title: 'Taylor Swift, Ludwig Göransson & More Oscar Front-Runners Nominated for 2027 SCL Awards: Full List',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Paul Grein, Dec. 16, 2026; read directly. Primary for Antonoff and Lucas Duran being left off because nominees must be SCL members, and the three songs that also have Globe nominations and Oscar shortlist spots. Source of the photo.',
           },
         ],
       },
