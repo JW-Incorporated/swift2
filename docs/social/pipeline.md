@@ -410,6 +410,20 @@ declines) any post from it in its own next daily run, under the same
 clearing path as every other post (Tree's own `social-tree-approve.yml`
 dispatch since 2026-10-09; a founder ✅ before that).
 
+**No bare-title intents (2026-12-19, issue #7535).** A fact sheet whose only
+content fact was the video title was an intent Tree could only decline — 2 of
+the week of 2026-12-07's 12 fast-lane declines (GMA 12-02, TODAY 12-06) said
+exactly that, because any caption written off an unwatched title would
+embellish it. The lane now stages an intent only when the feed gave something
+verified beyond the title: the channel's own `media:description`, scrubbed of
+URLs, chapter timestamps, hashtags and subscribe boilerplate and restated
+verbatim as `facts.videoDescription`, or first-party provenance when the
+upload is on Taylor's own channel (`all-uploads`). Everything else gets its
+intake issue and no intent — the slow lane still owns the video, and
+`official_youtube` notifications are unaffected. Gate:
+`hasContentBeyondTitle` in `scripts/appearance-discovery/lib/appearance-intent.mjs`;
+suppressions are counted as `bare-title (no intent)` in the run summary.
+
 ## Reply notifier (2026-10-01)
 
 The owner answers replies himself (`docs/social/guardrails.md` row 6), so
