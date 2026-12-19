@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 90
 
 ## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
 
@@ -765,43 +765,3 @@ Stories: 95
 - summary: Travis Kelce expresses thoughts on his future as a father while rumors about his connection with Taylor Swift circulate.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74724134/travis-kelce-parenting-method/
-
-## Travis Kelce Addresses Taylor Swift Pregnancy Speculation
-
-- first seen: 2026-12-16 20:23 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has commented on the rumors regarding Taylor Swift's pregnancy, which gained traction after a recent Instagram post. He also shared an exciting parenting tip inspired by his father.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-breaks-silence-taylor-174424147.html
-
-## Potential Embrace of 'You Can See Everything' by Documentary Branch
-
-- first seen: 2026-12-16 20:23 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article discusses the potential reception of the documentary 'You Can See Everything' by the Documentary Branch, as explored by Vulture.
-- sources:
-  - [established] Vulture — https://www.vulture.com/article/academy-award-shortlists-2027.html
-
-## Pregnancy Rumors Surround Taylor Swift Amid Gift Confusion
-
-- first seen: 2026-12-16 20:23 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Rumors regarding Taylor Swift's pregnancy have intensified following a misunderstanding related to a Christmas gift from Travis Kelce to Kylie. The discussion has sparked curiosity and speculation among fans.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/16/taylor-swift-pregnancy-rumors-intensify-after-travis-kelce-s-christmas-gift-to-kylie-sparks-confusion-on-new-heights.html
-
-## Taylor Swift Attends Brittany Mahomes Christmas Party in Stylish Dress
-
-- first seen: 2026-12-16 20:23 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted wearing a chic little black dress at Brittany Mahomes' Christmas party, garnering attention for her fashionable appearance at the festive event.
-- sources:
-  - [established] People — https://people.com/taylor-swift-festive-black-dress-red-lipstick-brittany-mahomes-christmas-party-photos-12363827
-
-## New lawsuit filed against Taylor Swift regarding 'The Life of a Showgirl'
-
-- first seen: 2026-12-16 20:23 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new lawsuit has been filed against Taylor Swift in connection with the ongoing legal dispute over 'The Life of a Showgirl'. Details of the claims made in the lawsuit have yet to be disclosed.
-- sources:
-  - [unverified] ABA Journal — https://www.abajournal.com/news/article/new-lawsuit-aimed-at-taylor-swift-in-ongoing-showgirl-showdown
