@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 99
 
 ## Taylor Swift's Former Home in Beverly Hills is Sold
 
@@ -839,30 +839,3 @@ Stories: 102
 - summary: Taylor Swift has made a significant move towards potentially winning her first Oscar with her song for ‘Toy Story 5’. The news highlights her expanding influence in the film industry.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/15/entertainment/taylor-swift-takes-major-step-toward-winning-her-first-oscar-for-toy-story-5-song/
-
-## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
-
-- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly facing a new lawsuit as rumors about her pregnancy circulate. Details regarding the lawsuit have not been disclosed in the news item.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-slapped-lawsuit-amid-001649713.html
-
-## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
-
-- first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
-- summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
-- sources:
-  - [unverified] Castanet — https://www.castanet.net/news/Entertainment/641305/Charli-xcx-and-John-Cale-freaking-out-as-Oscars-shortlist-nod-puts-them-in-race-with-Taylor-Swift-and-Lady-Gaga
-  - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
-  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/16/taylor-swift-charli-xcx-lady-gaga-and-doechii-make-the-oscars-song-shortlist/
-  - [unverified] WSB-TV — https://www.wsbtv.com/news/trending/2027-oscars-taylor-swift-lady-gaga-make-cut-best-original-song-12-shortlists-named/DAJLXFWX3NBFPBWACPAEEHYWMU/
-
-## Taylor Swift Hit with Second Lawsuit Over 'Life of a Showgirl'
-
-- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is facing a second lawsuit from a woman claiming rights related to 'Life of a Showgirl'. Details of the claims have not been disclosed in the brief report.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
