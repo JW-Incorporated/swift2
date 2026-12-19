@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 102
+
+## Swift and Rodrigo Featured in Best Songs of 2026
+
+- first seen: 2026-12-19 13:01 UTC | category: music | importance: 8
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Olivia Rodrigo are recognized for leading the list of best songs of 2026 according to Yahoo. The announcement highlights their continued impact on the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/olivia-rodrigo-taylor-swift-lead-120314379.html
 
 ## Taylor Swift and Meghan Markle Endorse Canadian Coat Brand
 
@@ -855,19 +863,3 @@ Stories: 103
 - summary: Taylor Swift is reportedly facing a significant challenge with a second lawsuit while her boyfriend, Travis Kelce, deals with a defeat against the Cincinnati Bengals.
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-faces-a-major-hurdle-with-second-lawsuit-as-travis-kelce-deals-with-loss-against-cincinnati-bengals-12472648
-
-## Taylor Swift and Meghan Markle Inspire Winter Outerwear Trends
-
-- first seen: 2026-12-16 12:53 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift and Meghan Markle's influence on winter outerwear trends is highlighted in a recent article. The piece explores how their styles can enhance holiday party outfits.
-- sources:
-  - [established] People — https://people.com/taylor-swift-meghan-markle-white-coat-styles-amazon-december-2026-12379657
-
-## Taylor Swift Faces Second Lawsuit Over Song Use in Trademark Case
-
-- first seen: 2026-12-16 12:53 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is embroiled in a second lawsuit as a Las Vegas performer challenges the use of her songs in TikTok and Instagram posts, claiming they don't infringe copyright. The court will decide on this copyright dispute.
-- sources:
-  - [unverified] Music Business Worldwide — https://www.musicbusinessworldwide.com/taylor-swift-sued-for-second-time-as-las-vegas-performer-in-showgirl-trademark-fight-asks-court-to-rule-her-tiktok-and-instagram-posts-using-swifts-songs-dont-infringe-copyright/
