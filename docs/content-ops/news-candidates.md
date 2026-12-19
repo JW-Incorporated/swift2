@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 89
+Stories: 88
 
 ## Taylor Swift Hit Piece Writer Faces Death Threats, Flees Home
 
@@ -750,11 +750,3 @@ Stories: 89
   - [unverified] The Sun — https://www.the-sun.com/sport/17460633/taylor-swift-baby-bump-brittany-mahomes-party/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
-
-## Travis Kelce Discusses Future Parenting Plans Amid Rumors
-
-- first seen: 2026-12-16 23:18 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Travis Kelce shared his thoughts on parenting as rumors of Taylor Swift's pregnancy circulate. The discussion sparked interest among fans following their relationship.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-parenting-plans-173407261.html
