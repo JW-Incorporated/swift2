@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 102
 
 ## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
 
@@ -863,27 +863,3 @@ Stories: 105
 - summary: Recent updates have emerged regarding Taylor Swift's ongoing trademark battle over the term 'Showgirl'. The situation is evolving, with further legal implications for the singer.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-showgirl-trademark-battle-152918603.html
-
-## Taylor Swift May Pursue Major Role Similar to James Bond
-
-- first seen: 2026-12-16 15:48 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: According to a source, Taylor Swift is rumored to be considering a significant role that could align with the iconic James Bond franchise. No further details about the potential project have been disclosed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-could-enter-her-145736112.html
-
-## Travis Kelce Addresses Controversy, Remains Silent on Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-16 15:48 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has addressed one controversy but is not providing any confirmation regarding rumors of Taylor Swift's pregnancy. The situation continues to attract attention amid their relationship.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-reid-taylor-swift-pregnant/
-
-## Taylor Swift Makes Announcement Following Birthday Celebration
-
-- first seen: 2026-12-16 15:48 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent announcement has garnered significant attention, coinciding with the days following her birthday party. The details of the announcement have not been disclosed in the current news item.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-000332739.html
