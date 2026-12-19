@@ -33,7 +33,7 @@ Stories: 103
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift and Meghan Markle reportedly favor a Canadian coat brand that is said to rival high-end French and Italian labels. The brand is gaining attention for its stylish designs and quality craftsmanship.
 - sources:
-  - [unverified] Who What Wear — https://www.whowhatwear.com/fashion/celebrity-style/taylor-swift-white-coat
+  - [unverified] Yahoo — https://shopping.yahoo.com/style/clothing/articles/taylor-swift-meghan-markle-know-094500081.html
 
 ## Randy Newman Explains Warning to Taylor Swift Regarding New Song
 
