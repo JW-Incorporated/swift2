@@ -19423,12 +19423,12 @@ export default {
       category: 'music',
       title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
       snippet:
-        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and he posted their photo the next morning.',
+        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and the studio version came out Dec. 18.',
       sourceUrl: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
       thumbnailUrl: null,
       moment: {
         context:
-          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.',
+          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.\n\nTen days later, on Dec. 18, the studio version came out on streaming services under its full title, "Take Me Back (My Night of Glory)." Newman, 83, wrote it this fall and recorded it at home, and it is his first non-soundtrack release since a pandemic song in 2020. One line sums up the joke: "We did a song of mine / In my key / Not her key." He said he gave Taylor a heads-up before playing it in front of her, and that the tight end from Cleveland is in there because she has talked about how she and Travis, especially Travis, are fans of his 1972 song "Burn On." His verdict on her: "She couldn\'t have been nicer — I mean, impossible. Even for show business."',
         // Embed verified 2026-12-10: instagram.com/p/DgvSYYsPtkr/embed/captioned
         // returns HTTP 200, account @randynewmanofficial, caption "Last night
         // at @largolosangeles". Image viewed: Newman and Taylor seated together
@@ -19474,6 +19474,28 @@ export default {
             reliability_score: 4,
             notes:
               'By Madison E. Goldberg; Yahoo syndication timestamped Dec. 10, 2026 (UTC); read in full. Primary for the Dec. 8 date, the Food on Foot benefit, Apatow and Armisen as hosts, the title "Take Me Back," his "very nice person" quote, that he never announced her from the stage, and the Instagram caption.',
+          },
+          {
+            // Content Shift, Vault Run 2026-12-18 (intake #7882): the studio release.
+            outlet: 'Rolling Stone',
+            url: 'https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/',
+            source_title: "Randy Newman on His New Song About Taylor Swift: 'I Wanted to See This Phenomenon Up Close'",
+            publisher: 'Rolling Stone',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-18',
+            reliability_score: 4,
+            notes:
+              'By Jonathan Bernstein, Dec. 18, 2026; read directly. Primary for the studio version and full title, writing it this fall and recording it at home, his age, first non-soundtrack release since 2020, the "in my key / not her key" lyric, the heads-up to Taylor, the "Burn On" tight-end explanation, and the "couldn\'t have been nicer" quote.',
+          },
+          {
+            outlet: 'Stereogum',
+            url: 'https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music',
+            source_title: 'Randy Newman Releases His Song About Taylor Swift, "Take Me Back (My Night Of Glory)"',
+            publisher: 'Stereogum',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-18',
+            reliability_score: 4,
+            notes: 'By Margaret Farrell and Chris DeVille, Dec. 18, 2026; read directly. Independently confirms the studio recording arriving on streaming services Dec. 18 and the June premiere duet as its subject.',
           },
         ],
       },
