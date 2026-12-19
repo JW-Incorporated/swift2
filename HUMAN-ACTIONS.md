@@ -2,9 +2,20 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #192 🔴 [BLOCKING] Take down or correct two posts about a withdrawn story (~5 min)
+<!-- ha filed=2026-12-19 -->
+
+**Why:** `clue-1989-elevator-eighteen` is no longer on the site, but a Facebook reel and an Instagram reel about it are still public and now inaccurate. Only the apps can delete or caption-correct them.
+**Steps:**
+1. Facebook app: open https://www.facebook.com/reel/1970679524342797 and delete it, or edit the caption to say the story was corrected/removed.
+2. Instagram app: open https://www.instagram.com/reel/DhGl2KUns6m/ and delete it, or edit the caption to say the story was corrected/removed.
+3. Reply here saying which you did (deleted or corrected) for each, so it can be logged.
+
+**Worked if:** both posts are deleted or their captions say the story was corrected, and we know which so it can be logged in `social/withdrawn-handled.json`.
 
 ## #191 🟢 [UPGRADE] Tell us what Instagram's Account Status screen says (~2 min)
 <!-- ha filed=2026-12-17 -->
