@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 101
+
+## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
+
+- first seen: 2026-12-19 04:16 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has reportedly implemented a strict policy regarding rumors about her pregnancy. The article questions whether Travis Kelce has violated this policy.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-travis-kelce/
+
+## Brittany Mahomes Shows New Hair Transformation at Party with Taylor Swift
+
+- first seen: 2026-12-19 04:16 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Brittany Mahomes showcased a dramatic hair transformation during a party attended by Taylor Swift. The event drew attention to Mahomes' new look as she celebrated with the singer.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/style/2026/12/18/brittany-mahomes-hair-transformation-taylor-swift-christmas-party/93302690007/
 
 ## Taylor Swift Among Most-Searched Songs in Canada for 2026
 
@@ -839,11 +855,3 @@ Stories: 100
 - summary: Taylor Swift's project 'The Odyssey' has been included in the Oscar shortlists, marking a significant achievement in her career.
 - sources:
   - [unverified] The Seattle Times — https://www.seattletimes.com/entertainment/the-odyssey-taylor-swift-have-a-good-day-with-oscar-shortlists/
-
-## Lawsuit Against Taylor Swift Over 'Showgirl' Title Extended
-
-- first seen: 2026-12-16 04:03 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A Las Vegas performer has extended their lawsuit against Taylor Swift regarding the use of the 'Showgirl' title. The case highlights ongoing legal disputes in the entertainment industry.
-- sources:
-  - [unverified] MyNewsLA.com — https://mynewsla.com/life/2026/12/15/vegas-performer-extends-lawsuit-vs-taylor-swift-over-showgirl-title-2/
