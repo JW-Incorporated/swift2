@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 100
+
+## Taylor Swift Among Most-Searched Songs in Canada for 2026
+
+- first seen: 2026-12-19 02:22 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift ranks alongside Bad Bunny and Drake as the most-searched songs on Google in Canada for 2026, according to Billboard.
+- sources:
+  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-canada-google-2026-song-searches-news/
+
+## Taylor Swift's Reported Rule for Travis Kelce Amid Pregnancy Rumors
+
+- first seen: 2026-12-19 02:22 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A report discusses a specific rule that Taylor Swift has established for Travis Kelce as rumors regarding a potential pregnancy circulate. The details of the rule and its implications are currently unclear.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-reportedly-has-one-strict-rule-for-travis-kelce-as-pregnancy-rumors-continue-to-grow-12485451
+
+## Stars Including Taylor Swift Showcase New Looks in 2026
+
+- first seen: 2026-12-19 02:22 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The article from USA Today highlights various celebrities, including Taylor Swift, who have undergone significant style transformations in 2026. It explores the evolving fashion choices of these stars.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/18/celebrity-transformations-2026/93282233007/
 
 ## Taylor Swift's Former Home in Beverly Hills is Sold
 
@@ -823,19 +847,3 @@ Stories: 99
 - summary: A Las Vegas performer has extended their lawsuit against Taylor Swift regarding the use of the 'Showgirl' title. The case highlights ongoing legal disputes in the entertainment industry.
 - sources:
   - [unverified] MyNewsLA.com — https://mynewsla.com/life/2026/12/15/vegas-performer-extends-lawsuit-vs-taylor-swift-over-showgirl-title-2/
-
-## Taylor Swift Appears on 2027 Oscars Song Shortlist
-
-- first seen: 2026-12-16 02:08 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is featured on the shortlist for the 2027 Oscars songs alongside Damon Albarn, as reported by Yahoo.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/taylor-swift-damon-albarn-headline-003937945.html
-
-## Taylor Swift advances in Oscar race for ‘Toy Story 5’ song
-
-- first seen: 2026-12-16 02:08 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has made a significant move towards potentially winning her first Oscar with her song for ‘Toy Story 5’. The news highlights her expanding influence in the film industry.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/15/entertainment/taylor-swift-takes-major-step-toward-winning-her-first-oscar-for-toy-story-5-song/
