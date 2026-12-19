@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 103
 
 ## Taylor Swift and Travis Kelce Plan Private Celebration
 
@@ -174,11 +174,12 @@ Stories: 107
 ## Randy Newman Releases Song Inspired by Taylor Swift
 
 - first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
   - [established] Entertainment Weekly — https://ew.com/randy-newman-new-song-about-taylor-swift-12393902
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/19/taylor-swift-and-travis-kelce-baby-rumors-now-have-betting-odds.html
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/
   - [unverified] VICE — https://www.vice.com/en/article/why-one-of-the-greatest-songwriters-of-all-time-compared-taylor-swift-to-paul-mccartney-and-bruce-springsteen/
@@ -873,35 +874,3 @@ Stories: 107
 - summary: The Oscars 2027 shortlist includes several films that failed to make the cut, while 'We Were Here' advances in the selection process. This announcement highlights the competitive nature of the Oscars and the films vying for recognition.
 - sources:
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/oscars-2027-shortlist-indias-ramayana-gondhal-angh-fail-to-make-cut-we-were-here-advances-with-the-odyssey-digger-dune-part-three-taylor-swift/articleshow/136771321.cms
-
-## Taylor Swift Makes 2027 Oscars Shortlist for Academy Award Consideration
-
-- first seen: 2026-12-15 23:08 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been shortlisted for the 2027 Oscars, bringing her closer to potential Academy Award recognition. This marks a significant milestone in her career as she vies for an prestigious award in the film industry.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16371983/Oscars-2027-shortlists-Taylor-Swift-nominees.html
-
-## Taylor Swift's Song for Toy Story 5 Boosts Oscar Nomination Prospects
-
-- first seen: 2026-12-15 23:08 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's involvement with a song for Toy Story 5 is seen as potentially enhancing her chances for an Oscar nomination. The recognition could reflect her continued influence in the music and film industries.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swifts-song-toy-story-194844197.html
-
-## Taylor Swift's Birthday Outfit Sparks Mixed Reactions Among Fans
-
-- first seen: 2026-12-15 23:08 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Fans are split on the meaning behind Taylor Swift's birthday look, with some speculating it could hint at a new music release or a personal milestone. The outfit has generated significant discussion online regarding its implications.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swifts-birthday-look-baby-new-music/
-
-## Travis Kelce Remains Silent on Comment Related to Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-15 23:08 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has sparked speculation regarding Taylor Swift's potential pregnancy due to his silence on a viral comment. The lack of response from Kelce has fueled ongoing rumors among fans and media.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-fuels-taylor-swift-224500310.html
