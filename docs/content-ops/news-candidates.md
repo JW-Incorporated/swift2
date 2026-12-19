@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 95
 
 ## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
 
@@ -805,45 +805,3 @@ Stories: 100
 - summary: A new lawsuit has been filed against Taylor Swift in connection with the ongoing legal dispute over 'The Life of a Showgirl'. Details of the claims made in the lawsuit have yet to be disclosed.
 - sources:
   - [unverified] ABA Journal — https://www.abajournal.com/news/article/new-lawsuit-aimed-at-taylor-swift-in-ongoing-showgirl-showdown
-
-## Second Lawsuit Filed Against Taylor Swift by Vegas Performer
-
-- first seen: 2026-12-16 19:25 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A performer based in Las Vegas has filed a second lawsuit against Taylor Swift, as reported by the Las Vegas Review-Journal. Details of the suit have yet to be disclosed publicly.
-- sources:
-  - [unverified] Las Vegas Review-Journal — https://neon.reviewjournal.com/music/vegas-performer-files-second-lawsuit-against-taylor-swift-3348254/
-
-## Taylor Swift's 'Showgirl' Legal Drama Continues
-
-- first seen: 2026-12-16 19:25 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: The legal disputes surrounding Taylor Swift's 'Showgirl' project have resurfaced, bringing renewed attention to the matter. Details on the ongoing legal situation remain unclear.
-- sources:
-  - [unverified] www.businessinsurance.com — https://www.businessinsurance.com/taylor-swifts-showgirl-legal-drama-gets-an-encore/
-
-## Taylor Swift Attends Holiday Party with Brittany Mahomes and Other WAGs
-
-- first seen: 2026-12-16 19:25 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift was spotted attending her first holiday party as a wife alongside Brittany Mahomes and other Chiefs WAGs. The gathering showcased a festive atmosphere among friends.
-- sources:
-  - [established] People — https://people.com/taylor-swift-blends-in-with-brittany-mahomes-chiefs-wags-in-new-holiday-party-photos-12386253
-  - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318589432.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stuns-little-black-213249884.html
-
-## Travis Kelce Shares Parenting Trick Inspired by His Father
-
-- first seen: 2026-12-16 19:25 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Travis Kelce discusses a parenting trick described as ‘absolutely electric’ that he intends to adopt from his dad. The revelation comes in a recent interview featured by Entertainment Weekly.
-- sources:
-  - [established] Entertainment Weekly — https://ew.com/travis-kelce-reveals-parenting-technique-plans-to-steal-from-dad-12386108
-
-## Taylor Swift Receives Prestigious Award Alongside Oscar Winners
-
-- first seen: 2026-12-16 19:25 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been honored with a new award that places her alongside winners of the Academy Awards, highlighting her achievements in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-latest-awards-honor-185021080.html
