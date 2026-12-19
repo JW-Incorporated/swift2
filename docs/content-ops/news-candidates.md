@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 90
+Stories: 89
 
 ## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
 
@@ -757,11 +757,3 @@ Stories: 90
 - summary: At a recent holiday party, Taylor Swift showcased a fashionable bejeweled look with a subtle bow, sparking rumors among fans regarding Easter eggs in her style choices.
 - sources:
   - [established] Elle — https://www.elle.com/culture/celebrities/a74724490/taylor-swift-alexander-mcqueen-dress-bow-bag-meaning-chiefs-wags-christmas-party/
-
-## Travis Kelce Discusses Fatherhood Aspirations Amid Taylor Swift Rumors
-
-- first seen: 2026-12-16 21:23 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce expresses thoughts on his future as a father while rumors about his connection with Taylor Swift circulate.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74724134/travis-kelce-parenting-method/
