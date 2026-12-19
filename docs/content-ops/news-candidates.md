@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 99
 
 ## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
 
@@ -839,19 +839,3 @@ Stories: 101
 - summary: Taylor Swift is embroiled in a second lawsuit as a Las Vegas performer challenges the use of her songs in TikTok and Instagram posts, claiming they don't infringe copyright. The court will decide on this copyright dispute.
 - sources:
   - [unverified] Music Business Worldwide — https://www.musicbusinessworldwide.com/taylor-swift-sued-for-second-time-as-las-vegas-performer-in-showgirl-trademark-fight-asks-court-to-rule-her-tiktok-and-instagram-posts-using-swifts-songs-dont-infringe-copyright/
-
-## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
-
-- first seen: 2026-12-16 06:04 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is facing a second lawsuit related to her ongoing legal battle concerning 'Showgirl'. The case adds another layer to her existing legal challenges.
-- sources:
-  - [unverified] Law Commentary — https://www.lawcommentary.com/articles/taylor-swift-showgirl-second-lawsuit-copyright
-
-## Taylor Swift's 'The Odyssey' Receives Oscar Shortlist Recognition
-
-- first seen: 2026-12-16 06:04 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's project 'The Odyssey' has been included in the Oscar shortlists, marking a significant achievement in her career.
-- sources:
-  - [unverified] The Seattle Times — https://www.seattletimes.com/entertainment/the-odyssey-taylor-swift-have-a-good-day-with-oscar-shortlists/
