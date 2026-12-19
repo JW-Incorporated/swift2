@@ -546,6 +546,17 @@ where `<family>` is the *first* segment of the story-unique campaign value — s
 `mood-chat`), and **never a neighbouring family's name**. There is nothing to
 judge here: take the campaign, cut at the first colon, paste.
 
+*Enforced since 2026-12-19 (#7534):* `check-drafts.mjs` (`checkUtmCampaign`)
+fails a draft whose link carries a `utm_campaign` other than its own campaign
+family, naming the family the link must carry. The rule was prose only for its
+first seven weeks, and 2 of the 10 pairs in the week to 2026-12-07 shipped
+`heartbeat:event-news:…` tagged `utm_campaign=news`. A `campaign` with no colon
+and a caption with no `utm_campaign=` tag are both untouched. Note for this
+desk: a same-day news moment is tagged `news` only when `news` is also the first
+segment of its `campaign` (§"Same-day, under its own campaign family") — under a
+`heartbeat:event-news:` campaign the family is `heartbeat`, and the gate will say
+so.
+
 *Why:* 13 of 16 social pageviews in the week to 2026-11-01 landed in an
 unattributable bucket, so no format could be told apart from any other —
 measurement that cannot name a winner cannot double down on one. The grouping
