@@ -2,7 +2,7 @@
 
 <!-- ha-format: 2 -->
 
-> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
@@ -29,18 +29,6 @@
 4. The Facebook Page link is already set (Claude did it in Chrome on 12-18). Both of these are phone-only.
 
 **Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
-
-## #189 🟡 [DECIDE] #7535 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-15 -->
-<!-- marjorie-chase: 96h issue=7535 -->
-<!-- ha verify: issue-closed 7535 -->
-
-**Why:** Marjorie dispatched it on 2026-12-07 (appearance-discovery: don't stage bare-title YouTube intents to social/inbox). Nothing has moved since 2026-12-11. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7535 under stalled.
 
 ## #188 🟡 [DECIDE] #7534 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-15 -->
