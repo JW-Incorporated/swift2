@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 102
+
+## Taylor Swift's Former Home in Beverly Hills is Sold
+
+- first seen: 2026-12-19 00:23 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's former residence in Beverly Crest has been sold, as reported by The Real Deal. The property attracted attention in the real estate market following its listing.
+- sources:
+  - [unverified] The Real Deal — https://therealdeal.com/la/2026/12/18/former-taylor-swift-home-in-beverly-crest-sells/
 
 ## Taylor Swift and Travis Kelce Plan Private Celebration
 
@@ -858,19 +866,3 @@ Stories: 103
 - summary: Taylor Swift is facing a second lawsuit from a woman claiming rights related to 'Life of a Showgirl'. Details of the claims have not been disclosed in the brief report.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
-
-## Performer Files Lawsuit Against Taylor Swift Over Album Title
-
-- first seen: 2026-12-16 00:08 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A Las Vegas performer, known for the column 'Confessions of a Showgirl', has filed a lawsuit against Taylor Swift concerning the name of her album. The specifics of the allegations and claims are yet to be disclosed.
-- sources:
-  - [unverified] MyNewsLA.com — https://mynewsla.com/hollywood/2026/12/15/vegas-performer-extends-lawsuit-vs-taylor-swift-over-showgirl-title/
-
-## Oscars 2027 shortlist reveals films that did not advance
-
-- first seen: 2026-12-16 00:08 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Oscars 2027 shortlist includes several films that failed to make the cut, while 'We Were Here' advances in the selection process. This announcement highlights the competitive nature of the Oscars and the films vying for recognition.
-- sources:
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/oscars-2027-shortlist-indias-ramayana-gondhal-angh-fail-to-make-cut-we-were-here-advances-with-the-odyssey-digger-dune-part-three-taylor-swift/articleshow/136771321.cms
