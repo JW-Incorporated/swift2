@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-20",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-20T08:00:00.000Z",
+  "expiresAt": "2026-12-21T00:00:00.000Z",
+  "body": "This or that. One on repeat: Style or Cruel Summer? 1989 or Lover. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-20.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the 1989 era. It reads: This or that. One on repeat: Style or Cruel Summer? 1989 or Lover. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "1989",
+      "otherEraId": "lover",
+      "title": "One on repeat: Style or Cruel Summer?",
+      "options": [
+        "1989",
+        "Lover"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "c9d0fe8f85d23e7dec5ec8be7fd65b2d694f87398701a0cee2aba9fab4311eb2",
+      "bytes": 236231
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
