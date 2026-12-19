@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 105
+
+## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
+
+- first seen: 2026-12-19 14:56 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A writer for Vanity Fair disclosed that she faced severe harassment linked to Taylor Swift, prompting her to leave her home. This revelation highlights the challenges faced by individuals writing about or associated with the celebrity.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/19/may-jeong-fled-home-after-harassment-over-taylor-swift-vf-story/
+
+## Randy Newman Performs with Taylor Swift After Years in Wheelchair
+
+- first seen: 2026-12-19 14:56 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman recently performed alongside Taylor Swift, marking a notable moment after having been in a wheelchair for several years. The collaboration highlights both artists' talents and Newman’s return to the stage.
+- sources:
+  - [established] People — https://people.com/randy-newman-wheelchair-years-before-performing-taylor-swift-12393551
 
 ## Rumors Surrounding Taylor Swift and Travis Kelce's Baby Speculated by Insider
 
@@ -871,11 +887,3 @@ Stories: 104
 - summary: Taylor Swift's recent announcement has garnered significant attention, coinciding with the days following her birthday party. The details of the announcement have not been disclosed in the current news item.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-000332739.html
-
-## Taylor Swift Wears $4K Alexander McQueen Off-The-Shoulder Dress
-
-- first seen: 2026-12-16 14:48 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a $4,000 Alexander McQueen micro minidress that features an off-the-shoulder design. The outfit highlights her fashion sense and continues to draw attention from fans and media.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-4k-alexander-mcqueen-140041278.html
