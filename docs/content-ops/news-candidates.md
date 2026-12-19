@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 100
+
+## Taylor Swift and Travis Kelce Gift Chiefs Workers Generous Christmas Presents
+
+- first seen: 2026-12-19 07:10 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce surprised workers of the Kansas City Chiefs by giving them generous Christmas gifts. The act of kindness highlights their relationship and goodwill towards others.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-gave-cash-chiefs-workers-christmas-gifts-12356831
 
 ## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
 
