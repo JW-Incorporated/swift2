@@ -27,6 +27,14 @@ so far".
 
 Stories: 89
 
+## Taylor Swift Hit Piece Writer Faces Death Threats, Flees Home
+
+- first seen: 2026-12-19 23:12 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The writer of a controversial piece about Taylor Swift has reportedly had to flee her home due to receiving death threats related to the article. This situation highlights the intense reactions that can arise from media coverage of public figures.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/nightmare-writer-taylor-swift-hit-225851107.html
+
 ## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
 
 - first seen: 2026-12-19 17:56 UTC | category: tour | importance: 6
@@ -476,10 +484,11 @@ Stories: 89
 ## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
 - sources:
   - [unverified] Geo News — https://www.geo.tv/latest/695688-taylor-swifts-repoted-baby-policy-revealed-by-travis-kelce
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-together-after-pregnancy-comment/
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/18/taylor-swift-leaves-another-piece-of-her-single-life-behind-as-she-embraces-new-chapter-with-travis-kelce.html
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318639831.html
   - [unverified] thecomeback.com — https://thecomeback.com/yahoo/shes-absolutely-pregnant-and-expect-it-to-be-announced-in-january-rob-shuter-cites-two-sources-on-taylor-swift-travis-kelce-pregnancy.html
@@ -749,11 +758,3 @@ Stories: 89
 - summary: In a recent interview, Travis Kelce shared his thoughts on parenting as rumors of Taylor Swift's pregnancy circulate. The discussion sparked interest among fans following their relationship.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-parenting-plans-173407261.html
-
-## Taylor Swift Stuns in Holiday Party Look Featuring Subtle Bow
-
-- first seen: 2026-12-16 22:19 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At a recent holiday party, Taylor Swift showcased a fashionable bejeweled look with a subtle bow, sparking rumors among fans regarding Easter eggs in her style choices.
-- sources:
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74724490/taylor-swift-alexander-mcqueen-dress-bow-bag-meaning-chiefs-wags-christmas-party/
