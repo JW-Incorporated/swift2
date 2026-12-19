@@ -67,14 +67,6 @@ Stories: 95
 - sources:
   - [unverified] Complex — https://www.complex.com/music/a/complex/taylor-swift-vanity-fair-may-jeong-fan-harassment
 
-## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
-
-- first seen: 2026-12-19 14:56 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A writer for Vanity Fair disclosed that she faced severe harassment linked to Taylor Swift, prompting her to leave her home. This revelation highlights the challenges faced by individuals writing about or associated with the celebrity.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/19/may-jeong-fled-home-after-harassment-over-taylor-swift-vf-story/
-
 ## Randy Newman Performs with Taylor Swift After Years in Wheelchair
 
 - first seen: 2026-12-19 14:56 UTC | category: music | importance: 5
@@ -82,6 +74,14 @@ Stories: 95
 - summary: Randy Newman recently performed alongside Taylor Swift, marking a notable moment after having been in a wheelchair for several years. The collaboration highlights both artists' talents and Newman’s return to the stage.
 - sources:
   - [established] People — https://people.com/randy-newman-wheelchair-years-before-performing-taylor-swift-12393551
+
+## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
+
+- first seen: 2026-12-19 14:56 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A writer for Vanity Fair disclosed that she faced severe harassment linked to Taylor Swift, prompting her to leave her home. This revelation highlights the challenges faced by individuals writing about or associated with the celebrity.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-vanity-fair-writer-142010645.html
 
 ## Rumors Surrounding Taylor Swift and Travis Kelce's Baby Speculated by Insider
 
