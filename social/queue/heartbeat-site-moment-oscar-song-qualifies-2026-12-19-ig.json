@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-19T22:00:00Z",
+  "campaign": "heartbeat:site-moment:oscar-song-qualifies:2026-12-19",
+  "body": "i have been holding my breath since Dec. 11, when \"I Knew It, I Knew You\" turned up on the list of songs that qualified for Best Original Song at the 2027 Oscars 🥹\n\nher Toy Story 5 song for Jessie, the one she wrote and basic-tracked in about eight hours after a screening gave her \"the songwriter zoomies,\" is one of 67 eligible songs in the race.\n\nthat's the first step and i'm so proud of it already. nominations land Jan. 21 and i will be refreshing like it's ticket day.\n\nthe whole story of the song, from that eight-hour day to its CMA nod, lives on its own page 💛\n\n📸 via Heavy.\n\nhttps://www.longlivets.com/story/i-knew-it-i-knew-you-oscar-buzz?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n#TaylorSwift #Swifties #IKnewItIKnewYou",
+  "why": "12-19 is NEWS RESERVE #1; events.uncovered[] is empty and event-status is normal, so this is the calendar's named fallback built on intake #7634 (half of Marjorie's ask #7751). Every fact is on the linked story page i-knew-it-i-knew-you-oscar-buzz (seed the-life-of-a-showgirl.mjs): TheWrap's Dec. 11, 2026 Oscar-qualifier list puts it among 67 eligible songs; nominations Jan. 21, 2027 (Academy calendar); written from Jessie's point of view for Toy Story 5; written and basic-tracked in roughly eight hours after a screening left her with \"the songwriter zoomies\"; CMA Single of the Year nomination Sept. 10, 2026. Worded as qualified/eligible only, never a nomination or a prediction (owner decision 2026-12-13). Photo is the pre-computed beat pick, downloaded and viewed.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the held breath since Dec. 11, then earns it with the zoomies-to-eight-hours origin and the 67-song field, and stops at the Jan. 21 date without implying a result. The red-carpet portrait suits awards season honestly.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-19T22:00:00Z",
+  "campaign": "heartbeat:site-moment:oscar-song-qualifies:2026-12-19",
+  "body": "67 songs are eligible for the Oscars' Best Original Song race and Taylor's Jessie song \"I Knew It, I Knew You\" is one of them!! my heart skipped 🥹 nomination day is Jan. 21 and my nails will not survive it\n\nhttps://www.longlivets.com/story/i-knew-it-i-knew-you-oscar-buzz?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "12-19 is NEWS RESERVE #1; events.uncovered[] is empty and event-status is normal, so this is the calendar's named fallback built on intake #7634 (half of Marjorie's ask #7751). Fact source: the linked story page i-knew-it-i-knew-you-oscar-buzz (seed the-life-of-a-showgirl.mjs) states TheWrap's Dec. 11, 2026 list of Oscar qualifiers puts the song among 67 eligible songs, and the Academy's 99th Oscars calendar dates nominations Jan. 21, 2027. Worded as qualified/eligible only, never a nomination or a prediction (owner decision 2026-12-13). Photo is the pre-computed beat pick (press-1aeebb7d0d41), downloaded and viewed: Taylor in red on a carpet; not claimed as any Oscars event.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Executes the reserve's named fallback with the held-breath feeling first and one checkable fact, 67 qualifying songs, with the Jan. 21 date and no implied result. The red-carpet portrait fits an awards-season post without pretending to be from one.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

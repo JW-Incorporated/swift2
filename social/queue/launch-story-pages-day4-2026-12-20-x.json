@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-20T22:00:00Z",
+  "campaign": "launch:story-pages:day4",
+  "body": "such a relief when every word of a Taylor story points back to its source 💛 this one: Colin Farrell, on late-night TV, saying thank you to her for the music in his doc The Slightest Touch. and yes, the clip is RIGHT there\n\nhttps://www.longlivets.com/story/showgirl-colin-farrell-slightest-touch-song-license?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "launch:story-pages day +4, the example-output beat; a different moment from 12-16's anchor (Billboard year-end) as the calendar requires, slug pasted from the calendar's candidate list. Facts are on the linked page showgirl-colin-farrell-slightest-touch-song-license (seed the-life-of-a-showgirl.mjs): on Late Night with Seth Meyers, segment posted Dec. 11, 2026, Farrell thanked Taylor for letting The Slightest Touch, his documentary about his friendship with Emma Fogarty, use her music; the page embeds the Late Night YouTube clip as its source. No track named, matching the page. Photo is the pre-computed beat pick (press-2aed23b54ae7), downloaded and viewed; not claimed as from the show.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the calendar's relief-of-sourcing feeling, then lets one real page do the talking: Colin Farrell's Seth Meyers thank-you with the clip right under it. A warm smiling photo of Taylor carries the grid.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
