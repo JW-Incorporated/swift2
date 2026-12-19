@@ -1,0 +1,38 @@
+{
+  "postId": "1970679524342797",
+  "platform": "facebook",
+  "mediaKind": "reel",
+  "reelId": "clue-1989-elevator-eighteen-2026",
+  "format": "clue-file",
+  "campaign": "reel:clue",
+  "postedAt": "2026-12-18T20:16:46.162Z",
+  "url": "https://www.facebook.com/reel/1970679524342797",
+  "durationSec": 16.933,
+  "like_count": 0,
+  "comments_count": 0,
+  "reach": null,
+  "views": null,
+  "avg_watch_sec": null,
+  "held_3s_pct": null,
+  "follows": null,
+  "shares": null,
+  "saved": null,
+  "profile_visits": null,
+  "status": {
+    "like_count": "ok",
+    "comments_count": "ok",
+    "reach": "not_offered",
+    "views": "not_offered",
+    "avg_watch_sec": "not_offered",
+    "held_3s_pct": "not_offered",
+    "follows": "not_offered",
+    "shares": "not_offered",
+    "saved": "not_offered",
+    "profile_visits": "not_offered"
+  },
+  "readAt": {
+    "like_count": "2026-12-19T15:44:58.333Z",
+    "comments_count": "2026-12-19T15:44:58.333Z"
+  },
+  "fetchedAt": "2026-12-19T15:44:58.333Z"
+}
