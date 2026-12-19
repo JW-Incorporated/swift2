@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 104
+
+## Taylor Swift's Oscar Campaign Targets Key Songwriter for Support
+
+- first seen: 2026-12-19 16:56 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's Oscar campaign gains attention with a post aimed at connecting with a veteran songwriter who could play a crucial role in her award efforts.
+- sources:
+  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/19/taylor-swift-oscar-campaign-strikes-a-bullseye-with-post-buttering-up-veteran-songwriter-who-can-be-instrumental-in-getting-award
+
+## Randy Newman Composes Song Inspired by Taylor Swift
+
+- first seen: 2026-12-19 16:56 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Randy Newman has written a song titled “Take Me Back,” which is inspired by Taylor Swift. The new track reflects Newman's artistry and connection to Swift's influence.
+- sources:
+  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/19/randy-newman-taylor-swift-take-me-back/
+
+## Details on Taylor Swift's Relationship with Kylie Kelce's Daughters
+
+- first seen: 2026-12-19 16:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The article explores the bond between Taylor Swift and the daughters of Kylie Kelce, highlighting their interactions and relationship. It presents a comprehensive overview of this familial connection.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/everything-know-aunt-taylor-swifts-140000176.html
+
+## Vanity Fair Writer Relocates Due to Fan Harassment
+
+- first seen: 2026-12-19 16:56 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A writer from Vanity Fair has reportedly relocated following harassment from Taylor Swift fans over a published article. The situation highlights the intense reactions that Swift's fanbase can have regarding media coverage.
+- sources:
+  - [unverified] Complex — https://www.complex.com/music/a/complex/taylor-swift-vanity-fair-may-jeong-fan-harassment
 
 ## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
 
@@ -436,10 +468,11 @@ Stories: 102
 ## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/18/taylor-swift-leaves-another-piece-of-her-single-life-behind-as-she-embraces-new-chapter-with-travis-kelce.html
+  - [unverified] thecomeback.com — https://thecomeback.com/yahoo/shes-absolutely-pregnant-and-expect-it-to-be-announced-in-january-rob-shuter-cites-two-sources-on-taylor-swift-travis-kelce-pregnancy.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
 
 ## Frisco King Stars Discuss What Connects Swift and Sheridan
@@ -847,19 +880,3 @@ Stories: 102
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/16/kylie-kelce-s-christmas-gift-from-jason-and-travis-sparks-fresh-taylor-swift-pregnancy-speculation-video.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-poses-festive-little-192142700.html
-
-## Taylor Swift Faces Second Lawsuit
-
-- first seen: 2026-12-16 16:48 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly facing a second lawsuit, according to local news sources. Details about the lawsuit's nature or implications were not disclosed in the report.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5073953014486-taylor-swift-slapped-with-shocking-second-lawsuit
-
-## New Developments in Taylor Swift's 'Showgirl' Trademark Battle
-
-- first seen: 2026-12-16 16:48 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Recent updates have emerged regarding Taylor Swift's ongoing trademark battle over the term 'Showgirl'. The situation is evolving, with further legal implications for the singer.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-showgirl-trademark-battle-152918603.html
