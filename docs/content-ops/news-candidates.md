@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 102
+
+## Randy Newman Explains Warning to Taylor Swift Regarding New Song
+
+- first seen: 2026-12-19 08:06 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Randy Newman discusses his reasons for cautioning Taylor Swift about her new song in a recent interview. The details of his advice and the context surrounding it were explored in the conversation.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/randy-newman-reveals-why-warned-070000045.html
+
+## Taylor Swift's Living Room Features Vintage Style and Warm Accents
+
+- first seen: 2026-12-19 08:06 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores Taylor Swift's living room design, highlighting its vintage prints, marble elements, and warm red accents. The space reflects a nostalgic aesthetic through careful layering of decor.
+- sources:
+  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-layered-red-living-room
 
 ## Taylor Swift and Travis Kelce Gift Chiefs Workers Generous Christmas Presents
 
