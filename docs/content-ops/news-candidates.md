@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 104
+
+## Rumors Surrounding Taylor Swift and Travis Kelce's Baby Speculated by Insider
+
+- first seen: 2026-12-19 13:57 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Insider gossip hints at controversial theories regarding Taylor Swift and Travis Kelce's rumored baby. The speculation adds to the ongoing discourse about their relationship status.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-oscars-theory/
+
+## Vanity Fair Writer Experiences Harassment Following Taylor Swift Article
+
+- first seen: 2026-12-19 13:57 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A writer for Vanity Fair faced harassment from Taylor Swift fans, prompting her to leave her home at night. This incident raises concerns about the impact of celebrity culture on journalists.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/19/entertainment/writer-of-vanity-fairs-taylor-swift-hit-piece-forced-to-evacuate-her-home-over-fan-harassment/
+
+## Taylor Swift Promotes Comfy Platform Shoes Alongside Glenn Close
+
+- first seen: 2026-12-19 13:57 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift and Glenn Close are featured for their endorsement of comfortable platform shoes that maintain a polished look, as reported by People.com.
+- sources:
+  - [established] People.com — https://people.com/glenn-close-taylor-swift-chunky-loafers-amazon-december-2026-12393088
 
 ## Swift and Rodrigo Featured in Best Songs of 2026
 
@@ -855,11 +879,3 @@ Stories: 102
 - summary: Taylor Swift was seen wearing a $4,000 Alexander McQueen micro minidress that features an off-the-shoulder design. The outfit highlights her fashion sense and continues to draw attention from fans and media.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-4k-alexander-mcqueen-140041278.html
-
-## Taylor Swift Encounters New Lawsuit Amid Travis Kelce's Game Loss
-
-- first seen: 2026-12-16 13:53 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly facing a significant challenge with a second lawsuit while her boyfriend, Travis Kelce, deals with a defeat against the Cincinnati Bengals.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-faces-a-major-hurdle-with-second-lawsuit-as-travis-kelce-deals-with-loss-against-cincinnati-bengals-12472648
