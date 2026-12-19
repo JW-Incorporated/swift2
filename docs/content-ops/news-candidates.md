@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 103
+
+## Taylor Swift and Meghan Markle Endorse Canadian Coat Brand
+
+- first seen: 2026-12-19 10:07 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Meghan Markle reportedly favor a Canadian coat brand that is said to rival high-end French and Italian labels. The brand is gaining attention for its stylish designs and quality craftsmanship.
+- sources:
+  - [unverified] Who What Wear — https://www.whowhatwear.com/fashion/celebrity-style/taylor-swift-white-coat
 
 ## Randy Newman Explains Warning to Taylor Swift Regarding New Song
 
