@@ -355,6 +355,10 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           # TikTok, for reels only (docs/social/reels.md). Empty until the owner adds it.
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          # YouTube Shorts, for reels only (docs/social/youtube.md). Set by scripts/ops/youtube-auth.mjs; without them the lane goes on without YouTube.
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           # Where the reel lane asks the reader above. A path, not a token.
           FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
