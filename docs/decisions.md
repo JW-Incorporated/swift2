@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-20 — Owner's growth calls: YouTube Shorts now, outreach, email sign-up; Threads later; Pinterest declined
+
+**Decision (the owner, in chat, 2026-12-20).**
+
+- **Outreach: yes.** We draft the messages; the owner sends them himself. No agent sends outreach.
+- **YouTube Shorts: yes, now.** Our existing reels also go to YouTube as Shorts through Zernio, same video and caption (`docs/social/youtube.md`). Off until the owner connects the channel in Zernio; then an agent sets the repo variable `YOUTUBE_ENABLED=true` (allowlisted in `scripts/ops/set-switch.mjs`), and only pieces planned from then on name YouTube. Pieces already planned or signed never gain it.
+- **Email sign-up: yes.** Buttondown is recommended: double opt-in and unsubscribe are built in. The build follows in its own change.
+- **Threads: after 2027-01-21.** Not before.
+- **Pinterest: declined.** The owner takes it only if fully automated and robust; it fails that test, because an expired token needs a manual reconnect.
+- **Website push:** the VAPID keys were added to Vercel production on 2026-12-20. The opt-in page is still unlinked; going live needs the owner's go.
+
+**Why.** More places for the reels we already make, through the Zernio connection TikTok already uses; every lane that needs a person by hand is declined or left to the owner.
+
+**Alternatives considered.** Pinterest now (declined, above); Threads now (later, above); a dated switch in code for YouTube like TikTok's (not chosen: the start depends on the owner's connect step, so a variable he can have flipped without code).
+
+---
+
 ## 2026-12-18 — Search titles: lead with what was searched; Blank Spaces gets its own page
 
 **Decision (Claude, reversible; the orchestrator's brief from Fable's traffic plan).** Search Console (last 3 months, read 2026-12-18): 3 clicks from 1,820 impressions, average position 11.9; the home page shown mostly for "long live" and "long live taylor swift"; story pages at positions 5-8 with no clicks. A result has to say at once what it is.

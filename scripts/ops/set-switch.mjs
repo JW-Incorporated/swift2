@@ -32,6 +32,7 @@ export const BOOL_SWITCHES = new Set([
   'SOCIAL_RESCUE_ENABLED',
   'SOCIAL_VIDEO_ENABLED',
   'TIDEWATCH_REPORT_ENABLED',
+  'YOUTUBE_ENABLED',
 ]);
 export const INT_SWITCHES = new Set(['COMMUNITY_CRAWL_BUDGET']);
 // Brakes and safety nets: agents may engage them (freezes -> true, scanning
