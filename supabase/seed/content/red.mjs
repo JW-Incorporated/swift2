@@ -2523,7 +2523,7 @@ export default {
       category: 'music',
       title: 'On Late Night, Seth Meyers plays the tape of her awards-show dancing',
       snippet:
-        'Four days before announcing 1989, Taylor sat down with Seth Meyers, watched a clip of herself dancing to "Cruise" in the front row, and laughed: "That\'s worse than I thought it was."',
+        'Four days before announcing 1989, Taylor sat down with Seth Meyers, watched a clip of her own awards-show dancing to "Cruise," and laughed: "That\'s worse than I thought it was."',
       sourceUrl: 'https://www.eonline.com/news/569647/taylor-swift-explains-her-awkward-awards-show-dancing-and-her-perfect-post-gym-looks-watch-now',
       thumbnailUrl: 'https://i.ytimg.com/vi/HnwWtqCui9k/maxresdefault.jpg',
       video: {
@@ -2532,7 +2532,7 @@ export default {
       },
       moment: {
         context:
-          'Taylor was on Late Night with Seth Meyers on Thursday, Aug. 14, 2014, the night before The Giver opened in theaters. Meyers had a clip ready: Taylor in the front row of an awards show, dancing to Florida Georgia Line\'s "Cruise." Her verdict on the footage was "That\'s worse than I thought it was."\n\nThen she explained the dancing. "I used to get really nervous at awards shows because, seemingly, they\'re a huge pressure cooker," she said. Somewhere along the way she stopped treating them that way and started treating them as the coolest concert you could ever go to, so she decided, "I\'m going to dance during this because I feel like it, and not because it looks cool, because it doesn\'t."\n\nMeyers also teased her about the paparazzi photos of her leaving the gym looking polished. "I like to bring a change of clothes," she said. Four days later she was on a livestream announcing 1989.',
+          'Taylor was on Late Night with Seth Meyers on Thursday, Aug. 14, 2014, the night before The Giver opened in theaters. Meyers had a clip ready: Taylor at an awards show, dancing to Florida Georgia Line\'s "Cruise." Her verdict on the footage was "That\'s worse than I thought it was."\n\nThen she explained the dancing. "I used to get really nervous at awards shows because, seemingly, they\'re a huge pressure cooker," she said. A couple of years earlier she had decided they were "the coolest concert you could ever go to," and that settled it: "I\'m going to dance during this because I feel like it — and not because it looks cool, because it doesn\'t."\n\nMeyers also showed her a series of photos of her looking polished after the gym. "That is how everyone looks when they come out of the gym," she deadpanned. Her other defense: "I like to bring a change of clothes." Four days later she was on a livestream announcing 1989.',
         sources: [
           {
             outlet: 'YouTube — Late Night with Seth Meyers',
