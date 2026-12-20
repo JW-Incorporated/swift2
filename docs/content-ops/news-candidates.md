@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 72
 
 ## Steelers Game Coincides with Taylor Swift Concert
 
@@ -276,14 +276,6 @@ Stories: 73
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-gave-cash-chiefs-workers-christmas-gifts-12356831
 
-## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
-
-- first seen: 2026-12-19 04:16 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reportedly implemented a strict policy regarding rumors about her pregnancy. The article questions whether Travis Kelce has violated this policy.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-travis-kelce/
-
 ## Brittany Mahomes Shows New Hair Transformation at Party with Taylor Swift
 
 - first seen: 2026-12-19 04:16 UTC | category: fashion | importance: 6
@@ -291,6 +283,14 @@ Stories: 73
 - summary: Brittany Mahomes showcased a dramatic hair transformation during a party attended by Taylor Swift. The event drew attention to Mahomes' new look as she celebrated with the singer.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/style/2026/12/18/brittany-mahomes-hair-transformation-taylor-swift-christmas-party/93302690007/
+
+## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
+
+- first seen: 2026-12-19 04:16 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has reportedly implemented a strict policy regarding rumors about her pregnancy. The article questions whether Travis Kelce has violated this policy.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-travis-kelce/
 
 ## Taylor Swift Among Most-Searched Songs in Canada for 2026
 
@@ -614,11 +614,3 @@ Stories: 73
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318639831.html
   - [unverified] thecomeback.com — https://thecomeback.com/yahoo/shes-absolutely-pregnant-and-expect-it-to-be-announced-in-january-rob-shuter-cites-two-sources-on-taylor-swift-travis-kelce-pregnancy.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
-
-## Frisco King Stars Discuss What Connects Swift and Sheridan
-
-- first seen: 2026-12-17 23:16 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, the stars of Frisco King shared insights into the commonalities between Taylor Swift and Taylor Sheridan. The conversation revealed their artistic connections and influences.
-- sources:
-  - [unverified] Latin Times — https://www.latintimes.com/frisco-king-stars-taylor-sheridan-swifties-602977
