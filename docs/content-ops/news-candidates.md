@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 83
+Stories: 85
+
+## Vanity Fair Writer Leaves Home After Taylor Swift Fan Harassment Reported
+
+- first seen: 2026-12-20 15:09 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A Vanity Fair writer allegedly left their home at 2 A.M. following reports of harassment from Taylor Swift fans. The incident highlights the impact of fan behavior on media personnel.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/vanity-fair-writer-reportedly-left-140244013.html
+
+## Writer Discusses Experience After Criticism of Taylor Swift
+
+- first seen: 2026-12-20 15:09 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A writer of a piece criticizing Taylor Swift shares her challenging experiences following the article. The coverage highlights the backlash she faced related to her comments on Swift.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-hit-piece-writer-nightmare/
 
 ## Taylor Swift's Haircare Brand Launches $24 Mini Set
 
