@@ -27,6 +27,14 @@ so far".
 
 Stories: 86
 
+## Taylor Swift Inspires Excitement Among Detroit Fans After Game Win
+
+- first seen: 2026-12-20 10:21 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: After the Detroit Clutch's second consecutive win, fans were seen celebrating and vibing with Taylor Swift's music. The connection between the game and her influence heightened the atmosphere among the crowd.
+- sources:
+  - [unverified] Detroit Free Press — https://www.freep.com/story/sports/pwhl/clutch/2026/12/20/taylor-swift-singalong-captures-crowd-at-2nd-detroit-clutch-home-game/93310943007/
+
 ## Top 10 Taylor Swift Songs Exploring Heartbreak Themes
 
 - first seen: 2026-12-20 08:25 UTC | category: music | importance: 5
@@ -721,11 +729,3 @@ Stories: 86
 - summary: The article highlights significant events of the year, including Taylor Swift's wedding, as part of a broader discussion by Times Opinion contributors. It reflects on the impactful ideas and cultural moments that shaped 2023.
 - sources:
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/interactive/2026/12/17/opinion/list-of-lists.html
-
-## Taylor Swift Receives Positive Update During Chiefs' Playoff Journey
-
-- first seen: 2026-12-17 09:28 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has received exciting news as the Kansas City Chiefs make a push in the playoffs. Details about the nature of the news were not disclosed.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-exciting-new-patriots-playoffs/
