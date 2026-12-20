@@ -1,245 +1,347 @@
-// Posts one finished reel to YouTube as a Short through Zernio, and reads a post's
-// numbers back (docs/social/youtube.md). The reel lane's adapter, with the same five
-// calls as TikTok's (lib/platforms-reel.mjs). Built to https://docs.zernio.com/platforms/youtube
-// as read on 2026-12-20: one video per post; title (100) and visibility in
-// platformSpecificData; the description is `content` (5,000). A 9:16 video under three
-// minutes is a Short by itself; there is no flag.
+// Uploads one finished reel to our YouTube channel as a Short, straight through the
+// YouTube Data API v3 (owner decision 2026-12-20: no paid Zernio slot; docs/social/youtube.md),
+// and reads a video's numbers back. The reel lane's adapter, with the five calls every
+// reel outlet has (lib/platforms-reel.mjs), plus `notConnected` so that a lane without the
+// three secrets goes on without YouTube instead of turning red.
 //
-// The one call that can make the video public is the POST /posts. Everything before it
-// fails with `uncertain: false`; after it, only a definite refusal does.
+// Sign-in: the refresh token from scripts/ops/youtube-auth.mjs, exchanged for an access
+// token on every run (POST https://oauth2.googleapis.com/token). Upload: one resumable
+// session (POST .../upload/youtube/v3/videos?uploadType=resumable), then one PUT of the bytes.
+//
+// One video per piece, never two: the video carries a tag made of the piece's id, and
+// before any upload the channel's latest uploads are searched for that tag. Every failure
+// before the PUT is definite (`uncertain: false`, nothing was created); after it only an
+// answer that proves no video exists is definite. Everything else is unclear, and the lane
+// settles it later by the same tag instead of uploading again.
+//
+// An API project Google has not audited may only upload PRIVATE videos. A video that comes
+// back private although we asked for public is recorded as posted with a note (the run's
+// heads-up shows it once) and is never uploaded again.
 import { tagCaptionLinks } from './caption-links.mjs';
-import { listPosts } from './tiktok-account.mjs';
-import { createZernioClient, isPlainHttps } from './zernio-client.mjs';
 
+export const YOUTUBE_SECRETS = ['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'];
 export const YOUTUBE_TITLE_MAX = 100;
 export const YOUTUBE_DESCRIPTION_MAX = 5000;
 /** YouTube's "Entertainment" category. */
 export const YOUTUBE_CATEGORY = '24';
-/** One send: 4 minutes for the checks and the upload, 5 for the post and its address. Later runs settle the rest. */
-export const YOUTUBE_TIME = { beforePostMs: 4 * 60_000, afterPostMs: 5 * 60_000 };
-const POLL = { tries: 18, intervalMs: 15_000 };
-const LOOKUP = { tries: 6, intervalMs: 10_000 };
-const REFUSED_STATUSES = new Set([400, 401, 402, 403, 404, 422, 429]);
-const DEFINITE_FAILURES = new Set(['auth_expired', 'user_content', 'user_abuse', 'account_issue', 'platform_rejected', 'platform_rate_limit', 'quota_exhausted']);
-const KEY_PREFIX = 'longlive-youtube-';
-/** What `missing` names until the owner has connected the channel (docs/social/youtube.md). */
-export const NO_CHANNEL = 'a YouTube channel connected in Zernio (docs/social/youtube.md)';
+export const SHORTS_TAG = '#Shorts';
+export const SITE_LINK = 'https://www.longlivets.com/?utm_source=youtube&utm_medium=social';
+export const FAN_MADE_LINE = 'Fan-made and unofficial: Long Live is a fan timeline, not affiliated with Taylor Swift, her team or her labels.';
+export const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+export const API = 'https://www.googleapis.com/youtube/v3';
+export const UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
+/** How many of the latest uploads the tag search reads. One reel a day, so far more than any retry window. */
+const RECENT = 50;
+const TIMEOUT = { callMs: 30_000, uploadMs: 5 * 60_000 };
+const KEY_PREFIX = 'longlive-reel-';
+const DEAD = new Set(['failed', 'rejected', 'deleted']);
+const VIDEO_ID = /^[\w-]{6,20}$/;
 
-const idOf = (value) => (value && typeof value === 'object' ? value._id : value);
+/** What the lane is told when the three secrets are not all set. One line, no value. */
+export const NOT_CONNECTED = `${YOUTUBE_SECRETS.join(', ')} are not all set as repo secrets; run scripts/ops/youtube-auth.mjs (docs/social/youtube.md)`;
+
+export class YouTubeError extends Error {
+  constructor(code, message, { uncertain = false, postId = null } = {}) {
+    super(message);
+    this.name = 'YouTubeError';
+    this.code = code;
+    this.uncertain = uncertain;
+    this.postId = postId;
+  }
+}
+
+const notConnected = (env = {}) => (YOUTUBE_SECRETS.every((name) => typeof env[name] === 'string' && env[name].trim()) ? null : NOT_CONNECTED);
+
+/** `text` with every value in `secrets` replaced. */
+export function redact(text, secrets) {
+  let out = String(text ?? '');
+  for (const secret of secrets) if (typeof secret === 'string' && secret.length >= 4) out = out.split(secret).join('[hidden]');
+  return out;
+}
 
 /**
- * The title: the caption's first line, without links or angle brackets (YouTube refuses
- * those), cut at a word boundary to fit 100 characters. Never empty.
+ * The title: the caption's first line without links, angle brackets (YouTube refuses them)
+ * or a #Shorts of its own, cut at a word boundary, then " #Shorts". At most 100 characters.
  */
 export function youtubeTitle(body) {
-  const first = String(body ?? '').split('\n').map((line) => line.replace(/https?:\/\/\S+/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()).find(Boolean) ?? '';
-  if (!first) return 'Long Live: a Taylor Swift fan story';
-  if (first.length <= YOUTUBE_TITLE_MAX) return first;
-  const room = first.slice(0, YOUTUBE_TITLE_MAX - 1);
-  const cut = room.lastIndexOf(' ');
-  return `${(cut > 0 ? room.slice(0, cut) : room).replace(/[\s,;:.–—-]+$/, '')}…`;
+  const room = YOUTUBE_TITLE_MAX - SHORTS_TAG.length - 1;
+  const clean = (line) => line.replace(/https?:\/\/\S+/g, '').replace(/[<>]/g, '').replace(/#shorts\b/gi, '').replace(/\s+/g, ' ').trim();
+  let first = String(body ?? '').split('\n').map(clean).find(Boolean) ?? '';
+  if (!first) first = 'Long Live: a Taylor Swift fan story';
+  if (first.length > room) {
+    const cut = first.slice(0, room - 1);
+    const space = cut.lastIndexOf(' ');
+    first = `${(space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.–—-]+$/, '')}…`;
+  }
+  return `${first} ${SHORTS_TAG}`;
 }
 
-/** The description: the whole caption, its site links tagged for YouTube. */
-export const youtubeDescription = (body) => tagCaptionLinks(body, 'youtube');
+/** The description: the caption with its site links tagged for YouTube, then the fan-made line and the site link. */
+export function youtubeDescription(body) {
+  const caption = String(tagCaptionLinks(String(body ?? ''), 'youtube')).replace(/[<>]/g, '').trim();
+  const footer = `${FAN_MADE_LINE}\nMore on the site: ${SITE_LINK}`;
+  const room = YOUTUBE_DESCRIPTION_MAX - footer.length - 2;
+  const text = caption.length > room ? `${caption.slice(0, room - 1)}…` : caption;
+  return text ? `${text}\n\n${footer}` : footer;
+}
 
-/** True for an https youtube.com or youtu.be address. */
-export function isYouTubeUrl(address) {
+/**
+ * True only when the item itself says its media is AI-made or synthetic. Our reels are our
+ * own render of the site with music our own code made (docs/social/reels.md), so unknown is false.
+ */
+export const isSynthetic = (item) => item?.containsSyntheticMedia === true || item?.syntheticMedia === true || item?.madeWith?.aiMedia === true;
+
+const keyOf = (item, keyNo = 1) => `${KEY_PREFIX}${item.reelId}${keyNo > 1 ? `-${keyNo}` : ''}`.toLowerCase();
+const shortsUrl = (id) => `https://www.youtube.com/shorts/${id}`;
+
+/** A small client: one access token per run, every message redacted. */
+function makeClient({ env = {}, fetch = globalThis.fetch, isFrozen } = {}) {
+  const secrets = YOUTUBE_SECRETS.map((name) => env[name]);
+  let token = null;
+  const clean = (text) => redact(text, secrets);
+  const fail = (code, message, options) => new YouTubeError(code, clean(message), options);
+  // A resumable session answers an unfinished upload with 308 (no Location): its PUTs must see that, not follow or refuse it.
+  const call = async (url, { method = 'GET', headers = {}, body, timeoutMs = TIMEOUT.callMs, auth = true, redirect = 'error' } = {}) => {
+    const response = await fetch(url, {
+      method,
+      headers: { ...(auth ? { Authorization: `Bearer ${token}` } : {}), ...headers },
+      body,
+      redirect,
+      signal: globalThis.AbortSignal.timeout(timeoutMs),
+    });
+    const text = await response.text().catch(() => '');
+    let json;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch {
+      json = null;
+    }
+    return { status: response.status, headers: response.headers, json, text };
+  };
+  /** Google's error, short and without any secret. */
+  const describe = (answer) => {
+    const reason = answer.json?.error?.errors?.[0]?.reason ?? (typeof answer.json?.error === 'string' ? answer.json.error : null);
+    const message = answer.json?.error?.message ?? answer.json?.error_description ?? '';
+    return clean(`HTTP ${answer.status}${reason ? ` ${reason}` : ''}${message ? `: ${String(message).slice(0, 200)}` : ''}`);
+  };
+  const signIn = async () => {
+    const form = new globalThis.URLSearchParams({ client_id: env.YOUTUBE_CLIENT_ID, client_secret: env.YOUTUBE_CLIENT_SECRET, refresh_token: env.YOUTUBE_REFRESH_TOKEN, grant_type: 'refresh_token' });
+    let answer;
+    try {
+      answer = await call(TOKEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString(), auth: false });
+    } catch (err) {
+      throw fail('TOKEN_FAILED', `Google's sign-in could not be reached: ${err?.message ?? err}`);
+    }
+    if (answer.status !== 200 || typeof answer.json?.access_token !== 'string') {
+      if (answer.json?.error === 'invalid_grant') throw fail('AUTH_REVOKED', 'Google refused the refresh token (invalid_grant): run scripts/ops/youtube-auth.mjs again (docs/social/youtube.md).');
+      throw fail('TOKEN_FAILED', `Google gave no access token: ${describe(answer)}.`);
+    }
+    token = answer.json.access_token;
+    secrets.push(token);
+  };
+  const get = async (path) => {
+    if (!token) await signIn();
+    return call(`${API}${path}`);
+  };
+  return { env, secrets, clean, fail, call, describe, signIn, get, isFrozen, token: () => token };
+}
+
+/** A video as the tag search needs it. */
+const brief = (video) => ({
+  id: video.id,
+  tags: (video.snippet?.tags ?? []).map((t) => String(t).toLowerCase()),
+  privacyStatus: video.status?.privacyStatus ?? null,
+  uploadStatus: video.status?.uploadStatus ?? null,
+  rejectionReason: video.status?.rejectionReason ?? video.status?.failureReason ?? null,
+});
+
+/** Our channel's latest uploads, newest first. Throws when they cannot be read: no answer is never "none". */
+async function recentUploads(client) {
+  const channels = await client.get('/channels?part=contentDetails&mine=true');
+  if (channels.status !== 200 || !Array.isArray(channels.json?.items)) throw client.fail('LOOKUP_FAILED', `Our channel could not be read: ${client.describe(channels)}.`);
+  if (channels.json.items.length !== 1) throw client.fail('CHANNEL_AMBIGUOUS', `The sign-in sees ${channels.json.items.length} channels, not one; refusing to choose.`);
+  const uploads = channels.json.items[0]?.contentDetails?.relatedPlaylists?.uploads;
+  if (typeof uploads !== 'string' || !uploads) throw client.fail('LOOKUP_FAILED', 'Our channel names no uploads list.');
+  const list = await client.get(`/playlistItems?part=contentDetails&maxResults=${RECENT}&playlistId=${encodeURIComponent(uploads)}`);
+  // A channel that has never uploaded has no uploads list yet: YouTube answers 404 playlistNotFound.
+  if (list.status === 404 && list.json?.error?.errors?.[0]?.reason === 'playlistNotFound') return [];
+  if (list.status !== 200 || !Array.isArray(list.json?.items)) throw client.fail('LOOKUP_FAILED', `Our uploads could not be read: ${client.describe(list)}.`);
+  const ids = list.json.items.map((i) => i?.contentDetails?.videoId).filter((id) => typeof id === 'string' && VIDEO_ID.test(id));
+  if (!ids.length) return [];
+  const videos = await client.get(`/videos?part=snippet,status&id=${ids.join(',')}`);
+  if (videos.status !== 200 || !Array.isArray(videos.json?.items)) throw client.fail('LOOKUP_FAILED', `Our uploads could not be read: ${client.describe(videos)}.`);
+  return videos.json.items.map(brief);
+}
+
+/** The one earlier video with this key, or null. Two are a problem a person must look at. */
+async function findByKey(client, key) {
+  const hits = (await recentUploads(client)).filter((v) => v.tags.includes(key));
+  if (hits.length > 1) throw client.fail('DUPLICATE_VIDEOS', `${hits.length} videos on the channel carry the tag ${key}. Look at the channel.`, { uncertain: true, postId: hits[0].id });
+  return hits[0] ?? null;
+}
+
+async function readBack(client, id) {
   try {
-    const url = new URL(address);
-    return url.protocol === 'https:' && /(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname);
+    const answer = await client.get(`/videos?part=status&id=${encodeURIComponent(id)}`);
+    const video = answer.status === 200 ? answer.json?.items?.find((v) => v?.id === id) : null;
+    return video ? brief(video) : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-/** A post's one YouTube entry on our channel, or null. */
-const ourEntry = (post, accountId) => {
-  const entries = Array.isArray(post?.platforms) ? post.platforms : [];
-  return entries.length === 1 && entries[0]?.platform === 'youtube' && idOf(entries[0].accountId) === accountId ? entries[0] : null;
+/** The ledger note for a video that is not public, or undefined when it is. */
+export function privacyNote(video) {
+  if (!video) return 'uploaded, but its privacy could not be read back. Look at YouTube Studio; it is not uploaded again';
+  if (DEAD.has(video.uploadStatus)) return `uploaded, but YouTube ${video.uploadStatus} it${video.rejectionReason ? ` (${video.rejectionReason})` : ''}. It is not uploaded again; look at YouTube Studio`;
+  if (video.privacyStatus === 'public') return undefined;
+  if (video.privacyStatus === 'private') return 'uploaded but PRIVATE: YouTube keeps every upload from an API project it has not audited private, until the owner\'s YouTube API Services audit passes (docs/social/youtube.md). It is not uploaded again; once the audit passes, make it public in YouTube Studio';
+  return `uploaded as "${video.privacyStatus ?? 'unknown'}", not public. It is not uploaded again; look at YouTube Studio`;
+}
+
+/** A finished video as the lane records it. `read` is what was read back; null when that failed. */
+const asResult = (id, read) => {
+  const note = privacyNote(read);
+  return { id, url: shortsUrl(id), ...(note ? { note } : {}) };
 };
 
-/** Our channel: exactly one YouTube account in Zernio. None is NO_CHANNEL; two or more is refused. */
-export async function findChannel(client) {
-  const answer = await client.api('GET', '/accounts?platform=youtube', { attempts: 3 });
-  if (answer.status !== 200 || !Array.isArray(answer.json?.accounts)) throw client.fail('ACCOUNT_CHECK_FAILED', `Zernio's account list could not be read: ${client.describe(answer)}.`);
-  if (answer.json.warning || answer.json.pagination?.nextCursor) throw client.fail('ACCOUNT_CHECK_FAILED', "Zernio's account list came back incomplete.");
-  const channels = answer.json.accounts.filter((account) => account?.platform === 'youtube');
-  if (channels.length === 0) throw client.fail('NO_CHANNEL', 'No YouTube channel is connected in Zernio.');
-  if (channels.length > 1) throw client.fail('ACCOUNT_AMBIGUOUS', `${channels.length} YouTube channels are connected in Zernio; refusing to choose.`);
-  const [channel] = channels;
-  if (typeof channel._id !== 'string' || !/^\w+$/.test(channel._id)) throw client.fail('ACCOUNT_CHECK_FAILED', 'Zernio gave the channel no usable id.');
-  client.hide(channel._id);
-  return channel;
-}
-
-async function requireHealthy(client, channel) {
-  const unhealthy = (why) => client.fail('ACCOUNT_UNHEALTHY', `The YouTube channel cannot post: ${why}.`);
-  if (channel.isActive !== true || channel.needsReconnection === true || channel.enabled === false) throw unhealthy('its Zernio connection is off or needs reconnecting');
-  const answer = await client.api('GET', `/accounts/${channel._id}/health`, { attempts: 3 });
-  const health = answer.json;
-  if (answer.status !== 200 || !health) throw client.fail('ACCOUNT_CHECK_FAILED', `The channel's health could not be read: ${client.describe(answer)}.`);
-  if (health.platform !== 'youtube') throw client.fail('ACCOUNT_MISMATCH', 'The health check answered for a different account.');
-  if (!['healthy', 'warning'].includes(health.status)) throw unhealthy(`its health is "${client.quote(health.status, 40)}"`);
-  if (health.tokenStatus?.valid !== true || health.permissions?.canPost !== true) throw unhealthy('its sign-in or upload permission is not valid');
-}
-
-/** The post made earlier with this key: `{ post }`, `{ post: null }`, or `{ unread }`. */
-async function findByKey(client, key, accountId, attempts) {
-  const list = await listPosts(client, { externalId: key }, attempts);
-  if (list.unread) return { unread: list.unread };
-  const posts = list.posts.filter((post) => post?.externalId === key && post._id);
-  const alive = posts.filter((post) => ourEntry(post, accountId)?.status !== 'failed');
-  if (alive.length > 1) throw client.fail('DUPLICATE_POSTS', `Zernio holds ${alive.length} posts for this one key. Look at the channel.`, { uncertain: true, postId: alive[0]._id });
-  return { post: alive[0] ?? posts.at(-1) ?? null };
-}
-
-/** The public address, null while there is none yet; throws for a post that will not get one. */
-function addressOf(client, post, accountId) {
-  const fail = (code, message, uncertain = true) => client.fail(code, message, { uncertain, postId: post._id });
-  const entry = ourEntry(post, accountId);
-  if (!entry) throw fail('WRONG_POST', `Zernio post ${post._id} is not a single YouTube post on our channel.`);
-  if (entry.status === 'cancelled') throw fail('POST_CANCELLED', `Zernio post ${post._id} was cancelled.`);
-  if (entry.status === 'failed') {
-    const definite = DEFINITE_FAILURES.has(entry.errorCategory) && !entry.platformPostId && !entry.platformPostUrl;
-    throw fail('POST_FAILED', `YouTube did not publish Zernio post ${post._id} (${entry.errorCategory ?? 'no category'}): ${client.quote(entry.errorMessage ?? 'no reason given')}`, !definite);
+/** The session address must be Google's own upload host; the bytes go nowhere else. */
+function sessionOf(client, answer) {
+  const location = answer.headers?.get?.('location');
+  let url;
+  try {
+    url = new URL(location);
+  } catch {
+    throw client.fail('UPLOAD_FAILED', `YouTube opened no upload session: ${client.describe(answer)}.`);
   }
-  if (!entry.platformPostUrl) return null;
-  if (!isYouTubeUrl(entry.platformPostUrl)) throw fail('WRONG_ADDRESS', `Zernio post ${post._id} has a public address that is not on YouTube.`);
-  return entry.platformPostUrl;
+  if (url.protocol !== 'https:' || !['www.googleapis.com', 'youtube.googleapis.com'].includes(url.hostname) || !url.pathname.startsWith('/upload/')) throw client.fail('UPLOAD_REFUSED', 'YouTube named an upload address that is not its own upload host.');
+  return url.toString();
 }
 
-async function waitForAddress(client, first, accountId) {
-  let post = first;
-  for (let attempt = 1; ; attempt += 1) {
-    const url = addressOf(client, post, accountId);
-    if (url) return { postId: post._id, publicUrl: url };
-    if (attempt > POLL.tries || client.left() <= 0) break;
-    await client.sleep(POLL.intervalMs);
-    const answer = await client.api('GET', `/posts/${encodeURIComponent(first._id)}`);
-    if (answer.status === 200 && answer.json?.post?._id === first._id) post = answer.json.post;
+/** PUTs the bytes. Returns the created video; throws definite only when no video can exist. */
+async function sendBytes(client, session, bytes) {
+  let put;
+  try {
+    put = await client.call(session, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes, timeoutMs: TIMEOUT.uploadMs, redirect: 'manual' });
+  } catch {
+    put = null;
   }
-  throw client.fail('ADDRESS_PENDING', `YouTube has not given Zernio post ${post._id} a public address yet. A later run looks it up; it is not posted twice.`, { uncertain: true, postId: post._id });
-}
-
-async function uploadVideo(client, bytes, key) {
-  const presign = await client.api('POST', '/media/presign', { body: { filename: `${key.replace(/[^\w-]/g, '-').slice(0, 80)}.mp4`, contentType: 'video/mp4', size: bytes.length }, attempts: 3 });
-  const { uploadUrl, publicUrl } = presign.json ?? {};
-  if (presign.status !== 200 || !uploadUrl || !publicUrl) throw client.fail('UPLOAD_FAILED', `Zernio gave no upload address: ${client.describe(presign)}.`);
-  if (!isPlainHttps(uploadUrl) || !isPlainHttps(publicUrl)) throw client.fail('UPLOAD_REFUSED', 'Zernio gave an upload address that is not plain https.');
-  const put = await client.upload(uploadUrl, bytes);
-  if (!(put.status >= 200 && put.status < 300)) throw client.fail('UPLOAD_FAILED', `The video upload failed: ${client.describe(put)}.`);
-  return publicUrl;
-}
-
-/** The one call that publishes. Returns the created post, looking it up by its key when the answer is unclear. */
-async function create(client, body, key, accountId) {
-  const answer = await client.api('POST', '/posts', { body, headers: { 'Idempotency-Key': key }, timeoutMs: 180_000 });
-  if (answer.status >= 200 && answer.status < 300 && answer.json?.post?._id) return answer.json.post;
-  if (REFUSED_STATUSES.has(answer.status) && answer.json?.error) throw client.fail('POST_REFUSED', `Zernio refused the post, nothing was created: ${client.describe(answer)}.`);
-  for (let attempt = 1; attempt <= LOOKUP.tries; attempt += 1) {
-    await client.sleep(LOOKUP.intervalMs);
-    const { post } = await findByKey(client, key, accountId, 1);
-    if (post) return post;
+  if (put && put.status >= 200 && put.status < 300) {
+    if (typeof put.json?.id === 'string' && VIDEO_ID.test(put.json.id)) return put.json;
+    throw client.fail('NO_VIDEO_ID', 'YouTube took the upload but named no video. A later run looks for it by its tag; it is not uploaded again.', { uncertain: true });
   }
-  throw client.fail('POST_UNCONFIRMED', `The post got no clear answer (${client.describe(answer)}) and Zernio lists none for its key. It may still be public: look at the channel.`, { uncertain: true });
+  if (put && put.status >= 400 && put.status < 500 && put.status !== 408) throw client.fail('UPLOAD_REFUSED', `YouTube refused the upload, no video was made: ${client.describe(put)}.`);
+  // No answer, a 408 or a 5xx: ask the session whether it finished.
+  let probe;
+  try {
+    probe = await client.call(session, { method: 'PUT', headers: { 'Content-Range': `bytes */${bytes.length}` }, body: '', redirect: 'manual' });
+  } catch {
+    probe = null;
+  }
+  if (probe && probe.status >= 200 && probe.status < 300 && typeof probe.json?.id === 'string' && VIDEO_ID.test(probe.json.id)) return probe.json;
+  const range = probe?.headers?.get?.('range') ?? '';
+  const end = Number(/bytes=0-(\d+)/.exec(range)?.[1] ?? -1);
+  if (probe?.status === 308 && end < bytes.length - 1) throw client.fail('UPLOAD_INCOMPLETE', 'The upload did not finish, so YouTube made no video.');
+  throw client.fail('UPLOAD_UNCLEAR', `The upload got no clear answer (${put ? client.describe(put) : 'no answer'}). A later run looks for it by its tag; it is not uploaded again.`, { uncertain: true });
 }
 
-const keyOf = (item, keyNo = 1) => `${KEY_PREFIX}reel:${item.reelId}${keyNo > 1 ? `:${keyNo}` : ''}`;
-
-/** Posts `bytes` as a Short for reel `item`. Returns `{ postId, publicUrl }`; throws TikTokPostError (Zernio's error type). */
+/**
+ * Uploads `bytes` as a Short for reel `item`. Returns `{ id, url, note? }`; throws YouTubeError.
+ * `deps`: `{ env, fetch, isFrozen }`.
+ */
 export async function postYouTubeShort({ item, bytes, keyNo = 1 }, deps = {}) {
-  const client = createZernioClient(deps);
-  client.limit(YOUTUBE_TIME.beforePostMs);
-  const description = youtubeDescription(item.body);
-  if (!description?.trim() || description.length > YOUTUBE_DESCRIPTION_MAX) throw client.fail('INVALID_INPUT', `The description must be 1 to ${YOUTUBE_DESCRIPTION_MAX} characters.`);
-  if (!bytes?.length) throw client.fail('INVALID_VIDEO', 'There is no video to post.');
-  const channel = await findChannel(client);
+  const client = makeClient(deps);
   const key = keyOf(item, keyNo);
-  const earlier = await findByKey(client, key, channel._id, 3);
-  if (earlier.unread) throw client.fail('LOOKUP_FAILED', `Could not check whether this piece was posted before: ${earlier.unread}.`);
-  if (earlier.post) {
-    client.limit(YOUTUBE_TIME.afterPostMs);
-    return waitForAddress(client, earlier.post, channel._id);
+  let session;
+  try {
+    if (!bytes?.length) throw client.fail('INVALID_VIDEO', 'There is no video to post.');
+    if (typeof item?.reelId !== 'string' || !item.reelId) throw client.fail('INVALID_INPUT', 'The piece has no reelId.');
+    if (notConnected(client.env)) throw client.fail('NOT_CONNECTED', NOT_CONNECTED);
+    await client.signIn();
+    const earlier = await findByKey(client, key);
+    if (earlier) {
+      if (DEAD.has(earlier.uploadStatus)) throw client.fail('VIDEO_REJECTED', `The earlier upload of this piece was ${earlier.uploadStatus} by YouTube${earlier.rejectionReason ? ` (${earlier.rejectionReason})` : ''}. It is not uploaded again; look at YouTube Studio.`, { postId: earlier.id });
+      return asResult(earlier.id, earlier);
+    }
+    const metadata = {
+      snippet: { title: youtubeTitle(item.body), description: youtubeDescription(item.body), tags: [key, 'Taylor Swift', 'fan made'], categoryId: YOUTUBE_CATEGORY },
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: isSynthetic(item) },
+    };
+    const frozen = await Promise.resolve(client.isFrozen?.()).catch(() => 'unknown');
+    if (frozen) throw client.fail('FROZEN', frozen === true ? 'SOCIAL_FREEZE is set: nothing is uploaded.' : 'SOCIAL_FREEZE could not be read, so nothing is uploaded.');
+    const opened = await client.call(UPLOAD_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(bytes.length), 'X-Upload-Content-Type': 'video/mp4' },
+      body: JSON.stringify(metadata),
+    });
+    if (opened.status !== 200) throw client.fail('UPLOAD_FAILED', `YouTube opened no upload session: ${client.describe(opened)}.`);
+    session = sessionOf(client, opened);
+    client.secrets.push(session);
+  } catch (err) {
+    // Nothing has been sent that could become a video.
+    if (err instanceof YouTubeError) throw err;
+    throw client.fail('BEFORE_UPLOAD', `Stopped before the upload, nothing was made: ${err?.message ?? err}`);
   }
-  await requireHealthy(client, channel);
-  const body = {
-    content: description,
-    externalId: key,
-    mediaItems: [{ type: 'video', url: await uploadVideo(client, bytes, key) }],
-    platforms: [{ platform: 'youtube', accountId: channel._id, platformSpecificData: { title: youtubeTitle(item.body), visibility: 'public', madeForKids: false, categoryId: YOUTUBE_CATEGORY } }],
-    publishNow: true,
-  };
-  const frozen = await Promise.resolve(deps.isFrozen?.()).catch(() => 'unknown');
-  if (frozen) throw client.fail('FROZEN', frozen === true ? 'SOCIAL_FREEZE is set: nothing is posted.' : 'SOCIAL_FREEZE could not be read, so nothing is posted.');
-  if (client.left() <= 0) throw client.fail('OUT_OF_TIME', 'The checks and the upload took too long, so the video was not posted.');
-  client.limit(YOUTUBE_TIME.afterPostMs);
-  return waitForAddress(client, await create(client, body, key, channel._id), channel._id);
+  const video = await sendBytes(client, session, bytes);
+  // Read back what YouTube made of it; the upload's own answer when that read fails.
+  return asResult(video.id, (await readBack(client, video.id)) ?? (video.status?.privacyStatus ? brief(video) : null));
 }
 
-/** Reads one post's numbers: views, likes, comments, shares; null where YouTube reported none. */
+/** One video's numbers: views, likes, comments; YouTube offers no share count. */
 export async function readYouTubeStats({ postId } = {}, deps = {}) {
-  const client = createZernioClient(deps);
-  if (typeof postId !== 'string' || !/^\w+$/.test(postId)) throw client.fail('INVALID_INPUT', 'postId is missing or malformed.');
-  client.limit(YOUTUBE_TIME.beforePostMs);
-  const channel = await findChannel(client);
-  const answer = await client.api('GET', `/analytics?${new globalThis.URLSearchParams({ postId })}`, { attempts: 3 });
-  if (![200, 202].includes(answer.status) || !answer.json) throw client.fail('STATS_FAILED', `The numbers could not be read: ${client.describe(answer)}.`);
-  const entries = Array.isArray(answer.json.platformAnalytics) ? answer.json.platformAnalytics : [];
-  const entry = entries.length || answer.status !== 202 ? ourEntry({ platforms: entries }, channel._id) : {};
-  if (!entry) throw client.fail('WRONG_POST', `Post ${postId} is not a single YouTube post on our channel.`);
-  const numbers = entry.syncStatus === 'synced' ? (entry.analytics ?? {}) : {};
-  const read = (name) => (Number.isFinite(numbers[name]) ? numbers[name] : null);
-  return { postId, publicUrl: entry.platformPostUrl ?? null, status: entry.syncStatus ?? 'pending', views: read('views'), likes: read('likes'), comments: read('comments'), shares: read('shares') };
+  const client = makeClient(deps);
+  if (typeof postId !== 'string' || !VIDEO_ID.test(postId)) throw client.fail('INVALID_INPUT', 'postId is missing or malformed.');
+  if (notConnected(client.env)) throw client.fail('NOT_CONNECTED', NOT_CONNECTED);
+  const answer = await client.get(`/videos?part=statistics&id=${encodeURIComponent(postId)}`);
+  if (answer.status !== 200 || !Array.isArray(answer.json?.items)) throw client.fail('STATS_FAILED', `The numbers could not be read: ${client.describe(answer)}.`);
+  const video = answer.json.items.find((v) => v?.id === postId);
+  if (!video) throw client.fail('WRONG_POST', `YouTube lists no video ${postId}.`);
+  const read = (name) => {
+    const n = Number(video.statistics?.[name]);
+    return video.statistics?.[name] !== undefined && Number.isFinite(n) ? n : null;
+  };
+  return { postId, publicUrl: shortsUrl(postId), status: 'synced', views: read('viewCount'), likes: read('likeCount'), comments: read('commentCount'), shares: null };
 }
-
-const scrubKey = (text, key) => (key ? String(text).split(key).join('[hidden]') : String(text));
 
 /** The reel lane's adapter (lib/platforms-reel.mjs). `deps.fetch` replaces the network in tests. */
 export function youtubeAdapter(deps = {}) {
-  const zernio = (ctx) => ({ fetch: ctx.fetch ?? deps.fetch ?? globalThis.fetch, apiKey: ctx.env.ZERNIO_API_KEY, sleep: ctx.sleep ?? deps.sleep, log: ctx.log, isFrozen: ctx.isFrozen });
+  const using = (ctx) => ({ env: ctx.env, fetch: ctx.fetch ?? deps.fetch ?? globalThis.fetch, isFrozen: ctx.isFrozen });
+  const hide = (env, text) => redact(text, YOUTUBE_SECRETS.map((name) => env?.[name]));
   return {
-    /** [] when ready. Without a connected channel it names that, so the lane skips YouTube and nothing goes red. */
+    /** A reason when the three secrets are not set: the lane then goes on without YouTube, quietly. */
+    notConnected,
     async missing(env) {
-      if (!env.ZERNIO_API_KEY) return ['ZERNIO_API_KEY'];
-      try {
-        await findChannel(createZernioClient(zernio({ env })));
-        return [];
-      } catch (err) {
-        return [err.code === 'NO_CHANNEL' ? NO_CHANNEL : `a usable YouTube channel in Zernio (${scrubKey(err.message, env.ZERNIO_API_KEY)})`];
-      }
+      return notConnected(env) ? [NOT_CONNECTED] : [];
     },
-    // The key lookup inside the post finds an earlier one, so nothing is looked for here.
+    // The tag search inside the upload finds an earlier one, so nothing is looked for here.
     find: async () => ({ state: 'absent' }),
     prepare: async ({ previous }) => ({ keyNo: previous?.keyNo ?? 1 }),
     async publish(ctx, { keyNo = 1 } = {}) {
       let result;
       try {
-        result = await postYouTubeShort({ item: ctx.item, bytes: ctx.bytes, keyNo }, zernio(ctx));
+        result = await postYouTubeShort({ item: ctx.item, bytes: ctx.bytes, keyNo }, using(ctx));
       } catch (err) {
-        const refused = err.uncertain === false;
-        throw Object.assign(new Error(`YouTube${err.code ? ` (${err.code})` : ''}: ${scrubKey(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), {
-          code: err.code,
+        const refused = err?.uncertain === false;
+        throw Object.assign(new Error(`YouTube${err?.code ? ` (${err.code})` : ''}: ${hide(ctx.env, err?.message ?? err)}`), {
+          code: err?.code,
           ambiguous: !refused,
-          pending: err.code === 'ADDRESS_PENDING',
-          postId: err.postId ?? null,
-          nextHandle: { keyNo: refused && err.code === 'POST_FAILED' ? keyNo + 1 : keyNo },
+          postId: err?.postId ?? null,
+          nextHandle: { keyNo },
         });
       }
-      if (!result?.postId) throw Object.assign(new Error('YouTube gave no post id'), { ambiguous: true });
-      return { id: result.postId, url: result.publicUrl ?? null };
+      if (!result?.id) throw Object.assign(new Error('YouTube gave no video id'), { ambiguous: true });
+      return result;
     },
-    async settle(ctx, { keyNo } = {}) {
+    async settle(ctx, { keyNo, postId } = {}) {
       try {
-        const client = createZernioClient(zernio(ctx));
-        client.limit(YOUTUBE_TIME.beforePostMs);
-        const channel = await findChannel(client);
-        const { post, unread } = await findByKey(client, keyOf(ctx.item, keyNo), channel._id, 2);
-        if (unread) return { state: 'unknown', reason: `Zernio's post list could not be read: ${unread}` };
-        const url = post ? addressOf(client, post, channel._id) : null;
-        return url ? { state: 'live', id: post._id, url } : { state: 'unknown', reason: post ? 'YouTube has not given it a public address yet' : 'Zernio lists no post for this piece, which does not prove that there is none; look at the channel' };
+        const client = makeClient(using(ctx));
+        await client.signIn();
+        const video = postId && VIDEO_ID.test(postId) ? await readBack(client, postId) : await findByKey(client, keyOf(ctx.item, keyNo));
+        if (!video) return { state: 'unknown', reason: 'the channel shows no video with this piece\'s tag, which does not prove there is none; look at the channel' };
+        if (DEAD.has(video.uploadStatus)) return { state: 'unknown', reason: `YouTube ${video.uploadStatus} the upload; look at YouTube Studio` };
+        return { state: 'live', ...asResult(video.id, video) };
       } catch (err) {
-        return { state: 'unknown', reason: scrubKey(err.message ?? err, ctx.env.ZERNIO_API_KEY) };
+        return { state: 'unknown', reason: hide(ctx.env, err?.message ?? err) };
       }
     },
   };

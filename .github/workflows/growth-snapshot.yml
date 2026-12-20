@@ -13,6 +13,7 @@
 #   IG_ACCESS_TOKEN, IG_BUSINESS_ACCOUNT_ID, FB_PAGE_ID
 #   ZERNIO_API_KEY (TikTok numbers) lives only in the `social` environment, so
 #   the job runs in it. It names each secret it uses; the approval key is not one.
+#   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (YouTube numbers).
 # The two repo variables tell the snapshot whether reels are switched on.
 # Any secret that's unset simply yields `null` for that platform's follower
 # count (scripts/social/growth-snapshot.mjs) — nothing fails loudly for a
@@ -62,6 +63,10 @@ jobs:
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          # YouTube numbers of our reels (lib/platforms-youtube.mjs, readYouTubeStats). Read-only calls.
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
         run: node scripts/social/growth-snapshot.mjs
