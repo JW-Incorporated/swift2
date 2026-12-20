@@ -78,9 +78,11 @@ describe('an outlet that is not connected at all', () => {
     await queue(reelItem({ targets: ['instagram', 'facebook', 'youtube'], scheduledAt: new Date(Date.now() - 30 * HOUR).toISOString() }));
     const lines: string[] = [];
     const outcomes = await run({ log: (line: string) => lines.push(line) });
-    expect(kinds(outcomes)).toEqual({ instagram: 'posted', facebook: 'posted' });
-    expect(outcomes.some((o) => o.platform === 'youtube')).toBe(false);
-    expect(lines.filter((l) => l.includes('goes without youtube'))).toHaveLength(1);
+    expect(kinds(outcomes)).toEqual({ instagram: 'posted', facebook: 'posted', youtube: 'skipped' });
+    const skip = outcomes.find((o) => o.platform === 'youtube')!;
+    expect(skip.error).toMatch(/goes without youtube: YOUTUBE_CLIENT_ID/);
+    expect(skip.overdueHours).toBeUndefined();
+    expect(lines).toBeDefined();
     expect(adapters.youtube.publish).not.toHaveBeenCalled();
     expect(await names('queue')).toEqual([]);
     expect(await names('reel-state')).not.toContainEqual(expect.stringContaining('youtube'));

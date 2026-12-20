@@ -123,7 +123,8 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     if (held) log(`social-poster: ${noun} ${idOf(item)} goes without TikTok: TikTok gets one reel from ${TIKTOK_FIRST_DAY} and every reel from ${TIKTOK_EVERY_REEL_FROM}.`);
     // An outlet that is not connected at all (YouTube without its secrets) is left out, like TikTok before its day: no record, no red.
     const unset = new Set(item.targets.filter((t) => !ledger.isDone(item, t) && !ledger.stateOf(item, t) && adapters[t]?.notConnected?.(env)));
-    for (const t of unset) log(`social-poster: ${noun} ${idOf(item)} goes without ${t}: ${adapters[t].notConnected(env)}.`);
+    // Said in the run report too (a skip without overdue hours never turns the run red), since this piece will not go there later.
+    for (const t of unset) report(OUTCOME.SKIPPED, item, t, { error: `goes without ${t}: ${adapters[t].notConnected(env)}. This piece is not sent there later` });
     const without = (t) => (held && t === SLOW) || unset.has(t);
     const finishIfDone = async () => {
       if (item.targets.every((t) => ledger.isDone(item, t) || without(t))) await rm(full, { force: true });

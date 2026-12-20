@@ -1,4 +1,6 @@
 // YouTube Shorts straight through the YouTube Data API (lib/platforms-youtube.mjs), against a fake Google.
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import { NOT_CONNECTED, SITE_LINK, UPLOAD_URL, YOUTUBE_TITLE_MAX, isSynthetic, readYouTubeStats, redact, youtubeAdapter, youtubeDescription, youtubeTitle } from './platforms-youtube.mjs';
 import { REEL_BYTES, reelItem } from './reel-test-item.ts';
@@ -145,6 +147,25 @@ describe('the adapter', () => {
   it('a dropped upload the session calls incomplete is definite: the lane may try again', async () => {
     const err = await publish(google({ put: 'drop-incomplete' })).catch((e) => e);
     expect(err).toMatchObject({ code: 'UPLOAD_INCOMPLETE', ambiguous: false });
+  });
+
+  it('the real fetch hands the session\'s 308 back instead of throwing, so an incomplete upload stays definite', async () => {
+    // A real local server stands in for the session address: a mock Response would hide how fetch treats a 308.
+    const server = createServer((req, res) => {
+      if (req.headers['content-range']) res.writeHead(308, { Range: 'bytes=0-3' }).end();
+      else res.writeHead(503).end();
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+    const local = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
+    const fake = google();
+    const realFetch = globalThis.fetch;
+    const fetch = (url: string, init: Record<string, unknown> = {}) => (url === SESSION ? realFetch(local, init as RequestInit) : fake.fetch(url, init as never));
+    try {
+      const err = await youtubeAdapter().publish({ ...ctx(fake), fetch } as never, { keyNo: 1 }).catch((e) => e);
+      expect(err).toMatchObject({ code: 'UPLOAD_INCOMPLETE', ambiguous: false });
+    } finally {
+      server.close();
+    }
   });
 
   it('a dropped upload with no answer at all is unclear, so the lane never sends it again', async () => {

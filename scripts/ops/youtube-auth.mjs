@@ -137,6 +137,7 @@ export function setSecret(name, value, spawnImpl = spawn) {
     });
     child.on('error', (e) => reject(new Error(`gh could not start (${e.code ?? e.message}); is the GitHub CLI installed and signed in?`)));
     child.on('close', (status) => (status === 0 ? resolve() : reject(new Error(`gh secret set ${name} failed (exit ${status}): ${err.split(value).join('[hidden]').trim().slice(0, 200)}`))));
+    child.stdin.on('error', () => {}); // gh gone early: its exit status says so
     child.stdin.end(value);
   });
 }
@@ -167,7 +168,11 @@ export async function run(argv, { fetchImpl = globalThis.fetch, open = openBrows
   log(`channel: ${title}`);
   if (title !== expected) throw new Error(`signed in to "${title}", not "${expected}". Nothing was stored. Run again and pick the right account, or pass --channel "${title}" if that is the right one`);
   for (const [name, value] of [['YOUTUBE_CLIENT_ID', clientId], ['YOUTUBE_CLIENT_SECRET', clientSecret], ['YOUTUBE_REFRESH_TOKEN', tokens.refreshToken]]) {
-    await set(name, value);
+    try {
+      await set(name, value);
+    } catch (err) {
+      throw new Error(`${err.message}. The secrets may now be mixed old and new: run this script again`, { cause: err });
+    }
     log(`set ${name}`);
   }
   return 0;

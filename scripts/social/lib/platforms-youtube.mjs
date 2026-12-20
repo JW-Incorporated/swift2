@@ -100,12 +100,13 @@ function makeClient({ env = {}, fetch = globalThis.fetch, isFrozen } = {}) {
   let token = null;
   const clean = (text) => redact(text, secrets);
   const fail = (code, message, options) => new YouTubeError(code, clean(message), options);
-  const call = async (url, { method = 'GET', headers = {}, body, timeoutMs = TIMEOUT.callMs, auth = true } = {}) => {
+  // A resumable session answers an unfinished upload with 308 (no Location): its PUTs must see that, not follow or refuse it.
+  const call = async (url, { method = 'GET', headers = {}, body, timeoutMs = TIMEOUT.callMs, auth = true, redirect = 'error' } = {}) => {
     const response = await fetch(url, {
       method,
       headers: { ...(auth ? { Authorization: `Bearer ${token}` } : {}), ...headers },
       body,
-      redirect: 'error',
+      redirect,
       signal: globalThis.AbortSignal.timeout(timeoutMs),
     });
     const text = await response.text().catch(() => '');
@@ -221,7 +222,7 @@ function sessionOf(client, answer) {
 async function sendBytes(client, session, bytes) {
   let put;
   try {
-    put = await client.call(session, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes, timeoutMs: TIMEOUT.uploadMs });
+    put = await client.call(session, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes, timeoutMs: TIMEOUT.uploadMs, redirect: 'manual' });
   } catch {
     put = null;
   }
@@ -233,7 +234,7 @@ async function sendBytes(client, session, bytes) {
   // No answer, a 408 or a 5xx: ask the session whether it finished.
   let probe;
   try {
-    probe = await client.call(session, { method: 'PUT', headers: { 'Content-Range': `bytes */${bytes.length}` }, body: '' });
+    probe = await client.call(session, { method: 'PUT', headers: { 'Content-Range': `bytes */${bytes.length}` }, body: '', redirect: 'manual' });
   } catch {
     probe = null;
   }
