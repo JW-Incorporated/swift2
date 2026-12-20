@@ -2,12 +2,36 @@
 
 <!-- ha-format: 2 -->
 
-> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **11 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
+## #194 🟢 [UPGRADE] Open a free Buttondown account for the weekly email (~10 min)
+<!-- ha filed=2026-12-20 -->
+<!-- ha verify: secret-exists BUTTONDOWN_API_KEY -->
+
+**Why:** You said yes to a "new on Long Live" weekly email. Buttondown handles sign-up confirmation, unsubscribes and the legal footer itself. Free up to 100 subscribers, then about $9/month. Only you can open the account.
+**Steps:**
+1. Go to https://buttondown.com and sign up with your email; name the newsletter `Long Live`.
+2. In Buttondown → Settings → Basics, enter a postal address for the footer (the law requires one; a PO box is fine).
+3. In Buttondown → Settings → API, copy the API key.
+4. Go to https://github.com/JW-Incorporated/swift2/settings/secrets/actions/new, name `BUTTONDOWN_API_KEY`, paste the key, click Add secret.
+**Worked if:** the repo secret `BUTTONDOWN_API_KEY` exists; this item then closes itself and Claude builds the sign-up box.
+
+## #193 🟢 [UPGRADE] Connect a YouTube channel so reels also post as Shorts (~10 min)
+<!-- ha filed=2026-12-20 -->
+<!-- ha verify: variable-equals YOUTUBE_ENABLED true -->
+
+**Why:** You said yes to YouTube Shorts. The code is built (PR #7919) and stays off until a channel is connected. Our posting service, Zernio, likely adds about $6/month for the extra account.
+**Steps:**
+1. On YouTube, create or pick the Long Live channel, then verify it at https://www.youtube.com/verify.
+2. In the Zernio dashboard (https://zernio.com), click Connect YouTube and pick the identity that owns the channel (the Brand Account if it is one).
+3. Reply `done` here; Claude then turns on `YOUTUBE_ENABLED` and watches the first Short.
+**Worked if:** the repo variable `YOUTUBE_ENABLED` is `true` (Claude sets it after your reply); this item then closes itself.
+
 ## #192 🔴 [BLOCKING] Take down or correct two posts about a withdrawn story (~5 min)
 <!-- ha filed=2026-12-19 -->
+<!-- ha verify: issue-closed 7910 -->
 
 **Why:** `clue-1989-elevator-eighteen` is no longer on the site, but a Facebook reel and an Instagram reel about it are still public and now inaccurate. Only the apps can delete or caption-correct them.
 **Steps:**
