@@ -27,6 +27,14 @@ so far".
 
 Stories: 86
 
+## Insider Predicts Announcement on Taylor Swift and Travis Kelce Baby Rumors in January
+
+- first seen: 2026-12-20 05:48 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: New rumors about Taylor Swift and Travis Kelce expecting a baby have emerged, with an insider suggesting an announcement could be made in January. The speculation has sparked interest among fans and media alike.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/expect-it-to-be-announced-in-january-taylor-swift-and-travis-kelce-baby-rumors-take-new-turn-as-insider-predicts-january-reveal-12488923
+
 ## Top 10 Taylor Swift Songs Focused on Heartbreak Explored
 
 - first seen: 2026-12-20 03:42 UTC | category: music | importance: 6
@@ -721,11 +729,3 @@ Stories: 86
 - summary: At a recent Chiefs party, Taylor Swift showcased a micro minidress that features a high-end twist from Dior, valued at nearly $5,000. Her fashion choices continue to make headlines.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-micro-minidress-gets-054017026.html
-
-## Taylor Swift Expressed Affection for Jason Isbell in 2019
-
-- first seen: 2026-12-17 05:38 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a 2019 statement, Taylor Swift expressed her admiration for Jason Isbell, and he was later spotted attending her birthday celebration. This shows a continued connection between the two artists.
-- sources:
-  - [unverified] Country Thang Daily — https://www.countrythangdaily.com/jason-isbell-joined-jack-antonoff-at-taylor-swifts-birthday-dinner-years-after-she-said-i-love-jason-isbell/
