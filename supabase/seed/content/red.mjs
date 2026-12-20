@@ -2509,6 +2509,64 @@ export default {
       },
     },
     {
+      // Content Shift, Vault Run 2026-12-20 (intake #7738, appearance-discovery).
+      // Late Night re-posted this 2014 segment as an archive Short on
+      // 2026-12-13; placed by the interview's air date (Thu. Aug. 14, 2014),
+      // which falls in the Red era. oEmbed 200, author "Late Night with Seth
+      // Meyers"; the frame's burned-in caption ("That's worse than I thought
+      // it was.") matches the line E! and Taste of Country quote from that night.
+      slug: 'late-night-seth-meyers-2014-awards-show-dancing',
+      year: 2014,
+      month: 8,
+      day: 14,
+      publishedOn: '2026-12-20',
+      category: 'music',
+      title: 'On Late Night, Seth Meyers plays the tape of her awards-show dancing',
+      snippet:
+        'Four days before announcing 1989, Taylor sat down with Seth Meyers, watched a clip of herself dancing to "Cruise" in the front row, and laughed: "That\'s worse than I thought it was."',
+      sourceUrl: 'https://www.eonline.com/news/569647/taylor-swift-explains-her-awkward-awards-show-dancing-and-her-perfect-post-gym-looks-watch-now',
+      thumbnailUrl: 'https://i.ytimg.com/vi/HnwWtqCui9k/maxresdefault.jpg',
+      video: {
+        youtubeId: 'HnwWtqCui9k',
+        title: 'Taylor Swift shares her inspiration behind dancing at award shows 💃',
+      },
+      moment: {
+        context:
+          'Taylor was on Late Night with Seth Meyers on Thursday, Aug. 14, 2014, the night before The Giver opened in theaters. Meyers had a clip ready: Taylor in the front row of an awards show, dancing to Florida Georgia Line\'s "Cruise." Her verdict on the footage was "That\'s worse than I thought it was."\n\nThen she explained the dancing. "I used to get really nervous at awards shows because, seemingly, they\'re a huge pressure cooker," she said. Somewhere along the way she stopped treating them that way and started treating them as the coolest concert you could ever go to, so she decided, "I\'m going to dance during this because I feel like it, and not because it looks cool, because it doesn\'t."\n\nMeyers also teased her about the paparazzi photos of her leaving the gym looking polished. "I like to bring a change of clothes," she said. Four days later she was on a livestream announcing 1989.',
+        sources: [
+          {
+            outlet: 'YouTube — Late Night with Seth Meyers',
+            url: 'https://www.youtube.com/watch?v=HnwWtqCui9k',
+            source_title: 'Taylor Swift shares her inspiration behind dancing at award shows 💃',
+            publisher: 'Late Night with Seth Meyers',
+            source_type: 'official',
+            accessed_at: '2026-12-20',
+            reliability_score: 5,
+            notes: 'Official Late Night channel, archive Short uploaded 2026-12-13; oEmbed-verified 2026-12-20. Thumbnail viewed: Taylor on the Late Night set in a white-and-black dress, captioned "That\'s worse than I thought it was."',
+          },
+          {
+            outlet: 'E! Online',
+            url: 'https://www.eonline.com/news/569647/taylor-swift-explains-her-awkward-awards-show-dancing-and-her-perfect-post-gym-looks-watch-now',
+            source_title: 'Taylor Swift Explains Her Awkward Awards Show Dancing and Her Perfect Post-Gym Looks',
+            publisher: 'E! Online',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-20',
+            reliability_score: 4,
+            notes: 'By Zach Johnson, Aug. 15, 2014; read directly. Primary for the nerves and "because it doesn\'t" quotes and the gym exchange.',
+          },
+          {
+            outlet: 'Taste of Country',
+            url: 'https://tasteofcountry.com/taylor-swift-late-night-the-diver/',
+            publisher: 'Taste of Country',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-20',
+            reliability_score: 3,
+            notes: 'Aug. 15, 2014; read directly. Primary for the Thursday Aug. 14 air date, The Giver, the "Cruise" clip and "That\'s worse than I thought it was."',
+          },
+        ],
+      },
+    },
+    {
       slug: '1989-welcome-to-new-york-schools',
       year: 2014,
       month: 10,
