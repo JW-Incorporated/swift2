@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 85
+Stories: 84
 
 ## Vanity Fair Writer Leaves Home After Taylor Swift Fan Harassment Reported
 
@@ -711,11 +711,3 @@ Stories: 85
 - summary: Taylor Swift demonstrates the versatility of a handbag that can be used for different occasions, from Knicks games to holiday parties, as highlighted in Harper's BAZAAR.
 - sources:
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74731989/taylor-swift-dior-cigale-bag-rewear-holiday-party-photos/
-
-## Taylor Swift Spotted With Brittany Mahomes
-
-- first seen: 2026-12-17 15:33 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen posing with Brittany Mahomes, sparking reactions from fans and followers on social media. The sighting has caught the attention of many who are excited about the unexpected duo.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-posing-brittany-mahomes-143225125.html
