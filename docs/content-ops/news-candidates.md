@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 84
+Stories: 81
 
 ## Vanity Fair Writer Leaves Home After Taylor Swift Fan Harassment Reported
 
@@ -687,27 +687,3 @@ Stories: 84
 - summary: A comedian has initiated a lawsuit against Taylor Swift regarding a video related to comedy sketches. The legal action draws attention to the intersection of celebrity and comedy content.
 - sources:
   - [unverified] Metropolitan News-Enterprise — http://www.metnews.com/articles/2026/copyrightcase_121726.htm
-
-## Taylor Swift Spotted in Make-Up Free Moments
-
-- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent article showcases various moments of Taylor Swift without makeup, capturing the attention of fans and observers alike. The focus on her natural appearance emphasizes her authenticity.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/free-taylor-swift-moments-had-140000494.html
-
-## Taylor Swift's Former Beverly Hills Home Sells for Nearly $7 Million
-
-- first seen: 2026-12-17 16:32 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift's former Beverly Hills estate, significant in her career, has been sold for nearly $7 million. The sale marks a notable event in the real estate market related to the singer.
-- sources:
-  - [unverified] InStyle — https://www.aol.com/articles/taylor-swift-former-beverly-hills-155813000.html
-
-## Taylor Swift Showcases Versatile Bag for Various Events
-
-- first seen: 2026-12-17 16:32 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift demonstrates the versatility of a handbag that can be used for different occasions, from Knicks games to holiday parties, as highlighted in Harper's BAZAAR.
-- sources:
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74731989/taylor-swift-dior-cigale-bag-rewear-holiday-party-photos/
