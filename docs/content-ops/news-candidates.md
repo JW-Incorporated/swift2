@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 76
 
 ## Steelers Game Coincides with Taylor Swift Concert
 
@@ -646,11 +646,3 @@ Stories: 77
 - summary: The Los Angeles home where Taylor Swift lived while writing her album '1989' has been sold for $6.9 million. This sale highlights the property's connection to the iconic album.
 - sources:
   - [unverified] Mansion Global — https://www.mansionglobal.com/articles/the-l-a-home-where-taylor-swift-lived-while-writing-1989-just-sold-for-6-9-million-4b08d146
-
-## Taylor Swift Seen Partying with Chiefs WAGs
-
-- first seen: 2026-12-17 21:17 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted attending a party with the partners of Kansas City Chiefs players, which has caused some concern among suburban mothers according to a report by Fox News.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-partying-chiefs-wags-suburban-moms-edge-sports-franchise-wont-kill-you
