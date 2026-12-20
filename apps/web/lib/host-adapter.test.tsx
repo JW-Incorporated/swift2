@@ -162,6 +162,9 @@ describe('webPushHost (settings 404 dead end)', () => {
     expect(await webPushHost.hasSubscription!()).toBe(true);
     getRegistration.mockRejectedValue(new Error('blocked'));
     expect(await webPushHost.hasSubscription!()).toBe(false);
+  });
+
+  afterEach(() => {
     delete (navigator as { serviceWorker?: unknown }).serviceWorker;
   });
 });

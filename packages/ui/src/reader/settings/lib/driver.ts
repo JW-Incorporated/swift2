@@ -57,7 +57,8 @@ export function fromWebPush(webPush: HostWebPush, vapidPublicKey: string | null)
       return await call();
     } catch (e) {
       if (!isHttp404(e)) throw e;
-      if ((await subscribe()).status !== 'subscribed') throw new NotRegisteredError();
+      const stillGranted = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+      if (!stillGranted || (await subscribe()).status !== 'subscribed') throw new NotRegisteredError();
       try {
         return await call();
       } catch (retry) {

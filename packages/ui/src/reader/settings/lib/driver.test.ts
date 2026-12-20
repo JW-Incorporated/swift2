@@ -101,7 +101,15 @@ describe('fromWebPush: granted permission is not registration', () => {
     expect(await fromWebPush(webPush({ hasSubscription: vi.fn().mockResolvedValue(false) }), 'K').permission()).toBe('denied');
   });
 
+  it('a 404 never re-registers once the permission is no longer granted (no prompt without a tap)', async () => {
+    grant('default');
+    const web = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn() });
+    await expect(fromWebPush(web, 'K').loadPrefs()).rejects.toBeInstanceOf(NotRegisteredError);
+    expect(web.subscribe).not.toHaveBeenCalled();
+  });
+
   it('a 404 on prefs re-registers once and retries with the new id', async () => {
+    grant('granted');
     const loadPrefs = vi.fn().mockRejectedValueOnce(http(404)).mockResolvedValue(PREFS);
     const web = webPush({ getDeviceId: () => 'old', loadPrefs, subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'new' }) });
     expect(await fromWebPush(web, 'K').loadPrefs()).toBe(PREFS);
@@ -110,6 +118,7 @@ describe('fromWebPush: granted permission is not registration', () => {
   });
 
   it('a 404 on save re-registers once too', async () => {
+    grant('granted');
     const savePrefs = vi.fn().mockRejectedValueOnce(http(404)).mockResolvedValue(PREFS);
     const web = webPush({ savePrefs, subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'd' }) });
     expect(await fromWebPush(web, 'K').savePrefs({ settings: {} })).toBe(PREFS);
@@ -117,6 +126,7 @@ describe('fromWebPush: granted permission is not registration', () => {
   });
 
   it('a 404 that re-registering cannot fix throws NotRegisteredError, never the raw HTTP text', async () => {
+    grant('granted');
     const failing = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn().mockResolvedValue({ status: 'vapid_not_configured' }) });
     await expect(fromWebPush(failing, null).loadPrefs()).rejects.toBeInstanceOf(NotRegisteredError);
     const still404 = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'd' }) });
