@@ -8,6 +8,7 @@
 
 ## #192 🔴 [BLOCKING] Take down or correct two posts about a withdrawn story (~5 min)
 <!-- ha filed=2026-12-19 -->
+<!-- ha verify: issue-closed 7910 -->
 
 **Why:** `clue-1989-elevator-eighteen` is no longer on the site, but a Facebook reel and an Instagram reel about it are still public and now inaccurate. Only the apps can delete or caption-correct them.
 **Steps:**
