@@ -134,9 +134,10 @@ Stories: 77
 ## Travis Kelce and Taylor Swift Spotted Together Following Comments
 
 - first seen: 2026-12-20 01:47 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce and Taylor Swift were seen together after remarks about pregnancy emerged. The public appearance ignites further interest in their relationship.
 - sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/20/taylor-swift-and-travis-kelce-ditch-the-hiding-game-as-couple-enjoys-carefree-rolls-royce-ride-around-kansas-city-video.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-step-005850992.html
 
 ## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
