@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 87
+
+## Top 10 Taylor Swift Songs Exploring Heartbreak Themes
+
+- first seen: 2026-12-20 08:25 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A list featuring the ten best Taylor Swift songs that delve into the theme of heartbreak, highlighting their emotional impact.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/10-best-taylor-swift-songs-030000451.html
 
 ## Taylor Swift's Former Mansion Sells for Nearly Double Original Price
 
