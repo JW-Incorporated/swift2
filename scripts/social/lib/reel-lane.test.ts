@@ -1,6 +1,6 @@
 // The reel lane: slots, order, switches, the freeze, and one outlet never stopping another.
 import { describe, expect, it, vi } from 'vitest';
-import { adapters, kinds, later, names, params, queue, read, run, sentTo, unclear, useLane } from './reel-lane-harness.ts';
+import { adapters, kinds, later, names, outlet, params, queue, read, run, sentTo, unclear, useLane } from './reel-lane-harness.ts';
 import { HOUR, REEL_BYTES, reelItem } from './reel-test-item.ts';
 
 useLane();
@@ -67,6 +67,29 @@ describe('one outlet failing does not stop the others', () => {
     expect(first).toEqual({ instagram: kind, facebook: 'posted' });
     expect(kinds(await run())).toMatchObject({ tiktok: 'posted' });
     expect(await names('queue')).toEqual(['twelve-worlds.json']);
+  });
+});
+
+describe('an outlet that is not connected at all', () => {
+  const youtube = (reason: string | null) => Object.assign(outlet('youtube'), { notConnected: vi.fn(() => reason) });
+
+  it('is left out with one line and no record, and never turns the run red', async () => {
+    adapters.youtube = youtube('YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN are not all set');
+    await queue(reelItem({ targets: ['instagram', 'facebook', 'youtube'], scheduledAt: new Date(Date.now() - 30 * HOUR).toISOString() }));
+    const outcomes = await run();
+    expect(kinds(outcomes)).toEqual({ instagram: 'posted', facebook: 'posted', youtube: 'skipped' });
+    const skip = outcomes.find((o) => o.platform === 'youtube')!;
+    expect(skip.error).toMatch(/goes without youtube: YOUTUBE_CLIENT_ID/);
+    expect(skip.overdueHours).toBeUndefined();
+    expect(adapters.youtube.publish).not.toHaveBeenCalled();
+    expect(await names('queue')).toEqual([]);
+    expect(await names('reel-state')).not.toContainEqual(expect.stringContaining('youtube'));
+  });
+
+  it('is tried as usual once it is connected', async () => {
+    adapters.youtube = youtube(null);
+    await queue(reelItem({ targets: ['instagram', 'facebook', 'youtube'] }));
+    expect(kinds([...(await run()), ...(await run())])).toEqual({ instagram: 'posted', facebook: 'posted', youtube: 'posted' });
   });
 });
 
