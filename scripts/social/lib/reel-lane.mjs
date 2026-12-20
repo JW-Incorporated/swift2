@@ -22,7 +22,7 @@ export const GIVE_UP_SETTLING_HOURS = 48;
 export const START_WITHIN_MINUTES = 15;
 /** TikTok can take minutes. It gets a run without the others, so it never delays them or their records. */
 const SLOW = 'tiktok';
-/** YouTube goes through Zernio as well and waits for its address the same way. */
+/** YouTube uploads the whole video in one call, so it gets a run of its own as well. */
 const SLOW_ONES = new Set([SLOW, 'youtube']);
 
 const freezeUnread = async () => {
@@ -61,7 +61,7 @@ const weekOf = (at) => {
 export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, tiktokMay = mayGoToTikTok, clock = Date.now, sleep, log = console.log }) {
   const { noun, idOf } = format;
   const ledger = await openReelLedger({ root, now, required: queued.length > 0, owns: format.owns, idOf });
-  const clean = (err) => scrub(scrub(err?.message ?? err, env.IG_ACCESS_TOKEN), env.ZERNIO_API_KEY);
+  const clean = (err) => ['ZERNIO_API_KEY', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'].reduce((text, name) => scrub(text, env[name]), scrub(err?.message ?? err, env.IG_ACCESS_TOKEN));
   const report = (kind, item, platform, rest) => outcomes.push({ kind, file: reelRecordName(idOf(item), platform), platform, ...rest });
 
   const succeed = async (item, platform, result) => {
@@ -121,10 +121,14 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     const recordOf = (platform) => ledger.stateOf(item, platform);
     const held = tiktokHeld(item);
     if (held) log(`social-poster: ${noun} ${idOf(item)} goes without TikTok: TikTok gets one reel from ${TIKTOK_FIRST_DAY} and every reel from ${TIKTOK_EVERY_REEL_FROM}.`);
+    // An outlet that is not connected at all (YouTube without its secrets) is left out, like TikTok before its day: no record, no red.
+    const unset = new Set(item.targets.filter((t) => !ledger.isDone(item, t) && !ledger.stateOf(item, t) && adapters[t]?.notConnected?.(env)));
+    for (const t of unset) log(`social-poster: ${noun} ${idOf(item)} goes without ${t}: ${adapters[t].notConnected(env)}.`);
+    const without = (t) => (held && t === SLOW) || unset.has(t);
     const finishIfDone = async () => {
-      if (item.targets.every((t) => ledger.isDone(item, t) || (held && t === SLOW))) await rm(full, { force: true });
+      if (item.targets.every((t) => ledger.isDone(item, t) || without(t))) await rm(full, { force: true });
     };
-    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear' && !(held && t === SLOW));
+    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear' && !without(t));
     const overdueHours = hoursOverdue(item, now);
 
     if (now.getTime() >= reelDeadline(item)) {

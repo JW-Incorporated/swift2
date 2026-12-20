@@ -7,6 +7,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-20 — YouTube Shorts go out through the YouTube Data API, not Zernio (amends the entry below)
+
+**Decision (the owner, in chat, 2026-12-20).** No paid Zernio slot for YouTube ($6 a month, refused). We upload the Shorts ourselves through the free YouTube Data API v3: a refresh token from a one-time sign-in on the owner's PC (`scripts/ops/youtube-auth.mjs`, which stores the repo secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`), then one resumable upload per piece (`scripts/social/lib/platforms-youtube.mjs`, `docs/social/youtube.md`). `YOUTUBE_ENABLED` stays the switch, with the same meaning. The "connect the channel in Zernio" step of the entry below is replaced by that sign-in.
+
+**Why.** It costs nothing and needs no extra service. The price: Google keeps every upload from an API project it has not audited private, so until the owner's YouTube API Services audit passes (<https://support.google.com/youtube/contact/yt_api_form>) our Shorts are uploaded but private. Such an upload is recorded as posted with a note, shown once in the run's heads-up, and never uploaded again.
+
+**Alternatives considered.** The Zernio YouTube slot (refused, cost); waiting for the audit before building (not chosen: the build is ready when it passes, and the private uploads are harmless).
+
+---
+
 ## 2026-12-20 — Owner's growth calls: YouTube Shorts now, outreach, email sign-up; Threads later; Pinterest declined
 
 **Decision (the owner, in chat, 2026-12-20).**

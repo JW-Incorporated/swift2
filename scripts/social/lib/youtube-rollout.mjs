@@ -1,5 +1,5 @@
 // When reels start to go to YouTube Shorts (docs/decisions.md 2026-12-20, docs/social/youtube.md).
-// No date in code: the repo variable YOUTUBE_ENABLED, set once the owner has connected the channel.
+// No date in code: the repo variable YOUTUBE_ENABLED, set once the owner has signed the channel in (scripts/ops/youtube-auth.mjs).
 // Only a piece PLANNED while it is true names YouTube; a piece planned, opened or signed before keeps its targets.
 
 export const YOUTUBE = 'youtube';

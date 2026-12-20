@@ -1,119 +1,220 @@
-// YouTube Shorts through Zernio (lib/platforms-youtube.mjs), against a fake Zernio.
+// YouTube Shorts straight through the YouTube Data API (lib/platforms-youtube.mjs), against a fake Google.
 import { describe, expect, it } from 'vitest';
-import { NO_CHANNEL, YOUTUBE_TITLE_MAX, readYouTubeStats, youtubeAdapter, youtubeDescription, youtubeTitle } from './platforms-youtube.mjs';
+import { NOT_CONNECTED, SITE_LINK, UPLOAD_URL, YOUTUBE_TITLE_MAX, isSynthetic, readYouTubeStats, redact, youtubeAdapter, youtubeDescription, youtubeTitle } from './platforms-youtube.mjs';
 import { REEL_BYTES, reelItem } from './reel-test-item.ts';
 
-type Call = { method: string; url: string; body: Record<string, unknown> | null };
-const CHANNEL = { _id: 'chan1', platform: 'youtube', isActive: true };
+type Call = { method: string; url: string; headers: Record<string, string>; body: unknown };
+type Video = { id: string; snippet: { tags: string[] }; status: { privacyStatus: string; uploadStatus: string } };
+const ENV = { YOUTUBE_CLIENT_ID: 'client-id-123.apps.googleusercontent.com', YOUTUBE_CLIENT_SECRET: 'GOCSPX-secret-456', YOUTUBE_REFRESH_TOKEN: '1//refresh-token-789' };
+const ACCESS = 'ya29.access-token-abc';
+const SESSION = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&upload_id=xyz';
 
-/** A fake Zernio: `posts` is what it holds; `create` answers the real POST /posts. */
-function zernio({ accounts = [CHANNEL] as unknown[], posts = [] as Record<string, unknown>[], create = 'ok' as 'ok' | 'refused' } = {}) {
+/**
+ * A fake Google. `lock` is what an unaudited project does: every upload comes back private.
+ * `put`: 'ok' | 'drop' (no answer, then the session says it finished) | 'drop-incomplete' | 'drop-silent' | 'refused'.
+ */
+function google({ lock = false, put = 'ok', token = 'ok', videos = [] as Video[], uploadsList = 'ok' } = {}) {
   const calls: Call[] = [];
-  const json = (status: number, value: unknown) => new Response(JSON.stringify(value), { status });
-  const fetch = async (url: string, init: { method?: string; body?: string } = {}) => {
+  const json = (status: number, value: unknown, headers: Record<string, string> = {}) => new Response(JSON.stringify(value), { status, headers });
+  let n = 0;
+  const fetch = async (url: string, init: { method?: string; headers?: Record<string, string>; body?: unknown } = {}) => {
     const method = init.method ?? 'GET';
-    const body = init.body && typeof init.body === 'string' ? JSON.parse(init.body) : null;
-    calls.push({ method, url, body });
-    const { pathname, searchParams } = new URL(url);
-    if (url.startsWith('https://upload.example/')) return new Response('', { status: 200 });
-    if (pathname === '/api/v1/accounts') return json(200, { accounts });
-    if (pathname === '/api/v1/accounts/chan1/health') return json(200, { platform: 'youtube', status: 'healthy', tokenStatus: { valid: true }, permissions: { canPost: true } });
-    if (pathname === '/api/v1/media/presign') return json(200, { uploadUrl: 'https://upload.example/put', publicUrl: 'https://cdn.example/v.mp4' });
-    if (pathname === '/api/v1/posts' && method === 'GET') return json(200, { posts: posts.filter((p) => p.externalId === searchParams.get('externalId')) });
-    if (pathname === '/api/v1/posts' && method === 'POST') {
-      if (create === 'refused') return json(400, { error: 'bad video' });
-      const post = { _id: 'post1', externalId: body.externalId, platforms: [{ platform: 'youtube', accountId: 'chan1', status: 'published', platformPostUrl: 'https://www.youtube.com/shorts/abc' }] };
-      posts.push(post);
-      return json(201, { post });
+    calls.push({ method, url, headers: init.headers ?? {}, body: init.body });
+    if (url === 'https://oauth2.googleapis.com/token') {
+      if (token === 'revoked') return json(400, { error: 'invalid_grant', error_description: 'Token has been expired or revoked.' });
+      return json(200, { access_token: ACCESS, expires_in: 3599, token_type: 'Bearer' });
     }
-    if (pathname === '/api/v1/analytics') return json(200, { platformAnalytics: [{ platform: 'youtube', accountId: 'chan1', syncStatus: 'synced', analytics: { views: 120, likes: 9, comments: 2, shares: 1 } }] });
-    return json(404, { error: 'unknown route' });
+    if (init.headers?.Authorization !== `Bearer ${ACCESS}`) return json(401, { error: { message: 'no auth' } });
+    const { pathname, searchParams } = new URL(url);
+    if (pathname === '/youtube/v3/channels') return json(200, { items: [{ id: 'UC1', contentDetails: { relatedPlaylists: { uploads: 'UU1' } } }] });
+    if (pathname === '/youtube/v3/playlistItems') {
+      if (uploadsList === 'broken') return json(500, { error: { message: 'backend error' } });
+      return json(200, { items: [...videos].reverse().map((v) => ({ contentDetails: { videoId: v.id } })) });
+    }
+    if (pathname === '/youtube/v3/videos' && method === 'GET') {
+      const ids = (searchParams.get('id') ?? '').split(',');
+      const part = searchParams.get('part');
+      if (part === 'statistics') return json(200, { items: [{ id: ids[0], statistics: { viewCount: '120', likeCount: '9', commentCount: '2' } }] });
+      return json(200, { items: videos.filter((v) => ids.includes(v.id)) });
+    }
+    if (url === UPLOAD_URL && method === 'POST') return new Response('', { status: 200, headers: { Location: SESSION } });
+    if (url === SESSION && method === 'PUT') {
+      const probing = (init.headers ?? {})['Content-Range'];
+      const make = () => {
+        const meta = JSON.parse(String(calls.find((c) => c.url === UPLOAD_URL)!.body));
+        const video: Video = { id: `vid0000${++n}`, snippet: { tags: meta.snippet.tags }, status: { privacyStatus: lock ? 'private' : meta.status.privacyStatus, uploadStatus: 'uploaded' } };
+        videos.push(video);
+        return video;
+      };
+      if (probing) {
+        if (put === 'drop') return json(200, make());
+        if (put === 'drop-incomplete') return new Response('', { status: 308, headers: { Range: 'bytes=0-3' } });
+        throw new TypeError('fetch failed');
+      }
+      if (put === 'refused') return json(403, { error: { errors: [{ reason: 'quotaExceeded' }], message: 'quota' } });
+      if (put.startsWith('drop')) throw new TypeError('fetch failed');
+      return json(201, make());
+    }
+    return json(404, { error: { message: `unknown route ${pathname}` } });
   };
-  return { calls, fetch, posts };
+  return { calls, fetch, videos };
 }
 
-const ENV = { ZERNIO_API_KEY: 'zrk_test_key_123' };
-const ctx = (fake: ReturnType<typeof zernio>, item = reelItem({ targets: ['instagram', 'youtube'] })) => ({ item, bytes: REEL_BYTES, file: 'x.mp4', env: ENV, fetch: fake.fetch, sleep: async () => {}, log: () => {}, isFrozen: async () => false });
-const created = (fake: ReturnType<typeof zernio>) => fake.calls.filter((c) => c.method === 'POST' && c.url.endsWith('/posts'));
+const ctx = (fake: ReturnType<typeof google>, item = reelItem({ targets: ['instagram', 'youtube'] }), env: Record<string, string> = ENV) => ({ item, bytes: REEL_BYTES, file: 'x.mp4', env, fetch: fake.fetch, sleep: async () => {}, log: () => {}, isFrozen: async () => false });
+const uploads = (fake: ReturnType<typeof google>) => fake.calls.filter((c) => c.url === UPLOAD_URL);
+const bytePuts = (fake: ReturnType<typeof google>) => fake.calls.filter((c) => c.url === SESSION && !c.headers['Content-Range']);
+const publish = async (fake: ReturnType<typeof google>, c = ctx(fake)) => youtubeAdapter().publish(c, await youtubeAdapter().prepare(c as never));
 
 describe('the title and the description', () => {
-  it('takes the first caption line, as it is when it fits', () => {
-    expect(youtubeTitle('the Red era, told in twelve seconds\n\nmore on the site')).toBe('the Red era, told in twelve seconds');
+  it('takes the first caption line and ends with #Shorts', () => {
+    expect(youtubeTitle('the Red era, told in twelve seconds\n\nmore on the site')).toBe('the Red era, told in twelve seconds #Shorts');
   });
 
-  it('cuts a long first line at a word boundary to 100 characters', () => {
+  it('cuts a long first line at a word boundary, #Shorts included in the 100', () => {
     const line = 'every single era on the site has its own little world and i keep getting lost in them again and again and again';
     const title = youtubeTitle(line);
     expect(title.length).toBeLessThanOrEqual(YOUTUBE_TITLE_MAX);
-    expect(title.endsWith('…')).toBe(true);
-    expect(line.startsWith(title.slice(0, -1))).toBe(true);
-    expect(line[title.length - 1]).toBe(' ');
+    expect(title.endsWith('… #Shorts')).toBe(true);
+    expect(youtubeTitle('a'.repeat(150)).length).toBeLessThanOrEqual(YOUTUBE_TITLE_MAX);
   });
 
-  it('is never empty, and carries no link or angle bracket', () => {
-    expect(youtubeTitle('https://longlivets.com/era/red\nthe second line')).toBe('the second line');
-    expect(youtubeTitle('<3 <3')).toBe('3 3');
-    expect(youtubeTitle('   \n ')).not.toBe('');
-    expect(youtubeTitle('a'.repeat(150))).toHaveLength(YOUTUBE_TITLE_MAX);
+  it('is never empty, and carries no link, angle bracket or second #Shorts', () => {
+    expect(youtubeTitle('https://longlivets.com/era/red\nthe second line')).toBe('the second line #Shorts');
+    expect(youtubeTitle('<3 #shorts')).toBe('3 #Shorts');
+    expect(youtubeTitle('   \n ')).toMatch(/^\S.* #Shorts$/);
   });
 
-  it('the description is the whole caption, its site link tagged as coming from YouTube', () => {
-    expect(youtubeDescription('fan-made 🧡\nhttps://longlivets.com/story/red-era-opens')).toBe('fan-made 🧡\nhttps://longlivets.com/story/red-era-opens?utm_source=youtube&utm_medium=social');
+  it('the description says fan-made and unofficial and links the site, tagged as coming from YouTube', () => {
+    const d = youtubeDescription('fan-made 🧡\nhttps://longlivets.com/story/red-era-opens');
+    expect(d).toContain('https://longlivets.com/story/red-era-opens?utm_source=youtube&utm_medium=social');
+    expect(d).toMatch(/Fan-made and unofficial/);
+    expect(d).toContain(SITE_LINK);
+    expect(SITE_LINK).toBe('https://www.longlivets.com/?utm_source=youtube&utm_medium=social');
+    expect(youtubeDescription('a'.repeat(6000)).length).toBeLessThanOrEqual(5000);
+  });
+
+  it('declares synthetic media only when the item says its media is AI-made', () => {
+    expect(isSynthetic(reelItem())).toBe(false);
+    expect(isSynthetic(reelItem({ containsSyntheticMedia: true }))).toBe(true);
   });
 });
 
 describe('the adapter', () => {
-  it('names what is missing: the key, then the channel until the owner connects it', async () => {
-    expect(await youtubeAdapter().missing({})).toEqual(['ZERNIO_API_KEY']);
-    expect(await youtubeAdapter({ fetch: zernio({ accounts: [] }).fetch }).missing(ENV)).toEqual([NO_CHANNEL]);
-    expect((await youtubeAdapter({ fetch: zernio({ accounts: [CHANNEL, { ...CHANNEL, _id: 'chan2' }] }).fetch }).missing(ENV))[0]).toMatch(/refusing to choose/);
-    expect(await youtubeAdapter({ fetch: zernio().fetch }).missing(ENV)).toEqual([]);
-  });
-
-  it('posts a public Short, not made for kids, with the title and the tagged caption', async () => {
-    const fake = zernio();
-    const c = ctx(fake, reelItem({ targets: ['youtube'], body: 'twelve eras, twelve worlds\nfan-made: https://longlivets.com/era/red' }));
-    const adapter = youtubeAdapter();
-    expect(await adapter.publish(c, await adapter.prepare(c))).toEqual({ id: 'post1', url: 'https://www.youtube.com/shorts/abc' });
-    const [post] = created(fake);
-    expect(post.body).toMatchObject({
-      content: 'twelve eras, twelve worlds\nfan-made: https://longlivets.com/era/red?utm_source=youtube&utm_medium=social',
-      externalId: 'longlive-youtube-reel:twelve-worlds',
-      mediaItems: [{ type: 'video', url: 'https://cdn.example/v.mp4' }],
-      platforms: [{ platform: 'youtube', accountId: 'chan1', platformSpecificData: { title: 'twelve eras, twelve worlds', visibility: 'public', madeForKids: false, categoryId: '24' } }],
-      publishNow: true,
+  it('signs in with the refresh token, opens a resumable session, then PUTs the bytes', async () => {
+    const fake = google();
+    const c = ctx(fake, reelItem({ targets: ['youtube'], body: 'twelve eras, twelve worlds\nhttps://longlivets.com/era/red' }));
+    expect(await publish(fake, c)).toEqual({ id: 'vid00001', url: 'https://www.youtube.com/shorts/vid00001' });
+    const token = fake.calls[0];
+    expect(token.url).toBe('https://oauth2.googleapis.com/token');
+    expect(Object.fromEntries(new URLSearchParams(String(token.body)))).toEqual({ client_id: ENV.YOUTUBE_CLIENT_ID, client_secret: ENV.YOUTUBE_CLIENT_SECRET, refresh_token: ENV.YOUTUBE_REFRESH_TOKEN, grant_type: 'refresh_token' });
+    const [init] = uploads(fake);
+    expect(init.headers).toMatchObject({ Authorization: `Bearer ${ACCESS}`, 'X-Upload-Content-Length': String(REEL_BYTES.length), 'X-Upload-Content-Type': 'video/mp4' });
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      snippet: { title: 'twelve eras, twelve worlds #Shorts', categoryId: '24', tags: expect.arrayContaining(['longlive-reel-twelve-worlds']) },
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
     });
+    const [put] = bytePuts(fake);
+    expect(put.body).toBe(REEL_BYTES);
+    expect(put.headers['Content-Type']).toBe('video/mp4');
   });
 
-  it('never posts a piece twice: its key finds the earlier post', async () => {
-    const fake = zernio();
-    const adapter = youtubeAdapter();
-    await adapter.publish(ctx(fake), { keyNo: 1 });
-    expect(await adapter.publish(ctx(fake), { keyNo: 1 })).toEqual({ id: 'post1', url: 'https://www.youtube.com/shorts/abc' });
-    expect(created(fake)).toHaveLength(1);
+  it('a video Google locked to private is recorded as posted with a note, and is never uploaded again', async () => {
+    const fake = google({ lock: true });
+    const first = await publish(fake);
+    expect(first).toMatchObject({ id: 'vid00001', url: 'https://www.youtube.com/shorts/vid00001' });
+    expect(first.note).toMatch(/PRIVATE/);
+    expect(first.note).toMatch(/audit/);
+    const again = await publish(fake);
+    expect(again).toEqual(first);
+    expect(uploads(fake)).toHaveLength(1);
   });
 
-  it('a definite refusal is not ambiguous, so the lane may try again', async () => {
-    const err = await youtubeAdapter().publish(ctx(zernio({ create: 'refused' })), { keyNo: 1 }).catch((e) => e);
-    expect(err).toMatchObject({ code: 'POST_REFUSED', ambiguous: false });
+  it('never uploads a piece twice: the tag on the earlier video finds it', async () => {
+    const fake = google();
+    await publish(fake);
+    expect(await publish(fake)).toEqual({ id: 'vid00001', url: 'https://www.youtube.com/shorts/vid00001' });
+    expect(uploads(fake)).toHaveLength(1);
   });
 
-  it('under the freeze nothing is created', async () => {
-    const fake = zernio();
+  it('a dropped upload that finished is found by asking the session, not sent again', async () => {
+    const fake = google({ put: 'drop' });
+    expect(await publish(fake)).toMatchObject({ id: 'vid00001' });
+    expect(bytePuts(fake)).toHaveLength(1);
+  });
+
+  it('a dropped upload the session calls incomplete is definite: the lane may try again', async () => {
+    const err = await publish(google({ put: 'drop-incomplete' })).catch((e) => e);
+    expect(err).toMatchObject({ code: 'UPLOAD_INCOMPLETE', ambiguous: false });
+  });
+
+  it('a dropped upload with no answer at all is unclear, so the lane never sends it again', async () => {
+    const err = await publish(google({ put: 'drop-silent' })).catch((e) => e);
+    expect(err).toMatchObject({ code: 'UPLOAD_UNCLEAR', ambiguous: true });
+  });
+
+  it('a refused upload made no video and is definite', async () => {
+    const err = await publish(google({ put: 'refused' })).catch((e) => e);
+    expect(err).toMatchObject({ code: 'UPLOAD_REFUSED', ambiguous: false });
+  });
+
+  it('when the uploads cannot be read, nothing is uploaded and the failure is definite', async () => {
+    const fake = google({ uploadsList: 'broken' });
+    const err = await publish(fake).catch((e) => e);
+    expect(err).toMatchObject({ code: 'LOOKUP_FAILED', ambiguous: false });
+    expect(uploads(fake)).toHaveLength(0);
+  });
+
+  it('under the freeze nothing is uploaded', async () => {
+    const fake = google();
     const err = await youtubeAdapter().publish({ ...ctx(fake), isFrozen: async () => true }, { keyNo: 1 }).catch((e) => e);
     expect(err).toMatchObject({ code: 'FROZEN', ambiguous: false });
-    expect(created(fake)).toHaveLength(0);
+    expect(uploads(fake)).toHaveLength(0);
   });
 
-  it('settles an unclear try by its key, and never calls an unknown one absent', async () => {
-    const fake = zernio();
+  it('without the three secrets it is not connected: one line, no network, no red', async () => {
+    const fake = google();
+    const adapter = youtubeAdapter({ fetch: fake.fetch });
+    expect(adapter.notConnected({})).toBe(NOT_CONNECTED);
+    expect(adapter.notConnected({ ...ENV, YOUTUBE_REFRESH_TOKEN: '' })).toBe(NOT_CONNECTED);
+    expect(adapter.notConnected(ENV)).toBeNull();
+    expect(await adapter.missing({})).toEqual([NOT_CONNECTED]);
+    expect(await adapter.missing(ENV)).toEqual([]);
+    expect(NOT_CONNECTED.split('\n')).toHaveLength(1);
+    expect(fake.calls).toHaveLength(0);
+  });
+
+  it('a revoked refresh token says to sign in again, and never prints a secret', async () => {
+    const fake = google({ token: 'revoked' });
+    const err = await publish(fake).catch((e) => e);
+    expect(err).toMatchObject({ code: 'AUTH_REVOKED', ambiguous: false });
+    expect(err.message).toMatch(/youtube-auth\.mjs/);
+    for (const secret of [...Object.values(ENV), ACCESS]) expect(err.message).not.toContain(secret);
+  });
+
+  it('redacts secrets and the access token from any message', async () => {
+    expect(redact(`bad ${ENV.YOUTUBE_REFRESH_TOKEN} and ${ENV.YOUTUBE_CLIENT_SECRET}`, Object.values(ENV))).toBe('bad [hidden] and [hidden]');
+    // Google echoing the token back in an error still never reaches the message.
+    const leaky = async (url: string, init: { method?: string } = {}) => {
+      if (url.includes('oauth2')) return new Response(JSON.stringify({ access_token: ACCESS }), { status: 200 });
+      if (url.includes('/channels')) return new Response(JSON.stringify({ error: { message: `token ${ACCESS} secret ${ENV.YOUTUBE_CLIENT_SECRET}` } }), { status: 500 });
+      return new Response('{}', { status: init.method === 'POST' ? 200 : 404 });
+    };
+    const err = await youtubeAdapter().publish({ ...ctx(google()), fetch: leaky }, { keyNo: 1 }).catch((e) => e);
+    expect(err.message).toMatch(/\[hidden\]/);
+    for (const secret of [...Object.values(ENV), ACCESS]) expect(err.message).not.toContain(secret);
+  });
+
+  it('settles an unclear try by its tag, and never calls an unknown one absent', async () => {
+    const fake = google({ lock: true });
     const adapter = youtubeAdapter();
     expect((await adapter.settle(ctx(fake), { keyNo: 1 })).state).toBe('unknown');
-    await adapter.publish(ctx(fake), { keyNo: 1 });
-    expect(await adapter.settle(ctx(fake), { keyNo: 1 })).toEqual({ state: 'live', id: 'post1', url: 'https://www.youtube.com/shorts/abc' });
+    await publish(fake);
+    const look = await adapter.settle(ctx(fake), { keyNo: 1 });
+    expect(look).toMatchObject({ state: 'live', id: 'vid00001', url: 'https://www.youtube.com/shorts/vid00001' });
+    expect(look.note).toMatch(/PRIVATE/);
   });
 
-  it('reads the numbers back', async () => {
-    expect(await readYouTubeStats({ postId: 'post1' }, { fetch: zernio().fetch, apiKey: ENV.ZERNIO_API_KEY })).toMatchObject({ views: 120, likes: 9, comments: 2, shares: 1, status: 'synced' });
+  it('reads the numbers back; YouTube offers no share count', async () => {
+    expect(await readYouTubeStats({ postId: 'vid00001' }, { fetch: google().fetch, env: ENV })).toMatchObject({ views: 120, likes: 9, comments: 2, shares: null });
   });
 });
