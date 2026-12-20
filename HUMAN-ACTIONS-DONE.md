@@ -3,6 +3,7 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #192 · 2026-12-20 · done · Take down or correct two posts about a withdrawn story — "auto-closed: issue-closed 7910 passed 2026-12-20" · by auto-close
 - #188 · 2026-12-19 · done · #7534 has had no activity for 4 days — "auto-closed: issue-closed 7534 passed 2026-12-19" · by auto-close · <!-- marjorie-chase: 96h issue=7534 -->
 - #189 · 2026-12-19 · done · #7535 has had no activity for 4 days — "auto-closed: issue-closed 7535 passed 2026-12-19" · by auto-close · <!-- marjorie-chase: 96h issue=7535 -->
 - #187 · 2026-12-14 · done · Let the poster see the emergency stop — "auto-closed: workflow-green social-reel-rehearsal.yml passed 2026-12-14" · by auto-close
