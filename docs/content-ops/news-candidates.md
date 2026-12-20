@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 87
+Stories: 86
 
 ## Top 10 Taylor Swift Songs Focused on Heartbreak Explored
 
@@ -729,11 +729,3 @@ Stories: 87
 - summary: In a 2019 statement, Taylor Swift expressed her admiration for Jason Isbell, and he was later spotted attending her birthday celebration. This shows a continued connection between the two artists.
 - sources:
   - [unverified] Country Thang Daily — https://www.countrythangdaily.com/jason-isbell-joined-jack-antonoff-at-taylor-swifts-birthday-dinner-years-after-she-said-i-love-jason-isbell/
-
-## Trending Manicure Styles Inspired by Celebrities Including Taylor Swift
-
-- first seen: 2026-12-17 03:43 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A recent article highlights a manicure trend popularized by several celebrities, including Taylor Swift and Olivia Colman, suggesting it for upcoming nail appointments.
-- sources:
-  - [established] People — https://people.com/expert-approved-celeb-nail-color-trends-december-2026-12266334
