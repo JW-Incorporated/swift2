@@ -56,6 +56,20 @@ export function isWebPushSupported(): boolean {
   );
 }
 
+/** True when this browser holds a live push subscription for the site. A
+ * granted Notification permission alone is not one: a fresh profile can be
+ * granted without ever subscribing, and turning off keeps the grant. Any
+ * failure reads as "not subscribed", which only shows the enable button. */
+export async function hasWebPushSubscription(): Promise<boolean> {
+  if (!isWebPushSupported()) return false;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return Boolean(await registration?.pushManager.getSubscription());
+  } catch {
+    return false;
+  }
+}
+
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');

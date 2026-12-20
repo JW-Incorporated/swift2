@@ -28,28 +28,56 @@ export type SettingsDriver = {
   refreshOnForeground?: boolean;
 };
 
-/** Browser path: reads Notification.permission exactly as the page always did; the device id stays in this closure. */
+/** Thrown by a driver when the server has no device row for this browser and re-registering failed: show the enable button again. */
+export class NotRegisteredError extends Error {
+  constructor() {
+    super('Notifications are not set up on this browser yet.');
+    this.name = 'NotRegisteredError';
+  }
+}
+
+const isHttp404 = (e: unknown) => typeof e === 'object' && e !== null && (e as { status?: unknown }).status === 404;
+
+/** Browser path: Notification.permission plus a live push subscription; the device id stays in this closure. */
 export function fromWebPush(webPush: HostWebPush, vapidPublicKey: string | null): SettingsDriver {
   let deviceId: string | null = null;
   const id = () => (deviceId ??= webPush.getDeviceId());
+  const subscribe = async (): Promise<DriverSubscribeResult> => {
+    const result = await webPush.subscribe(vapidPublicKey);
+    if (result.status === 'subscribed') deviceId = result.deviceId;
+    return result.status === 'subscribed' || result.status === 'permission_denied'
+      ? { status: result.status }
+      : result;
+  };
+  // A 404 means the server lost (or never had) this browser's device row. Permission is already granted here,
+  // so re-registering shows no prompt and reuses the existing subscription; then retry once.
+  const withRegistration = async <T>(call: () => Promise<T>): Promise<T> => {
+    try {
+      return await call();
+    } catch (e) {
+      if (!isHttp404(e)) throw e;
+      if ((await subscribe()).status !== 'subscribed') throw new NotRegisteredError();
+      try {
+        return await call();
+      } catch (retry) {
+        throw isHttp404(retry) ? new NotRegisteredError() : retry;
+      }
+    }
+  };
   return {
     kind: 'web',
     permission: async () => {
       if (!webPush.isSupported()) return 'unsupported';
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') return 'granted';
       if (typeof Notification !== 'undefined' && Notification.permission === 'denied') return 'denied';
-      return 'default';
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return 'default';
+      // Granted is not subscribed: a fresh profile can be granted without ever subscribing, and turn-off keeps the grant.
+      if (webPush.hasSubscription && !(await webPush.hasSubscription().catch(() => false))) return 'default';
+      return 'granted';
     },
-    subscribe: async () => {
-      const result = await webPush.subscribe(vapidPublicKey);
-      if (result.status === 'subscribed') deviceId = result.deviceId;
-      return result.status === 'subscribed' || result.status === 'permission_denied'
-        ? { status: result.status }
-        : result;
-    },
+    subscribe,
     unsubscribe: () => webPush.unsubscribe(),
-    loadPrefs: () => webPush.loadPrefs(id()),
-    savePrefs: (body) => webPush.savePrefs(id(), body),
+    loadPrefs: () => withRegistration(() => webPush.loadPrefs(id())),
+    savePrefs: (body) => withRegistration(() => webPush.savePrefs(id(), body)),
   };
 }
 
