@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 89
+Stories: 88
+
+## Travis Kelce and Taylor Swift Spotted Together Following Comments
+
+- first seen: 2026-12-20 01:47 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce and Taylor Swift were seen together after remarks about pregnancy emerged. The public appearance ignites further interest in their relationship.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-step-005850992.html
 
 ## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
 
@@ -737,24 +745,3 @@ Stories: 89
 - summary: A report indicates that Taylor Swift may have suggested a pregnancy clue during her 37th birthday party. Further details on this development are yet to be clarified.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-clue-birthday-party/
-
-## Taylor Swift's Former Mansion Sold for $6.9 Million
-
-- first seen: 2026-12-17 01:13 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's former mansion has been sold for $6.9 million, according to reports from TMZ.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/16/taylor-swifts-former-los-angeles-home-sells/
-
-## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
-
-- first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 6
-- summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-brittany-mahomes-christmas-party-chiefs-wags-1236409084/
-  - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
-  - [unverified] The Mirror US — https://www.themirror.com/sport/american-football/chiefs-brittany-mahomes-taylor-swift-2137387
-  - [unverified] The Sun — https://www.the-sun.com/sport/17460633/taylor-swift-baby-bump-brittany-mahomes-party/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
