@@ -6,26 +6,23 @@
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
-## #194 🟢 [UPGRADE] Open a free Buttondown account for the weekly email (~10 min)
+## #194 🟢 [UPGRADE] Type a postal address into the newsletter footer (~1 min)
 <!-- ha filed=2026-12-20 -->
-<!-- ha verify: secret-exists BUTTONDOWN_API_KEY -->
 
-**Why:** You said yes to a "new on Long Live" weekly email. Buttondown handles sign-up confirmation, unsubscribes and the legal footer itself. Free up to 100 subscribers, then about $9/month. Only you can open the account.
+**Why:** The Buttondown account, its name and the `BUTTONDOWN_API_KEY` secret are done (Claude, 12-20). The anti-spam law needs a postal address in every email, and only you know which one to use. A PO box is fine.
 **Steps:**
-1. Go to https://buttondown.com and sign up with your email; name the newsletter `Long Live`.
-2. In Buttondown → Settings → Basics, enter a postal address for the footer (the law requires one; a PO box is fine).
-3. In Buttondown → Settings → API, copy the API key.
-4. Go to https://github.com/JW-Incorporated/swift2/settings/secrets/actions/new, name `BUTTONDOWN_API_KEY`, paste the key, click Add secret.
-**Worked if:** the repo secret `BUTTONDOWN_API_KEY` exists; this item then closes itself and Claude builds the sign-up box.
+1. Open https://buttondown.com/settings/email (Chrome tab is open), click the Mailing address box under Sender, type the address. It saves itself.
+2. Reply `done` here.
+**Worked if:** the Mailing address box is filled when the page is reloaded.
 
-## #193 🟢 [UPGRADE] Connect a YouTube channel so reels also post as Shorts (~10 min)
+## #193 🟢 [UPGRADE] Add a card in Zernio, then pick the new YouTube channel (~3 min)
 <!-- ha filed=2026-12-20 -->
 <!-- ha verify: variable-equals YOUTUBE_ENABLED true -->
 
-**Why:** You said yes to YouTube Shorts. The code is built (PR #7919) and stays off until a channel is connected. Our posting service, Zernio, likely adds about $6/month for the extra account.
+**Why:** Claude made the channel "Long Live Fan Timeline" (@longlivets.timeline) on 12-20. Zernio's two free slots are used (Long Live TikTok, 4T Watches TikTok), so a third costs $6/month, and the card is yours to enter.
 **Steps:**
-1. On YouTube, create or pick the Long Live channel, then verify it at https://www.youtube.com/verify.
-2. In the Zernio dashboard (https://zernio.com), click Connect YouTube and pick the identity that owns the channel (the Brand Account if it is one).
+1. In the open Zernio tab (https://zernio.com/dashboard/connections, profile Long Live, Connect YouTube), enter your card, click Add card.
+2. In the Google window, pick the "Long Live Fan Timeline" channel (not your personal one) and allow.
 3. Reply `done` here; Claude then turns on `YOUTUBE_ENABLED` and watches the first Short.
 **Worked if:** the repo variable `YOUTUBE_ENABLED` is `true` (Claude sets it after your reply); this item then closes itself.
 
@@ -48,8 +45,8 @@
 **Steps:**
 1. Instagram app, Long Live account: Edit profile → Links → set the link to `https://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
 2. TikTok app, @long.live.taylor2: Edit profile → Website → `https://www.longlivets.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
-3. If TikTok shows no Website field: Settings and privacy → Account → Switch to Business account, then repeat step 2.
-4. The Facebook Page link is already set (Claude did it in Chrome on 12-18). Both of these are phone-only.
+3. TikTok shows no Website field below 1,000 followers (we have 0): Settings and privacy → Account → Switch to Business account, then repeat step 2.
+4. Claude checked on 12-20: Instagram web says links are app-only, TikTok web has no Website field, and Chrome's Instagram is another account. Claude set the TikTok bio text.
 
 **Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
 
