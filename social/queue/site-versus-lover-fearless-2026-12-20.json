@@ -1,0 +1,163 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-versus-lover-fearless-2026-12-20",
+  "format": "site-cut",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-20T20:00:00Z",
+  "title": "Site cut: site versus lover fearless",
+  "body": "matching checked shoes under a plaid jumpsuit AND a plaid coat. Lover wins on shoes alone\ni keep Lover. Fearless had 11 weeks at No. 1 and still no checked shoes\n\nhttps://www.longlivets.com/story/head-to-toe-plaid-at-the-miss-americana-sundance-premiere\njust a fan-made video #swifties #taylorswift",
+  "media": [
+    "/social/library/reels/site-versus-lover-fearless-2026-12-20.jpg"
+  ],
+  "video": {
+    "sha256": "8b2380a3aab606c7b29993da2b9915069f94f566f8e0fda040b12767331a4a1b",
+    "bytes": 8035573,
+    "durationSec": 17.667,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "you can only keep Lover or Fearless",
+    "in this corner: Lover",
+    "in this corner: Fearless",
+    "the other side speaks",
+    "pick a side",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 2.5,
+      "shows": "side by side: a photo, edge to edge | a photo, edge to edge",
+      "stories": [
+        "vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere",
+        "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca"
+      ],
+      "words": [
+        "you can only keep Lover or Fearless"
+      ]
+    },
+    {
+      "at": 2.5,
+      "until": 3.8,
+      "shows": "the tile of an era",
+      "stories": [],
+      "words": [
+        "in this corner: Lover"
+      ]
+    },
+    {
+      "at": 3.8,
+      "until": 4.4,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins"
+      ]
+    },
+    {
+      "at": 4.4,
+      "until": 5.7,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins"
+      ]
+    },
+    {
+      "at": 5.7,
+      "until": 6.9,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere"
+      ]
+    },
+    {
+      "at": 6.9,
+      "until": 8.2,
+      "shows": "the tile of an era",
+      "stories": [],
+      "words": [
+        "in this corner: Fearless"
+      ]
+    },
+    {
+      "at": 8.2,
+      "until": 8.8,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-fearless-the-best-selling-album-in-america-for-all-of-2009"
+      ],
+      "picture": "On the Fearless Tour in April 2010, just after Fearless closed 2009 as America's best-selling album."
+    },
+    {
+      "at": 8.8,
+      "until": 10.1,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-fearless-the-best-selling-album-in-america-for-all-of-2009"
+      ]
+    },
+    {
+      "at": 10.1,
+      "until": 11.4,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca"
+      ]
+    },
+    {
+      "at": 11.4,
+      "until": 14.5,
+      "shows": "the menu of eras, switching",
+      "stories": [],
+      "words": [
+        "the other side speaks"
+      ]
+    },
+    {
+      "at": 14.5,
+      "until": 17.7,
+      "shows": "side by side: the tile of an era | the tile of an era",
+      "stories": [],
+      "words": [
+        "pick a side",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere",
+    "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca",
+    "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins",
+    "vault-fearless-the-best-selling-album-in-america-for-all-of-2009"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"versus: or, sides, switch, side\".",
+  "madeWith": {
+    "structure": "versus",
+    "order": "or, sides, switch, side",
+    "opening": "strips",
+    "mood": "bank.lively-fiddle",
+    "track": "bank.lively-fiddle.28",
+    "feeling": 11,
+    "ask": 12,
+    "sign": 74,
+    "question": 992,
+    "eras": [
+      "lover",
+      "fearless"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-20T14:58:00.277Z",
+    "tries": 1,
+    "bodyHash": "sha256:b40bf8616f2b89dff5fd5c19d80036779c0c4f480eff997413cede6526aad41f"
+  },
+  "madeBy": "planner"
+}
