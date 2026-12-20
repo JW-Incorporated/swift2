@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 88
+Stories: 89
+
+## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
+
+- first seen: 2026-12-20 00:47 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is garnering attention ahead of the Patriots-Chiefs game, as rumors about a possible pregnancy circulate. Fans and media alike are focused on her appearance and any potential developments.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-chiefs-patriots/
 
 ## Taylor Swift Hit Piece Writer Faces Death Threats, Flees Home
 
