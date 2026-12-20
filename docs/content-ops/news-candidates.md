@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 88
+
+## Taylor Swift's Former Mansion Sells for Nearly Double Original Price
+
+- first seen: 2026-12-20 07:23 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A mansion once owned by Taylor Swift during her '1989' era has been sold for nearly double the price she received when she sold it. The transaction was reported quietly, highlighting the property’s increased value.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-former-1989-era-052719592.html
+
+## TMZ Discusses Taylor Swift's Dress Color and Baby Rumors
+
+- first seen: 2026-12-20 07:23 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: TMZ delves into the speculation surrounding the color of Taylor Swift's dress while also addressing rumors about a potential baby. The report highlights public interest in Swift's fashion choices and personal life.
+- sources:
+  - [unverified] FOX One — https://www.fox.com/watch/clip/fmc-ah1dfmy9v32ciiwy/tmz-explores-speculation-over-taylor-swift-s-dress-color-and-baby-rumors
 
 ## Insider Predicts Announcement on Taylor Swift and Travis Kelce Baby Rumors in January
 
