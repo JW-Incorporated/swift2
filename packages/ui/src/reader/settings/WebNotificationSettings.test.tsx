@@ -8,6 +8,7 @@ import { WebNotificationSettings } from './WebNotificationSettings';
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
+  delete (window as { Notification?: unknown }).Notification;
 });
 
 const webPush = {
@@ -86,6 +87,15 @@ describe('granted permission but no device on the server (prod "HTTP 404" dead e
     mountWith({ hasSubscription: async () => true, loadPrefs: vi.fn().mockRejectedValue(http404()), subscribe });
     await screen.findByRole('button', { name: 'Enable notifications' });
     expect(screen.queryByText('HTTP 404')).toBeNull();
+  });
+
+  it('a save that 404s and cannot re-register keeps the settings page and says so inline', async () => {
+    Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } });
+    const subscribe = vi.fn().mockResolvedValue({ status: 'error', error: 'x' });
+    mountWith({ hasSubscription: async () => true, savePrefs: vi.fn().mockRejectedValue(http404()), subscribe });
+    (await screen.findByRole('switch', { name: 'Notifications' })).click();
+    await screen.findByText('Notifications are not set up on this browser yet.');
+    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeTruthy();
   });
 });
 

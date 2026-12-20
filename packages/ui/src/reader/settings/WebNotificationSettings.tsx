@@ -141,8 +141,8 @@ export function WebNotificationSettings({ vapidPublicKey }: { vapidPublicKey: st
         setPrefsState((await driver!.savePrefs(body)) as DevicePrefsResponse);
         setPrefsError(null);
       } catch (e) {
-        if (e instanceof NotRegisteredError) dropToNotSubscribed();
-        else setPrefsError(e instanceof Error ? e.message : String(e));
+        // Mid-edit, keep the page and say so inline; a reload lands on the enable button via loadPrefs.
+        setPrefsError(e instanceof Error ? e.message : String(e));
       } finally {
         setPendingKeys((prev) => {
           const next = new Set(prev);
@@ -151,7 +151,7 @@ export function WebNotificationSettings({ vapidPublicKey }: { vapidPublicKey: st
         });
       }
     },
-    [driver, dropToNotSubscribed],
+    [driver],
   );
 
   async function handleSubscribe() {

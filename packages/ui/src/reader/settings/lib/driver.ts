@@ -51,6 +51,7 @@ export function fromWebPush(webPush: HostWebPush, vapidPublicKey: string | null)
   };
   // A 404 means the server lost (or never had) this browser's device row. Permission is already granted here,
   // so re-registering shows no prompt and reuses the existing subscription; then retry once.
+  // Keep this path UI-free: it relies on the grant already being there, never on a user gesture.
   const withRegistration = async <T>(call: () => Promise<T>): Promise<T> => {
     try {
       return await call();
