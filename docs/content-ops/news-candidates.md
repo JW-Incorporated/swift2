@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 87
+Stories: 86
 
 ## Top 10 Taylor Swift Songs Exploring Heartbreak Themes
 
@@ -729,11 +729,3 @@ Stories: 87
 - summary: Taylor Swift has received exciting news as the Kansas City Chiefs make a push in the playoffs. Details about the nature of the news were not disclosed.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-exciting-new-patriots-playoffs/
-
-## Reevaluation Needed for Taylor Swift's 24-Hour Holiday Merch Drops
-
-- first seen: 2026-12-17 08:28 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article from The Straits Times discusses the need to reconsider Taylor Swift's 24-hour holiday merchandise drops. It highlights potential issues related to the merchandising strategy.
-- sources:
-  - [unverified] The Straits Times — https://www.straitstimes.com/life/entertainment/taylor-swifts-24-hour-holiday-merch-drops-need-a-rethink
