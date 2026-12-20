@@ -76,13 +76,11 @@ describe('an outlet that is not connected at all', () => {
   it('is left out with one line and no record, and never turns the run red', async () => {
     adapters.youtube = youtube('YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN are not all set');
     await queue(reelItem({ targets: ['instagram', 'facebook', 'youtube'], scheduledAt: new Date(Date.now() - 30 * HOUR).toISOString() }));
-    const lines: string[] = [];
-    const outcomes = await run({ log: (line: string) => lines.push(line) });
+    const outcomes = await run();
     expect(kinds(outcomes)).toEqual({ instagram: 'posted', facebook: 'posted', youtube: 'skipped' });
     const skip = outcomes.find((o) => o.platform === 'youtube')!;
     expect(skip.error).toMatch(/goes without youtube: YOUTUBE_CLIENT_ID/);
     expect(skip.overdueHours).toBeUndefined();
-    expect(lines).toBeDefined();
     expect(adapters.youtube.publish).not.toHaveBeenCalled();
     expect(await names('queue')).toEqual([]);
     expect(await names('reel-state')).not.toContainEqual(expect.stringContaining('youtube'));
