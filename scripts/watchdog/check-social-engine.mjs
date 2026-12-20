@@ -42,7 +42,7 @@ const TOKEN_READ_HOURS = 72;
 /** The first run that can write the health file. A file that is missing is no fault until 72 hours after this. */
 const FIRST_READ = Date.parse('2026-12-14T12:00:00Z');
 
-const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
 export const TITLES = {
   quiet: 'Watchdog: no reel published for 2 days although reels were due',
   failing: (p) => `Watchdog: reels keep failing on ${NAMES[p]}`,

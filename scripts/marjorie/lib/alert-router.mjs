@@ -121,7 +121,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: nobody knows when the Instagram and Facebook access key ends', 'reel-engine'],
   ['Watchdog: the numbers of our reels are not being read', 'reel-engine'],
   ['Watchdog: the file with the reel mix is damaged', 'reel-engine'],
-  ...['Instagram', 'Facebook', 'TikTok'].flatMap((name) => [
+  ...['Instagram', 'Facebook', 'TikTok', 'YouTube'].flatMap((name) => [
     [`Watchdog: reels keep failing on ${name}`, 'reel-engine'],
     [`Watchdog: the last 5 reels on ${name} reached nobody`, 'reel-engine'],
   ]),
