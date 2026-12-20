@@ -8553,20 +8553,9 @@ export default {
         // The Sezane belt could not be verified either way this pass --
         // sezane.com returns 403 to both curl and the fetch tool (bot
         // protection), so it's skipped rather than guessed.
-        products: [
-          {
-            brand: 'Agolde',
-            item: 'Low Slung Baggy Jean',
-            retailer: 'agolde.com',
-            url: 'https://agolde.com/products/low-slung-baggy-reset',
-            matchTier: 'unscored',
-            kind: 'bottom',
-            imageUrl: 'https://cdn.shopify.com/s/files/1/0269/4076/8349/files/A9079-1556_LOW_SLUNG_BAGGY_RESET_0011.jpg?v=1774553487',
-            price: '$248.00',
-            inStock: true,
-            verifiedAt: '2026-08-30T19:22:10.691Z'
-          },
-        ],
+        // Stylist upkeep 2026-12-20: the Agolde "Low Slung Baggy Reset" page now
+        // 404s (/products/low-slung-baggy-reset and its .json both gone, and the
+        // storefront redirects to the homepage), so the product entry was removed.
       },
     },
     {
