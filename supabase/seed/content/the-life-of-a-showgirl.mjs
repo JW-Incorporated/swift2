@@ -18945,8 +18945,19 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive. The Chiefs won 17-10 and moved to 9-3.',
+          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive. The Chiefs won 17-10 and moved to 9-3.\n\nThe gala was no side errand. Taylor was on the cover of THR\'s Women in Entertainment issue and accepted the Sherry Lansing Leadership Award, presented by Greta Gerwig. The Hollywood Reporter notes there had been chatter that she might miss the game, which made the appearance a surprise.',
         sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/',
+            source_title: 'Taylor Swift Makes Surprise Cameo at Chiefs Game in L.A.',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-20',
+            reliability_score: 4,
+            notes:
+              'Published Dec. 4, 2026; page text read directly. Corroborates the SoFi appearance, the box with Dakota Johnson and Alana Haim, the white Chiefs sweater, the last away game (AFC Championship vs. Baltimore, January 2024), and the WIE cover story and Sherry Lansing Leadership Award presented by Greta Gerwig.',
+          },
           {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/',
