@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 88
+Stories: 86
 
 ## Taylor Swift's Former Mansion Sells for Nearly Double Original Price
 
@@ -729,19 +729,3 @@ Stories: 88
 - summary: An article from The Straits Times discusses the need to reconsider Taylor Swift's 24-hour holiday merchandise drops. It highlights potential issues related to the merchandising strategy.
 - sources:
   - [unverified] The Straits Times — https://www.straitstimes.com/life/entertainment/taylor-swifts-24-hour-holiday-merch-drops-need-a-rethink
-
-## Taylor Swift Shows Off Micro Minidress Styled with Aquazzura Heels
-
-- first seen: 2026-12-17 07:35 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in a stylish micro minidress that she paired with her favorite Aquazzura heels, showcasing her chic fashion sense. This appearance highlights her trendsetting style in the fashion scene.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-matches-her-micro-055812476.html
-
-## Taylor Swift Wears $5K Dior Micro Minidress at Chiefs Party
-
-- first seen: 2026-12-17 07:35 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: At a recent Chiefs party, Taylor Swift showcased a micro minidress that features a high-end twist from Dior, valued at nearly $5,000. Her fashion choices continue to make headlines.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-micro-minidress-gets-054017026.html
