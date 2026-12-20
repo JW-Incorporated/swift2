@@ -9,7 +9,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-20T20:00:00Z",
   "title": "Site cut: site versus lover fearless",
-  "body": "matching checked shoes under a plaid jumpsuit AND a plaid coat. Lover wins on shoes alone\ni keep Lover. Fearless had 11 weeks at No. 1 and still no checked shoes\n\nhttps://www.longlivets.com/story/head-to-toe-plaid-at-the-miss-americana-sundance-premiere\njust a fan-made video #swifties #taylorswift",
+  "body": "somebody hand me the grey-and-white Carmen March trenchcoat from Sundance, checked heels included\nFearless fans, 11 weeks at No. 1 is great but it does not come with a coat this good\n\nhttps://www.longlivets.com/story/head-to-toe-plaid-at-the-miss-americana-sundance-premiere\njust a fan-made video #swifties #taylorswift",
   "media": [
     "/social/library/reels/site-versus-lover-fearless-2026-12-20.jpg"
   ],
@@ -155,9 +155,39 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-20T14:58:00.277Z",
+    "at": "2026-12-20T15:01:10.036Z",
     "tries": 1,
-    "bodyHash": "sha256:b40bf8616f2b89dff5fd5c19d80036779c0c4f480eff997413cede6526aad41f"
+    "bodyHash": "sha256:2eccce7c788ff38a269145e5ede5a8e61823b24ae779bf251fe5e5ccacc0c5d4",
+    "afterJudge": {
+      "fromBodyHash": "sha256:b40bf8616f2b89dff5fd5c19d80036779c0c4f480eff997413cede6526aad41f",
+      "failed": [
+        "onVoice",
+        "notEmbarrassed"
+      ]
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-20T15:01:26.262Z",
+      "bodyHash": "sha256:d8cda110f057789fcab2de04088edcefe5bf493cf3e893df8cebe8fa0c03e99c",
+      "review": {
+        "v": 1,
+        "duplicateHit": "same source \"vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca\" as queued carousel-record-boo…",
+        "sameAsPast": null,
+        "engaging": null,
+        "voice": null,
+        "speaksAsTaylor": null,
+        "notes": {}
+      },
+      "sig": "70377388a84c77ed9d035d6b5d20b8eef61ea1f2f650544eaba98e4b1dde84d7"
+    }
+  }
 }
