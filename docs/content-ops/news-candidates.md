@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 85
+Stories: 86
+
+## Taylor Swift's Haircare Brand Launches $24 Mini Set
+
+- first seen: 2026-12-20 13:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A haircare brand favored by Taylor Swift has released a new $24 mini set, perfect for holiday gifting. This announcement highlights the brand's connection to the popular singer.
+- sources:
+  - [unverified] Us Weekly — https://www.usmagazine.com/shopping/news/taylor-swift-christophe-robin-haircare-volume-duo/
+
+## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
+
+- first seen: 2026-12-20 13:16 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift draws attention ahead of the Patriots-Chiefs game, with rumors circulating about her pregnancy. Fans and media are focused on her appearance and any potential developments.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/eyes-taylor-swift-ahead-patriots-021840832.html
 
 ## Criticism Grows as Taylor Swift Pushes for Oscar Recognition
 
@@ -46,10 +62,10 @@ Stories: 85
 ## Taylor Swift Inspires Excitement Among Detroit Fans After Game Win
 
 - first seen: 2026-12-20 10:21 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: single_source | source_count: 1
 - summary: After the Detroit Clutch's second consecutive win, fans were seen celebrating and vibing with Taylor Swift's music. The connection between the game and her influence heightened the atmosphere among the crowd.
 - sources:
-  - [unverified] Detroit Free Press — https://www.freep.com/story/sports/pwhl/clutch/2026/12/20/taylor-swift-singalong-captures-crowd-at-2nd-detroit-clutch-home-game/93310943007/
+  - [established] USA Today — https://www.usatoday.com/story/sports/pwhl/clutch/2026/12/20/taylor-swift-singalong-captures-crowd-at-2nd-detroit-clutch-home-game/93310943007/
 
 ## Top 10 Taylor Swift Songs Exploring Heartbreak Themes
 
@@ -711,13 +727,3 @@ Stories: 85
 - summary: An article discusses a mother who has raised both a Kansas City Chief player and a dancer for Taylor Swift, detailing her experiences and insights. It highlights her unique perspective on nurturing talent in sports and entertainment.
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318589207.html
-
-## Taylor Swift's Former Mansion Sells for $6.9 Million
-
-- first seen: 2026-12-17 12:33 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: A mansion in Beverly Hills where Taylor Swift recorded an iconic album has been sold for $6.9 million. The property holds significance in her music career.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16375807/taylor-swift-former-beverly-hills-mansion-iconic-album-sold.html
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/17/taylor-swift-s-former-mansion-where-she-recorded-her-iconic-1989-album-sells-in-record-time-for-6-9-million.html
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/karlie-kloss-shows-off-maroon-173612188.html
