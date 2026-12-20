@@ -29,7 +29,9 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--client-json') out.clientJson = argv[++i];
     else if (argv[i] === '--channel') out.channel = argv[++i];
-    else throw new Error(`unknown argument ${argv[i]}; use --client-json <path> [--channel "<title>"]`);
+    else if (argv[i] === '--channel-id') out.channelId = argv[++i];
+    else if (argv[i] === '--no-open') out.noOpen = true;
+    else throw new Error(`unknown argument ${argv[i]}; use --client-json <path> [--channel "<title>" | --channel-id <UC…>] [--no-open]`);
   }
   if (!out.clientJson) throw new Error('--client-json <path to the Desktop-app OAuth client JSON> is required');
   return out;
@@ -120,11 +122,16 @@ export async function exchange({ code, clientId, clientSecret, redirectUri, veri
 
 /** The title of the channel the sign-in belongs to. */
 export async function channelTitle(accessToken, fetchImpl = globalThis.fetch) {
+  return (await channelInfo(accessToken, fetchImpl)).title;
+}
+
+/** The one channel this sign-in sees: its id and title. A brand-new channel can read back with an empty title. */
+export async function channelInfo(accessToken, fetchImpl = globalThis.fetch) {
   const res = await fetchImpl(CHANNELS_URL, { headers: { Authorization: `Bearer ${accessToken}` } });
   const json = await res.json().catch(() => null);
   if (!res.ok || !Array.isArray(json?.items)) throw new Error(`the channel could not be read (HTTP ${res.status})`);
   if (json.items.length !== 1) throw new Error(`the sign-in sees ${json.items.length} channels; pick the account that owns the channel in Google's chooser`);
-  return String(json.items[0]?.snippet?.title ?? '');
+  return { id: String(json.items[0]?.id ?? ''), title: String(json.items[0]?.snippet?.title ?? '') };
 }
 
 /** `gh secret set NAME --repo REPO`, the value on stdin. Never echoes it. */
@@ -161,12 +168,16 @@ export async function run(argv, { fetchImpl = globalThis.fetch, open = openBrows
   log('Opening Google sign-in in your browser. If it does not open, open this address:');
   log(url);
   log('Pick the Google account (or Brand Account) that owns the channel, then allow access.');
-  open(url);
+  if (!args.noOpen) open(url);
   const tokens = await exchange({ code: await code, clientId, clientSecret, redirectUri, verifier }, fetchImpl);
-  const title = await channelTitle(tokens.accessToken, fetchImpl);
-  const expected = args.channel ?? EXPECTED_CHANNEL;
-  log(`channel: ${title}`);
-  if (title !== expected) throw new Error(`signed in to "${title}", not "${expected}". Nothing was stored. Run again and pick the right account, or pass --channel "${title}" if that is the right one`);
+  const { id, title } = await channelInfo(tokens.accessToken, fetchImpl);
+  log(`channel: ${title} (${id})`);
+  if (args.channelId) {
+    if (id !== args.channelId) throw new Error(`signed in to channel ${id}, not ${args.channelId}. Nothing was stored. Run again and pick the right account`);
+  } else {
+    const expected = args.channel ?? EXPECTED_CHANNEL;
+    if (title !== expected) throw new Error(`signed in to "${title}", not "${expected}". Nothing was stored. Run again and pick the right account, or pass --channel "${title}" if that is the right one`);
+  }
   for (const [name, value] of [['YOUTUBE_CLIENT_ID', clientId], ['YOUTUBE_CLIENT_SECRET', clientSecret], ['YOUTUBE_REFRESH_TOKEN', tokens.refreshToken]]) {
     try {
       await set(name, value);

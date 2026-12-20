@@ -9,7 +9,7 @@ function fakeGoogle(title = 'Long Live Fan Timeline') {
   const fetchImpl = async (url: string, init: { body?: string } = {}) => {
     calls.push({ url, body: init.body });
     if (url.startsWith('https://oauth2.googleapis.com/token')) return new Response(JSON.stringify({ access_token: 'ya29.at', refresh_token: '1//rt-secret' }), { status: 200 });
-    return new Response(JSON.stringify({ items: [{ snippet: { title } }] }), { status: 200 });
+    return new Response(JSON.stringify({ items: [{ id: 'UCtest', snippet: { title } }] }), { status: 200 });
   };
   return { calls, fetchImpl };
 }
@@ -42,7 +42,7 @@ describe('youtube-auth', () => {
     const exchange = Object.fromEntries(new URLSearchParams(google.calls[0].body));
     expect(exchange).toMatchObject({ code: 'the-code', grant_type: 'authorization_code' });
     expect(exchange.code_verifier).toBeTruthy();
-    expect(lines).toContain('channel: Long Live Fan Timeline');
+    expect(lines).toContain('channel: Long Live Fan Timeline (UCtest)');
     expect(lines.filter((l) => l.startsWith('set '))).toEqual(['set YOUTUBE_CLIENT_ID', 'set YOUTUBE_CLIENT_SECRET', 'set YOUTUBE_REFRESH_TOKEN']);
     for (const secret of ['GOCSPX-shh', '1//rt-secret', 'ya29.at']) expect(lines.join('\n')).not.toContain(secret);
   });
@@ -52,5 +52,13 @@ describe('youtube-auth', () => {
     const err = await run(['--client-json', 'c.json'], { fetchImpl: fakeGoogle('Someone Else').fetchImpl as never, open: browser(), set: async (n: string) => void set.push(n), log: () => {}, readFile: () => CLIENT }).catch((e) => e);
     expect(err.message).toMatch(/Nothing was stored/);
     expect(set).toEqual([]);
+  });
+
+  it('matches by --channel-id even when a brand-new channel reads back with no title', async () => {
+    const set: string[] = [];
+    await run(['--client-json', 'c.json', '--channel-id', 'UCtest'], { fetchImpl: fakeGoogle('').fetchImpl as never, open: browser(), set: async (n: string) => void set.push(n), log: () => {}, readFile: () => CLIENT });
+    expect(set).toEqual(['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN']);
+    const err = await run(['--client-json', 'c.json', '--channel-id', 'UCother'], { fetchImpl: fakeGoogle('').fetchImpl as never, open: browser(), set: async () => {}, log: () => {}, readFile: () => CLIENT }).catch((e) => e);
+    expect(err.message).toMatch(/not UCother\. Nothing was stored/);
   });
 });
