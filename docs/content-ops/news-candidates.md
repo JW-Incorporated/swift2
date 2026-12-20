@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 87
+
+## Top 10 Taylor Swift Songs Focused on Heartbreak Explored
+
+- first seen: 2026-12-20 03:42 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Parade Magazine lists the 10 best Taylor Swift songs that delve into themes of heartbreak, showcasing both devastating goodbyes and bittersweet memories.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/entertainment/10-best-taylor-swift-songs-about-heartbreak
 
 ## Travis Kelce and Taylor Swift Spotted Together Following Comments
 
