@@ -1,4 +1,4 @@
-// Reads what each reel did on Instagram, Facebook and TikTok, for reel-snapshot.mjs.
+// Reads what each reel did on Instagram, Facebook, TikTok and YouTube, for reel-snapshot.mjs.
 // X stays out (paid reads, declined), and photos have their own reader
 // (lib/post-metrics.mjs). Every number is stored with the state it was read in: see lib/metric-reading.mjs and
 // docs/social/results.md, which also lists where each metric is documented.
@@ -8,6 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { FAILED, NOT_OFFERED, OK, all, cell, mergeReading, readInsights } from './metric-reading.mjs';
+import { readYouTubeStats as readYouTube } from './platforms-youtube.mjs';
 import { postMetricsLocation } from './post-metrics.mjs';
 import { isRateLimitError, makeGraph, newBudget, RateLimitError, scrub } from './reply-sources.mjs';
 
@@ -126,10 +127,21 @@ async function tiktokReel(ctx, { postId }) {
   };
 }
 
+async function youtubeReel(ctx, { postId }) {
+  let s;
+  try {
+    s = await ctx.readYouTubeStats({ postId }, { fetch: globalThis.fetch, apiKey: ctx.env.ZERNIO_API_KEY });
+  } catch (err) {
+    return { err, cells: all(REEL_METRICS, FAILED) };
+  }
+  return { cells: { ...all(REEL_METRICS, NOT_OFFERED), views: cell(s.views), like_count: cell(s.likes), shares: cell(s.shares), comments_count: cell(s.comments) } };
+}
+
 const READERS = {
   instagram: { needs: ['IG_ACCESS_TOKEN'], read: instagramReel },
   facebook: { needs: ['IG_ACCESS_TOKEN', 'FB_PAGE_ID'], read: facebookReel },
   tiktok: { needs: ['ZERNIO_API_KEY'], read: tiktokReel },
+  youtube: { needs: ['ZERNIO_API_KEY'], read: youtubeReel },
 };
 
 /** Meta documents no unit for the average watch time. A value that cannot be milliseconds is a failed read, not a result. */
@@ -163,12 +175,13 @@ export function reelRecord(p, previous, cells, at) {
  * its other posts are marked as failed reads.
  * Returns `{ written, failed, skipped }`.
  */
-export async function writePieceMetrics({ reels, metricsDir, now, env, readTikTokStats, mayReadPageInsights, fetchImpl = fetch, log = console.error }) {
+export async function writePieceMetrics({ reels, metricsDir, now, env, readTikTokStats, readYouTubeStats = readYouTube, mayReadPageInsights, fetchImpl = fetch, log = console.error }) {
   const at = now.toISOString();
   const refused = new Map();
   const ctx = {
     env,
     readTikTokStats,
+    readYouTubeStats,
     mayReadPageInsights,
     graph: makeGraph({ token: env.IG_ACCESS_TOKEN, fetchImpl, budget: newBudget(MAX_GRAPH_CALLS) }),
     refusedOf: (kind) => refused.get(kind) ?? refused.set(kind, new Set()).get(kind),

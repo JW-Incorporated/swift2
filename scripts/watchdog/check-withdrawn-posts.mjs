@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CLUE_PAIRS } from '../../supabase/seed/lenses/clue-pairs.mjs';
 import { runMain } from '../lib/cli.mjs';
 import { loadTree, resolver } from '../lib/seed-moments.mjs';
 import { vaultStory } from '../social/links/stories.mjs';
@@ -32,8 +33,9 @@ const LIVE_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const idsOf = (record) => (Array.isArray(record.sources) ? record.sources : [itemIdFromBody(record.body)]).filter(Boolean);
 const linksOf = (record) => [record.url ?? `no address recorded, ${record.platform}`, ...(record.facebookPostId ? [`https://www.facebook.com/${record.facebookPostId}`] : [])];
 
-/** `records` = [{ file, data }]. `names` = seed-moments `resolver`. `stories` = every story, held ones too. */
-export function evaluate({ records, names, ledger, stories, handled = {}, now = Date.now() }) {
+/** `records` = [{ file, data }]. `names` = seed-moments `resolver`. `stories` = every story, held ones too.
+ *  `clues` = ids of the clue pairs on the site (a clue reel names its clue in `sources`). */
+export function evaluate({ records, names, ledger, stories, clues = new Set(), handled = {}, now = Date.now() }) {
   const open = new Map();
   let live = 0;
   const add = (story, what, file, data) => {
@@ -47,7 +49,7 @@ export function evaluate({ records, names, ledger, stories, handled = {}, now = 
     if (isStoryItem(data) && now - Date.parse(data.postedAt) > 24 * 3_600_000) continue; // gone by itself
     const ids = idsOf(data);
     if (ids.some((id) => LIVE_ID.test(id))) live += 1;
-    const lost = ids.filter((id) => !LIVE_ID.test(id) && !names.resolve(id));
+    const lost = ids.filter((id) => !LIVE_ID.test(id) && !clues.has(id) && !names.resolve(id));
     for (const id of lost) {
       const gone = ledger.gone[ledger.aliases[id] ?? id] ?? ledger.gone[id];
       add(id, gone ? `withdrawn on ${gone.on}: ${gone.reason}` : 'no longer on the site', file, data);
@@ -78,7 +80,7 @@ async function main() {
     const handledFile = path.join(ROOT, HANDLED_FILE);
     const handled = existsSync(handledFile) ? JSON.parse(readFileSync(handledFile, 'utf8')) : {};
     const { moments, ledger } = await loadTree();
-    const result = evaluate({ records, names: resolver(moments, ledger), ledger, stories: moments.map((m) => vaultStory(m)), handled });
+    const result = evaluate({ records, names: resolver(moments, ledger), ledger, stories: moments.map((m) => vaultStory(m)), clues: new Set(CLUE_PAIRS.map(({ id }) => id)), handled });
     console.log(result.line);
     if (index !== -1) writeFileSync(process.argv[index + 1], result.body);
     return result.exitCode;
