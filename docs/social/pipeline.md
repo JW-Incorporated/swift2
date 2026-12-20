@@ -91,8 +91,8 @@ images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
 **Reels (2026-12-13) are a separate path: one item for Instagram, Facebook,
-TikTok and YouTube Shorts ([`youtube.md`](youtube.md), from 2026-12-20, off until
-the channel is connected), with our own music, its own daily slot and its own records. Its
+TikTok and YouTube Shorts ([`youtube.md`](youtube.md), from 2026-12-20, uploaded by us
+through the YouTube Data API, off until the channel is signed in; private until Google's audit passes), with our own music, its own daily slot and its own records. Its
 switches: [`switching-on.md`](switching-on.md); its rules: [`reels.md`](reels.md).** A posted reel is not a photo post: it
 does not use the photo slot, count in a pair or get the Facebook cross-post below.
 
