@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 85
+
+## Stars, Including Taylor Swift, Inspire Winter Wardrobe Updates
+
+- first seen: 2026-12-20 11:21 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift and other celebrities, including Glenn Close, have inspired new styling ideas for winter wardrobe staples. This article discusses different ways to incorporate these stars' fashion choices into everyday wear.
+- sources:
+  - [established] People — https://people.com/best-celebrity-outfits-this-week-12-20-12266339
 
 ## Taylor Swift Inspires Excitement Among Detroit Fans After Game Win
 
@@ -713,19 +721,3 @@ Stories: 86
 - summary: In an unexpected turn, Taylor Swift has confirmed her pregnancy, as reported by The News International. Details regarding the announcement and circumstances remain unclear, but the news has garnered significant attention.
 - sources:
   - [unverified] The News International — https://www.thenews.com.pk/latest/1427969-taylor-swift-confirms-pregnancy-in-the-unlikeliest-of-ways
-
-## Taylor Swift praises 'The 2 Johnnies' in €10m Dalkey property
-
-- first seen: 2026-12-17 10:28 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent statement, Taylor Swift referred to 'The 2 Johnnies' as 'fierce sexy' while discussing her €10m property in Dalkey. The remarks highlight her interest in local culture alongside her real estate investments.
-- sources:
-  - [established] The Irish Times — https://www.irishtimes.com/culture/tv-radio/2026/12/17/taylor-swift-the-2-johnnies-are-fierce-sexy-star-says-in-her-10m-dalkey-property/
-
-## Taylor Swift's Wedding Among Key Moments of the Year
-
-- first seen: 2026-12-17 10:28 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article highlights significant events of the year, including Taylor Swift's wedding, as part of a broader discussion by Times Opinion contributors. It reflects on the impactful ideas and cultural moments that shaped 2023.
-- sources:
-  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/interactive/2026/12/17/opinion/list-of-lists.html
