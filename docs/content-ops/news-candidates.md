@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 73
 
 ## Steelers Game Coincides with Taylor Swift Concert
 
@@ -622,27 +622,3 @@ Stories: 76
 - summary: In a recent interview, the stars of Frisco King shared insights into the commonalities between Taylor Swift and Taylor Sheridan. The conversation revealed their artistic connections and influences.
 - sources:
   - [unverified] Latin Times — https://www.latintimes.com/frisco-king-stars-taylor-sheridan-swifties-602977
-
-## Taylor Swift's Birthday Guest List Hints at New Album
-
-- first seen: 2026-12-17 22:16 UTC | category: release | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent birthday celebrations featured a guest list that has sparked speculation about a new album. The event has led fans to wonder if clues regarding upcoming music were included.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105399/taylor-swift-2027-album-country/
-
-## Taylor Swift's 'I Knew It, I Knew You' in 2027 Oscar Consideration
-
-- first seen: 2026-12-17 22:16 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's song 'I Knew It, I Knew You' is being considered for the 2027 Academy Awards.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/knew-knew-puts-taylor-swift-215611000.html
-
-## Taylor Swift's former L.A. home sells for $6.9 million
-
-- first seen: 2026-12-17 22:16 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The Los Angeles home where Taylor Swift lived while writing her album '1989' has been sold for $6.9 million. This sale highlights the property's connection to the iconic album.
-- sources:
-  - [unverified] Mansion Global — https://www.mansionglobal.com/articles/the-l-a-home-where-taylor-swift-lived-while-writing-1989-just-sold-for-6-9-million-4b08d146
