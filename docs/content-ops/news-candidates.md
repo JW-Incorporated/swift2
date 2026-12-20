@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 77
 
 ## Steelers Game Coincides with Taylor Swift Concert
 
@@ -653,29 +653,3 @@ Stories: 80
 - summary: Taylor Swift was spotted attending a party with the partners of Kansas City Chiefs players, which has caused some concern among suburban mothers according to a report by Fox News.
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-partying-chiefs-wags-suburban-moms-edge-sports-franchise-wont-kill-you
-
-## Rumors Arise Regarding Taylor Swift and Jason Isbell
-
-- first seen: 2026-12-17 18:22 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A news piece discusses emerging rumors about Taylor Swift and Jason Isbell, but details are limited. The nature of these rumors remains unspecified, leaving fans curious about any potential connection.
-- sources:
-  - [unverified] - Saving Country Music — https://savingcountrymusic.com/on-these-taylor-swift-jason-isbell-rumors/?utm_source=rss&utm_medium=rss&utm_campaign=on-these-taylor-swift-jason-isbell-rumors
-
-## New Taylor Swift Book Features Hidden Easter Eggs
-
-- first seen: 2026-12-17 18:22 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: A new book styled like 'Where’s Waldo?' includes numerous Easter eggs related to Taylor Swift. Fans of her work can enjoy the challenge of finding these hidden details throughout the book.
-- sources:
-  - [established] Billboard — https://www.billboard.com/culture/product-recommendations/taylor-swift-wheres-waldo-book-search-and-find-buy-online-1236408136/
-  - [unverified] K-Jewel 99.3 FM — https://www.kjwl.com/2026/12/17/the-easter-eggs-are-everywhere-in-this-taylor-swift-wheres-waldo-style-book/
-  - [unverified] Yahoo — https://shopping.yahoo.com/gift-ideas/articles/easter-eggs-everywhere-taylor-swift-175004882.html
-
-## Taylor Swift and Brittany Mahomes Share Similar Detail at Party
-
-- first seen: 2026-12-17 18:22 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At a recent Chiefs Christmas Party, Taylor Swift and Brittany Mahomes were noted for having one small detail in common. The event drew attention for their fashion choices.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brittany-mahomes-had-174546349.html
