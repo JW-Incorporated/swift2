@@ -22,6 +22,8 @@ export const GIVE_UP_SETTLING_HOURS = 48;
 export const START_WITHIN_MINUTES = 15;
 /** TikTok can take minutes. It gets a run without the others, so it never delays them or their records. */
 const SLOW = 'tiktok';
+/** YouTube goes through Zernio as well and waits for its address the same way. */
+const SLOW_ONES = new Set([SLOW, 'youtube']);
 
 const freezeUnread = async () => {
   throw new Error('nobody gave the lane a way to read it');
@@ -99,7 +101,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
   };
 
   // 1. Settle what an earlier run left unclear. Publishes nothing; runs with the switches off too.
-  await settle((platform) => platform !== SLOW);
+  await settle((platform) => !SLOW_ONES.has(platform));
 
   // 2. The queue, in order: news, dated, the rest.
   const today = utcDateOnly(now);
@@ -153,11 +155,12 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       else ready.push(platform);
     }
     if (!ready.length) continue;
-    const others = ready.filter((p) => p !== SLOW);
+    const others = ready.filter((p) => !SLOW_ONES.has(p));
+    const slow = ready.filter((p) => SLOW_ONES.has(p));
     if (others.length && ready.length > others.length) {
-      // Fewest tries first, so a failing outlet cannot keep TikTok waiting. A tie goes to the others.
+      // Fewest tries first, so a failing outlet cannot keep TikTok and YouTube waiting. A tie goes to the others.
       const tries = (p) => recordOf(p)?.attempts ?? 0;
-      ready = Math.min(...others.map(tries)) <= tries(SLOW) ? others : [SLOW];
+      ready = Math.min(...others.map(tries)) <= Math.min(...slow.map(tries)) ? others : slow;
       log(`social-poster: ${noun} ${idOf(item)} goes to ${ready.join(' and ')} in this run; the rest follows in a later one.`);
     }
 
@@ -236,7 +239,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     await finishIfDone();
   }
 
-  // Looking TikTok up can take minutes as well, so only when this run sent nothing.
-  if (!sent) await settle((platform) => platform === SLOW);
+  // Looking TikTok and YouTube up can take minutes as well, so only when this run sent nothing.
+  if (!sent) await settle((platform) => SLOW_ONES.has(platform));
   return sent;
 }

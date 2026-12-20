@@ -14,7 +14,7 @@ const YOUNG_DAYS = 7;
 /** One reel without a number can be a quirk of that reel. */
 const SEVERAL = 3;
 
-const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
 const LABELS = { reach: 'reach', views: 'views', avg_watch_sec: 'watch time', held_3s_pct: 'share past 3 seconds', like_count: 'likes', comments_count: 'comments', shares: 'shares', saved: 'saves', follows: 'new followers', profile_visits: 'profile visits' };
 /** The weekly summary and the mix cannot do without these. The others count as missing only where we once had them. */
 const NEEDED = ['reach', 'views', 'avg_watch_sec'];

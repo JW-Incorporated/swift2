@@ -14,7 +14,7 @@ import { VIDEO_BOUNDS } from './video-library.mjs';
 export const REEL_KIND = 'reel';
 export const CAROUSEL_KIND = 'carousel';
 export const STORY_KIND = 'story';
-export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok'];
+export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok', 'youtube'];
 /** Posting order: news first, then pieces tied to a date, then the rest. */
 export const REEL_TIMINGS = ['news', 'dated', 'evergreen'];
 export const REEL_POSTER_PREFIX = '/social/library/reels/';
