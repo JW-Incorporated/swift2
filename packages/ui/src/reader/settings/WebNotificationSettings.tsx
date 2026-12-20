@@ -28,7 +28,7 @@ import {
   type NotificationGroup,
 } from '@swift2/shared';
 import { useHost } from '../../host/context';
-import { selectDriver } from './lib/driver';
+import { NotRegisteredError, selectDriver } from './lib/driver';
 import { settingsCopy } from './lib/copy';
 import { SubscribePrompt } from './lib/SubscribePrompt';
 import { useOptOutPending } from './lib/useOptOutPending';
@@ -84,9 +84,9 @@ export function WebNotificationSettings({ vapidPublicKey }: { vapidPublicKey: st
       setSubscribeState({ kind: 'unsupported' });
       return;
     }
-    // An active permission grant is a strong signal this device already subscribed
-    // in a prior visit — re-read it on every mount rather than assuming, since
-    // permission can be revoked outside the app.
+    // The driver reports 'granted' only for a granted permission AND a live
+    // subscription; re-read it on every mount, since permission can be revoked
+    // outside the app.
     let live = true;
     const read = () =>
       void driver.permission().then((p) => {
@@ -113,14 +113,22 @@ export function WebNotificationSettings({ vapidPublicKey }: { vapidPublicKey: st
     };
   }, [driver]);
 
+  // The server has no device row for this browser and re-registering failed: back to the enable button, never a dead end.
+  const dropToNotSubscribed = useCallback(() => {
+    setSubscribeState({ kind: 'not_subscribed' });
+    setPrefsState(null);
+    setPrefsError(null);
+  }, []);
+
   const loadPrefs = useCallback(async () => {
     try {
       setPrefsState((await driver!.loadPrefs()) as DevicePrefsResponse);
       setPrefsError(null);
     } catch (e) {
-      setPrefsError(e instanceof Error ? e.message : String(e));
+      if (e instanceof NotRegisteredError) dropToNotSubscribed();
+      else setPrefsError(e instanceof Error ? e.message : String(e));
     }
-  }, [driver]);
+  }, [driver, dropToNotSubscribed]);
 
   useEffect(() => {
     if (subscribeState.kind === 'subscribed') void loadPrefs();
@@ -133,6 +141,7 @@ export function WebNotificationSettings({ vapidPublicKey }: { vapidPublicKey: st
         setPrefsState((await driver!.savePrefs(body)) as DevicePrefsResponse);
         setPrefsError(null);
       } catch (e) {
+        // Mid-edit, keep the page and say so inline; a reload lands on the enable button via loadPrefs.
         setPrefsError(e instanceof Error ? e.message : String(e));
       } finally {
         setPendingKeys((prev) => {
