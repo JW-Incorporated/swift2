@@ -9,6 +9,11 @@ import {
   median,
   aggregateRoutineUsage,
   renderRoutineUsageSection,
+  mapWithConcurrency,
+  createDeadline,
+  indexUsageArtifactsByRun,
+  pagePrecedesWindow,
+  planUsageDownloads,
 } from './fleet-telemetry-snapshot.mjs';
 
 describe('isUsageArtifactName', () => {
@@ -375,5 +380,180 @@ describe('renderRoutineUsageSection', () => {
 
   it('renders a no-artifacts message for an empty array', () => {
     expect(renderRoutineUsageSection([])).toContain('No `routine-usage` artifacts found in this window');
+  });
+});
+
+// Regression — issue #7847. The collector used to make two sequential `gh`
+// subprocess round-trips per routine run (artifact listing + download). At
+// 2026-12 fleet volume (~755 runs, ~518 usage artifacts in the window) that is
+// ~11 minutes of wall clock and the job's `timeout-minutes: 10` cancelled it
+// mid-loop with no error — it looked like a hang. These cover the three pieces
+// that make the cost bounded instead: the repo-wide artifact index, the
+// concurrency pool, and the wall-clock budget.
+describe('mapWithConcurrency', () => {
+  it('preserves input order in the result', async () => {
+    const out = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => n * 10);
+    expect(out).toEqual([10, 20, 30, 40, 50]);
+  });
+
+  it('never exceeds the concurrency limit', async () => {
+    let inFlight = 0;
+    let peak = 0;
+    await mapWithConcurrency(Array.from({ length: 20 }, (_, i) => i), 4, async (n) => {
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      await new Promise((r) => setTimeout(r, 1));
+      inFlight -= 1;
+      return n;
+    });
+    expect(peak).toBeLessThanOrEqual(4);
+    expect(peak).toBeGreaterThan(1);
+  });
+
+  it('rethrows the first rejection without leaving an unhandled one behind', async () => {
+    await expect(
+      mapWithConcurrency([1, 2, 3, 4], 2, async (n) => {
+        if (n % 2 === 0) throw new Error(`boom ${n}`);
+        return n;
+      }),
+    ).rejects.toThrow(/boom/);
+  });
+
+  it('handles an empty list and a nonsense limit without hanging', async () => {
+    expect(await mapWithConcurrency([], 8, async () => 1)).toEqual([]);
+    expect(await mapWithConcurrency([1, 2], 0, async (n) => n)).toEqual([1, 2]);
+  });
+});
+
+describe('createDeadline', () => {
+  it('is not expired before the budget elapses and is after', () => {
+    let t = 1_000;
+    const d = createDeadline(500, () => t);
+    expect(d.expired()).toBe(false);
+    expect(d.remainingMs()).toBe(500);
+    t = 1_499;
+    expect(d.expired()).toBe(false);
+    t = 1_500;
+    expect(d.expired()).toBe(true);
+    expect(d.remainingMs()).toBe(0);
+  });
+
+  it('treats a zero or invalid budget as already spent', () => {
+    const t = 10;
+    expect(createDeadline(0, () => t).expired()).toBe(true);
+    expect(createDeadline(Number.NaN, () => t).expired()).toBe(true);
+  });
+});
+
+describe('indexUsageArtifactsByRun', () => {
+  it('keeps only usage artifacts, keyed by run id', () => {
+    const index = indexUsageArtifactsByRun([
+      { name: 'routine-usage', runId: 1 },
+      { name: 'marjorie-ops-precheck', runId: 1 },
+      { name: 'routine-usage-craft', runId: 2 },
+      { name: 'formats-state.story-on', runId: 2 },
+    ]);
+    expect(index.get(1)).toEqual(['routine-usage']);
+    expect(index.get(2)).toEqual(['routine-usage-craft']);
+    expect(index.size).toBe(2);
+  });
+
+  it('deduplicates a repeated artifact name on one run so it is never counted twice', () => {
+    const index = indexUsageArtifactsByRun([
+      { name: 'routine-usage', runId: 7 },
+      { name: 'routine-usage', runId: 7 },
+      { name: 'routine-usage-judgment', runId: 7 },
+    ]);
+    expect(index.get(7)).toEqual(['routine-usage', 'routine-usage-judgment']);
+  });
+
+  it('drops artifacts with an unusable run id and tolerates junk entries', () => {
+    const index = indexUsageArtifactsByRun([
+      { name: 'routine-usage', runId: null },
+      { name: 'routine-usage' },
+      null,
+      undefined,
+      { name: 'routine-usage', runId: 'nope' },
+    ]);
+    expect(index.size).toBe(0);
+  });
+
+  it('returns an empty map for empty or missing input', () => {
+    expect(indexUsageArtifactsByRun([]).size).toBe(0);
+    expect(indexUsageArtifactsByRun(undefined).size).toBe(0);
+  });
+});
+
+describe('pagePrecedesWindow', () => {
+  const since = '2026-12-01T00:00:00Z';
+
+  it('is false while the page still holds artifacts inside the window', () => {
+    expect(
+      pagePrecedesWindow(
+        [{ createdAt: '2026-12-05T00:00:00Z' }, { createdAt: '2026-11-20T00:00:00Z' }],
+        since,
+      ),
+    ).toBe(false);
+  });
+
+  it('is false inside the slack band, so near-edge ordering jitter cannot stop the page loop early', () => {
+    expect(pagePrecedesWindow([{ createdAt: '2026-11-30T12:00:00Z' }], since)).toBe(false);
+  });
+
+  it('is true once the whole page predates the window by more than the slack', () => {
+    expect(
+      pagePrecedesWindow([{ createdAt: '2026-11-10T00:00:00Z' }, { createdAt: '2026-11-09T00:00:00Z' }], since),
+    ).toBe(true);
+  });
+
+  it('is false for an empty page or an unparseable window start, rather than stopping the loop', () => {
+    expect(pagePrecedesWindow([], since)).toBe(false);
+    expect(pagePrecedesWindow([{ createdAt: 'nope' }], since)).toBe(false);
+    expect(pagePrecedesWindow([{ createdAt: '2026-01-01T00:00:00Z' }], 'not-a-date')).toBe(false);
+  });
+});
+
+describe('planUsageDownloads', () => {
+  const routines = [{ name: 'routine-marjorie-ops' }, { name: 'routine-vault-run' }];
+
+  it('emits one job per (run, usage artifact) pair', () => {
+    const index = new Map([
+      [11, ['routine-usage']],
+      [21, ['routine-usage', 'routine-usage-craft']],
+    ]);
+    expect(planUsageDownloads(routines, [[11], [21]], index, true)).toEqual([
+      { runId: 11, routineName: 'routine-marjorie-ops', artifactName: 'routine-usage' },
+      { runId: 21, routineName: 'routine-vault-run', artifactName: 'routine-usage' },
+      { runId: 21, routineName: 'routine-vault-run', artifactName: 'routine-usage-craft' },
+    ]);
+  });
+
+  it('emits nothing for a run with no usage artifact when the index is complete', () => {
+    expect(planUsageDownloads(routines, [[11], []], new Map(), true)).toEqual([]);
+  });
+
+  it('emits a missing-marked job for an unindexed run when the index was truncated, so it is never read as zero usage', () => {
+    const jobs = planUsageDownloads([routines[0]], [[11]], new Map(), false);
+    expect(jobs).toEqual([
+      { runId: 11, routineName: 'routine-marjorie-ops', artifactName: null, missing: true },
+    ]);
+    // and that job aggregates as "we do not know", not as a 0-turn run
+    expect(aggregateRoutineUsage([incompleteUsageRecord('routine-marjorie-ops', 'artifact-index-truncated')])).toEqual([
+      {
+        routineName: 'routine-marjorie-ops',
+        runCount: 1,
+        recordsWithData: 0,
+        partial: true,
+        totalTurns: 0,
+        medianTurns: null,
+        totalDurationMs: 0,
+        totalCostUsd: null,
+      },
+    ]);
+  });
+
+  it('tolerates a short runIdLists array and a missing index', () => {
+    expect(planUsageDownloads(routines, [[11]], undefined, true)).toEqual([]);
+    expect(planUsageDownloads(undefined, undefined, undefined, true)).toEqual([]);
   });
 });
