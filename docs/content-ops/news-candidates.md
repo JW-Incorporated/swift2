@@ -27,6 +27,14 @@ so far".
 
 Stories: 85
 
+## Criticism Grows as Taylor Swift Pushes for Oscar Recognition
+
+- first seen: 2026-12-20 12:21 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: As Taylor Swift embarks on her campaign for Oscar consideration, criticism surrounding her efforts has increased. The discourse highlights the dedication she has shown in her pursuit of the prestigious award.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/ve-never-seen-musician-harder-114044330.html
+
 ## Stars, Including Taylor Swift, Inspire Winter Wardrobe Updates
 
 - first seen: 2026-12-20 11:21 UTC | category: fashion | importance: 5
@@ -713,11 +721,3 @@ Stories: 85
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16375807/taylor-swift-former-beverly-hills-mansion-iconic-album-sold.html
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/17/taylor-swift-s-former-mansion-where-she-recorded-her-iconic-1989-album-sells-in-record-time-for-6-9-million.html
   - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/karlie-kloss-shows-off-maroon-173612188.html
-
-## Taylor Swift Confirms Pregnancy Through Unexpected Announcement
-
-- first seen: 2026-12-17 11:24 UTC | category: relationship | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: In an unexpected turn, Taylor Swift has confirmed her pregnancy, as reported by The News International. Details regarding the announcement and circumstances remain unclear, but the news has garnered significant attention.
-- sources:
-  - [unverified] The News International — https://www.thenews.com.pk/latest/1427969-taylor-swift-confirms-pregnancy-in-the-unlikeliest-of-ways
