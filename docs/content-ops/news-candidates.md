@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 80
+
+## Steelers Game Coincides with Taylor Swift Concert
+
+- first seen: 2026-12-20 18:07 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A significant event took place as the Steelers game occurred during a Taylor Swift concert, creating a memorable night for fans in attendance. Local news highlights the unique overlap of these two events.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/gridiron-heroics-316411403/5081638533327-steelers-game-at-the-taylor-swift-concert-best-night-ever
 
 ## Vanity Fair Writer Leaves Home After Taylor Swift Fan Harassment Reported
 
@@ -671,19 +679,3 @@ Stories: 81
 - summary: At a recent Chiefs Christmas Party, Taylor Swift and Brittany Mahomes were noted for having one small detail in common. The event drew attention for their fashion choices.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brittany-mahomes-had-174546349.html
-
-## Taylor Swift’s Odds for Oscars Nomination Discussed
-
-- first seen: 2026-12-17 17:31 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Time Magazine analyzes the chances of Taylor Swift receiving a nomination at the Oscars. The article provides insights into her potential win odds based on current industry trends and reactions.
-- sources:
-  - [unverified] Time Magazine — https://time.com/partner-content/prediction-markets/taylor-swift-has-a-75-chance-to-land-her-first-oscar-nomination/
-
-## Comedian Files Lawsuit Against Taylor Swift Over Sketches Video
-
-- first seen: 2026-12-17 17:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: A comedian has initiated a lawsuit against Taylor Swift regarding a video related to comedy sketches. The legal action draws attention to the intersection of celebrity and comedy content.
-- sources:
-  - [unverified] Metropolitan News-Enterprise — http://www.metnews.com/articles/2026/copyrightcase_121726.htm
