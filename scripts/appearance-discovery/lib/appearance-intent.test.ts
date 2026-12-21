@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildAppearanceIntent } from './appearance-intent.mjs';
+import { buildAppearanceIntent, hasContentBeyondTitle, verifiedDescription } from './appearance-intent.mjs';
 import { validateIntent } from '../../social/lib/inbox.mjs';
 
 const NOW = new Date('2026-08-25T13:40:00Z');
@@ -12,6 +12,7 @@ const candidate = (overrides = {}) => ({
   channelWhy: "Taylor's label",
   published: '2026-08-25T12:00:00Z',
   rule: 'taylor-swift',
+  description: '',
   ...overrides,
 });
 
@@ -62,5 +63,70 @@ describe('buildAppearanceIntent (appearance-discovery FILE mode, Tree Overhaul T
   it('ids the intent deterministically from the date and the videoId', () => {
     const intent = buildAppearanceIntent(candidate(), { now: NOW, issueNumber: 1 });
     expect(intent.id).toBe('appearance-2026-08-25-dQw4w9WgXcQ');
+  });
+});
+
+// Issue #7535 — the appearance side door must not hand Tree an intent whose
+// only fact is a video title. 2 of the week of 2026-12-07's 12 fast-lane
+// declines (GMA 12-02, TODAY 12-06) were exactly that: "the only fact is a
+// video title, and any caption would embellish it". The gate is
+// `hasContentBeyondTitle`; discover.mjs writes nothing when it is false.
+describe('bare-title suppression (issue #7535)', () => {
+  const REAL_PROSE =
+    'Robin Roberts sits down with Taylor Swift to talk about her wedding plans, the making of her new record and what she makes of AI in music.';
+
+  it('reports no verified content for a candidate whose feed gave no description at all', () => {
+    const c = candidate({ description: '' });
+    expect(verifiedDescription(c)).toBe('');
+    expect(hasContentBeyondTitle(c)).toBe(false);
+  });
+
+  it('reports no verified content when the description is only links, timestamps and subscribe boilerplate', () => {
+    const c = candidate({
+      channelName: 'TODAY',
+      description:
+        'SUBSCRIBE to TODAY: https://www.youtube.com/user/TODAY 00:00 Intro 01:12 Golden Globe nods | Follow us on Instagram: https://instagram.com/todayshow #TODAY #GoldenGlobes',
+    });
+    expect(verifiedDescription(c)).toBe('');
+    expect(hasContentBeyondTitle(c)).toBe(false);
+  });
+
+  it('reports no verified content when the description merely restates the title', () => {
+    const c = candidate({ description: `${candidate().title}.` });
+    expect(hasContentBeyondTitle(c)).toBe(false);
+  });
+
+  it('keeps the prose segment of a real description and drops the promo tail', () => {
+    const c = candidate({
+      channelName: 'Good Morning America',
+      description: `${REAL_PROSE} WATCH MORE: https://gma.abc/full SUBSCRIBE to GMA: https://bit.ly/gma #GMA`,
+    });
+    expect(verifiedDescription(c)).toBe(REAL_PROSE);
+    expect(hasContentBeyondTitle(c)).toBe(true);
+  });
+
+  it("treats Taylor's own channel as first-party content even with an empty description", () => {
+    expect(hasContentBeyondTitle(candidate({ rule: 'all-uploads', description: '' }))).toBe(true);
+  });
+
+  it('writes facts.videoDescription when the feed supplied verified prose, and the intent still validates', () => {
+    const intent = buildAppearanceIntent(candidate({ description: REAL_PROSE }), {
+      now: NOW,
+      issueNumber: 4321,
+    });
+    expect(validateIntent(intent)).toEqual([]);
+    expect(intent.facts.videoDescription).toBe(REAL_PROSE);
+    expect(intent).not.toHaveProperty('body');
+  });
+
+  it('omits facts.videoDescription entirely rather than writing an empty string', () => {
+    const intent = buildAppearanceIntent(candidate({ description: '   ' }), { now: NOW });
+    expect(intent.facts).not.toHaveProperty('videoDescription');
+    expect(validateIntent(intent)).toEqual([]);
+  });
+
+  it('restates the description verbatim — it never writes a sentence of its own', () => {
+    const intent = buildAppearanceIntent(candidate({ description: REAL_PROSE }), { now: NOW });
+    expect(REAL_PROSE).toContain(intent.facts.videoDescription);
   });
 });

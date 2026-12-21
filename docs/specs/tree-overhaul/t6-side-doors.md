@@ -61,7 +61,13 @@ Appearance intents carry a different `facts` block and nothing else changes:
   "videoTitle": "Taylor Swift on …",
   "publishedAt": "2026-09-18T22:00:00Z",
   "videoId": "…",
-  "url": "https://…"
+  "url": "https://…",
+  // optional, added 2026-12-19 (issue #7535): the channel's own
+  // media:description, scrubbed of URLs/timestamps/hashtags/boilerplate and
+  // restated verbatim. Absent when the feed gave nothing usable — and an
+  // appearance with nothing verified beyond its title is no longer staged
+  // at all, unless it is on Taylor's own channel.
+  "videoDescription": "Taylor talks to Graham about …"
 }
 ```
 

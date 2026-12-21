@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
-import { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, decidePr, formatOutputs, isMachineryCommit, resolveTarget, sweep } from './judge-target.mjs';
+import { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, POLL_STAMP_EMAIL, POLL_STAMP_SUBJECT_RE, decidePr, formatOutputs, isMachineryCommit, resolveTarget, sweep } from './judge-target.mjs';
 
 const REPO = 'o/r';
 const SHA = 'a'.repeat(40);
@@ -89,6 +89,14 @@ describe('sweep', () => {
       expect(decide(world({ head: { commit: { message: subject, author: { email: MACHINERY_EMAIL }, committer: { date: HEAD_DATE } } } }))).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
     });
   }
+  it('skips the poll\'s ✅ stamp commit (PR #7853)', () => {
+    const message = 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #12)';
+    expect(decide(world({ head: { commit: { message, author: { email: POLL_STAMP_EMAIL }, committer: { date: HEAD_DATE } } } }))).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+  });
+  it('still judges an ordinary draft commit by the same bot address', () => {
+    const message = 'social: reel draft for 2026-12-17 (a)';
+    expect(decide(world({ head: { commit: { message, author: { email: POLL_STAMP_EMAIL }, committer: { date: HEAD_DATE } } } })).decision).toBe('needs-judge');
+  });
   it('skips when every changed queue file already carries a matching judge record', () => {
     expect(decide(world({ contents: { 'social/queue/a.json': judged } }))).toMatchObject({ decision: 'skip', reason: 'already-judged' });
   });
@@ -243,10 +251,16 @@ describe('the machinery-commit rule matches social-draft-judge.yml', () => {
   it('same author and the same subject pattern as the workflow skip', () => {
     expect(wf).toContain(`[ "$HEAD_AUTHOR" = "${MACHINERY_EMAIL}" ]`);
     expect(wf).toContain(`[[ "$HEAD_SUBJECT" =~ ${MACHINERY_SUBJECT_RE.source.replaceAll(' ', '\\ ')} ]]`);
+    expect(wf).toContain(`[ "$HEAD_AUTHOR" = "${POLL_STAMP_EMAIL}" ]`);
+    expect(wf).toContain(`[[ "$HEAD_SUBJECT" =~ ${POLL_STAMP_SUBJECT_RE.source.replaceAll(' ', '\\ ')} ]]`);
   });
   it('isMachineryCommit needs both the author and the subject', () => {
     expect(isMachineryCommit({ email: MACHINERY_EMAIL, subject: 'social: judge rewrite and scores (PR #1)' })).toBe(true);
     expect(isMachineryCommit({ email: 'x@y', subject: 'social: judge rewrite and scores (PR #1)' })).toBe(false);
     expect(isMachineryCommit({ email: MACHINERY_EMAIL, subject: 'tree: draft' })).toBe(false);
+    expect(isMachineryCommit({ email: POLL_STAMP_EMAIL, subject: 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #1)' })).toBe(true);
+    expect(isMachineryCommit({ email: MACHINERY_EMAIL, subject: 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #1)' })).toBe(false);
+    expect(isMachineryCommit({ email: POLL_STAMP_EMAIL, subject: 'social: independent judge scores (PR #1)' })).toBe(false);
+    expect(isMachineryCommit({ email: POLL_STAMP_EMAIL, subject: 'social-approval: edit social/queue/a.json (discord ✏️ by founder, PR #1)' })).toBe(false);
   });
 });

@@ -26,7 +26,9 @@ the founder lifts it (founder decision 2026-10-06). As of 2026-10-09 (owner deci
 for IG/X goes through `social-tree-approve.yml`, which Tree dispatches with
 his draft PR number (it requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs the trusted
 `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails); before that
-date it required a founder's ✅ reaction, which now remains only as a transition fallback). `social-poster.yml` stays
+date it required a founder's ✅ reaction, which now remains only as a manual override). Since 2026-12-17 (owner
+decision, `docs/decisions.md`) the stamp is kind `peer-review` and is minted only after the Opus peer review passes —
+see "Peer review instead of the owner's ✅" below. `social-poster.yml` stays
 clock-dispatched and is never dispatched by an agent. From there,
 `isDue` still just checks `scheduledAt`, so an approved item posts when its
 `scheduledAt` arrives with no further per-item check. `approvedBy`/
@@ -88,8 +90,9 @@ repo secrets `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`. X posts can carry
 images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
-**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook and
-TikTok, with our own music, its own daily slot and its own records. Its
+**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook,
+TikTok and YouTube Shorts ([`youtube.md`](youtube.md), from 2026-12-20, uploaded by us
+through the YouTube Data API, off until the channel is signed in; private until Google's audit passes), with our own music, its own daily slot and its own records. Its
 switches: [`switching-on.md`](switching-on.md); its rules: [`reels.md`](reels.md).** A posted reel is not a photo post: it
 does not use the photo slot, count in a pair or get the Facebook cross-post below.
 
@@ -337,6 +340,55 @@ behind an active one. It now reports `postsLast24h` per platform
 (`X 1/IG 1/FB 0`). A brief showing `X 0` for **followers** is a genuine read
 from the X API, not a bug: the account really does have ~0 followers.
 
+## Peer review instead of the owner's ✅ (2026-12-17, owner decision)
+
+Every IG/X/Facebook-Page item in `social/queue/` (reels, carousels, stories, Tree's drafts, news, the series)
+posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: Quen, the owner's local agent session, posts them (decision 2026-12-21).
+
+1. **Judge + review** (`social-draft-judge.yml` → `judge-drafts.mjs`, rules in `lib/peer-review.mjs`). Before
+   judging, the workflow lays the poster's rolling records over main (`rolling-view.mjs`) and lists every other
+   open draft PR's queue files (`judge-target.mjs others`). Each draft gets the four judge scores, then the
+   peer review, stored as `critique.judge.review` and signed with the scores (`SOCIAL_JUDGE_KEY`):
+   - **duplicate** — deterministic first: same source id (`?item=` link, a piece's `sources`), same media file,
+     film or slide hash (library photos and `/eras/` art excluded: check-drafts' reuse rules cover those), or a
+     caption with word-bigram Jaccard ≥ `CAPTION_NEAR_IDENTICAL` (0.8), against posted records of the last
+     `DUPLICATE_LOOKBACK_DAYS` (60), main's queue, other open draft PRs and the PR's own other files. The other
+     half of the same post (same campaign, other platform) never counts. A hit fails with no model call.
+     Otherwise Opus sees the `NEAREST_FOR_MODEL` (5) closest posts and answers `sameAsPast`.
+   - **engaging** — Opus `engaging` ≥ `ENGAGING_MIN` (4) and the judge's `specific` ≥ 4.
+   - **voice** — Opus `swiftieVoice` ≥ `VOICE_MIN` (4), `speaksAsTaylor` false, and the judge's `onVoice` ≥ 4.
+   Pass = all three plus every judge score ≥ 4; it is recomputed from the stored facts every time
+   (`failedPeerChecks`). A model error or timeout fails the step, so nothing is dispatched. The rewrite pass,
+   the two-runs-per-draft cap and "a changed body is judged again" are unchanged; a signed record from before
+   the review is judged again.
+2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. (A piece that waits for the owner himself, a
+   claim or a hand-made exception, gets his approval message from `social-approval-notify.yml` instead.)
+3. **Stamp** (`stamp-tree-auto.mjs`, main-only `social` environment). With `SOCIAL_JUDGE_KEY` set it requires a
+   passing review on every file, re-runs the deterministic duplicate check against main as it is now, refuses
+   under `SOCIAL_FREEZE`, keeps the 48h-ahead, allowed-files and check-drafts refusals, and mints
+   `{ v: 4, kind: 'peer-review', by: 'judge:peer-review', verdict: verdictHash(critique.judge), … }`, HMAC-signed
+   with `SOCIAL_APPROVAL_KEY` (`approvalSigPayload` appends `verdict` for this kind only; `tree-auto` stamps
+   verify as before). The workflow merges it. A claim backed by quotes and an owner-only exception reel still
+   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp. Right before
+   the merge the workflow sends the heads-up (`peer-heads-up.mjs`: "passed peer review, posts at <time>; reply or ❌
+   to stop it", bound to the stamp commit) and merges only when Discord took every message; anything else fails the
+   run, and the stamp is removed.
+4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
+   judge record on the item, and that its review passes. It also holds a peer-review item until
+   `PEER_REVIEW_HOLD_MINUTES` (60) after the signed `approval.at`, whatever its `scheduledAt`: the veto window. The poll
+   runs every 14+ minutes from the 5-minute clock (`clock-table.json`), with a 4-an-hour cron as backup, so a reply in
+   roughly the first 45 minutes is a reject row before the poster may send. Caps and staleness are unchanged.
+5. **Veto.** A reply or ❌ before the merge: the poll's existing reject path removes the file from the PR
+   branch, which makes the approve run close the PR. After the merge: the poll writes the same `reject` row to
+   the feedback ledger on `social-ledger` (a reply to the whole PR message writes a `*` row for every file), and the
+   poster (`lib/peer-veto.mjs`) drops a peer-review item with a reject row for its PR and file, quietly, before it
+   can post. An unreadable feedback ledger or a torn line is a warning.
+6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
+   (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
+
+The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
+dispatch the poster.
+
 ## The appearance-discovery fast-lane gap (2026-08-31, kanban `t_895c2ba8` — closed by T6, 2026-09-12)
 
 **Known gap (2026-08-31, kanban t_895c2ba8 root-cause):** the
@@ -359,6 +411,20 @@ declines) any post from it in its own next daily run, under the same
 clearing path as every other post (Tree's own `social-tree-approve.yml`
 dispatch since 2026-10-09; a founder ✅ before that).
 
+**No bare-title intents (2026-12-19, issue #7535).** A fact sheet whose only
+content fact was the video title was an intent Tree could only decline — 2 of
+the week of 2026-12-07's 12 fast-lane declines (GMA 12-02, TODAY 12-06) said
+exactly that, because any caption written off an unwatched title would
+embellish it. The lane now stages an intent only when the feed gave something
+verified beyond the title: the channel's own `media:description`, scrubbed of
+URLs, chapter timestamps, hashtags and subscribe boilerplate and restated
+verbatim as `facts.videoDescription`, or first-party provenance when the
+upload is on Taylor's own channel (`all-uploads`). Everything else gets its
+intake issue and no intent — the slow lane still owns the video, and
+`official_youtube` notifications are unaffected. Gate:
+`hasContentBeyondTitle` in `scripts/appearance-discovery/lib/appearance-intent.mjs`;
+suppressions are counted as `bare-title (no intent)` in the run summary.
+
 ## Reply notifier (2026-10-01)
 
 The owner answers replies himself (`docs/social/guardrails.md` row 6), so
@@ -374,6 +440,7 @@ posting path (the poster shares only its Page token exchange).
 | IG comments + replies | `/{ig}/media` (last 10 posts / 14 days) → `/{media}/comments?fields=…,replies{…}` | `instagram_manage_comments` |
 | IG mentions / tags | `/{ig}/tags` (once an hour) | `instagram_basic` |
 | IG DMs | `/{ig}/conversations?platform=instagram` (Page token from `/{page}?fields=access_token`, user token as fallback) | `instagram_manage_messages` |
+| TikTok comments + replies (#7862) | Zernio, not Graph: `GET /v1/inbox/comments?platform=tiktok&accountId=…&minComments=1` → `GET /v1/inbox/comments/{videoId}?accountId=…` (newest 8 videos, 2 pages of 50 each) | Zernio Inbox (`ZERNIO_API_KEY`) |
 | FB Page comments | `/{page}/posts` (last 10 posts) → `/{post}/comments?filter=stream` (Page token from `/{page}?fields=access_token`, shared with DMs, one call per run; user token as fallback) | `pages_read_engagement` |
 
 **Rate budget.** `IG_ACCESS_TOKEN` is shared with the live poster and Graph
@@ -422,11 +489,37 @@ ledger file is rewritten after every message, so a crash mid-run cannot resend
 what already went out; if the final ledger push fails after messages went out,
 the next run can repeat them (at-least-once beats a missed reply).
 
+**TikTok (2026-12-18, #7862).** `lib/reply-tiktok.mjs` reads our TikTok comments
+through Zernio's Comments API (docs.zernio.com/products/comments.md). It makes
+no call before 2026-12-22 08:00 UTC (`TIKTOK_FIRST_DAY` in
+`lib/tiktok-rollout.mjs`), the first moment a reel of ours can be on TikTok.
+Every run does the connector's account check first (`findAccount`: exactly
+one account named @long.live.taylor2 whose profile address agrees) and reads
+only rows on that account; the Zernio workspace also holds another brand. It
+makes GET calls only: never a reply, like, hide, pin or DM. Comments by our own
+account (`from.isOwner` or our handle) are skipped. What is NOT read, on
+purpose: only the newest 8 videos that have comments are read each run; on each
+of them only the first 100 top-level comments (2 pages of 50; a video with more
+logs one line saying so); and only the first 3 replies under each comment
+(Zernio carries 3 inline on TikTok, and the rest are not paged). A comment with
+no time is recorded silently on the source's first run, so seeding cannot send
+old comments in a burst. Ledger ids are `tt-comment:<id>`, source
+`tt_comments`, with the same first-run and 7-day rules as the other sources.
+Zernio's lists are cached up to 10 minutes. Two answers disable the source (logged
+once a day, retried hourly): 403 `INBOX_REQUIRED` (the plan lacks Zernio's
+Inbox) and 400 `PLATFORM_LIMITATION` (the account was connected through
+TikTok's developer app, not the Business app). Any other TikTok failure is
+logged and the source is retried next run; it runs after the Graph sources in
+its own guard, so it can never stop Instagram or Facebook. Its 90-second
+budget covers 1 account call, 1 list call and up to 16 thread calls a run.
+The key's per-minute limit is shared with the poster and was not checked
+against the plan; a 429 is retried once, then that read counts as failed.
+
 **Operating it.** Kill switch: repo variable `REPLY_NOTIFIER_ENABLED=false`.
 `workflow_dispatch` with `dry_run` prints what would be sent and writes
 nothing. Credentials are `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`,
-`FB_PAGE_ID` (read via `environment: social`) and the repo secret
-`DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL`; no new secrets.
+`FB_PAGE_ID`, `ZERNIO_API_KEY` (read via `environment: social`) and the repo
+secret `DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL`; no new secrets.
 
 **Out of scope, and why.**
 - **X replies/mentions** — reading them is metered API spend (paid tier) and the

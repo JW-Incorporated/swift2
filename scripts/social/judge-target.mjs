@@ -20,8 +20,9 @@
 // resolve: node judge-target.mjs resolve --pr N --repo OWNER/NAME
 //          (EVENT_NAME / TRIGGERING_ACTOR from the env gate a workflow_dispatch)
 // sweep:   node judge-target.mjs sweep --repo OWNER/NAME [--dispatch]
+// others:  node judge-target.mjs others --pr N --repo OWNER/NAME --out FILE   (read-only)
 import { execFileSync } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
@@ -39,8 +40,13 @@ export const MAX_DISPATCHES = 3;
 // social-draft-judge-workflow.test.ts pins this against the workflow text.
 export const MACHINERY_EMAIL = '41898282+github-actions[bot]@users.noreply.github.com';
 export const MACHINERY_SUBJECT_RE = /^social: (independent judge scores|judge rewrite|tree-auto approval stamp) /;
+// social-approval-poll.mjs's ✅ stamp commit (PR #7853: a judge run on it rewrote the record the stamp had just
+// signed, so the poster refused the item as edited after approval). That script commits as this plainer address.
+export const POLL_STAMP_EMAIL = 'github-actions[bot]@users.noreply.github.com';
+export const POLL_STAMP_SUBJECT_RE = /^social-approval: stamp /;
 export function isMachineryCommit({ email, subject }) {
-  return email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(String(subject ?? ''));
+  const s = String(subject ?? '');
+  return (email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(s)) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
 }
 
 export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
@@ -220,6 +226,23 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
   return result;
 }
 
+/**
+ * The drafts of every OTHER open Tree draft PR, at its head, as `[{ name, item }]`: what the peer review's
+ * duplicate check (lib/peer-review.mjs) compares against besides main. A PR whose files cannot be read throws.
+ */
+export function otherDrafts({ repo, pr, ghApi = ghApiJson }) {
+  const open = listPages(ghApi, `repos/${repo}/pulls?state=open`).filter((p) => isTreeDraftRef(p?.head?.ref) && String(p.number) !== String(pr));
+  const out = [];
+  for (const p of open) {
+    const files = listPages(ghApi, `repos/${repo}/pulls/${p.number}/files`).filter((f) => f?.status !== 'removed' && QUEUE_RE.test(f?.filename ?? ''));
+    for (const f of files) {
+      const item = readQueueItem(ghApi, repo, f.filename, p.head.sha);
+      if (item) out.push({ name: path.basename(f.filename, '.json'), item });
+    }
+  }
+  return out;
+}
+
 /** The `resolve` step outputs, as appended to $GITHUB_OUTPUT. */
 export function formatOutputs(r) {
   return `ok=${r.ok}\npr=${r.pr}\nhead_ref=${r.headRef}\nhead_sha=${r.headSha}\nreason=${r.reason}\n`;
@@ -233,7 +256,7 @@ function arg(argv, name) {
 async function main(argv) {
   const mode = argv[0];
   const repo = arg(argv, 'repo') ?? '';
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || (mode !== 'resolve' && mode !== 'sweep')) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || !['resolve', 'sweep', 'others'].includes(mode)) {
     console.error('usage: judge-target.mjs resolve --pr N --repo OWNER/NAME | sweep --repo OWNER/NAME [--dispatch]');
     return 2;
   }
@@ -245,6 +268,14 @@ async function main(argv) {
     console.log(`judge-target: pr=${r.pr || '-'} ok=${r.ok} reason=${r.reason}${r.ok ? ` head_ref=${r.headRef} head_sha=${r.headSha}` : ''}`);
     if (r.error) console.error(`::error::judge-target: ${r.detail}`);
     return r.error ? 1 : 0;
+  }
+  if (mode === 'others') {
+    const out = arg(argv, 'out');
+    if (!out) throw new Error('others needs --out <file>');
+    const drafts = otherDrafts({ repo, pr: normalizePrNumber(arg(argv, 'pr') ?? '') });
+    writeFileSync(out, JSON.stringify(drafts));
+    console.log(`judge-target: ${drafts.length} draft(s) in other open draft PRs`);
+    return 0;
   }
   const res = sweep({ repo, dispatch: argv.includes('--dispatch') });
   return res.errors > 0 ? 1 : 0;

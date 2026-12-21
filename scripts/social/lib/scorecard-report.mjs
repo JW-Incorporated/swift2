@@ -13,7 +13,7 @@ const DAY_MS = 86_400_000;
 const NONE_GIVEN = 'none given';
 const TOP_REASONS = 5;
 const REASON_MAX = 120;
-const KNOWN_FAMILIES = ['launch', 'thread', 'timeline', 'mood', 'heartbeat'];
+const KNOWN_FAMILIES = ['launch', 'thread', 'timeline', 'mood', 'heartbeat', 'news', 'reel', 'carousel', 'bio'];
 const NO_FORMAT = '(unrecognized)';
 
 /** Monday 00:00 UTC of ISO week `YYYY-Www`, plus the next Monday; throws on a malformed label. */

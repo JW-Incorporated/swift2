@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // New-on-site feed for social (automation overhaul P1-22). Zero LLM. Writes
 // social/inbox/new-on-site-<date>.json: the moments that reached the site in
-// the last 7 days AND carry media, with significance and a deep link, so
-// Tree's weekly plan and daily draft use fresh site content first.
+// the last 7 days, with significance and a deep link, so Tree's weekly plan
+// and daily draft use fresh site content first.
 //
 // "Merged in the last 7 days" = present in supabase/seed/content/<era>.mjs now
 // and absent from the same file at the last commit before the window opened
@@ -18,9 +18,13 @@
 // identical, and a day whose moment list matches the latest existing file
 // writes nothing (no automerge churn). Files older than 14 days are pruned.
 //
-// `media` is a top-level list of the moments' primary media refs: validate-content
-// treats every social/inbox/*.json as an intent that must carry media, and this
-// feed is a genuine summary of the media it points at.
+// `media` is a top-level list of the moments' primary media refs and lists REAL
+// refs only: validate-content treats every social/inbox/*.json as an intent that
+// must carry media, and this feed is a genuine summary of the media it points at.
+// A media-less row (NO_MEDIA_CATEGORIES below) carries `media: null` and appears
+// in no media list: the sheet is a subject list, not a post, so the daily photo
+// pre-compute picks that beat's image the way it does for any heartbeat, and
+// check-drafts.mjs still rejects a draft that ships without one (issue #7233).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -41,6 +45,17 @@ const DAY_MS = 86_400_000;
 const CONTENT_DIR = 'supabase/seed/content';
 const FILE_RE = /^new-on-site-(\d{4}-\d{2}-\d{2})\.json$/;
 const RANK = { defining: 0, notable: 1 };
+/**
+ * Vault categories whose moments reach the sheet even with no media of their own.
+ * A manicure, a lip colour, a red-carpet look or a fan's evidence board is never
+ * an event, so its only route to social is being NAMED as a subject on Monday
+ * (docs/marketing/social-strategy.md Rule 0/0a) - and a sheet that drops it means
+ * this desk cannot see what it is choosing not to post. `fashion` covers fashion
+ * and beauty; `sighting` covers fan and appearance moments. Every other category
+ * still needs media to be listed, so a bare business or music row cannot flood the
+ * sheet. Issue #7233.
+ */
+export const NO_MEDIA_CATEGORIES = Object.freeze(['fashion', 'sighting']);
 
 /** First renderable media ref of a moment (thumbnail, photo, YouTube, Instagram), or null. */
 export function primaryMedia(item) {
@@ -56,7 +71,9 @@ export function primaryMedia(item) {
 
 /**
  * Pure diff. `eras`: [{ eraSlug, current: items[], baseline: items[] }]. A moment is new when its id
- * is absent from the baseline, or was there without media; it is listed only if it has media now.
+ * is absent from the baseline, or was there without media and has media now. A media-less moment in
+ * NO_MEDIA_CATEGORIES is listed too (`mediaKind`/`media` null), but only while it is genuinely new:
+ * a bare row already in the baseline is skipped, or it would be "new" again every day forever.
  */
 export function newMoments(eras) {
   const out = [];
@@ -70,8 +87,9 @@ export function newMoments(eras) {
       // which changes the id (spec §3.3, §9). A row the stamper has not reached yet has only its id.
       const slug = typeof item.slug === 'string' && item.slug ? item.slug : null;
       const media = primaryMedia(item);
-      if (!media) continue;
-      if (before.has(id) && primaryMedia(before.get(id))) continue;
+      if (!media && !NO_MEDIA_CATEGORIES.includes(item.category)) continue;
+      // Already on the site when the window opened: list it again only if it GAINED media inside it.
+      if (before.has(id) && (!media || primaryMedia(before.get(id)))) continue;
       out.push({
         id,
         eraId: SLUG_TO_ERA_ID[eraSlug] ?? eraSlug,
@@ -85,8 +103,8 @@ export function newMoments(eras) {
         deepLink: `${SITE}/?item=${slug ?? id}`,
         // The story's own page. Whether a post links here or to `deepLink` is the social desk's rule.
         storyLink: slug ? `${STORY_SITE}/story/${slug}` : null,
-        mediaKind: media.kind,
-        media: media.ref,
+        mediaKind: media?.kind ?? null,
+        media: media?.ref ?? null,
       });
     }
   }
@@ -95,7 +113,7 @@ export function newMoments(eras) {
 
 export function buildFeed(date, moments) {
   const since = new Date(Date.parse(`${date}T00:00:00Z`) - WINDOW_DAYS * DAY_MS).toISOString();
-  return { v: 1, kind: 'new-on-site', date, windowDays: WINDOW_DAYS, since, count: moments.length, media: [...new Set(moments.map((m) => m.media))].sort(), moments };
+  return { v: 1, kind: 'new-on-site', date, windowDays: WINDOW_DAYS, since, count: moments.length, media: [...new Set(moments.map((m) => m.media).filter((ref) => typeof ref === 'string' && ref))].sort(), moments };
 }
 
 /** Latest existing feed file name, or null. */
@@ -157,7 +175,7 @@ export async function run({ root = ROOT, date, outDir = path.join(root, 'social'
 export function summaryLine(date, { count, written, file, pruned, dryRun = false }) {
   const verb = dryRun ? 'would write' : 'wrote';
   const prune = dryRun ? 'would prune' : 'pruned';
-  return `new-on-site ${date}: ${count} moment(s) with media in the last ${WINDOW_DAYS} days; ${written ? `${verb} ${file}` : 'no change, nothing written'}${pruned.length ? `; ${prune} ${pruned.length}` : ''}`;
+  return `new-on-site ${date}: ${count} moment(s) new on the site in the last ${WINDOW_DAYS} days; ${written ? `${verb} ${file}` : 'no change, nothing written'}${pruned.length ? `; ${prune} ${pruned.length}` : ''}`;
 }
 
 async function main() {

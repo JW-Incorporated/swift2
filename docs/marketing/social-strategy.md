@@ -340,8 +340,8 @@ The five pillars survive. What changes is how the copy opens.
 | Pillar | `campaign` | Source | Link |
 |---|---|---|---|
 | On this day | `heartbeat:on-this-day` | any Vault moment dated today | `/?item=<momentId>` |
-| Era deep cut | `heartbeat:era-deep-cut` | Era Secrets, month items | `/?era=<eraId>` |
-| Track fact | `heartbeat:track-fact` | track dossiers | `/?item=<momentId>` or `/?era=<eraId>` |
+| Era deep cut | `heartbeat:era-deep-cut` | Era Secrets, month items | `/era/<eraId>` |
+| Track fact | `heartbeat:track-fact` | track dossiers | `/story/<slug>` or `/era/<eraId>` |
 | Symbol thread | `heartbeat:symbol-thread` | Invisible Strings motif atlas | `/?lens=easter-eggs` |
 | Product peek | `heartbeat:product-peek` | the site itself | the surface being shown |
 | Recent site moment | `heartbeat:site-moment` | any moment the site fronted in the last 14 days that no post covers — fan, fashion, beauty, business, not only news-shaped ones | `/?item=<momentId>` |
@@ -386,15 +386,27 @@ value says. `heartbeat:site-moment:` is a non-themed heartbeat subfamily, so it
 needs no `photoEra` and the photo pre-compute picks as usual
 (`lib/queue-schema.mjs`'s `THEMED_CAMPAIGN_PREFIXES`).
 
-**Known limit, stated so no run mistakes this rule for a guarantee.**
-`scripts/social/new-on-site.mjs` builds the sheet from moments of the last 7
-days that **carry media** (its own header: "the last 7 days AND carry media").
-Every moment on the 11-23 → 11-27 sheets is `category: business` or `music`; not
-one is fashion, beauty or fan. So a media-less fan or fashion moment never
-reaches either the sheet or this desk's inputs, and this rule cannot name what it
-cannot see. That script is outside Tree's mutation rights and is filed to
-Marjorie parented to #7230. Until it changes, Rule 0 ranks what the sheets carry
-and the ask covers the rest.
+**Known limit, stated so no run mistakes this rule for a guarantee (narrowed
+2026-12-21, issue
+[#7233](https://github.com/JW-Incorporated/swift2/issues/7233)).**
+`scripts/social/new-on-site.mjs` no longer drops a media-less row: a `fashion`
+or `sighting` moment new in the window reaches the sheet with `media: null` and
+`mediaKind: null`, and the daily photo pre-compute picks that beat's image the
+way it does for any heartbeat (`NO_MEDIA_CATEGORIES` in that script). The
+top-level `media` list still carries real refs only, and the video renderer
+skips a `mediaKind: null` row, which has no lead image.
+
+**The residual that change does NOT close, and it is the binding one.**
+`validate-content` requires **every** published moment in
+`supabase/seed/content/**` to carry an authored photo, thumbnail, YouTube video
+or Instagram embed (`scripts/lib/moment-media-gate.mjs`
+`momentMediaErrors`/`mediaCorpusErrors`), so a media-less moment cannot be
+merged into the seed at all — as of 2026-12-21 the corpus holds zero of them.
+A manicure or a lip colour therefore still misses the sheet, but because it is
+never **its own row** (the burgundy manicure and Cinnamon Latte lips exist only
+as *sources* inside other moments), not because the sheet filters it out. That
+upstream gap is filed separately; until it closes, Rule 0 ranks what the sheets
+carry and the ask covers the rest.
 
 **Rule 0a — a style or screen moment inside 48h is first in rank 1 (added
 2026-12-07, Tree, answering Marjorie's ask
@@ -546,6 +558,17 @@ where `<family>` is the *first* segment of the story-unique campaign value — s
 `mood-chat`), and **never a neighbouring family's name**. There is nothing to
 judge here: take the campaign, cut at the first colon, paste.
 
+*Enforced since 2026-12-19 (#7534):* `check-drafts.mjs` (`checkUtmCampaign`)
+fails a draft whose link carries a `utm_campaign` other than its own campaign
+family, naming the family the link must carry. The rule was prose only for its
+first seven weeks, and 2 of the 10 pairs in the week to 2026-12-07 shipped
+`heartbeat:event-news:…` tagged `utm_campaign=news`. A `campaign` with no colon
+and a caption with no `utm_campaign=` tag are both untouched. Note for this
+desk: a same-day news moment is tagged `news` only when `news` is also the first
+segment of its `campaign` (§"Same-day, under its own campaign family") — under a
+`heartbeat:event-news:` campaign the family is `heartbeat`, and the gate will say
+so.
+
 *Why:* 13 of 16 social pageviews in the week to 2026-11-01 landed in an
 unattributable bucket, so no format could be told apart from any other —
 measurement that cannot name a winner cannot double down on one. The grouping
@@ -585,8 +608,9 @@ told the page is the homepage, so the link teaches them nothing.
   404; an id is not a slug.
 - **`/?item=` is still correct for a LIVE news story** — a live item has no
   slug, so its `storyLink` is `null` — and stays so until the item is promoted
-  into the vault. `/?era=`, `/?lens=` and `/?mode=mood` are untouched by this
-  rule.
+  into the vault. `/?lens=` and `/?mode=mood` are untouched by this rule.
+- **An era links its own page, `/era/<id>`, never `/?era=<id>`** (2026-12-18,
+  `docs/decisions.md`): `?era=` opens the reader, whose canonical is `/`.
 
 *Why:* in the week to 2026-12-14 the site drew 26 visitors against 36 the week
 before and exactly **1** search pageview, because until 12-13 the whole site was
@@ -598,6 +622,17 @@ is the only inbound link this site has that we control; pointing it at a page
 search can index is free and compounds. The judge can read a `/story/` link as
 of slice 2a (`scripts/social/lib/site-item-reference.mjs` resolves id, slug,
 alias and `/story/`), so nothing about caption checking changes.
+
+*Enforced since 2026-12-18:* `check-drafts.mjs` (`checkStoryLink`) fails a
+photo, card or video draft whose caption links a site story by `?item=`, and the
+finding prints the story page to paste instead. A live-news uuid and a name that
+opens nothing are left alone. Tree's daily inputs now carry each new-on-site
+row's `storyLink` (`scripts/social/lib/draft-inputs.mjs`), and the daily and
+weekly runner prompts name the story page as the link. The same check fails an
+`?era=<id>` link to an era and prints `https://www.longlivets.com/era/<id>`.
+The reel and carousel captions end on the page code picks for them, and a
+Blank Spaces reel links `/blank-spaces` (`docs/social/captions.md`,
+`docs/social/blank-spaces-series.md`).
 
 **Rule 7 — mind X's real length limit, and it's weighted, not raw characters.**
 X counts any autolinked URL (including a bare domain like
@@ -1918,10 +1953,16 @@ happens anyway.
 Marjorie offered Instagram reach *or* site pageviews per post. Per-post pageviews
 do not exist as a number today: Vercel's UTM dimensions are HTTP 402 on this
 account, so per-campaign visits come from the first-party counter, which keys on
-`usage_daily` scope `utm-visit:<family>` — the **campaign family** (`thread`,
-`heartbeat`, `timeline`, `news`), one row per family per UTC day
-(`scripts/marjorie/lib/growth-campaign-visits.mjs`, `apps/web/lib/
-campaign-visit.ts`). Rule 6a sets `utm_campaign` to that family verbatim, so
+`usage_daily` scope `utm-visit:<family>:<source>` — the **campaign family**
+(`launch`, `thread`, `timeline`, `mood`, `heartbeat`, `news`, `reel`,
+`carousel`, `bio`) and the **channel** (`utm_source`: `instagram`, `x`,
+`facebook`, `tiktok`, `threads`, `youtube`, `reddit`, else `other`), one row
+per pair per UTC day (`scripts/marjorie/lib/growth-campaign-visits.mjs`,
+`apps/web/lib/campaign-visit.ts`; rows from before 2026-12-17 are
+`utm-visit:<family>` and read as channel `unknown`). The posters set
+`utm_source=<outlet>&utm_medium=social` on every site link at send time
+(`scripts/social/lib/caption-links.mjs`), so a caption shared by Instagram and
+the Page is counted per outlet. Rule 6a sets `utm_campaign` to that family verbatim, so
 every beat in a family shares one bucket and the finest readable grain is
 ~14-16 traceable pageviews a week across four buckets. An arm of three posts
 cannot be separated inside that. Making it readable means a per-item UTM

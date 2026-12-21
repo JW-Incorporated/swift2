@@ -2,33 +2,52 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
-## #189 🟡 [DECIDE] #7535 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-15 -->
-<!-- marjorie-chase: 96h issue=7535 -->
-<!-- ha verify: issue-closed 7535 -->
+## #195 🔴 [BLOCKING] Let Claude reach the new Quen window (~1 min)
+<!-- ha filed=2026-12-21 -->
 
-**Why:** Marjorie dispatched it on 2026-12-07 (appearance-discovery: don't stage bare-title YouTube intents to social/inbox). Nothing has moved since 2026-12-11. Holder: unclaimed.
+**Why:** You want Quen to post the Facebook group comments. The old Quen (4T Watches window) stopped taking messages, so Claude opened a new Quen window in the Swift2 folder. Claude can only send it work after you allow that once, by design.
+**Steps:**
+1. Click the new Quen window (opened 08:25, folder Swift2).
+2. Type `/remote on` and press Enter, then choose Allow/Yes in the box that asks.
+3. Leave the window open.
+**Worked if:** Claude's `agent-bridge list` shows a quen row whose folder ends in Swift2.
+
+## #194 🟢 [UPGRADE] Type a postal address into the newsletter footer (~1 min)
+<!-- ha filed=2026-12-20 -->
+
+**Why:** The Buttondown account, its name and the `BUTTONDOWN_API_KEY` secret are done (Claude, 12-20). The anti-spam law needs a postal address in every email, and only you know which one to use. A PO box is fine.
+**Steps:**
+1. Open https://buttondown.com/settings/email (Chrome tab is open), click the Mailing address box under Sender, type the address. It saves itself.
+2. Reply `done` here.
+**Worked if:** the Mailing address box is filled when the page is reloaded.
+
+## #191 🟢 [UPGRADE] Tell us what Instagram's Account Status screen says (~2 min)
+<!-- ha filed=2026-12-17 -->
+
+**Why:** Fable's traffic plan: our Instagram posts reach almost no one. If Instagram has stopped recommending the account, more posting won't help, and this screen is the only place that shows it.
 
 **Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+1. In the Instagram app on the Long Live account: Profile → ☰ menu → Settings and activity → Account Status.
+2. Screenshot it and send it in chat, or say whether it shows "You can be recommended" for each item.
 
-**Worked if:** the next brief no longer lists #7535 under stalled.
+**Worked if:** we know whether the account can be recommended to non-followers.
 
-## #188 🟡 [DECIDE] #7534 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-15 -->
-<!-- marjorie-chase: 96h issue=7534 -->
-<!-- ha verify: issue-closed 7534 -->
+## #190 🟢 [UPGRADE] Paste two tracking links into our bios, on your phone (~5 min)
+<!-- ha filed=2026-12-17 -->
 
-**Why:** Marjorie dispatched it on 2026-12-07 (check-drafts: enforce utm_campaign equals campaign family prefix (rule 6a)). Nothing has moved since 2026-12-11. Holder: unclaimed.
+**Why:** Instagram and TikTok captions can't hold clickable links, so the bio link is how those visitors reach the site. A tagged link lets the weekly numbers show which channel sent each visit.
 
 **Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+1. Instagram app, Long Live account: Edit profile → Links → set the link to `https://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+2. TikTok app, @long.live.taylor2: Edit profile → Website → `https://www.longlivets.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
+3. TikTok shows no Website field below 1,000 followers (we have 0): Settings and privacy → Account → Switch to Business account, then repeat step 2.
+4. Claude checked on 12-20: Instagram web says links are app-only, TikTok web has no Website field, and Chrome's Instagram is another account. Claude set the TikTok bio text.
 
-**Worked if:** the next brief no longer lists #7534 under stalled.
+**Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
 
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->

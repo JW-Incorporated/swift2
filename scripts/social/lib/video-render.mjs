@@ -201,15 +201,20 @@ export function buildEntry({ itemId, title, probe, bytes, sha256, poster, render
 export const upsertEntry = (videos, entry) =>
   [...(videos ?? []).filter((video) => video?.id !== entry.id), entry].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
+/** Media kinds that give a sheet row a lead image the renderer can build a video from. */
+const LEAD_IMAGE_KINDS = new Set(['thumbnail', 'photo', 'video']);
+
 /**
  * The scheduled pick: the first `cap` moments of a new-on-site feed that have
  * no library video at all. A moment whose only media is an Instagram embed has
- * no lead image on its sheet, so it is not offered to the renderer.
+ * no lead image on its sheet, and since issue #7233 the sheet also carries
+ * media-less fan and fashion rows (`mediaKind: null`); neither is offered to
+ * the renderer, which needs a real image to render from.
  */
 export function pickNewest(moments, videos, cap = 3) {
   const have = new Set((videos ?? []).map((video) => video?.itemId));
   return (moments ?? [])
-    .filter((m) => ITEM_ID_RE.test(m?.id ?? '') && m.mediaKind !== 'instagram' && !have.has(m.id))
+    .filter((m) => ITEM_ID_RE.test(m?.id ?? '') && LEAD_IMAGE_KINDS.has(m.mediaKind) && !have.has(m.id))
     .slice(0, cap)
     .map((m) => m.id);
 }

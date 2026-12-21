@@ -1,6 +1,7 @@
 import {
   THREADS,
   confidenceLabel,
+  confidenceQualifier,
   getEra,
   hasRealPrimaryImage,
   primaryImageRef,
@@ -100,24 +101,66 @@ export interface StoryPageMeta {
 }
 
 const MAX_DESCRIPTION = 160;
+/** A result list cuts a longer title; the headline part is clamped on a word to fit. */
+export const MAX_TITLE = 70;
+
+/**
+ * The headline as a search result reads it: one that opens on her pronoun names her instead
+ * ("Her masters get sold again" → "Taylor Swift’s masters get sold again"), because a result
+ * list is read without the page that says whose story it is. "She'd"/"She'll"/"She've" and a
+ * "Her" that is not possessive ("Her and Travis…") are left alone and take the "Taylor Swift — "
+ * prefix instead. Every other headline is unchanged.
+ */
+export function searchHeadline(title: string): string {
+  return title
+    .replace(/^She['’]s(?=\s)/, 'Taylor Swift is')
+    .replace(/^She(?=\s)/, 'Taylor Swift')
+    .replace(/^Her(?=\s)(?!\s+(?:and|or|to|with|for|at)\b)/, 'Taylor Swift’s');
+}
+
+/**
+ * Whether a line names her: "Taylor Swift", or a lone "Taylor" ("credits Taylor", "Taylor’s song"),
+ * never another Taylor ("Elizabeth Taylor", "Taylor Lautner").
+ */
+export function namesHer(text: string): boolean {
+  return /\bTaylor Swift\b|(?<![A-Z][a-z]+ )\bTaylor\b(?! [A-Z])/.test(text);
+}
 
 export function storyPageMeta(item: ContentItem): StoryPageMeta {
   const year = item.date.slice(0, 4);
-  // A headline that never says whose story it is gets her name, so the title stands on its own in a result list.
-  // A sub-confirmed story says so first, in every line a result list or a shared link shows: these
-  // are read without the page, so its chip cannot speak for them (docs/decisions.md 2026-07-19).
+  // The title leads with what was searched: the named headline, and her name first when the
+  // headline never says it (docs/decisions.md 2026-12-18). A sub-confirmed story says so before
+  // anything else, in every line a result list or a shared link shows: these are read without
+  // the page, so its chip cannot speak for them (docs/decisions.md 2026-07-19).
   const headline = qualifiedHeadline(item);
   const label = confidenceLabel(item.confidence);
-  const title = /\bTaylor\b/.test(item.title)
-    ? `${headline} (${year}) — Long Live`
-    : `${headline} — Taylor Swift, ${year} — Long Live`;
+  const qualifier = confidenceQualifier(item.confidence);
+  const named = searchHeadline(item.title);
+  const opening = qualifier ? `${qualifier}: ` : '';
+  const ending = ` (${year}) — Long Live`;
+  // clampOnWord can add one character (the ellipsis), so each budget leaves room for it.
+  const fit = (prefix: string) =>
+    clampOnWord(named, MAX_TITLE - opening.length - prefix.length - ending.length - 1);
+  // Her name must survive the clamp: a headline that only names her past the cut takes the prefix.
+  const bare = fit('');
+  const title = namesHer(bare)
+    ? `${opening}${bare}${ending}`
+    : `${opening}Taylor Swift — ${fit('Taylor Swift — ')}${ending}`;
+  // The description is the stored summary, opened by her name when its opening never says it and by the
+  // date when it does not already carry the year.
+  const lead = [
+    namesHer(item.summary.slice(0, 100)) ? '' : 'Taylor Swift',
+    item.summary.slice(0, 100).includes(year) ? '' : item.dateLabel,
+  ]
+    .filter(Boolean)
+    .join(', ');
   // Its photo would pass for proof on its own, so it is shared as the card, which carries the label.
   const photo = !label && hasRealPrimaryImage(item) ? primaryImageRef(item) : undefined;
   return {
     title,
     headline,
     description: clampOnWord(
-      `${label ? `${label}. ` : ''}${item.dateLabel}: ${item.summary}`,
+      `${label ? `${label}. ` : ''}${lead ? `${lead}: ` : ''}${item.summary}`,
       MAX_DESCRIPTION,
     ),
     path: storyPath(storyKey(item)),

@@ -79,10 +79,18 @@ account per the automation-account-ownership policy (D1=B, 2026-08-31).
 IG/X.** Tree (the active social media manager) clears his own `tree/draft/*`
 PRs by dispatching `.github/workflows/social-tree-approve.yml` with the PR
 number; that main-only workflow requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs trusted
-`check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails).
+`check-drafts`, mints a signed v4 stamp and merges (removing the stamp if a run fails).
+**Amended 2026-12-17 (owner decision, final): posts go out automatically, gated by an
+Opus peer review** (`docs/decisions.md` 2026-12-17, `docs/social/pipeline.md` "Peer review
+instead of the owner's ✅"). Every IG/X/Facebook-Page queue item (reels, carousels, stories
+included) is cleared by the independent judge's peer review — not a duplicate, engaging,
+Swiftie voice (`scripts/social/lib/peer-review.mjs`) — and the stamp is kind `peer-review`,
+signing the judge record's verdict hash; a judge error is a hold, never a pass. The Discord
+message is a heads-up with a veto ("reply or ❌ to stop it"); the owner's ✅ still works as a
+manual override. Facebook GROUP comments are posted by Quen, the owner's local agent session, not by a person (owner, 2026-12-21; `docs/decisions.md`, `docs/social/group-comments.md`).
 `social-poster.yml` stays clock-dispatched, never by agents. Every OTHER agent
 still never merges a `social-draft` PR, never dispatches `social-poster.yml`,
-and never writes an `approval` key. Poster caps: 1 item or one pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness. During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required. The paragraph below describes the older
+and never writes an `approval` key. Poster caps: 1 item or one pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness. The paragraph below describes the older
 reaction-stamp mechanism, still the model for any item not cleared by Tree's
 workflow.
 

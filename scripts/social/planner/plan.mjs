@@ -13,6 +13,7 @@ import { STARTING_WEEK } from './mix.mjs';
 import { ERA_IDS } from './material.mjs';
 import { LOOP_COUNT, bankMoods } from './music.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
+import { EVENT_PLAN } from '../lib/event-plan.mjs';
 
 const DAY_MS = 86_400_000;
 const KEYS = [-5, -3, -1, 0, 2, 4, 6];
@@ -193,9 +194,20 @@ export async function makePlan({ from, days = 14, today = from, perDay = 1, week
   const told = (sunday) => counting.some((e) => e.kind === 'week' && [sunday, addDays(sunday, 1)].includes(e.date));
   // A Sunday is kept for it, until there turns out to be too little news: then the day is as open as any other.
   const quiet = new Set();
+  // An event week (event-plan.mjs): its round-up waits for the results and is made on the event's own day, which is kept for it.
+  const held = new Set();
+  for (const { roundUpOn } of EVENT_PLAN) {
+    const sunday = addDays(roundUpOn, -((weekday(roundUpOn) + 7) % 7));
+    if (!dates.includes(roundUpOn) && !dates.includes(sunday)) continue;
+    held.add(sunday);
+    quiet.add(sunday);
+    if (!places.week || told(sunday) || !dates.includes(roundUpOn) || onDay(roundUpOn) >= perDay) continue;
+    if (roundUpOn > today || world.news === false) slots.push({ date: roundUpOn, kind: 'week', waiting: true });
+    else await fill('week', roundUpOn);
+  }
   for (const date of dates) {
     const sunday = weekday(date) === 0 ? date : weekday(date) === 1 && date === today ? addDays(date, -1) : null;
-    if (!sunday || !places.week || told(sunday) || onDay(date) >= perDay || inWeek(date) >= places.total) continue;
+    if (!sunday || held.has(sunday) || !places.week || told(sunday) || onDay(date) >= perDay || inWeek(date) >= places.total) continue;
     if (date > today || world.news === false) slots.push({ date, kind: 'week', waiting: true });
     else if (!(await fill('week', date))) quiet.add(date);
   }

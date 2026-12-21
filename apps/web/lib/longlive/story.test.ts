@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERAS, confidenceLabel, hasRealPrimaryImage } from '@swift2/experience';
+import { ERAS, confidenceLabel, confidenceQualifier, hasRealPrimaryImage } from '@swift2/experience';
 
 import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
@@ -11,7 +11,10 @@ import {
   coveredBy,
   findStory,
   isIndexableStory,
+  namesHer,
   newestPublishedOn,
+  MAX_TITLE,
+  searchHeadline,
   stories,
   storiesForEra,
   storyKey,
@@ -22,6 +25,13 @@ import {
 } from './story';
 
 /** U+FFFD, or UTF-8 read as Latin-1 (the two usual shapes of a mis-saved dash or accent). */
+/** The headline part of a story title: no label, no name prefix, no year and site, no ellipsis. */
+const titleHeadline = (title: string) =>
+  title
+    .replace(/ \(\d{4}\) — Long Live$/, '')
+    .replace(/^(Unconfirmed|Debunked): /, '')
+    .replace(/^Taylor Swift — /, '')
+    .replace(/…$/, '');
 const DAMAGED_TEXT = /\uFFFD|\u00E2\u20AC|\u00C3[\u0080-\u00BF]/;
 const covered = CONTENT.filter((item) => coverOf(item));
 const metas = stories().map((item) => ({ item, meta: storyPageMeta(item) }));
@@ -95,10 +105,56 @@ describe('story pages: every page is distinct', () => {
     ];
     expect(new Set(titles).size).toBe(titles.length);
     for (const { item, meta } of metas) {
-      expect(meta.title, item.id).toContain(item.title);
+      // The headline, whole or cut on a word, and the full title short enough for a result list.
+      expect(searchHeadline(item.title).startsWith(titleHeadline(meta.title)), item.id).toBe(true);
+      expect(meta.title.length, item.id).toBeLessThanOrEqual(MAX_TITLE);
       expect(meta.title, item.id).toContain(item.date.slice(0, 4));
       expect(meta.title, item.id).toMatch(/Taylor.* — Long Live$/);
+      // A headline that never names her gets her name first, after a sub-confirmed story's label.
+      const label = confidenceQualifier(item.confidence);
+      if (!namesHer(titleHeadline(meta.title))) {
+        expect(meta.title, item.id).toMatch(new RegExp(`^${label ? `${label}: ` : ''}Taylor Swift — `));
+      }
     }
+  });
+
+  it('names her instead of a pronoun at the start of a headline, and changes nothing else', () => {
+    expect(searchHeadline('Her masters get sold again')).toBe('Taylor Swift’s masters get sold again');
+    expect(searchHeadline('She trademarks "This Sick Beat"')).toBe('Taylor Swift trademarks "This Sick Beat"');
+    expect(searchHeadline("She's Time's 2023 Person of the Year")).toBe("Taylor Swift is Time's 2023 Person of the Year");
+    expect(searchHeadline('Shell game')).toBe('Shell game');
+    expect(searchHeadline('Here comes the bride')).toBe('Here comes the bride');
+    expect(searchHeadline('Gracie Abrams credits her')).toBe('Gracie Abrams credits her');
+  });
+
+  it('leaves She’d, She’ll and She’ve alone, for the prefix to name her', () => {
+    for (const title of ["She'd do it again", 'She’d do it again', "She'll be there", 'She’ll be there', "She've been", 'She’ve been']) {
+      expect(searchHeadline(title)).toBe(title);
+    }
+  });
+
+  it('reads Her as possessive only when a noun follows, not and/or/to/with/for/at', () => {
+    expect(searchHeadline('Her first Vogue cover')).toBe('Taylor Swift’s first Vogue cover');
+    for (const word of ['and', 'or', 'to', 'with', 'for', 'at']) {
+      expect(searchHeadline(`Her ${word} Travis`)).toBe(`Her ${word} Travis`);
+    }
+  });
+
+  it('tells her name from another Taylor', () => {
+    expect(namesHer('Taylor Swift’s masters')).toBe(true);
+    expect(namesHer('and credits Taylor for the idea')).toBe(true);
+    expect(namesHer('Taylor’s Toy Story 5 song')).toBe(true);
+    expect(namesHer('drawing on Elizabeth Taylor’s 1950 wedding dress')).toBe(false);
+    expect(namesHer('Taylor Lautner on set')).toBe(false);
+  });
+
+  it('leads a story title with the plain headline and her name', () => {
+    const shamrock = metas.find(({ item }) => storyKey(item) === 'shamrock-masters-sale')!;
+    expect(shamrock.meta.title).toBe('Taylor Swift’s masters get sold again — this time… (2020) — Long Live');
+    expect(shamrock.meta.title.length).toBeLessThanOrEqual(70);
+    const gown = metas.find(({ item }) => storyKey(item) === 'wedding-gown-dior-anderson')!;
+    expect(gown.meta.title.startsWith('Taylor Swift — The wedding gown')).toBe(true);
+    expect(gown.meta.description.startsWith('Taylor Swift, July 3, 2026: ')).toBe(true);
   });
 
   it('gives every story and every era a description no other page has, of a useful length', () => {
@@ -109,8 +165,14 @@ describe('story pages: every page is distinct', () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
     for (const { item, meta } of metas) {
       const label = confidenceLabel(item.confidence);
-      const opening = `${label ? `${label}. ` : ''}${item.dateLabel}: `;
+      const lead = [
+        namesHer(item.summary.slice(0, 100)) ? '' : 'Taylor Swift',
+        item.summary.slice(0, 100).includes(item.date.slice(0, 4)) ? '' : item.dateLabel,
+      ].filter(Boolean).join(', ');
+      const opening = `${label ? `${label}. ` : ''}${lead ? `${lead}: ` : ''}`;
       expect(meta.description.startsWith(opening), item.id).toBe(true);
+      // Every description names her, and says when unless the summary already does.
+      expect(meta.description, item.id).toMatch(/Taylor/);
       expect(meta.description.length, item.id).toBeGreaterThanOrEqual(40);
       expect(meta.description.length, item.id).toBeLessThanOrEqual(161);
     }
@@ -171,6 +233,7 @@ describe('story pages: sitemap', () => {
   it('lists every era and every indexable story once, and nothing below the floor, covered or renamed', () => {
     expect(findablePaths()).toEqual([
       ...ERAS.map((era) => `/era/${era.id}`),
+      '/blank-spaces',
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);
     const storyUrls = urls.filter((url) => url.startsWith(`${CANONICAL_ORIGIN}/story/`));

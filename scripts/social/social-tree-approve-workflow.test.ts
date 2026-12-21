@@ -97,10 +97,10 @@ describe('social-tree-approve.yml', () => {
     };
     expect(step('stamp-tree-auto.mjs --pr')).toMatch(/^name: Mint the tree-auto stamp[^\n]*\n {8}id: stamp\n/);
     const guard = "\n        if: steps.stamp.outputs.pending != 'true'\n";
-    for (const needle of ['git push origin "HEAD:refs/heads/$HEAD_REF"\n          echo "stamp_sha=', 'gh pr checks "$PR"', '--out "$RUNNER_TEMP/gate2"', 'gh pr merge "$PR"']) {
+    for (const needle of ['git push origin "HEAD:refs/heads/$HEAD_REF"\n          echo "stamp_sha=', 'gh pr checks "$PR"', '--out "$RUNNER_TEMP/gate2"', 'node scripts/social/peer-heads-up.mjs', 'gh pr merge "$PR"']) {
       expect(step(needle), needle).toContain(guard);
     }
-    expect(wf.split(guard)).toHaveLength(5);
+    expect(wf.split(guard)).toHaveLength(6);
     expect(wf).not.toMatch(/continue-on-error|always\(\)/);
     expect(step('stamp-tree-auto.mjs --pr')).not.toMatch(/\|\||set \+e/);
     expect(at('id: stamp')).toBeLessThan(at("if: steps.stamp.outputs.pending != 'true'"));

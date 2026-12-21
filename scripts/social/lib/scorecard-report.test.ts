@@ -36,6 +36,7 @@ describe('isoWeekWindow', () => {
 describe('familyOf / summarizeReasons', () => {
   it('uses the first campaign segment when it is a known family, else (unrecognized)', () => {
     expect(familyOf('thread:fashion:quiz')).toBe('thread');
+    for (const f of ['news', 'reel', 'carousel', 'bio']) expect(familyOf(`${f}:x`)).toBe(f);
     expect(familyOf('era-deep-cut:x')).toBe('(unrecognized)');
     expect(familyOf(undefined)).toBe('(unrecognized)');
   });

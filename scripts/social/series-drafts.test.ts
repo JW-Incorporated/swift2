@@ -10,7 +10,7 @@ import { HOUR, REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 import { createHash } from 'node:crypto';
 import { laneSwitch } from '../ops/lane-pause.mjs';
 import { readScheduledItems } from './lib/piece-memory.mjs';
-import { OPEN_LATE_HOURS, OPEN_LEAD_HOURS, branchFault, output, plan, putDraft, seriesFault, stage } from './series-drafts.mjs';
+import { OPEN_LATE_HOURS, OPEN_LEAD_HOURS, branchFault, openedItem, output, plan, putDraft, seriesFault, stage } from './series-drafts.mjs';
 import { SCHEDULED_DIR } from './store-reel.mjs';
 
 const SERIES_ID = 'blank-spaces-rel-harris';
@@ -124,6 +124,20 @@ describe('putDraft', () => {
     expect(out.body).toMatch(/only the owner's own tick/);
     expect(() => putDraft({ root, id: item.reelId, env: {} })).toThrow(/already there/);
   });
+  it.each([
+    ['2026-12-23', ['instagram', 'facebook', 'tiktok']],
+    ['2026-12-21', ['instagram', 'facebook']],
+  ])('a reel staged for Instagram and Facebook and opened for %s gets the targets of TikTok\'s start (lib/tiktok-rollout.mjs)', (day, targets) => {
+    const id = `${SERIES_ID}-${day}`;
+    const item = seriesItem({ reelId: id, media: [`/social/library/reels/${id}.jpg`], scheduledAt: `${day}T20:00:00Z`, targets: ['instagram', 'facebook'] });
+    schedule(item);
+    putDraft({ root, id, env: {} });
+    const queued = JSON.parse(readFileSync(path.join(root, 'social/queue', `${id}.json`), 'utf8'));
+    expect(queued.targets).toEqual(targets);
+    expect(queued).toEqual(openedItem(item));
+    // The staged file stays as it was: the rule is applied when the draft opens.
+    expect(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')).targets).toEqual(['instagram', 'facebook']);
+  });
   it('refuses under the freeze, an unlisted film and a bad name, writing nothing', () => {
     const item = seriesItem({ video: { ...seriesItem().video, sha256: RETIRED } });
     schedule(item);
@@ -167,6 +181,12 @@ describe('social-series-drafts.yml', () => {
     expect(wf.jobs.due.if).toMatch(/github\.ref == 'refs\/heads\/main'/);
     expect(wf.jobs.due.if).toMatch(/vars\.SOCIAL_FREEZE == ''/);
     expect(wf.jobs.open.needs).toBe('due');
+  });
+  it('pulls the LFS posters before due checks them (#7945)', () => {
+    const run = wf.jobs.due.steps.find((s: { id?: string }) => s.id === 'due').run as string;
+    const pull = run.indexOf('git lfs pull --include "social/scheduled/*.jpg"');
+    expect(pull).toBeGreaterThan(-1);
+    expect(pull).toBeLessThan(run.indexOf('series-drafts.mjs due'));
   });
   it("obeys the reel lane's switch, and the home clock reads it as the lane's", () => {
     expect(wf.jobs.due.if).toMatch(/^vars\.SOCIAL_VIDEO_ENABLED == 'true' && /);

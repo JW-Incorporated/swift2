@@ -34,6 +34,11 @@
 // the site item the caption's `?item=` link points at (lib/site-item-reference.mjs, read from
 // the checked-out main's seed files), so a detail that is on the linked page is supported.
 //
+// Every draft also gets the peer review (lib/peer-review.mjs, docs/decisions.md 2026-12-17): a deterministic
+// duplicate check against posted history (--history-root, default the cwd: main's checkout), main's queue,
+// the other open draft PRs (--others, from judge-target.mjs others) and this PR's own files, then one more
+// claude-opus-5-5 call for engaging and Swiftie voice. It lands in critique.judge.review, signed with the scores.
+//
 // Exit 0 when every draft ended up with a valid judge record (a low score is
 // recorded, not an error: the approval gate decides). Exit 1 when any call
 // was unavailable/invalid, so a workflow never commits a partial result.
@@ -62,6 +67,7 @@ import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
 import { plannerMade } from './lib/made-by.mjs';
+import { PEER_REVIEW_SCHEMA, PEER_REVIEW_SYSTEM_PROMPT, buildPeerReviewUserMessage, buildReviewRecord, findDuplicate, heldBackLine, parsePeerReview } from './lib/peer-review.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -92,10 +98,10 @@ export async function judgeCaption({ platform, body, why }, { claude = callClaud
   return parsed ? { status: 'ok', ...parsed } : { status: 'invalid', reason: 'invalid_scores' };
 }
 
-/** True only for a judge record whose signature verifies for this file, body and model; any other record (including one the drafter wrote) is ignored and re-judged. */
+/** True only for a judge record whose signature verifies for this file, body and model and that carries a peer review; any other record (including one the drafter wrote, or one from before the peer review) is ignored and re-judged. */
 export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' } = {}) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
+  return Boolean(judge) && Boolean(judge.review) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
 }
 
 /**
@@ -117,8 +123,29 @@ export function signItem(item, file, key) {
   return { ...item, critique: { ...item.critique, judge: { ...item.critique.judge, sig: signJudge(item.critique.judge, file, key) } } };
 }
 
+/**
+ * The peer review (lib/peer-review.mjs): the deterministic duplicate check first, and only without a hit one
+ * model call for duplicate-in-other-words, engaging and voice. Returns `{ status: 'ok', record }` or an error
+ * outcome; an error is never a pass (the run fails and nothing is approved).
+ */
+export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), peer }) {
+  const { hit, nearest } = findDuplicate(item, { posted: peer.posted, queued: peer.queued, now: now().getTime(), name: peer.name });
+  if (hit) return { status: 'ok', record: buildReviewRecord({ hit }) };
+  const response = await claude({
+    caller: 'social-peer-review',
+    priority: 'P1',
+    model,
+    system: `${PEER_REVIEW_SYSTEM_PROMPT}\nReturn only JSON matching the required schema.`,
+    user: buildPeerReviewUserMessage({ platform: item.platform, body: item.body, nearest, now: now() }),
+    schema: PEER_REVIEW_SCHEMA,
+  });
+  if (response.status !== 'ok') return { status: response.status, reason: `peer review: ${response.reason ?? 'unknown'}` };
+  const parsed = parsePeerReview(response.data);
+  return parsed ? { status: 'ok', record: buildReviewRecord({ model: parsed }) } : { status: 'invalid', reason: 'peer review: invalid answer' };
+}
+
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
-export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, storyJudge, root } = {}) {
+export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, storyJudge, root, peer } = {}) {
   const own = plannerMade(item) && item.critique === undefined;
   if ((!own && (item?.critique === null || typeof item?.critique !== 'object')) || typeof item.body !== 'string') {
     return { item, outcome: { status: 'invalid', reason: 'draft has no critique object or body' } };
@@ -131,15 +158,46 @@ export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () =>
   else result = await judgeCaption(item, { claude, model, now, siteItemLookup });
   if (result.status !== 'ok') return { item, outcome: result };
   const judge = buildJudgeRecord({ model, scores: result.scores, body: judgedContent(item), at: now().toISOString() });
+  if (peer) {
+    const review = await peerReviewItem(item, { claude, model, now, peer });
+    if (review.status !== 'ok') return { item, outcome: review };
+    judge.review = review.record;
+  }
   return { item: { ...item, critique: { ...item.critique, judge } }, outcome: result };
 }
 
-function summaryLine(file, outcome) {
+function summaryLine(file, outcome, judged) {
   if (outcome.status === 'skipped') return `- \`${file}\`: already judged`;
   if (outcome.status !== 'ok') return `- \`${file}\`: NOT judged (${outcome.reason})`;
   const scores = JUDGE_DIMENSIONS.map((d) => `${d} ${outcome.scores[d]}`).join(', ');
   const low = JUDGE_DIMENSIONS.filter((d) => outcome.scores[d] < 4).map((d) => `${d}: ${outcome.reasons[d]}`);
-  return `- \`${file}\`: ${scores}${low.length ? `\n  - below 4 — ${low.join(' | ')}` : ''}`;
+  const held = judged?.critique?.judge?.review ? heldBackLine(judged.critique.judge) : null;
+  const review = judged?.critique?.judge?.review ? `\n  - peer review: ${held ?? 'passed (duplicate, engaging, voice)'}` : '';
+  return `- \`${file}\`: ${scores}${low.length ? `\n  - below 4 — ${low.join(' | ')}` : ''}${review}`;
+}
+
+const readJsonDir = (dir) => {
+  try {
+    return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ name: f.slice(0, -5), item: JSON.parse(readFileSync(path.join(dir, f), 'utf8')) }));
+  } catch (err) {
+    if (err?.code === 'ENOENT') return [];
+    throw err;
+  }
+};
+
+/**
+ * What the duplicate check compares against: main's social/posted (the workflow lays the poster\'s rolling
+ * records over it first) and social/queue, the drafts of every other open draft PR (\`others\`, written by
+ * judge-target.mjs others), and the other files of this PR. An unreadable posted history throws: the
+ * check must never pass on a guess.
+ */
+export function peerContext({ root, others = [], files = [] }) {
+  const posted = readJsonDir(path.join(root, 'social', 'posted')).map((e) => e.item);
+  if (posted.length === 0) throw new Error('peer review: social/posted is empty or unreadable; refusing to check duplicates without history');
+  const own = files.map((f) => ({ name: path.basename(f, '.json'), item: JSON.parse(readFileSync(f, 'utf8')) }));
+  const ownNames = new Set(own.map((e) => e.name));
+  const queued = [...readJsonDir(path.join(root, 'social', 'queue')).filter((e) => !ownNames.has(e.name)), ...others, ...own];
+  return { posted, queued };
 }
 
 function targetsFrom(args) {
@@ -149,7 +207,7 @@ function targetsFrom(args) {
     if (!dir) throw new Error('--dir requires a path');
     return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f));
   }
-  const skip = new Set(['--summary', '--model', '--judged-out', '--reasons-out', '--pass', '--already']);
+  const skip = new Set(['--summary', '--model', '--judged-out', '--reasons-out', '--pass', '--already', '--others', '--history-root']);
   return args.filter((a, i) => !a.startsWith('--') && !skip.has(args[i - 1]));
 }
 
@@ -183,6 +241,8 @@ async function main() {
     console.log('judge-drafts: no draft files to judge.');
     return 0;
   }
+  const othersFlag = flag(args, '--others');
+  const peer = peerContext({ root: path.resolve(flag(args, '--history-root') ?? process.cwd()), others: othersFlag ? JSON.parse(readFileSync(othersFlag, 'utf8')) : [], files });
   const alreadyFlag = flag(args, '--already');
   const already = new Set(
     alreadyFlag ? JSON.parse(readFileSync(alreadyFlag, 'utf8')).map((f) => path.resolve(f)) : [],
@@ -196,14 +256,14 @@ async function main() {
     const item = JSON.parse(readFileSync(file, 'utf8'));
     const { item: judged, outcome } = already.has(path.resolve(file)) && judgedThisRun(item, model)
       ? { item, outcome: { status: 'skipped', reason: 'already judged in this run' } }
-      : await judgeItem(item, { model, root: path.resolve(path.dirname(file), '..', '..') });
+      : await judgeItem(item, { model, root: path.resolve(path.dirname(file), '..', '..'), peer: { ...peer, name: path.basename(file, '.json') } });
     if (outcome.status === 'ok') {
       writeFileSync(file, `${JSON.stringify(judged, null, 2)}\n`);
       judgedFiles.push(file);
       reasons[path.basename(file)] = { scores: outcome.scores, reasons: outcome.reasons };
     } else if (outcome.status !== 'skipped') failed = true;
-    if (checkJudge(judged, { required: true }).length > 0) allPass = false;
-    lines.push(summaryLine(path.basename(file), outcome));
+    if (checkJudge(judged, { required: true, requireReview: true }).length > 0) allPass = false;
+    lines.push(summaryLine(path.basename(file), outcome, judged));
   }
   const pass = flag(args, '--pass');
   const label = pass ? ` — judge pass ${pass}` : '';

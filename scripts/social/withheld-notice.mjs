@@ -8,6 +8,10 @@
 //
 // The same for a piece that was approved and went nowhere: its PR is still open, or it was given up unposted.
 //
+// And, run by social-draft-judge.yml right after a judge pass that leaves a draft refused (--held), one
+// "held back: <check>, <why>" line per post that failed the peer review (lib/peer-review.mjs): the same
+// run's rescue closes that PR at once, so the sweep below would never see it.
+//
 // Run by social-approval-poll.yml, in a job of its own. Reads PR files through the API as data.
 // Never approves, judges, stamps, merges or posts.
 //   node scripts/social/withheld-notice.mjs --repo OWNER/NAME
@@ -20,6 +24,7 @@ import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
 import { hasCurrentJudgeRecord, listPages, QUEUE_RE, readQueueItem, resolveTarget } from './judge-target.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
+import { heldBackLine } from './lib/peer-review.mjs';
 import { hasOwnLane, judgedContent, reelDeadline, reelRecordName } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { lateStory } from './lib/story-lead.mjs';
@@ -109,6 +114,38 @@ export const channelLine = (repo, pr, held) =>
 export const commentBody = (held) =>
   [held.some((h) => WENT_NOWHERE.includes(h.code)) ? 'These pieces did not go out:' : 'These pieces cannot be approved yet, and no message for them is on its way:', '', ...held.map((h) => `- \`${h.name}\`: ${h.why}. Next: ${h.next}.`), '', ...held.map((h) => `<!-- social-withheld: ${h.key} -->`)].join('\n');
 
+/** One channel line per post (a campaign pair counts once) whose signed judge record failed the peer review. `drafts` = `[{ name, item }]`. */
+export function heldBackLines(repo, pr, drafts) {
+  const seen = new Set();
+  const lines = [];
+  for (const { name, item } of drafts) {
+    const judge = item?.critique?.judge;
+    const held = judge?.review ? heldBackLine(judge) : null;
+    const post = item?.campaign || name;
+    if (!held || seen.has(post)) continue;
+    seen.add(post);
+    lines.push(`\`${String(name).replace(/[`\s]+/g, ' ')}\` in PR #${pr}, ${held.replace(/`+/g, ' ')}. <https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`);
+  }
+  return lines;
+}
+
+/** Posts heldBackLines; returns how many the channel refused. */
+export async function tellHeldBack({ repo, pr, drafts, webhook, fetchImpl = fetch, log = console.log }) {
+  let errors = 0;
+  for (const content of heldBackLines(repo, pr, drafts)) {
+    if (!webhook) {
+      log('::warning::withheld-notice: SOCIAL_APPROVAL_WEBHOOK_URL is not set; held-back line not sent');
+      return 1;
+    }
+    const res = await fetchImpl(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, flags: 4, allowed_mentions: { parse: [] } }) }).catch(() => ({ ok: false, status: 'nothing' }));
+    if (!res.ok) {
+      errors += 1;
+      log(`::warning::withheld-notice: the channel answered ${res.status} for a held-back line`);
+    } else log(`withheld-notice: ${content.split('\n')[0]}`);
+  }
+  return errors;
+}
+
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 /** One PR that cannot be read or told about never hides the others; it is a warning and comes round again. */
@@ -143,6 +180,13 @@ async function main() {
   const argv = process.argv.slice(2);
   const repo = argv[argv.indexOf('--repo') + 1] ?? '';
   if (!argv.includes('--repo') || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) throw new Error('usage: withheld-notice.mjs --repo OWNER/NAME');
+  if (argv.includes('--held')) {
+    const pr = Number(argv[argv.indexOf('--pr') + 1]);
+    if (!Number.isInteger(pr) || pr <= 0) throw new Error('usage: withheld-notice.mjs --repo OWNER/NAME --pr N --held <file.json …>');
+    const files = argv.slice(argv.indexOf('--held') + 1).filter((a) => !a.startsWith('--'));
+    const drafts = files.map((f) => ({ name: path.basename(f, '.json'), item: JSON.parse(readFileSync(f, 'utf8')) }));
+    return (await tellHeldBack({ repo, pr, drafts, webhook: process.env.SOCIAL_APPROVAL_WEBHOOK_URL })) > 0 ? 1 : 0;
+  }
   const { errors } = await tellWithheld({ repo, webhook: process.env.SOCIAL_APPROVAL_WEBHOOK_URL, root: process.cwd() });
   return errors > 0 ? 1 : 0;
 }

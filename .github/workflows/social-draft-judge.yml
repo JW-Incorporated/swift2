@@ -58,8 +58,9 @@
 # file, so a re-triggered run cannot spend a second rewrite.
 #
 # This job SKIPS when the PR's head commit is one of this machinery's own
-# commits (#6890): a judge commit, a rewrite commit, or social-tree-approve's
-# `tree-auto` stamp. Judging again on top of a stamp is what darkened the
+# commits (#6890): a judge commit, a rewrite commit, social-tree-approve's
+# `tree-auto`/peer-review stamp, or social-approval-poll's ✅ stamp
+# ("social-approval: stamp", PR #7853). Judging again on top of a stamp is what darkened the
 # account from 2026-11-10 (PRs #6766, #6804, #6839, and runs 42877756902 /
 # 43080112682 / 43483894115) — the judge pushed a fresh record on the
 # `synchronize` the stamp commit fired, the PR head moved out from under the
@@ -67,6 +68,16 @@
 # checks reported on the branch", and the run reverted the stamp and closed
 # the draft. Skipping writes no judge record, so it can never let an unjudged
 # caption through: it only declines to move a head that approval has pinned.
+#
+# Peer review (docs/decisions.md 2026-12-17): the same judge run also gives every draft the three
+# peer checks of scripts/social/lib/peer-review.mjs (not a duplicate, engaging, Swiftie voice), the
+# duplicate check deterministic first against the poster's posted records (rolling view laid over
+# main), main's queue and the other open draft PRs (judge-target.mjs others). A judge or review
+# error fails the step, so nothing is dispatched (held, never passed). A clean sweep dispatches
+# social-tree-approve.yml, which mints the peer-review stamp, sends the heads-up ("passed peer
+# review, posts at ...; reply or ❌ to stop it", scripts/social/peer-heads-up.mjs) and merges only
+# once Discord took it. A
+# refusal posts one "held back: <check>" line in the approval channel (withheld-notice.mjs --held).
 #
 # workflow_dispatch + calibrate_models runs scripts/social/calibrate-judge.mjs
 # over judge-calibration/social/ (gold must clear every dimension, negatives
@@ -189,8 +200,11 @@ jobs:
           # out from under its build wait and kills the draft.
           HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")
           HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")
-          if [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
-            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; then
+          # The poll's ✅ stamp commits as the plainer bot address; judging on it voids the stamp (PR #7853).
+          if { [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
+            || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
             echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
             echo "count=0" >> "$GITHUB_OUTPUT"
             exit 0
@@ -209,6 +223,17 @@ jobs:
             echo "$RUNNER_TEMP/pr/$f" >> "$RUNNER_TEMP/files.txt"
           done
           echo "count=$(wc -l < "$RUNNER_TEMP/files.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      # What the peer review's duplicate check compares against (lib/peer-review.mjs): the poster's newest
+      # posted records over main's, and the drafts of every other open draft PR. Data only.
+      - name: Gather posted history and the other open drafts for the duplicate check
+        if: steps.pin.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/social/rolling-view.mjs social-poster/state-rolling
+          node scripts/social/judge-target.mjs others --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/others.json"
 
       # Only a reel needs these: the judge looks at frames of the video (lib/reel-judge.mjs).
       - name: ffmpeg and ffprobe, when a reel is in the draft
@@ -230,7 +255,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          node scripts/social/judge-drafts.mjs --pass 1 --summary "$RUNNER_TEMP/judge-summary.md" \
+          node scripts/social/judge-drafts.mjs --pass 1 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary.md" \
             --judged-out "$RUNNER_TEMP/judged.json" --reasons-out "$RUNNER_TEMP/judge-reasons.json" "${FILES[@]}"
 
       # One rewrite pass, given the judge's written reasons (#6890). A planner's reel or carousel gets a new caption for
@@ -259,7 +284,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          node scripts/social/judge-drafts.mjs --pass 2 --summary "$RUNNER_TEMP/judge-summary-2.md" \
+          node scripts/social/judge-drafts.mjs --pass 2 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary-2.md" \
             --judged-out "$RUNNER_TEMP/judged2.json" --already "$RUNNER_TEMP/judged.json" "${FILES[@]}"
 
       # Separate step: ONLY SOCIAL_JUDGE_KEY is in its env (no Claude token, never SOCIAL_APPROVAL_KEY).
@@ -319,23 +344,27 @@ jobs:
             gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
           fi
 
-      - name: Dispatch social-tree-approve once every score clears
-        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
-        env:
-          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
-
-      # The message to the owner about a reel, a carousel or a story counts only for the commit it names, and that has to be this one.
-      - name: Send the owner the message of a judged reel, carousel or story
+      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Only a
+      # piece that still waits for the owner himself (a claim, a hand-made exception reel) gets his approval
+      # message here, for this commit, because the approval run stamps nothing for it.
+      - name: Send the owner the message of a piece only he may approve
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          if grep -Eq '"mediaKind": *"(reel|carousel|story)"' "${FILES[@]}"; then
+          # Capture first: a crash must fail this step, never read as "nothing waits for the owner".
+          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
+          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
             gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
           fi
+
+      - name: Dispatch social-tree-approve once every score and the peer review clear
+        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
 
       # A refusal, not a failure: every earlier step succeeded (a judge/rewrite/sign/push error or a
       # missing token fails its step, so this step never runs) and the last judge pass that ran
@@ -350,6 +379,16 @@ jobs:
             [ -s "$RUNNER_TEMP/$f" ] && cp "$RUNNER_TEMP/$f" "$RUNNER_TEMP/refusal/$f"
           done
           echo "refused=true" >> "$GITHUB_OUTPUT"
+      # One "held back: <check>, <why>" line per post that failed the peer review; the rescue closes the PR next.
+      - name: Tell the approval channel what the peer review held back
+        if: steps.verdict.outputs.refused == 'true'
+        continue-on-error: true
+        env:
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" --held "${FILES[@]}"
       - name: Upload the judge summaries for the rescue job
         if: steps.verdict.outputs.refused == 'true'
         uses: actions/upload-artifact@v7

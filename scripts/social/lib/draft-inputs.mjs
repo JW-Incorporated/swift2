@@ -13,6 +13,7 @@ import { isNewsExtra } from './queue.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
 import { refusedToday } from './rescue-marker.mjs';
 import { isStoryItem } from './story-item.mjs';
+import { scheduledFromPlan } from './event-plan.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -108,6 +109,9 @@ export function parseScheduledEvents(markdown) {
   return events;
 }
 
+/** The calendar's scheduled events plus the event plan's (event-plan.mjs). */
+export const withPlanned = (calendar) => [...calendar, ...scheduledFromPlan(calendar)];
+
 function groupedForDay(items, day, news) {
   const byCampaign = new Map();
   for (const { ref, data } of items) {
@@ -167,7 +171,10 @@ export function recentRejections(closedPrs, nowMs, days = 14) {
  * booking announcement landed inside `hours`), so the two halves never list it twice.
  */
 export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVENT_WINDOW_HOURS, scheduled = [] } = {}) {
-  const coveredBy = (text) => socialItems.some(({ data }) => !isStoryItem(data) && textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
+  // An event of the event plan (event-plan.mjs) is covered only by an item of its own day or later: an old post that named the
+  // same show is not this year's. A calendar line keeps the old rule, so a teaser posted before its day still covers it.
+  const since = (data, day) => !day || String(data?.postedAt ?? data?.scheduledAt ?? day).slice(0, 10) >= day;
+  const coveredBy = (text, day) => socialItems.some(({ data }) => !isStoryItem(data) && since(data, day) && textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
   const events = (intakeIssues ?? [])
     .filter((i) => /^intake:/i.test(i.title ?? '') && Date.parse(i.createdAt) >= nowMs - hours * 3_600_000)
     .map((issue) => ({
@@ -189,7 +196,7 @@ export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVEN
       createdAt: `${e.date}T00:00:00Z`,
       source: 'calendar-scheduled',
       scheduledFor: e.date,
-      covered: coveredBy(e.headline),
+      covered: coveredBy(e.headline, e.planned ? e.date : undefined),
     }))
     .sort((a, b) => (a.scheduledFor < b.scheduledFor ? 1 : a.scheduledFor > b.scheduledFor ? -1 : 0));
   const all = [...due, ...events];
@@ -218,7 +225,8 @@ export function newOnSiteFeed(intents) {
     file: latest.file,
     date: NEW_ON_SITE_RE.exec(latest.file)[1],
     count: moments.length,
-    moments: moments.slice(0, NEW_ON_SITE_MAX).map(({ id, title, significance, deepLink, mediaKind }) => ({ id, title, significance, deepLink, mediaKind })),
+    // `storyLink` is the link a post uses (social-strategy.md Rule 6b); `deepLink` only when it is null.
+    moments: moments.slice(0, NEW_ON_SITE_MAX).map(({ id, title, significance, deepLink, storyLink = null, mediaKind }) => ({ id, title, significance, storyLink, deepLink, mediaKind })),
   };
 }
 
@@ -320,7 +328,7 @@ export function buildDraftInputs(d) {
     rules: activeRules(d.lessonsMd),
     rejections: recentRejections(d.closedPrs, nowMs),
     refusedToday: refusedToday(d.closedPrs, nowMs),
-    events: { status: d.eventStatus ?? null, ...uncoveredEvents(d.intakeIssues, social, nowMs, { scheduled: parseScheduledEvents(d.calendarMd) }) },
+    events: { status: d.eventStatus ?? null, ...uncoveredEvents(d.intakeIssues, social, nowMs, { scheduled: withPlanned(parseScheduledEvents(d.calendarMd)) }) },
     inbox: inboxSummary(d.intents, nowMs),
     warnings: d.warnings ?? [],
   };

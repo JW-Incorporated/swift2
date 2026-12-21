@@ -19,8 +19,13 @@
 // writing captions): alongside that intake issue, FILE mode writes a
 // `social/inbox/*.json` fact sheet (lib/appearance-intent.mjs) — the RSS
 // metadata (title/channel/URL) this lane has always restated, and nothing
-// else. No caption, no queue write, ever. Tree's own daily draft reads it
-// in a later run and decides
+// else. No caption, no queue write, ever. An intent is staged only when the
+// feed gave something verified BEYOND the title (the channel's own
+// media:description, or first-party provenance on Taylor's own channel) —
+// a bare-title candidate gets its intake issue and no intent, because an
+// intent Tree can only decline is worse than no intent (issue #7535,
+// lib/appearance-intent.mjs's `hasContentBeyondTitle`). Tree's own daily
+// draft reads a staged intent in a later run and decides
 // whether (and how) to post; the intake issue stays this lane's own record
 // and its `links.issue` points at it. The workflow's own git step commits
 // the intent via a PR like any other content PR (no social-draft approval
@@ -52,7 +57,7 @@ import { WATCHED, feedUrl } from './channels.mjs';
 import { parseFeed, looksLikeFeed, playlistFeedUrl } from './lib/feed.mjs';
 import { matchRule, isFresh } from './lib/filter.mjs';
 import { videoIdsIn, planFilings, fingerprintMarker } from './lib/dedupe.mjs';
-import { buildAppearanceIntent } from './lib/appearance-intent.mjs';
+import { buildAppearanceIntent, hasContentBeyondTitle } from './lib/appearance-intent.mjs';
 import { validateIntent } from '../social/lib/inbox.mjs';
 import { clampMaxPerRun } from './lib/spend-limits.mjs';
 import { emitOfficialYoutubeEvent } from './lib/emit-official-youtube-event.mjs';
@@ -405,6 +410,10 @@ async function main() {
 
   let filed = 0;
   let staged = 0;
+  // Candidates deliberately NOT given an inbox intent: nothing verified
+  // beyond the video title (issue #7535). Not a failure — the intake issue
+  // filed and the slow lane still owns the video.
+  let bareTitle = 0;
   const createFailures = [];
   const draftFailures = [];
   if (plan.refuse) {
@@ -449,6 +458,13 @@ async function main() {
       // in this script. The workflow's own git step (appearance-
       // discovery.yml) commits whatever lands here via a PR like any other
       // content PR.
+      if (!hasContentBeyondTitle(c)) {
+        bareTitle++;
+        console.log(
+          `  no inbox intent for ${c.videoId} — nothing verified beyond the title; the intake issue stands (issue #7535)`,
+        );
+        continue;
+      }
       try {
         const intent = buildAppearanceIntent(c, { now: new Date(now), issueNumber });
         const findings = validateIntent(intent);
@@ -466,6 +482,11 @@ async function main() {
     // Dry run: preview what the fast lane would stage, without touching the
     // filesystem or gh — buildAppearanceIntent is pure.
     for (const c of plan.toFile) {
+      if (!hasContentBeyondTitle(c)) {
+        bareTitle++;
+        console.log(`  would NOT stage an intent for ${c.videoId} — nothing verified beyond the title`);
+        continue;
+      }
       const intent = buildAppearanceIntent(c, { now: new Date(now) });
       console.log(`  would stage social/inbox/${intent.id}.json`);
     }
@@ -474,7 +495,7 @@ async function main() {
   console.log(
     `summary: ${WATCHED.length - failures.length}/${WATCHED.length} channels ok, ${totalEntries} entries, ` +
       `${candidates.length} relevant+fresh, ${plan.toFile.length} ${FILE_MODE ? 'to file' : 'would file'}, ` +
-      `${plan.skipped.length} skipped, ${filed} filed, ${staged} staged${plan.refuse ? ', REFUSED (fail closed)' : ''}, ${fetched.fallbackUsed.length} via playlist fallback`,
+      `${plan.skipped.length} skipped, ${filed} filed, ${staged} staged, ${bareTitle} bare-title (no intent)${plan.refuse ? ', REFUSED (fail closed)' : ''}, ${fetched.fallbackUsed.length} via playlist fallback`,
   );
   if (outage.length) {
     const all = outage.length === WATCHED.length ? 'ALL channels' : `${outage.length} channel(s)`;

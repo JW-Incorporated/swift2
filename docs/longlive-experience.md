@@ -658,6 +658,13 @@ Rules that must survive edits:
 - **`coveredBy` removes a page, never a moment.** The covered moment is printed
   in full under "More from this story" and is still its own card in the
   reader. Lists on these pages show the covering story only.
+- **Titles lead with what was searched** (`docs/decisions.md` 2026-12-18): a
+  headline that opens on her pronoun names her (`searchHeadline`), one that
+  never names her opens with "Taylor Swift — " (`namesHer`), and the
+  description is the stored summary. Add no other words to a headline.
+- **`/blank-spaces`** is the Love Story thread's own page (the relationship
+  timeline, from `RELATIONSHIPS`/`SINGLE_PERIODS`); other threads have none
+  yet and stay `/?lens=` links (`threadPath`).
 - **The indexing floor is `isIndexableStory`** (a source and 250 characters).
   Below it a page is `noindex, follow` and out of the sitemap; nothing else on
   these pages sets `noindex`.
