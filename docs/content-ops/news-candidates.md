@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 73
+
+## Rumors of Taylor Swift's 13th Album for 2027
+
+- first seen: 2026-12-21 21:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Reports suggest that Taylor Swift may release her 13th album in 2027. The announcement has generated excitement among fans ahead of the Oscars and other events. 
+- sources:
+  - [unverified] Extra — https://extratv.com/2026/12/21/taylor-swift-s-big-2027-the-oscars-rumors-of-her-13th-album-and-more/
+
+## Taylor Swift News Released Before Chiefs-Patriots Game
+
+- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports about Taylor Swift surface shortly before the Chiefs and Patriots face off in a highly anticipated game. Fans are eager to see if her presence will be felt at the event.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-emerges-just-hours-before-chiefs-patriots-game/
+
+## Taylor Swift and Travis Kelce Seen Together Amid Pregnancy Speculation
+
+- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce were seen together for the first time following rumors about a potential pregnancy. The sighting has attracted attention amidst the ongoing speculation surrounding their relationship.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-spotted-together-first-time-since-pregnancy-rumors
+
+## Paul McCartney and Taylor Swift Headline Charity Auction
+
+- first seen: 2026-12-21 21:51 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Paul McCartney and Taylor Swift are among the stars participating in a charity auction, highlighting their involvement in philanthropic efforts.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/beatles-legend-paul-mccartney-taylor-204822767.html
 
 ## Olivia Rodrigo Breaks Taylor Swift's Record Set for 2026
 
@@ -102,10 +134,11 @@ Stories: 69
 ## Speculation on Taylor Swift's Attendance at Chiefs vs Patriots Game
 
 - first seen: 2026-12-21 15:01 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: There are signs suggesting that Taylor Swift may attend the Chiefs vs Patriots game tonight, according to Cosmopolitan. Fans are eager to see if she will make an appearance at the event.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759788/is-taylor-swift-at-chiefs-patriots-game-tonight/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-going-travis-kelce-190809684.html
 
 ## Erin Andrews Shares Her Favorite Holiday Gifts
 
@@ -114,15 +147,6 @@ Stories: 69
 - summary: Erin Andrews has revealed her top holiday gifts, which include a range of sports merchandise and a silk sleep mask. The selection showcases her personal taste and holiday spirit.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/21/style/erin-andrews-on-gift-ideas-and-seeing-taylor-swift-in-her-designs/
-
-## Olivia Rodrigo Takes Number One Album Record from Taylor Swift
-
-- first seen: 2026-12-21 14:06 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Olivia Rodrigo has achieved a milestone by surpassing Taylor Swift to claim the number one album record. This marks a significant moment in their respective music careers.
-- sources:
-  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3665482/olivia-rodrigo-overtakes-taylor-swift-to-claim-longest-running-us-number-one-album-of-2026
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/olivia-rodrigo-taylor-swift-record-b3106405.html
 
 ## Taylor Swift Reportedly Makes Sacrifice for Travis Kelce During NFL Season
 
@@ -139,6 +163,16 @@ Stories: 69
 - summary: Taylor Swift shares a quote highlighting her perspective on options and choices in life. The quote reflects her thoughts on the importance of pursuing one's path without distractions.
 - sources:
   - [unverified] Women.com — https://www.women.com/2350083/quote-of-the-day-taylor-swift-fall-in-love-slowly/
+
+## Olivia Rodrigo Takes Number One Album Record from Taylor Swift
+
+- first seen: 2026-12-21 14:06 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 3
+- summary: Olivia Rodrigo has achieved a milestone by surpassing Taylor Swift to claim the number one album record. This marks a significant moment in their respective music careers.
+- sources:
+  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3665482/olivia-rodrigo-overtakes-taylor-swift-to-claim-longest-running-us-number-one-album-of-2026
+  - [unverified] MyNewsLA.com — https://mynewsla.com/hollywood/2026/12/21/taylor-swift-olivia-rodrigo-the-cure-donate-items-for-2027-musicares-auction/
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/olivia-rodrigo-taylor-swift-record-b3106405.html
 
 ## Taylor Swift Nears Chart Milestone Alongside Rihanna and Mariah Carey
 
@@ -191,10 +225,11 @@ Stories: 69
 ## Opinion Piece Discusses Christmas Movies and Music
 
 - first seen: 2026-12-21 09:06 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: An opinion article from USA Today explores the theme that the best Christmas movies and music may not be primarily focused on the holiday itself. The piece emphasizes broader themes beyond traditional holiday narratives.
 - sources:
   - [unverified] MARCA — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQWGtCVmZsQ0s2RURxcEU3RmdvQ3N5a0xobnJjU2VJbzVGMTNKNk9TX0VjX0ZpSkNOaV90Z1BaWnZkQXlIQUdmX0JKNmp4VkxDclhWX0I4cDFuQ2JQSDEtVDRqNVVZUDNpN3NpSHFHcFJzcWpMT19INUxqU3BPcmlNMEFPdzg1bjk4MUFrNDQ1Y0tvcTJ2bG9xMmYzRzRHalJScGFxTVlNZEtFWGxxdmpyWDBWdy1ZUVc0RVZkb2lWTWMwQVRlekRsZG5rR2U5c2d2aVQtZmpMT21rTzJwTkNOTEhhSnFJUW12X25fU3E1bVZjaHI0UERpRNIB-AFBVV95cUxOYnphU3dmMnVLU0YzbmJ5ZWEyempValRkbWlrdmRITXoxQzRKWnRaSTVZWUt6dk83VjYxLUNla0RhVDJubTBLMUJLS1VPZ3ZMZnVMX3M4REY4NEhiUER0NmFOVlUzN1RjWHpFN0lLSEZPeE84SnpYVGRGMmUxcW1LUlZDaGpOVWJqcXExclZZM2FJMXAyaS02QnFDay1USEU5NGZ6VWx3eFprbmE5NGJqSGdPMFUxdXR2Skl4dzZvUEt2dF9BZjdaWUJXaS1jUjJseUZrdDNZNUFiS1RSUDB2eEpXc2dfdDJRdUd1TjRSd09mM2RUMndBLQ?oc=5
+  - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/how-to-watch-patriots-chiefs-mnf-for-free-plus-taylor-swift-intel/
   - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-game-status-110116163.html
 
