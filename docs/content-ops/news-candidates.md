@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 74
+
+## Taylor Swift Discusses Future Family Plans with Close Friends
+
+- first seen: 2026-12-21 02:26 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has reportedly shared her thoughts on future family plans with close friends, sparking interest among her fans. The details of this conversation highlight her personal aspirations in a surprising confession.
+- sources:
+  - [unverified] Geo News — https://www.geo.tv/latest/695824-taylor-swift-reportedly-reveals-baby-plan-to-close-pals-in-surprising-confession
+
+## Brittany Mahomes Emulates Taylor Swift's Style Before Game
+
+- first seen: 2026-12-21 02:26 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Brittany Mahomes was seen in a look reminiscent of Taylor Swift's style ahead of the Chiefs-Patriots game. This fashion choice has drawn attention prior to the matchup.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/brittany-mahomes-copies-taylor-swift-015348234.html
 
 ## Taylor Swift's Boot Style Evolution from Western to Urban Glamour
 
@@ -609,11 +625,3 @@ Stories: 73
 - summary: Taylor Swift's fans are interpreting a change in her Instagram bio as a hint related to pregnancy, fueling ongoing speculation about the singer's personal life. This comes amid heightened buzz regarding her potential pregnancy.
 - sources:
   - [unverified] BollywoodShaadis — https://www.bollywoodshaadis.com/articles/taylor-swift-87750
-
-## Rumors of Jason Isbell Producing Taylor Swift’s New Album
-
-- first seen: 2026-12-18 02:26 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: There are speculations regarding Jason Isbell's involvement in producing Taylor Swift's upcoming album, as reported by Countrytown. Further details about the album and official confirmations have yet to be released.
-- sources:
-  - [unverified] Countrytown — https://countrytown.com/news/is-jason-isbell-producing-taylor-swift-new-album/ik4wnJ-egYA/18-12-26
