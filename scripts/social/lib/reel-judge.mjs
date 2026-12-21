@@ -32,7 +32,7 @@ export const STRICT_SCHEMA = {
   properties: { ...REEL_JUDGE_SCHEMA.properties, everyFactSupported: { type: 'boolean' }, unsupported_facts: { type: 'string' } },
   required: [...REEL_JUDGE_SCHEMA.required, 'everyFactSupported', 'unsupported_facts'],
 };
-export const STRICT_PROMPT = 'This piece is posted with no person looking at it, so check it strictly. everyFactSupported: go through every factual statement in the caption, on screen and in the frames (each date, name, number, duration and quote) and find it in <reference>. true only when EVERY one is stated there; a fact that only sounds right, is missing from <reference>, or is in <reference> with a different date, name, number or duration is NOT supported. unsupported_facts: each such statement, or an empty string when there is none. When <reference> is empty or too thin to check a fact, answer false.';
+export const STRICT_PROMPT = 'This piece is posted with no person looking at it, so check it strictly. everyFactSupported: go through every factual statement in the caption, in <piece> (the piece\'s own words: on-screen text, slide words and the writer\'s own quotes) and in the frames (each date, name, number, duration and quote) and find it in <reference>. The piece\'s own words and quotes are what is checked, never evidence: a fact counts only when <reference> (the source stories and chapters) states it, not when <piece> or the caption does. true only when EVERY one is stated there; a fact that only sounds right, is missing from <reference>, or is in <reference> with a different date, name, number or duration is NOT supported. unsupported_facts: each such statement, or an empty string when there is none. When <reference> is empty or too thin to check a fact, answer false.';
 
 const REEL_PROMPT = [
   JUDGE_SYSTEM_PROMPT,
@@ -78,7 +78,7 @@ export async function reelEvidence(item, { download = downloadReel, inspect = in
   return { bytes, sheets, sourceText: [await sources(item.sources), ownerOnlyProof(item)].filter(Boolean).join('\n\n') };
 }
 
-const strip = (value) => String(value ?? '').replace(/<\/?(?:caption|reference)>/gi, '');
+const strip = (value) => String(value ?? '').replace(/<\/?(?:caption|reference|piece)>/gi, '');
 
 /** Same result shape as judgeCaption: `{ status: 'ok', scores, reasons }`, or a status that writes no record. */
 export const judgeReel = (item, { evidence = reelEvidence, ...options } = {}) =>
@@ -101,7 +101,7 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
     const shape = shapeOf();
     if (shape.length) throw new Error(shape.join(' '));
     if (proof.sheets?.length !== SHEETS || proof.sheets.some((s) => !s?.length)) throw new Error('the frames are incomplete');
-    if (strictReview(item) && !String(proof.sourceText ?? '').trim()) throw new Error('there is no source text to check the facts against');
+    if (strict && !String(proof.sourceText ?? '').trim()) throw new Error('there is no source text to check the facts against');
     const lost = item.sources.filter((id) => !proof.sourceText.includes(`STORY ${id}:\n`));
     if (lost.length) throw new Error(`no text for ${lost.join(', ')}`);
   } catch (err) {
@@ -116,7 +116,9 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
       `TODAY (UTC): ${now().toISOString().slice(0, 10)}`,
       `PLATFORM: ${platform()}`,
       '<caption>', strip(item.body), '</caption>',
-      '<reference>', strip(`${words()}\n\n${proof.sourceText}`), '</reference>',
+      // A strict piece's own words (on-screen text, slide words, the writer's quotes) are what is checked, so they sit OUTSIDE
+      // <reference>: inside it, every fact would trivially appear. <reference> holds only the sources.
+      ...(strict ? ['<piece>', strip(words()), '</piece>', '<reference>', strip(proof.sourceText), '</reference>'] : ['<reference>', strip(`${words()}\n\n${proof.sourceText}`), '</reference>']),
     ].join('\n'),
     schema: strict ? STRICT_SCHEMA : REEL_JUDGE_SCHEMA,
     images: proof.sheets.map((buffer) => ({ buffer, mimeType: 'image/jpeg' })),

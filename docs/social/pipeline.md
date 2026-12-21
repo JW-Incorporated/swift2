@@ -400,8 +400,10 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    one more check in the same call, `everyFactSupported`: every date, name, number, duration and quote it shows is found
    in the sources it was given (the stories, and for a hand-made reel the chapters of Blank Spaces from
    `lib/owner-only-proof.mjs`), each unsupported one listed. It is stored as `critique.judge.review.facts`, signed with the
-   scores. The piece passes only with every fact supported, none listed, every judge score at 4 or more and `specific` at
-   `STRICT_SPECIFIC_MIN` (5, against 4 for an ordinary post). A judge error, an empty source text, a missing source story
+   scores. The piece passes only with every fact supported, none listed, `specific` at
+   `STRICT_SPECIFIC_MIN` (5, against 4 for an ordinary post); every other score keeps the normal floor of 4. Only the facts
+   check and `specific` 5 are stricter. The piece's own words go to the judge in a `<piece>` block, outside `<reference>`,
+   which holds only the sources. A judge error, an empty source text, a missing source story
    or a missing facts record is a hold, never a pass, and the channel gets the usual "held back: facts, ..." line. The
    Discord message is the same heads-up with a veto; `SOCIAL_FREEZE`, the 48h rule, the caps, the signed stamps, the
    content rules and the retired hashes of `lib/owner-only-reels.mjs` are unchanged.

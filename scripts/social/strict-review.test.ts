@@ -115,6 +115,32 @@ describe('the judge asks for the facts of such a piece, and only of such a piece
     expect(call.schema.required).toContain('everyFactSupported');
     expect(result).toMatchObject({ status: 'ok', facts: { supported: true, unsupported: '' } });
   });
+  it('keeps the piece\'s own words out of <reference> for a strict piece, and the layout of an ordinary one unchanged', async () => {
+    const user = (claude: ReturnType<typeof answer>) => ((claude.mock.calls as unknown[][])[0][0] as { user: string; system: string });
+    const strictClaude = answer();
+    await ask(reelItem({ claims: CLAIMS }), strictClaude);
+    const strict = user(strictClaude);
+    const ref = strict.user.slice(strict.user.indexOf('<reference>'), strict.user.indexOf('</reference>'));
+    const piece = strict.user.slice(strict.user.indexOf('<piece>'), strict.user.indexOf('</piece>'));
+    expect(piece).toContain('twelve worlds');
+    expect(ref).not.toContain('twelve worlds');
+    expect(ref).not.toContain('ON-SCREEN TEXT');
+    expect(ref).toContain('STORY red-era-opens');
+    expect(strict.user.indexOf('</piece>')).toBeLessThan(strict.user.indexOf('<reference>'));
+    expect(strict.system).toMatch(/never evidence/);
+    const plainClaude = answer();
+    await ask(reelItem(), plainClaude);
+    const plain = user(plainClaude).user;
+    expect(plain).not.toContain('<piece>');
+    expect(plain.slice(plain.indexOf('<reference>'))).toContain('ON-SCREEN TEXT:\ntwelve eras\ntwelve worlds');
+  });
+  it('does the same for a hand-made reel, whose chapters stay in <reference>', async () => {
+    const claude = answer();
+    await ask(reelItem({ reelId: OWN_ID }), claude, 'STORY red-era-opens:\nTitle: red\n\nSTORY tloas-cover:\nTitle: cover\n\nCHAPTER rel-x of the site timeline');
+    const { user } = (claude.mock.calls as unknown[][])[0][0] as { user: string };
+    expect(user.slice(user.indexOf('<reference>'))).toContain('CHAPTER rel-x');
+    expect(user.slice(user.indexOf('<reference>'))).not.toContain('ON-SCREEN TEXT');
+  });
   it('does not ask an ordinary reel', async () => {
     const claude = answer();
     const result = await ask(reelItem(), claude);
