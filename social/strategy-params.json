@@ -24,7 +24,8 @@
   "pairing": {
     "requireBothPlatforms": true,
     "simultaneousWindowMinutes": 5,
-    "why": "2026-10-01 S2 baseline: owner 2026-08-25/2026-09-10 'one idea goes out to X, Instagram... all together'; a per-item singlePlatformReason is still the one exemption."
+    "siblingOpenerWords": 3,
+    "why": "2026-12-21 (#6539, ops-fixer): `siblingOpenerWords` enforces social/calendar.md Rule C \u2014 an X draft may not open on the first 3 words of its Instagram sibling's body, compared case- and punctuation-insensitively (checkSiblingOpener). Rule C has said \"different first three words, minimum\" since PR #7101 and the beat text was the only enforcement; two pairs shipped on one clause before it (2026-10-24 both halves on `twenty years ago tomorrow`, 2026-10-29 both on `'back to december'`), and both cleared every gate we had: the 6-word reuse match in `openers.wordWindow` sees words 4-6 differ, and `crossPost.similarityThreshold` wants ~80% whole-body overlap while the two halves genuinely diverge after the opener. Three words, not six, because three is what the rule says and what the 10-29 pair shared. ||| 2026-10-01 S2 baseline: owner 2026-08-25/2026-09-10 'one idea goes out to X, Instagram... all together'; a per-item singlePlatformReason is still the one exemption."
   },
   "openers": {
     "wordWindow": 6,
