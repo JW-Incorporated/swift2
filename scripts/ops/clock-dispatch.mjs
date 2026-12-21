@@ -4,7 +4,9 @@
 // 5-minute poll (primary) and watchdog.yml's backup job call this: for each
 // entry in clock-table.json it dispatches the workflow on main unless a
 // `schedule` or `workflow_dispatch` run started within minGapMinutes (an optional
-// `notBeforeUtc` "HH:MM" also holds the entry until that UTC time of day). A lane
+// `notBeforeUtc` "HH:MM" also holds the entry until that UTC time of day; `weekdaysUtc`
+// [0-6, 0=Sunday] limits it to those UTC weekdays, `onlyOnDateUtc` "YYYY-MM-DD" to that one
+// UTC day, `notBeforeDateUtc` "YYYY-MM-DD" holds it until that day). A lane
 // whose switch is off (lane-pause.mjs, from LANE_SWITCHES) is not dispatched.
 // One entry's gh error never stops the others; the script always exits 0.
 //
@@ -21,7 +23,7 @@ const defaultGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: 
 const firstLine = (err) => String(err?.stderr || err?.message || err).trim().split('\n')[0];
 
 export function dispatchOne(entry, { gh, repo, now, log }) {
-  const { workflow, minGapMinutes, inputs = {}, runName, disabled, notBeforeUtc } = entry;
+  const { workflow, minGapMinutes, inputs = {}, runName, disabled, notBeforeUtc, weekdaysUtc, onlyOnDateUtc, notBeforeDateUtc } = entry;
   if (disabled) {
     log(`${workflow}: disabled${entry.disabledReason ? ` (${entry.disabledReason})` : ''}`);
     return 'disabled';
@@ -30,6 +32,20 @@ export function dispatchOne(entry, { gh, repo, now, log }) {
   if (pauseSwitch) {
     log(`${workflow}: paused on purpose (${pauseSwitch} is not "true") - not dispatched`);
     return 'paused';
+  }
+  const today = new Date(now);
+  const day = today.toISOString().slice(0, 10);
+  if (weekdaysUtc && !weekdaysUtc.includes(today.getUTCDay())) {
+    log(`${workflow}: not a run day (UTC weekday ${today.getUTCDay()}, wants ${weekdaysUtc.join(',')}) - skipping`);
+    return 'skipped';
+  }
+  if (onlyOnDateUtc && day !== onlyOnDateUtc) {
+    log(`${workflow}: only runs on ${onlyOnDateUtc} (today ${day}) - skipping`);
+    return 'skipped';
+  }
+  if (notBeforeDateUtc && day < notBeforeDateUtc) {
+    log(`${workflow}: not before ${notBeforeDateUtc} (today ${day}) - skipping`);
+    return 'skipped';
   }
   if (notBeforeUtc) {
     const [h, m] = notBeforeUtc.split(":").map(Number);
@@ -40,7 +56,7 @@ export function dispatchOne(entry, { gh, repo, now, log }) {
     }
   }
   try {
-    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '20', '--json', 'createdAt,event,displayTitle']);
+    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '40', '--json', 'createdAt,event,displayTitle']);
     // workflow_run-event runs are not clock starts; only schedule/workflow_dispatch runs count.
     const last = JSON.parse(out || '[]').find((r) =>
       (r.event === 'schedule' || r.event === 'workflow_dispatch')

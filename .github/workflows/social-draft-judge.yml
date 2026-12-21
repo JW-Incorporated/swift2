@@ -143,6 +143,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       refused: ${{ steps.verdict.outputs.refused }}
+      dropped: ${{ steps.dropcommit.outputs.pushed }}
       pr: ${{ needs.resolve.outputs.pr }}
     # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
@@ -389,6 +390,59 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" --held "${FILES[@]}"
+      # One refused pair must not strand the pairs that cleared (2026-12-21, #7897). Only after the final
+      # verdict refused something AND at least one pair cleared every judge and peer-review check: the refused
+      # pairs' files leave this PR (scripts/social/drop-refused-pairs.mjs; kept files are untouched, still carrying
+      # their own signed judge records) and the remainder goes to approval exactly like a clean sweep. Nothing is
+      # merged, stamped or approved here, and a draft with no cleared pair is left to the rescue as before.
+      - name: Drop the refused pairs so the cleared ones can still post
+        id: drop
+        if: steps.verdict.outputs.refused == 'true'
+        # A crash here must never cost the same-day rescue: the job's `dropped` output (what skips the rescue) is the push.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          node scripts/social/drop-refused-pairs.mjs --summary "$RUNNER_TEMP/drop-summary.md" "${FILES[@]}"
+      - name: Commit the removal of the refused pairs to the PR branch
+        id: dropcommit
+        if: steps.drop.outputs.dropped == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pr"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- social/queue apps/web/public/social
+          git diff --cached --name-status | grep -Ev '^D\s+(social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json|apps/web/public/social/[A-Za-z0-9._/-]+\.(png|jpg|jpeg|json))$' && { echo "::error::the drop commit holds something other than removed queue files and their pictures" >&2; exit 1; } || true
+          git diff --cached --quiet && { echo "::error::nothing staged after the drop" >&2; exit 1; } || true
+          git commit -m "social: independent judge scores (refused pairs dropped, PR #$PR)"
+          git push origin "HEAD:refs/heads/$HEAD_REF"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Comment which pairs were dropped
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/drop-summary.md" || true
+      - name: Dispatch social-tree-approve for the pairs that cleared
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
+      - name: Send the owner the message of a piece only he may approve (cleared pairs)
+        if: steps.dropcommit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          set -euo pipefail
+          FILES=()
+          while IFS= read -r f; do if [ -f "$f" ]; then FILES+=("$f"); fi; done < "$RUNNER_TEMP/files.txt"
+          [ "${#FILES[@]}" -gt 0 ] || exit 0
+          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
+          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
+            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
+          fi
       - name: Upload the judge summaries for the rescue job
         if: steps.verdict.outputs.refused == 'true'
         uses: actions/upload-artifact@v7
@@ -404,7 +458,7 @@ jobs:
   # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
   rescue:
     needs: judge
-    if: needs.judge.outputs.refused == 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
+    if: needs.judge.outputs.refused == 'true' && needs.judge.outputs.dropped != 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

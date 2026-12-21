@@ -394,6 +394,25 @@ describe('opening a draft', () => {
     plan.accepted = false;
     expect(list(dir)).toEqual([]);
   });
+  it('draws a refused, closed reel a second time, in the place of its first draft and under a branch of its own', async () => {
+    const dir = reels('a', 'b');
+    const first = (id: string) => piece({ kind: 'reel', id, date: '2026-12-16', counts: true, drafts: 1, pr: { number: 9, state: 'CLOSED' } } as never);
+    const refused = vi.fn(({ id }: { id: string }) => id === 'a');
+    expect(list(dir, [first('a'), first('b')], { refused })).toEqual(['a']);
+    expect(refused).toHaveBeenCalledWith({ number: 9, id: 'a' });
+    expect(list(dir, [first('a')], { refused })).toEqual(['a', 'b']);
+    // A week that holds four counted reels already still has the place of the one that is drawn again.
+    const four = ['x', 'y', 'z'].map((id) => piece({ kind: 'reel', id, date: '2026-12-16', counts: true }));
+    expect(list(dir, [first('a'), ...four], { refused })).toEqual(['a']);
+    expect(list(dir, [first('a'), ...four])).toEqual([]);
+    // A second try that is left out gives nothing back: the place of the first draft stays held.
+    const pieces = [first('a'), ...four];
+    list(dir, pieces, { refused, now: Date.parse('2027-02-01T00:00:00Z') });
+    expect(pieces[0].counts).toBe(true);
+    const { pr } = await put(dir, 'a', { store: vi.fn(), retry: true });
+    expect(pr.branch).toBe('tree/draft/reel-a-retry');
+    expect(pr.title).toContain('second try');
+  });
   it('stores the video only after every check, and says who made it', async () => {
     const dir = reels('a');
     const store = vi.fn();

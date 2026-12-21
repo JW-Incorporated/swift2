@@ -2,9 +2,18 @@
 
 <!-- ha-format: 2 -->
 
-> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **11 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #196 🔴 [BLOCKING] Renew the Meta key before Dec 28 (~10 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** Meta's data access for our key ends 2026-12-30 19:33 UTC (social/metrics/reels/health.json). After that Instagram and Facebook posting and all their numbers stop. Only you can sign in to Meta to renew it.
+**Steps:**
+1. Follow docs/social/results.md → "Letting us read Facebook reels", steps 1–3: Graph API Explorer, Long Live app, tick every listed permission plus `read_insights` and `pages_manage_engagement`, make it long-lived, test.
+2. Copy the new key, then tell Claude in chat "key copied". Claude stores it as `IG_ACCESS_TOKEN` without reading it and runs the check.
+**Worked if:** social/metrics/reels/health.json shows a `dataEndsAt` after 2027-03-01.
 
 ## #195 🔴 [BLOCKING] Let Claude reach the new Quen window (~1 min)
 <!-- ha filed=2026-12-21 -->

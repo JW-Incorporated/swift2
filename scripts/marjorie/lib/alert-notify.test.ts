@@ -122,6 +122,7 @@ describe('isFounderFacing', () => {
       'lane-quiet',
       'format-planner',
       'reel-planner',
+      'social-silence',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();
     expect(HANDLER_CLASS.size).toBe(keys.length);
