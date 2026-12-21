@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 72
+
+## Vanity Fair Writer Discusses Taylor Swift's Harassment Experience
+
+- first seen: 2026-12-21 06:22 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A writer from Vanity Fair has revealed that she left her home due to severe harassment related to Taylor Swift. This situation highlights the pressures faced by those connected to the superstar.
+- sources:
+  - [unverified] Digital Music News — https://www.digitalmusicnews.com/2026/12/20/taylor-swift-vanity-fair-writer-fled-home/
 
 ## Taylor Swift Discusses Future Family Plans with Close Friends
 
