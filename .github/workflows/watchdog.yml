@@ -1168,7 +1168,7 @@ jobs:
           # stuck fold-back PR), but into a temp folder and a named ref: later steps keep main's tree and FETCH_HEAD.
           OVERLAY="$RUNNER_TEMP/social-silence-ledger"
           mkdir -p "$OVERLAY"
-          if git fetch -q --no-write-fetch-head origin +social-ledger:refs/silence/social-ledger; then
+          if git fetch -q --depth=1 --no-write-fetch-head origin +social-ledger:refs/silence/social-ledger; then
             git archive refs/silence/social-ledger social/posted | tar -x -C "$OVERLAY" || echo "::warning::social-ledger overlay failed; reading main's social/posted only"
           else
             echo "::warning::social-ledger fetch failed; reading main's social/posted only"

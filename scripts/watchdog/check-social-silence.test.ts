@@ -70,7 +70,7 @@ describe('readLastPost', () => {
 
 const run = (daysAgo: number, over = {}) => ({ createdAt: new Date(NOW.getTime() - daysAgo * 24 * H).toISOString(), conclusion: 'success', logLine: 'tree-inputs: held 3/8', ...over });
 const SKIP = (d: string) => `tree-inputs ${d}: held 8/8 (calendar drafting skipped)`;
-const pr = (daysAgo: number, head = 'tree/draft/photo-x') => ({ headRefName: head, createdAt: new Date(NOW.getTime() - daysAgo * 24 * H).toISOString() });
+const pr = (daysAgo: number, head = 'tree/draft/2026-12-20') => ({ headRefName: head, createdAt: new Date(NOW.getTime() - daysAgo * 24 * H).toISOString() });
 
 describe('draftingSilence (b)', () => {
   it('fires when two green days opened no tree draft', () => {
@@ -81,6 +81,11 @@ describe('draftingSilence (b)', () => {
     const got = draftingSilence({ runs, prs: [pr(1, 'tree/draft/reel-x')], freeze: '', now: NOW });
     expect(got?.title).toBe(TITLES.drafting);
     expect(got?.body).toContain('calendar drafting skipped');
+  });
+  it('counts only the daily draft branch: a reel or story draft does not hide an empty daily run', () => {
+    const prs = [pr(1, 'tree/draft/reel-x-2026-12-20'), pr(2, 'tree/draft/story-2026-12-19-x')];
+    expect(draftingSilence({ runs: [run(1), run(2)], prs, freeze: '', now: NOW })?.title).toBe(TITLES.drafting);
+    expect(draftingSilence({ runs: [run(1), run(2)], prs: [pr(1, 'tree/draft/2026-12-20')], freeze: '', now: NOW })).toBeNull();
   });
   it('is quiet when a draft opened on either day and only one day skipped', () => {
     const runs = [run(1, { logLine: SKIP('2026-12-20') }), run(2)];
@@ -147,7 +152,20 @@ describe('freeze change time', () => {
   it('is unknown without the token or when the API refuses, and known-unset on 404', () => {
     expect(readFreezeChange({ env: { GITHUB_REPOSITORY: 'o/r' }, root, run: () => '{}' })).toEqual({ ms: Date.parse('2026-12-10T01:00:00.000Z'), known: false });
     expect(readFreezeChange({ env, root, run: () => { throw new Error('gh api failed: HTTP 403'); } }).known).toBe(false);
-    expect(readFreezeChange({ env, root, run: () => { throw new Error('gh api failed: HTTP 404: Not Found'); } }).known).toBe(true);
+    const notFound = () => { throw new Error('gh api failed: HTTP 404: Not Found'); };
+    // The ledger row (2026-12-10) is old by the real clock only once 14 days have passed; pin both sides.
+    const ledgerMs = Date.parse('2026-12-10T01:00:00.000Z');
+    const real = Date.now;
+    try {
+      Date.now = () => ledgerMs + 3 * 24 * H;
+      expect(readFreezeChange({ env, root, run: notFound }).known).toBe(false);
+      Date.now = () => ledgerMs + 15 * 24 * H;
+      expect(readFreezeChange({ env, root, run: notFound }).known).toBe(true);
+    } finally {
+      Date.now = real;
+    }
+    rmSync(path.join(root, 'docs', 'ops', 'switch-ledger.md'));
+    expect(readFreezeChange({ env, root, run: notFound })).toEqual({ ms: 0, known: true });
   });
 });
 
@@ -165,6 +183,11 @@ describe('gh', () => {
     }
     expect(paused).toEqual([5000, 15000]);
     expect(envs.every((e) => !('FREEZE_READ_TOKEN' in e))).toBe(true);
+  });
+  it('does not retry a 404', () => {
+    let n = 0;
+    expect(() => gh(['api', 'x'], { spawn: () => { n += 1; return { status: 1, stderr: 'HTTP 404: Not Found' }; }, pause: () => {} })).toThrow(/404/);
+    expect(n).toBe(1);
   });
   it('throws after the third failure', () => {
     expect(() => gh(['x'], { spawn: () => ({ status: 1, stderr: 'down' }), pause: () => {} })).toThrow(/down/);

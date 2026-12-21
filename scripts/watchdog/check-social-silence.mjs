@@ -40,6 +40,11 @@ export const SILENCE_HOURS = 40;
 export const WATCHED_PLATFORMS = ['instagram', 'x', 'facebook'];
 export const DRAFT_WORKFLOW = 'routine-tree-daily-draft.yml';
 export const DRAFT_PREFIX = 'tree/draft/';
+// Only the daily calendar draft's branch (tree/draft/<date>): reel, story and carousel drafts come from other lanes
+// and must not hide a daily run that drafted nothing.
+export const DAILY_DRAFT = /^tree\/draft\/\d{4}-\d{2}-\d{2}$/;
+// An owner lift by deleting the variable leaves no time anywhere; after this long an agent freeze is surely over.
+export const DELETED_LIFT_UNKNOWN_DAYS = 14;
 export const RETRY_PAUSES_MS = [5_000, 15_000];
 export const TITLES = {
   posting: `Watchdog: nothing posted to Instagram, X or Facebook in over ${SILENCE_HOURS}h`,
@@ -98,7 +103,7 @@ export function draftingSilence({ runs, prs, freeze, freezeChange = { ms: 0, kno
   if (!freezeChange.known || (freezeChange.ms || 0) >= Date.parse(`${days[1]}T00:00:00Z`)) return 'unknown';
   const greenRuns = days.map((d) => runs.find((r) => r.conclusion === 'success' && dayOf(r.createdAt) === d));
   if (greenRuns.some((r) => !r)) return 'unknown'; // a missing or red run has its own alarms; this is the green-but-empty case
-  const drafted = prs.filter((p) => p.headRefName?.startsWith(DRAFT_PREFIX) && days.includes(dayOf(p.createdAt)));
+  const drafted = prs.filter((p) => DAILY_DRAFT.test(p.headRefName ?? '') && days.includes(dayOf(p.createdAt)));
   const skipped = greenRuns.map((r) => SKIP_LINE.exec(r.logLine ?? '')).map((m) => Boolean(m?.[4]));
   const noDrafts = drafted.length === 0;
   const skippedBoth = skipped.every(Boolean);
@@ -120,6 +125,7 @@ export function gh(args, { env = withoutToken(process.env), spawn = spawnSync, p
     if (attempt > 0) pause(pauses[attempt - 1]);
     r = spawn('gh', args, { encoding: 'utf8', env, maxBuffer: 64 * 1024 * 1024 });
     if (r.status === 0) return r.stdout;
+    if (/HTTP 404/.test(r.stderr || '')) break; // a missing thing stays missing: no retry
   }
   throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${(r.stderr || '').slice(0, 200)}`);
 }
@@ -150,7 +156,9 @@ export function readFreezeChange({ env = process.env, root = ROOT, run = gh } = 
     const out = run(['api', `repos/${env.GITHUB_REPOSITORY}/actions/variables/SOCIAL_FREEZE`], { env: { ...env, GH_TOKEN: token } });
     return { ms: Math.max(ms, Date.parse(JSON.parse(out).updated_at) || 0), known: true };
   } catch (error) {
-    if (/HTTP 404|Not Found/.test(error.message)) return { ms, known: true };
+    // 404: unset. Never set, or the owner lifted a freeze by deleting it, which leaves no time. Unknown while an
+    // agent freeze from the ledger may still have been in force recently; else nothing to add.
+    if (/HTTP 404/.test(error.message)) return { ms, known: !ms || Date.now() - ms > DELETED_LIFT_UNKNOWN_DAYS * DAY_MS };
     return { ms, known: false };
   }
 }
