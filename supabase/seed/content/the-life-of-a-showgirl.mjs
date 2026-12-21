@@ -8563,8 +8563,8 @@ export default {
             kind: 'bottom',
             imageUrl: 'https://cdn.shopify.com/s/files/1/0269/4076/8349/files/A9079-1556_LOW_SLUNG_BAGGY_RESET_0011.jpg?v=1774553487',
             price: '$248.00',
-            inStock: true,
-            verifiedAt: '2026-08-30T19:22:10.691Z'
+            inStock: false,
+            verifiedAt: '2026-12-21T00:00:00.000Z'
           },
         ],
       },
