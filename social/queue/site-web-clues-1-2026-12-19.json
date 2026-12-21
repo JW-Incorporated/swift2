@@ -9,7 +9,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-19T20:00:00Z",
   "title": "Site cut: site web clues 1",
-  "body": "nothing else in the top 12 but her own twelve songs, and honey holding the door at no. 12 is my favorite part\nthat chart is the prettiest tracklist i've ever read\n\nhttps://www.longlivets.com/story/showgirl-hot-100-top-12-sweep\nfan-made video #taylorswift #swifties",
+  "body": "pastel people, the tulle skirt in ME! is the receipt i'd show anyone\ngoing from reputation black-and-white to that in one video is the cleanest era handoff she has\n\nhttps://www.longlivets.com/story/showgirl-hot-100-top-12-sweep\nfan-made video #taylorswift #swifties",
   "media": [
     "/social/library/reels/site-web-clues-1-2026-12-19.jpg"
   ],
@@ -90,9 +90,43 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-21T18:20:05.517Z",
+    "at": "2026-12-21T18:23:32.139Z",
     "tries": 1,
-    "bodyHash": "sha256:4d4356ba6e66a351548d102069ed3323f133c111a057c76cdd19636b855c376d"
+    "bodyHash": "sha256:53d3c98bfed7954ab9c392dc8387a4dca856f2cf17a83a0935460c22806050b2",
+    "afterJudge": {
+      "fromBodyHash": "sha256:4d4356ba6e66a351548d102069ed3323f133c111a057c76cdd19636b855c376d",
+      "failed": [
+        "specific",
+        "notEmbarrassed"
+      ]
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 2
+      },
+      "at": "2026-12-21T18:23:53.017Z",
+      "bodyHash": "sha256:e7c9cd9f905ddb9dbc289fcd872c7ffaa26df2eb80208a0b370ba11350f0b26c",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about the ME! video, the Lover pastel look or the handoff from reputation to Lover. The past…",
+          "engaging": "Calling ME! the cleanest era handoff is a small take fans could argue about, and the line about the tulle skirt being t…",
+          "voice": "It's lowercase and opinionated, with fan phrasing like \"pastel people\" and \"the receipt i'd show anyone\", and it frames…"
+        }
+      },
+      "sig": "000e85a6c50fb2c7b73c3a2922eb7c51e889d0c09d3fe4f4e096996b733694b4"
+    }
+  }
 }
