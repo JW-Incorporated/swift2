@@ -56,25 +56,27 @@ export function readLastPost(dir = path.join(ROOT, 'social', 'posted')) {
 }
 
 /** Pure. A problem object, or null when posting is current, frozen or unmeasurable. */
-export function postingSilence({ lastPost, freeze, now }) {
+export function postingSilence({ lastPost, freeze, freezeLiftedAt = 0, now }) {
   if (isFrozen(freeze) || !lastPost) return null;
-  const hours = (now.getTime() - lastPost.ms) / HOUR_MS;
+  // A gap spent under a deliberate freeze is not silence: count from the later of the last post and the freeze's last change.
+  const hours = (now.getTime() - Math.max(lastPost.ms, freezeLiftedAt || 0)) / HOUR_MS;
   if (hours <= SILENCE_HOURS) return null;
   return {
     title: TITLES.posting,
-    body: `@sffan15-sys — nothing has posted to Instagram, X or Facebook for **${hours.toFixed(1)} hours** (limit ${SILENCE_HOURS}h; SOCIAL_FREEZE is off). Newest: ${new Date(lastPost.ms).toISOString()} on ${lastPost.platform}.\n\nThe daily 48h posting-gap check is too slow for this. Start at the newest social-poster.yml run, then at what Tree has open: dead or unmergeable drafts count toward Tree's "held" limit and stop it drafting. YouTube (private uploads) and Threads do not count here. This alert closes itself when a post lands.\n`,
+    body: `Nothing has posted to Instagram, X or Facebook for **${hours.toFixed(1)} hours** (limit ${SILENCE_HOURS}h; SOCIAL_FREEZE is off). Newest: ${new Date(lastPost.ms).toISOString()} on ${lastPost.platform}.\n\nThe daily 48h posting-gap check is too slow for this. Start at the newest social-poster.yml run, then at what Tree has open: dead or unmergeable drafts count toward Tree's "held" limit and stop it drafting. YouTube (private uploads) and Threads do not count here. This alert closes itself when a post lands.\n`,
   };
 }
 
 /**
  * Pure. `runs`: [{createdAt, conclusion, logLine}] of the daily draft workflow, `prs`: [{headRefName, createdAt}].
  * Looks at the two full UTC days before today. Today is skipped: its run may not have fired yet.
+ * Returns 'unknown' when a day has no green run: the verdict is not made and an open alert stays as it is.
  */
 export function draftingSilence({ runs, prs, freeze, now }) {
   if (isFrozen(freeze)) return null;
   const days = [1, 2].map((n) => dayOf(now.getTime() - n * DAY_MS));
   const greenRuns = days.map((d) => runs.find((r) => r.conclusion === 'success' && dayOf(r.createdAt) === d));
-  if (greenRuns.some((r) => !r)) return null; // a missing or red run has its own alarms; this is the green-but-empty case
+  if (greenRuns.some((r) => !r)) return 'unknown'; // a missing or red run has its own alarms; this is the green-but-empty case
   const drafted = prs.filter((p) => p.headRefName?.startsWith(DRAFT_PREFIX) && days.includes(dayOf(p.createdAt)));
   const skipped = greenRuns.map((r) => SKIP_LINE.exec(r.logLine ?? '')).map((m) => Boolean(m?.[4]));
   const noDrafts = drafted.length === 0;
@@ -86,14 +88,26 @@ export function draftingSilence({ runs, prs, freeze, now }) {
   ].filter(Boolean).join(', and ');
   return {
     title: TITLES.drafting,
-    body: `@sffan15-sys — Tree's daily draft ran green on ${days[1]} and ${days[0]}, but ${why}. Green runs that write nothing look healthy to every other alarm.\n\nUsual cause: the backlog count ("held N/M") includes failed, expired or unmergeable drafts, so Tree stops drafting. Look at open tree/draft PRs and close the dead ones. This alert closes itself when a day goes by with a draft opened and no skip.\n`,
+    body: `Tree's daily draft ran green on ${days[1]} and ${days[0]}, but ${why}. Green runs that write nothing look healthy to every other alarm.\n\nUsual cause: the backlog count ("held N/M") includes failed, expired or unmergeable drafts, so Tree stops drafting. Look at open tree/draft PRs and close the dead ones. This alert closes itself when a day goes by with a draft opened and no skip.\n`,
   };
 }
 
 function gh(args) {
-  const r = spawnSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (r.status !== 0) throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${(r.stderr || '').slice(0, 200)}`);
-  return r.stdout;
+  let r;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    r = spawnSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (r.status === 0) return r.stdout;
+  }
+  throw new Error(`gh ${args.slice(0, 2).join(' ')} failed: ${(r.stderr || '').slice(0, 200)}`);
+}
+
+/** When SOCIAL_FREEZE last changed (ms), or 0 if the token may not read variables. */
+export function freezeChangedAt(run = gh, repo = process.env.GITHUB_REPOSITORY) {
+  try {
+    return Date.parse(JSON.parse(run(['api', `repos/${repo}/actions/variables/SOCIAL_FREEZE`])).updated_at) || 0;
+  } catch {
+    return 0;
+  }
 }
 
 /** The one `tree-inputs` line of a run's log. A log that cannot be read is no line, never a failure. */
@@ -109,7 +123,8 @@ export function fetchDraftState({ run = gh, now = new Date() } = {}) {
   const days = [1, 2].map((n) => dayOf(now.getTime() - n * DAY_MS));
   const listed = JSON.parse(run(['run', 'list', '--workflow', DRAFT_WORKFLOW, '--limit', '10', '--json', 'databaseId,createdAt,conclusion']));
   const runs = listed.map((r) => ({ ...r, logLine: days.includes(dayOf(r.createdAt)) && r.conclusion === 'success' ? fetchLogLine(r.databaseId, run) : '' }));
-  const prs = JSON.parse(run(['pr', 'list', '--state', 'all', '--limit', '200', '--json', 'headRefName,createdAt']));
+  const since = dayOf(now.getTime() - 2 * DAY_MS);
+  const prs = JSON.parse(run(['pr', 'list', '--state', 'all', '--limit', '200', '--search', `head:${DRAFT_PREFIX} created:>=${since}`, '--json', 'headRefName,createdAt']));
   return { runs, prs };
 }
 
@@ -118,17 +133,18 @@ function runUpsert(action, title, file, env) {
 }
 
 /** Opens what holds, closes the rest. A leg that cannot be read leaves its alert untouched and fails the step. */
-export function main({ root = ROOT, env = process.env, now = new Date(), alerts = process.argv.includes('--alerts'), upsert = runUpsert, log = console.log, drafts = () => fetchDraftState({ now }) } = {}) {
+export function main({ root = ROOT, env = process.env, now = new Date(), alerts = process.argv.includes('--alerts'), upsert = runUpsert, log = console.log, drafts = () => fetchDraftState({ now }), freezeAt = () => freezeChangedAt() } = {}) {
   const verdicts = new Map();
   let broken = 0;
   try {
-    verdicts.set(TITLES.posting, postingSilence({ lastPost: readLastPost(path.join(root, 'social', 'posted')), freeze: env.SOCIAL_FREEZE, now }));
+    verdicts.set(TITLES.posting, postingSilence({ lastPost: readLastPost(path.join(root, 'social', 'posted')), freeze: env.SOCIAL_FREEZE, freezeLiftedAt: freezeAt(), now }));
   } catch (error) {
     log(`social-silence: posting check could not run (${error.message})`);
     broken += 1;
   }
   try {
-    verdicts.set(TITLES.drafting, draftingSilence({ ...drafts(), freeze: env.SOCIAL_FREEZE, now }));
+    const drafting = draftingSilence({ ...drafts(), freeze: env.SOCIAL_FREEZE, now });
+    if (drafting !== 'unknown') verdicts.set(TITLES.drafting, drafting);
   } catch (error) {
     log(`social-silence: drafting check could not run (${error.message})`);
     broken += 1;

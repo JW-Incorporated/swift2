@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { DRAFT_WORKFLOW, TITLES, draftingSilence, fetchDraftState, fetchLogLine, main, postingSilence, readLastPost } from './check-social-silence.mjs';
+import { DRAFT_WORKFLOW, freezeChangedAt, TITLES, draftingSilence, fetchDraftState, fetchLogLine, main, postingSilence, readLastPost } from './check-social-silence.mjs';
 
 const NOW = new Date('2026-12-21T14:35:00Z');
 const H = 3_600_000;
@@ -15,8 +15,13 @@ describe('postingSilence (a)', () => {
     expect(postingSilence({ lastPost: last(30), freeze: '', now: NOW })).toBeNull();
     expect(postingSilence({ lastPost: last(20), freeze: undefined, now: NOW })).toBeNull();
   });
-  it('catches the 2026-12-21 outage that the 48h daily check missed (46.5h)', () => {
+  it('catches an outage in the blind spot of the 48h daily check (46.5h)', () => {
     expect(postingSilence({ lastPost: last(46.5), freeze: '', now: NOW })).not.toBeNull();
+  });
+  it('counts silence from the freeze lift, not from a post made before a deliberate freeze', () => {
+    const lifted = NOW.getTime() - 2 * H;
+    expect(postingSilence({ lastPost: last(72), freeze: 'false', freezeLiftedAt: lifted, now: NOW })).toBeNull();
+    expect(postingSilence({ lastPost: last(72), freeze: 'false', freezeLiftedAt: NOW.getTime() - 40 * H, now: NOW })).not.toBeNull();
   });
   it('is quiet while frozen, and when nothing is measurable', () => {
     expect(postingSilence({ lastPost: last(90), freeze: 'true', now: NOW })).toBeNull();
@@ -72,9 +77,9 @@ describe('draftingSilence (b)', () => {
     expect(draftingSilence({ runs: [run(1), run(2)], prs: [pr(1)], freeze: '', now: NOW })).toBeNull();
   });
   it('leaves a missing or red run to the other alarms, and ignores today', () => {
-    expect(draftingSilence({ runs: [run(1)], prs: [], freeze: '', now: NOW })).toBeNull();
-    expect(draftingSilence({ runs: [run(1), run(2, { conclusion: 'failure' })], prs: [], freeze: '', now: NOW })).toBeNull();
-    expect(draftingSilence({ runs: [run(0), run(1)], prs: [], freeze: '', now: NOW })).toBeNull();
+    expect(draftingSilence({ runs: [run(1)], prs: [], freeze: '', now: NOW })).toBe('unknown');
+    expect(draftingSilence({ runs: [run(1), run(2, { conclusion: 'failure' })], prs: [], freeze: '', now: NOW })).toBe('unknown');
+    expect(draftingSilence({ runs: [run(0), run(1)], prs: [], freeze: '', now: NOW })).toBe('unknown');
   });
   it('is quiet while frozen', () => {
     expect(draftingSilence({ runs: [run(1), run(2)], prs: [], freeze: 'true', now: NOW })).toBeNull();
@@ -101,6 +106,13 @@ describe('fetching', () => {
   });
 });
 
+describe('freezeChangedAt', () => {
+  it('reads updated_at, and is 0 when variables cannot be read', () => {
+    expect(freezeChangedAt(() => JSON.stringify({ updated_at: '2026-12-21T10:00:00Z' }), 'o/r')).toBe(Date.parse('2026-12-21T10:00:00Z'));
+    expect(freezeChangedAt(() => { throw new Error('403'); }, 'o/r')).toBe(0);
+  });
+});
+
 describe('main', () => {
   let root = '';
   beforeEach(() => {
@@ -115,19 +127,24 @@ describe('main', () => {
 
   it('opens the posting alert and closes the rest, with a skip-if-open env', () => {
     writeFileSync(path.join(root, 'social', 'posted', 'a.json'), JSON.stringify({ platform: 'x', postedAt: ago(72) }));
-    const code = main({ root, env: {}, now: NOW, alerts: true, upsert, log: () => {}, drafts: () => ({ runs: [run(1), run(2)], prs: [pr(1)] }) });
+    const code = main({ root, env: {}, now: NOW, alerts: true, upsert, log: () => {}, drafts: () => ({ runs: [run(1), run(2)], prs: [pr(1)] }), freezeAt: () => 0 });
     expect(code).toBe(0);
     expect(calls.map(([a, t]) => `${a}:${t}`)).toEqual([`open:${TITLES.posting}`, `close:${TITLES.drafting}`, `close:${TITLES.broken}`]);
     expect(envs[0].ALERT_IF_OPEN).toBe('skip');
   });
   it('a broken leg touches nothing it could not judge and opens the self alert', () => {
     writeFileSync(path.join(root, 'social', 'posted', 'a.json'), JSON.stringify({ platform: 'x', postedAt: ago(2) }));
-    const code = main({ root, env: {}, now: NOW, alerts: true, upsert, log: () => {}, drafts: () => { throw new Error('gh down'); } });
+    const code = main({ root, env: {}, now: NOW, alerts: true, upsert, log: () => {}, drafts: () => { throw new Error('gh down'); }, freezeAt: () => 0 });
     expect(code).toBe(1);
     expect(calls.map(([a, t]) => `${a}:${t}`)).toEqual([`close:${TITLES.posting}`, `open:${TITLES.broken}`]);
   });
+  it('a day with no green run leaves the drafting alert untouched', () => {
+    writeFileSync(path.join(root, 'social', 'posted', 'a.json'), JSON.stringify({ platform: 'x', postedAt: ago(2) }));
+    main({ root, env: {}, now: NOW, alerts: true, upsert, log: () => {}, drafts: () => ({ runs: [], prs: [] }), freezeAt: () => 0 });
+    expect(calls.map(([a, t]) => `${a}:${t}`)).toEqual([`close:${TITLES.posting}`, `close:${TITLES.broken}`]);
+  });
   it('changes nothing without --alerts', () => {
-    expect(main({ root, env: {}, now: NOW, alerts: false, upsert, log: () => {}, drafts: () => ({ runs: [], prs: [] }) })).toBe(0);
+    expect(main({ root, env: {}, now: NOW, alerts: false, upsert, log: () => {}, drafts: () => ({ runs: [], prs: [] }), freezeAt: () => 0 })).toBe(0);
     expect(calls).toEqual([]);
   });
 });

@@ -1217,7 +1217,11 @@ jobs:
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node scripts/watchdog/check-social-silence.mjs --alerts
+        run: |
+          set -uo pipefail
+          # Same additive overlay as social-poster.yml: the ledger branch can hold posts main's copy lacks (stuck fold-back PR).
+          git fetch -q origin social-ledger && git archive FETCH_HEAD social/posted | tar -x || echo "::warning::social-ledger overlay failed; reading main's social/posted only"
+          node scripts/watchdog/check-social-silence.mjs --alerts
 
       # Facebook cross-post alarm (#5820). A failed cross-post must not fail the
       # poster (the Instagram post is live), so 60+ in a row hid inside green
