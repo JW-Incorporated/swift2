@@ -25,7 +25,32 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 75
+
+## Olivia Rodrigo Takes Number One Album Record from Taylor Swift
+
+- first seen: 2026-12-21 14:06 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: Olivia Rodrigo has achieved a milestone by surpassing Taylor Swift to claim the number one album record. This marks a significant moment in their respective music careers.
+- sources:
+  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3665482/olivia-rodrigo-overtakes-taylor-swift-to-claim-longest-running-us-number-one-album-of-2026
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/olivia-rodrigo-taylor-swift-record-b3106405.html
+
+## Taylor Swift Reportedly Makes Sacrifice for Travis Kelce During NFL Season
+
+- first seen: 2026-12-21 14:06 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: According to a source, Taylor Swift has made a sacrifice for Travis Kelce as the NFL season progresses. Details of the sacrifice were not disclosed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-one-sacrifice-122459754.html
+
+## Taylor Swift Shares Inspirational Quote About Choices
+
+- first seen: 2026-12-21 14:06 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift shares a quote highlighting her perspective on options and choices in life. The quote reflects her thoughts on the importance of pursuing one's path without distractions.
+- sources:
+  - [unverified] Women.com — https://www.women.com/2350083/quote-of-the-day-taylor-swift-fall-in-love-slowly/
 
 ## Taylor Swift Nears Chart Milestone Alongside Rihanna and Mariah Carey
 
@@ -612,19 +637,3 @@ Stories: 74
 - summary: According to the Los Angeles Times, Taylor Swift is putting in significant effort in her campaign for an Oscar this season. The article notes her dedication and hard work towards achieving this prestigious award.
 - sources:
   - [established] Los Angeles Times — https://www.latimes.com/entertainment-arts/awards/newsletter/2026-12-18/taylor-swift-toy-story-5-oscars-original-song
-
-## Taylor Swift's Birthday Look Features Unique Holiday Color Pairing
-
-- first seen: 2026-12-18 13:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's birthday outfit showcases an unexpected color combination ideal for holiday parties. The look moves away from traditional red and sequins, offering fans a fresh inspiration for festive attire.
-- sources:
-  - [unverified] Yahoo — https://shopping.yahoo.com/style/clothing/article/not-red-or-sequins--taylor-swifts-birthday-look-is-the-unexpected-holiday-party-color-pairing-to-copy-173449831.html
-
-## Impact of 2027 Mega-Events on U.S. Tourism Discussed
-
-- first seen: 2026-12-18 13:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article from Skift explores how the absence of significant events like the World Cup and Taylor Swift's performances in 2027 might affect U.S. tourism. The discussion centers on the implications for the industry and what this means for future event planning.
-- sources:
-  - [unverified] Skift — https://skift.com/2026/12/18/megaevents-calendar-2027-us-inbound-tourism/
