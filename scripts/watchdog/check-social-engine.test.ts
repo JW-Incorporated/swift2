@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { isFounderFacing } from '../marjorie/lib/alert-notify.mjs';
 import { matchAlertTitle } from '../marjorie/lib/alert-router.mjs';
 import { ALL_TITLES, TITLES, findProblems, main } from './check-social-engine.mjs';
+import { PRIVATE_NOTE, privacyNote } from '../social/lib/platforms-youtube.mjs';
 import { HOUR, published } from '../social/lib/reel-results.test-helper';
 
 const NOW = new Date('2026-12-20T14:35:00Z');
@@ -117,6 +118,23 @@ describe('reach 0 on the last five reels', () => {
     expect(titles({ ...posts(Array(5).fill({ ...none, views: 0 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([TITLES.unseen('facebook')]);
     expect(titles({ ...posts(Array(5).fill({ ...none, views: 12 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([]);
     expect(titles(posts(Array(5).fill({ reach: null, views: 0, avg_watch_sec: null, status: { reach: 'pending', avg_watch_sec: 'pending' } }), 'tiktok'))).toEqual([TITLES.unseen('tiktok')]);
+  });
+  describe('YouTube uploads that Google locked to private', () => {
+    const none = { reach: null, views: 0, status: { reach: 'not_offered' } };
+    const note = privacyNote({ privacyStatus: 'private', uploadStatus: 'processed' });
+    const youtube = (notes: (string | undefined)[]) => ({
+      ...posts(notes.map(() => none), 'youtube'),
+      published: notes.map((n, i) => published(`p${i}`, 'youtube', ago(100 + i * 24), n ? { note: n } : {})),
+    });
+    it('writes the note the check reads', () => expect(note).toContain(PRIVATE_NOTE));
+    it('are no zero: nobody can see them', () => {
+      expect(titles(youtube(Array(5).fill(note)))).not.toContain(TITLES.unseen('youtube'));
+    });
+    it('count again once they are public', () => {
+      expect(titles(youtube(Array(5).fill(undefined)))).toContain(TITLES.unseen('youtube'));
+      expect(titles(youtube([undefined, undefined, undefined, note, note]))).not.toContain(TITLES.unseen('youtube'));
+      expect(titles(youtube([...Array(5).fill(undefined), ...Array(3).fill(note)]))).toContain(TITLES.unseen('youtube'));
+    });
   });
   it('never takes a reach that is still to come, or an old one, for a 0', () => {
     expect(titles(posts(Array(5).fill({ reach: null, views: 0, status: { reach: 'pending' } })))).not.toContain(TITLES.unseen('instagram'));
