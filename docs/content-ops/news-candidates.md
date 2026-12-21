@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## Journalist Investigating Taylor Swift Forced to Leave Home Due to Threats
+
+- first seen: 2026-12-21 09:06 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A journalist who conducted an investigation related to Taylor Swift has reportedly fled her home after receiving death threats. The incident raises concerns over the safety of journalists covering high-profile figures.
+- sources:
+  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/sj8xshlwqe
+
+## Opinion Piece Discusses Christmas Movies and Music
+
+- first seen: 2026-12-21 09:06 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An opinion article from USA Today explores the theme that the best Christmas movies and music may not be primarily focused on the holiday itself. The piece emphasizes broader themes beyond traditional holiday narratives.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
 
 ## Vanity Fair Writer Discusses Taylor Swift's Harassment Experience
 
@@ -603,11 +619,3 @@ Stories: 72
 - summary: An article highlights Taylor Swift's baggy jeans that are approved by her stylist, suggesting they are versatile for winter outfits, particularly paired with boots. The featured jeans can be purchased starting at $31.
 - sources:
   - [established] People — https://people.com/taylor-swift-wide-leg-jeans-amazon-december-2026-12388874
-
-## Taylor Swift's Birthday Outfit Features Canadian Label
-
-- first seen: 2026-12-18 08:26 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: At her recent birthday party, Taylor Swift opted for a dress from a Canadian brand that appeared familiar to observers. The choice has attracted attention from fans and media alike.
-- sources:
-  - [unverified] The Globe and Mail — https://www.theglobeandmail.com/life/style/fashion-and-beauty/article-taylor-swift-wore-canadian-label-sentaler-to-her-birthday-party/
