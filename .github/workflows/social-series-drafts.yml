@@ -57,6 +57,9 @@ jobs:
         id: due
         run: |
           set -euo pipefail
+          # The posters are LFS files: without the real bytes posterFault calls every one broken (#7945).
+          git lfs install --local
+          git lfs pull --include "social/scheduled/*.jpg"
           node scripts/social/series-drafts.mjs due | tee -a "$GITHUB_STEP_SUMMARY"
 
   # The PR must be opened by a real account, or GitHub starts no required check and the judge takes none.

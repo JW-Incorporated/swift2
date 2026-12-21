@@ -182,6 +182,12 @@ describe('social-series-drafts.yml', () => {
     expect(wf.jobs.due.if).toMatch(/vars\.SOCIAL_FREEZE == ''/);
     expect(wf.jobs.open.needs).toBe('due');
   });
+  it('pulls the LFS posters before due checks them (#7945)', () => {
+    const run = wf.jobs.due.steps.find((s: { id?: string }) => s.id === 'due').run as string;
+    const pull = run.indexOf('git lfs pull --include "social/scheduled/*.jpg"');
+    expect(pull).toBeGreaterThan(-1);
+    expect(pull).toBeLessThan(run.indexOf('series-drafts.mjs due'));
+  });
   it("obeys the reel lane's switch, and the home clock reads it as the lane's", () => {
     expect(wf.jobs.due.if).toMatch(/^vars\.SOCIAL_VIDEO_ENABLED == 'true' && /);
     expect(laneSwitch(text)).toBe('SOCIAL_VIDEO_ENABLED');
