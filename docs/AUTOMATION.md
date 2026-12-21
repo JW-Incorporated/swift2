@@ -109,6 +109,39 @@ as expected and still alerts on any iOS/Android divergence.
 
 ---
 
+## Home clock (the table that beats GitHub's late cron)
+
+GitHub's own cron starts jobs hours late or not at all (Monday plan 13h and 21h late,
+daily numbers up to 21h late, 2026-12-21). The owner's PC runs
+`scripts/ops/clock-dispatch.mjs` every few minutes (`bot-chat-poll.yml` is the
+primary caller, `watchdog.yml` the backup); it reads `scripts/ops/clock-table.json`
+and dispatches each workflow on `main` unless a `schedule`/`workflow_dispatch` run
+already started inside the entry's gap. Never run the script by hand. An entry:
+
+| Field | Meaning |
+|---|---|
+| `workflow`, `minGapMinutes` | the file and the smallest gap between two starts (any schedule or dispatch start counts, so a cron start on time stops the clock) |
+| `inputs` | workflow inputs sent with the dispatch |
+| `runName` | count only runs with this exact run title (several modes of one workflow, or a replan that must not count) |
+| `notBeforeUtc` | "HH:MM": not before this UTC time of the day |
+| `weekdaysUtc` | UTC weekdays it may start on, 0 = Sunday (`[1, 2]` = Monday, with Tuesday as the catch-up) |
+| `onlyOnDateUtc` / `notBeforeDateUtc` | one UTC day only / not before that day |
+| `disabled` | row kept but never dispatched (give `disabledReason`) |
+
+Rule for adding one: **a double run must be impossible or harmless.** Keep the cron as the
+backup only if a second start is safe: `social-new-on-site` (same-day feed, no-op when
+unchanged), `growth-snapshot` (rewrites the same day file; has a concurrency group) and
+`social-tiktok-rehearsal` (a dry run, never posts). The two that are not harmless, the
+Monday plan (a second plan PR and brief) and the Thursday loop (a paid Fable run), carry the
+`once` job in their workflow: `scripts/ops/ran-this-week.mjs` holds back a **cron** start
+when another run (a replan does not count) already started this ISO week. Manual and clock
+starts always go. The weekly plan's run title is `routine-tree-weekly-plan (plan|replan)` for
+this reason. Rows added 2026-12-21: weekly plan (Mon/Tue from 10:00, 6-day gap), growth
+snapshot (from 11:05, 20h gap), new-on-site (from 07:41, 20h gap), Thursday loop (Thu from
+14:07 and not before 2026-12-31), TikTok test (2026-12-21 only, from 14:41). Retire the TikTok
+row after that day. `social-poster.yml` keeps its own dispatch rules. Not yet moved: the daily
+`watchdog.yml` run (35 14 cron).
+
 ## Tier 1 — GitHub Actions (33 automatic + 12 manual)
 
 Cadences are UTC. "LLM" = does this workflow itself call a model. Minute
@@ -188,13 +221,13 @@ deterministic detector for a desk that supplies the judgment.
 | [`social-poster.yml`](../.github/workflows/social-poster.yml) | **every 30 min** | no | **posts live to X, Instagram, Facebook**; commits queue state | header (the `social-ledger` dedupe design) + [`agents/growth.md`](agents/growth.md) |
 | [`social-draft-judge.yml`](../.github/workflows/social-draft-judge.yml) | a `tree/draft/*` PR touching `social/queue/` (`pull_request_target`), or a dispatch on main with `pr` | yes (judge + one rewrite) | commits signed `critique.judge` records to the draft branch, comments scores, dispatches `social-tree-approve.yml` on a clean pass | header + [`social/pipeline.md`](social/pipeline.md) § How the independent judge starts; both entry points pass the `resolve` job (`scripts/social/judge-target.mjs`) |
 | [`social-judge-sweep.yml`](../.github/workflows/social-judge-sweep.yml) | **every 15 min** (clock-dispatched) | no | dispatches `social-draft-judge.yml` with `pr` for open drafts nobody judged, at most 3 per sweep; first adds the `social-draft` label to any Tree draft with queue files that lacks it (#7394) | header; exists because GitHub stopped starting `pull_request_target` runs here (#7355) |
-| [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/**`: followers for the brief's Growth bullet, the numbers of each post, and the reel mix and health files | header; `docs/social/results.md` |
+| [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05, and the home clock from 11:05 (cron is the backup) | no | commits `social/metrics/**`: followers for the brief's Growth bullet, the numbers of each post, and the reel mix and health files | header; `docs/social/results.md` |
 | [`social-video-render.yml`](../.github/workflows/social-video-render.yml) | Sun 09:14, or manual with item ids | no | opens one PR (branch `social/video-render`, not auto-merged) adding library videos, their poster stills (Git LFS) and `social/library/videos.json` entries; **posts nothing** | header + [`social/pipeline.md`](social/pipeline.md) § Video; main only, ids reach the script through `env:` and a strict pattern; retire when video posting is switched off for good |
 | [`social-reel-planner.yml`](../.github/workflows/social-reel-planner.yml) | daily 08:52 and by the home clock, or manual (`plan` by default; `rehearse` makes one reel and only uploads it) | no | makes at most one reel a day and four a week and hands it over as the artifact `reels-<run id>`; **posts and queues nothing** | header + [`social/reel-planner.md`](social/reel-planner.md); off until the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`, and makes nothing while no reel may become a draft ([`social/switching-on.md`](social/switching-on.md)) |
 | [`social-reel-rehearsal.yml`](../.github/workflows/social-reel-rehearsal.yml) | **MANUAL** | no | **posts nothing**; runs one reel through its whole path, with `upload` also up to the last step before publishing on each platform | header + [`social/reels.md`](social/reels.md) § Rehearsal; main only; retire when reels are switched off for good |
 | [`social-audio-search.yml`](../.github/workflows/social-audio-search.yml) | **MANUAL** | no | **posts nothing**; asks Instagram which songs of its licensed library our account may put on a reel | header; main only; retire when the question is answered |
 | [`social-format-planner.yml`](../.github/workflows/social-format-planner.yml) | daily 09:17 and again 11:47, and the home clock; after each `social-reel-planner` run; or manual (`rehearse` by default: only uploads the pictures) | yes (captions) | one draft PR per daily story, carousel or reel (`tree/draft/*`, not armed); a reel's video goes into the public store; the caption of a reel or carousel comes from a short model call (Claude key, at most 12 a day, [`social/captions.md`](social/captions.md)); **posts and approves nothing** | header + [`social/format-planner.md`](social/format-planner.md); off until the repo variable `SOCIAL_FORMAT_PLANNER_ENABLED` is `true` and the owner accepted the plan |
-| [`social-tiktok-rehearsal.yml`](../.github/workflows/social-tiktok-rehearsal.yml) | manual, and once a year on 12-21 14:41 (first: the day before reels start going to TikTok) | no | nothing: checks the Zernio key and the TikTok account, uploads a test clip and runs the service's dry run; **cannot post** | header + [`social/tiktok.md`](social/tiktok.md); main only, no inputs; retire once the poster posts to TikTok regularly |
+| [`social-tiktok-rehearsal.yml`](../.github/workflows/social-tiktok-rehearsal.yml) | manual, once a year on 12-21 14:41, and the home clock on 2026-12-21 from 14:41 (first: the day before reels start going to TikTok) | no | nothing: checks the Zernio key and the TikTok account, uploads a test clip and runs the service's dry run; **cannot post** | header + [`social/tiktok.md`](social/tiktok.md); main only, no inputs; retire once the poster posts to TikTok regularly |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |
 | [`social-delete-media.yml`](../.github/workflows/social-delete-media.yml) | **MANUAL** | no | **deletes live IG/FB posts** | header — ⚠️ agents are forbidden to run this |
 | [`remove-x-site-screens.yml`](../.github/workflows/remove-x-site-screens.yml) | **MANUAL** | no | deletes two specific X posts | header — one-time cleanup, see [REC-5](automation/review-2026-08-31.md#rec-5) |
@@ -469,8 +502,8 @@ designed every-other-day cadence. See
 | Marjorie — 6 AM Founders' Brief | daily 12:00 | Opus 4.8 | [`agents/marjorie.md`](agents/marjorie.md) |
 | Marjorie — 8 PM Evening Delta | daily 03:00 (comment-only since 2026-08-23) | Fable 5 | [`agents/marjorie.md`](agents/marjorie.md) § Delivery |
 | Marjorie — weekly growth review | Sun 20:13 | Opus (`claude-opus-5-5`; older docs said Fable) | [`agents/marjorie.md`](agents/marjorie.md) § Amendment 2026-09-30, 2026-12-17 |
-| Fable — Thursday learning loop | Thu 14:07 | Fable (`claude-fable-5-2`, switchable to `claude-fable-5`) | [`decisions.md`](decisions.md) 2026-12-17 |
-| Tree — weekly social plan | Mon 10:00 | **Opus 5** | [`agents/tree.md`](agents/tree.md) |
+| Fable — Thursday learning loop | Thu 14:07, home clock from 2026-12-31 (cron is the backup) | Fable (`claude-fable-5-2`, switchable to `claude-fable-5`) | [`decisions.md`](decisions.md) 2026-12-17 |
+| Tree — weekly social plan | Mon 10:00, home clock Mon/Tue from 10:00 (cron is the backup) | **Opus 5** | [`agents/tree.md`](agents/tree.md) |
 | Growth — daily draft | daily 11:00, dispatched by the home clock (`scripts/ops/clock-table.json`, no cron, #7359) | Opus 4.8 | [`agents/growth.md`](agents/growth.md) |
 
 ### One-off / not part of the standing fleet
