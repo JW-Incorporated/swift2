@@ -65,6 +65,8 @@ export const HANDLER_CLASS = new Map([
   ['lane-quiet', 'redispatch'],
   ['format-planner', 'redispatch'],
   ['reel-planner', 'redispatch'],
+  // Posting or drafting has gone quiet: she diagnoses on the issue, but the owner hears of it the same hour.
+  ['social-silence', 'escalate'],
 ]);
 
 /** Handler classes that end at a founder either way. */

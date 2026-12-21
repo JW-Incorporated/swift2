@@ -1,5 +1,10 @@
 // Social posting-gap watchdog (issue #5881). Deterministic, zero-AI.
 //
+// RETIRED AS A STEP 2026-12-21: watchdog.yml no longer runs this CLI. The hourly
+// 40h check-social-silence.mjs replaced it (this daily 48h one missed a 70-hour
+// outage, and both together would page twice for one). isFrozen and
+// readPostedTimestamps stay in use by other checks and tests.
+//
 // WHY THIS EXISTS: watchdog.yml already alarms on the social lane's INPUTS —
 // a failed daily-draft run (#5697), a down poster — but nothing watched the
 // OUTCOME, "did a post actually land". A lane that drafts, approves and
