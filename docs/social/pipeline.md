@@ -343,7 +343,7 @@ from the X API, not a bug: the account really does have ~0 followers.
 ## Peer review instead of the owner's ✅ (2026-12-17, owner decision)
 
 Every IG/X/Facebook-Page item in `social/queue/` (reels, carousels, stories, Tree's drafts, news, the series)
-posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: a human presses Post.
+posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: Quen, the owner's local agent session, posts them (decision 2026-12-21).
 
 1. **Judge + review** (`social-draft-judge.yml` → `judge-drafts.mjs`, rules in `lib/peer-review.mjs`). Before
    judging, the workflow lays the poster's rolling records over main (`rolling-view.mjs`) and lists every other

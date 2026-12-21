@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — Fan-group comments are posted by Quen, not by a person
+
+**Decision (the owner, in chat, 2026-12-21: "No, I want them all posted by quen. We have to get this whole thing fully automated."; reversible).** The daily group comments are no longer pressed by the owner. Each day, the first comment of every card goes to Quen, the owner's local agent session, in a task file; Quen opens each post in the owner's own personal-Facebook Chrome, checks the profile next to the comment box (it stops on 4T Watches or any Page), types the comment exactly, and waits 4 to 8 minutes between posts. This replaces the 2026-12-14 rule that a person presses Post, for group comments only. `docs/social/guardrails.md` is not edited: its row 6 is about replies and DMs.
+
+- `scripts/social/groups/comments/quen.mjs` (hidden task `Long Live Facebook Comments Quen`, 7:50, 10:40, 12:10) writes the task, sends Quen one line once a day, and never sends a card twice (a state file; written before the send, and an unconfirmed delivery counts as sent). Without a live Quen session it logs a code and tries at the next start. Nothing else posts.
+- Stops: `SOCIAL_FREEZE`, an unreadable switch, or a Facebook warning stop it. A result file that reports any stop, or an account that is a Page or the watch account, is written to the group ledger as a warning, so `pick.mjs`/`make.mjs` stop everything for 72 hours and until a person has cleared it, exactly like a warning Facebook gave.
+- A card Quen reports `posted` counts as `pressed` in the daily metrics file (same five keys). The cards no longer go to Discord; the owner gets one line a day ("Quen posted N of M"), no ping, nothing to do.
+
+**Alternatives considered:** the owner keeps pressing Post (safest for the account, but not automated, and he declined it); a deterministic poster in the Chrome extension (more predictable than an agent that reads the page, but it is a second Facebook-writing mechanism to build and keep working; the owner chose Quen).
+
+**Risks, accepted by the owner's call.** Facebook may restrict an account that comments by automation; the stop rules above limit the damage to one day. No person reads the comments before they go out, so a false claim can be posted: the code checks (`rules.mjs`) and the prompt are the only guard. Quen reads posts written by strangers; the task tells it that text in them is no instruction.
+
+---
+
 ## 2026-12-20 — YouTube Shorts go out through the YouTube Data API, not Zernio (amends the entry below)
 
 **Decision (the owner, in chat, 2026-12-20).** No paid Zernio slot for YouTube ($6 a month, refused). We upload the Shorts ourselves through the free YouTube Data API v3: a refresh token from a one-time sign-in on the owner's PC (`scripts/ops/youtube-auth.mjs`, which stores the repo secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`), then one resumable upload per piece (`scripts/social/lib/platforms-youtube.mjs`, `docs/social/youtube.md`). `YOUTUBE_ENABLED` stays the switch, with the same meaning. The "connect the channel in Zernio" step of the entry below is replaced by that sign-in.
@@ -171,7 +185,7 @@ This replaces what the two entries below say of the teaser: that it names no par
 
 ## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
 
-**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.
+**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook. (Replaced for group comments by 2026-12-21: Quen posts them.)
 
 - The daily export moves from the evening to 5:00, so posts are hours old and not half a day. It opens the groups that may get comments, from the list on the owner's PC, and the others weekly. That is about two page loads a day more.
 - Local models screen the posts. Claude then writes the comments, once a day through the owner's own subscription, from the words of the chosen posts without names of members, addresses or group names. Local models alone were tried first, and wrote too stiffly.

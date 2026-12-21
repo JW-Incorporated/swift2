@@ -67,8 +67,9 @@ poster still as a photo instead of the video
 `GROUP_POSTS_ENABLED` is the switch of the Facebook group cards: unless it is
 exactly `true`, no card is made ([`social/group-posts.md`](social/group-posts.md)).
 The daily Windows task `Long Live Facebook Comments Page` makes a page with comments
-for posts by others, which a person posts; `SOCIAL_FREEZE` stops it too
-([`social/group-comments.md`](social/group-comments.md)).
+for posts by others. The task `Long Live Facebook Comments Quen` hands them to Quen, the
+owner's local agent session, which posts them (7:50, 10:40, 12:10); `SOCIAL_FREEZE` and a
+Facebook warning stop it ([`social/group-comments.md`](social/group-comments.md)).
 
 ### Paused lanes
 
