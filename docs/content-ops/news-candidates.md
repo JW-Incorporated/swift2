@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 71
+
+## Swifties Respond to Vanity Fair Article About Taylor Swift
+
+- first seen: 2026-12-21 22:51 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans of Taylor Swift express their lack of sympathy for the writer of a recent Vanity Fair article about her. The article has stirred a reaction among the Swiftie community.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105971/swifties-react-vanity-fair-taylor-swift-article-writer/
 
 ## Rumors of Taylor Swift's 13th Album for 2027
 
@@ -134,10 +142,11 @@ Stories: 73
 ## Speculation on Taylor Swift's Attendance at Chiefs vs Patriots Game
 
 - first seen: 2026-12-21 15:01 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: There are signs suggesting that Taylor Swift may attend the Chiefs vs Patriots game tonight, according to Cosmopolitan. Fans are eager to see if she will make an appearance at the event.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759788/is-taylor-swift-at-chiefs-patriots-game-tonight/
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/21/taylor-swift-s-oscar-dream-could-finally-give-travis-kelce-his-red-carpet-moment.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-going-travis-kelce-190809684.html
 
 ## Erin Andrews Shares Her Favorite Holiday Gifts
@@ -595,27 +604,3 @@ Stories: 73
 - summary: Randy Newman has shared insights into Taylor Swift's reaction to his song that references her. The details highlight their artistic interaction and Swift's perspective on the piece.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105628/randy-newman-new-song-inspired-by-taylor-swift/
-
-## Taylor Swift's Sourdough Cookie Recipe Leaked by Yahoo
-
-- first seen: 2026-12-18 22:01 UTC | category: business | importance: 4
-- verification_status: single_source | source_count: 0
-- summary: A Yahoo article claims to have decoded Taylor Swift's recipe for sourdough brown butter chocolate chip cookies. The piece explores the potential inspiration behind the recipe and its appeal.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/food-drink/articles/taylor-swift-did-just-crack-174305240.html
-
-## Fans speculate on Taylor Swift's pregnancy based on bio clue
-
-- first seen: 2026-12-18 22:01 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Fans of Taylor Swift believe they have uncovered a clue regarding her potential pregnancy through a detail in her bio. The speculation has sparked discussions among Swifties about her personal life.
-- sources:
-  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi-wFBVV95cUxPbkh1TmZDNVV2WDhmelhhTGdJM2toX21pcXBBZHdKQTktRWlvQTFDdXFKdEE5LUJwSlNKLUVHYjFYMWxTLUFoUmxieGhWbFV4ZnpYdjFVZGxUNm11QXRwWnB1ZlR1RkdyR3JlbjJPTy1BSURuM2w5bHlfaXZkMl84bEtTMjRtSGc3cElFbTQ2OEdIaEx2dTdudVdVbWxCYWg4YWtMd1E4UGJON2ZPMmdsbDIycmIzUk9qdHVKYTBXRFY3Wk5EUDVKZTNkay1qMFhqY3Q0RlQ5ZGZvQnhWR3NJckwyNnpManp2cS1taklVVlBEVEpVajhLNEFSONIB-wFBVV95cUxPZ0pWTkJhYUV2RlhZT0tIaXhZVDBMWnRpNC04d1RhUnBBd3ZMOE5JZ3JjTzFMV2t5aUdlNFN1MXdGcFNHcVBtRUN2UXNsQ0FqSms2dThJa2FIbU42ZTJnNGpGQXpSY2xITkcyRUF2ZlNUZE1EQ3NKQmpEaWxkNHVORVpZUzI2OURnWnVVby1BdHRMRTRNSUVSM0c2b0FpLXUxclBoTzFfSHF0d2o1QVJoRmhTZWNpYkNYUGJtaUhqWkpNZWk0UzZLYk9fMTZaNmRQSXl6UWhHeHpma3lFa1FKMlpzNVJIQXU4bVVvRm5HUGlUWVFSSjJEQzZXZw?oc=5
-
-## Travis Kelce and Taylor Swift Share Moment Before Chiefs Game
-
-- first seen: 2026-12-18 22:01 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Ahead of the Chiefs-Patriots game, Travis Kelce and Taylor Swift were seen sharing a sweet moment. The pair's public appearances have fueled rumors, including speculation about pregnancy, which Kelce addressed subtly in recent comments.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-share-204239751.html
