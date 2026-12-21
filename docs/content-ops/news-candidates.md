@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## Taylor Swift's Boot Style Evolution from Western to Urban Glamour
+
+- first seen: 2026-12-21 00:22 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article examines Taylor Swift's transformation in boot styles over the years, showcasing her choices from cowboy boots to custom Louboutins as her birthday approaches.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-boot-style-cowboy-country-christian-louboutin-1239491705/
+
+## Olivia Rodrigo Ends Tie with Taylor Swift on Billboard 200
+
+- first seen: 2026-12-21 00:22 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Olivia Rodrigo has officially broken her tie with Taylor Swift on the 2026 Billboard 200 chart, with Bing Crosby trailing closely behind by just 2,000 units. This marks a significant change in the rankings.
+- sources:
+  - [unverified] Thought Catalog — https://thoughtcatalog.com/jeremy-london/2026/12/olivia-rodrigo-broke-her-tie-with-taylor-swift-on-2026s-final-billboard-200-bing-crosby-was-just-2000-units-behind/
+
+## Taylor Swift Faces Accusations of Tormenting a Critic through Silence
+
+- first seen: 2026-12-21 00:22 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been accused of intentionally using her silence to torment one of her significant critics, according to an article by MARCA. This issue highlights tensions between the artist and her critics.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/21/taylor-swift-accused-of-using-silence-to-torment-one-of-her-biggest-critics.html
 
 ## Steelers Game Coincides with Taylor Swift Concert
 
@@ -73,7 +97,7 @@ Stories: 72
 - verification_status: rumor | source_count: 1
 - summary: As Taylor Swift embarks on her campaign for Oscar consideration, criticism surrounding her efforts has increased. The discourse highlights the dedication she has shown in her pursuit of the prestigious award.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/ve-never-seen-musician-harder-114044330.html
+  - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/ive-never-seen-a-musician-work-harder-for-an-oscar-criticism-mounts-for-taylor-swift-amidst-awards-push.html
 
 ## Stars, Including Taylor Swift, Inspire Winter Wardrobe Updates
 
@@ -593,24 +617,3 @@ Stories: 72
 - summary: There are speculations regarding Jason Isbell's involvement in producing Taylor Swift's upcoming album, as reported by Countrytown. Further details about the album and official confirmations have yet to be released.
 - sources:
   - [unverified] Countrytown — https://countrytown.com/news/is-jason-isbell-producing-taylor-swift-new-album/ik4wnJ-egYA/18-12-26
-
-## Taylor Swift's Makeup Artist Reveals Favorite Beauty Gifts
-
-- first seen: 2026-12-18 00:12 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift’s makeup artist highlights her top beauty gifts including a favored body oil and an effective red light mask. These products are shared to showcase what inspires Swift's beauty regimen.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/17/style/taylor-swift-makeup-artist-lorrie-turk-shares-the-best-beauty-gifts/
-
-## Travis Kelce Comments on Fatherhood Amid Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-18 00:12 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Travis Kelce has made a comment regarding parenting, coinciding with ongoing rumors about Taylor Swift's potential pregnancy. His remarks have drawn attention in light of the speculation surrounding their relationship.
-- sources:
-  - [unverified] Geo News — https://www.geo.tv/latest/695688-taylor-swifts-repoted-baby-policy-revealed-by-travis-kelce
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-together-after-pregnancy-comment/
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/18/taylor-swift-leaves-another-piece-of-her-single-life-behind-as-she-embraces-new-chapter-with-travis-kelce.html
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318639831.html
-  - [unverified] thecomeback.com — https://thecomeback.com/yahoo/shes-absolutely-pregnant-and-expect-it-to-be-announced-in-january-rob-shuter-cites-two-sources-on-taylor-swift-travis-kelce-pregnancy.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/m-keeping-one-travis-kelce-122042860.html
