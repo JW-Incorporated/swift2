@@ -5,7 +5,7 @@
 // is checked here, before the call. The judge's own word on that can only lower
 // the score, never vouch for something that is missing.
 import { callClaude } from '../../lib/claude-call.mjs';
-import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, JUDGE_SYSTEM_PROMPT, parseJudgeOutput } from './judge-rubric.mjs';
+import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, judgeSystemPrompt, parseJudgeOutput } from './judge-rubric.mjs';
 import { ownerOnlyProof } from './owner-only-proof.mjs';
 import { fetchPublicLivePayload, visibleLiveItems } from './live-news-public.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
@@ -34,10 +34,11 @@ export const STRICT_SCHEMA = {
 };
 export const STRICT_PROMPT = 'This piece is posted with no person looking at it, so check it strictly. everyFactSupported: go through every factual statement in the caption, in <piece> (the piece\'s own words: on-screen text, slide words and the writer\'s own quotes) and in the frames (each date, name, number, duration and quote) and find it in <reference>. The piece\'s own words and quotes are what is checked, never evidence: a fact counts only when <reference> (the source stories and chapters) states it, not when <piece> or the caption does. true only when EVERY one is stated there; a fact that only sounds right, is missing from <reference>, or is in <reference> with a different date, name, number or duration is NOT supported. unsupported_facts: each such statement, or an empty string when there is none. When <reference> is empty or too thin to check a fact, answer false.';
 
-const REEL_PROMPT = [
-  JUDGE_SYSTEM_PROMPT,
+/** The reel judge's task. A strict piece gets its own layout text (own words in <piece>), not an override appended later. */
+export const reelPrompt = (strict = false) => [
+  judgeSystemPrompt({ strict }),
   '',
-  `This post is a short VIDEO. The two attached images are contact sheets of ${FRAMES_PER_SHEET * SHEETS} evenly spaced frames, in order left to right, top to bottom, first sheet first. Score the video and its caption together: the four dimensions apply to what a viewer sees and reads. The on-screen text and the stories are given in <reference>.`,
+  `This post is a short VIDEO. The two attached images are contact sheets of ${FRAMES_PER_SHEET * SHEETS} evenly spaced frames, in order left to right, top to bottom, first sheet first. Score the video and its caption together: the four dimensions apply to what a viewer sees and reads. ${strict ? 'The on-screen text is given in <piece>; the source stories are given in <reference>.' : 'The on-screen text and the stories are given in <reference>.'}`,
   'Also answer four checks, and explain every "false" in checks_reason:',
   'framesReadable: you can really see the frames and they are not blank, broken or cut off.',
   'claimsSupported: every claim in the caption, on screen and in the frames is backed by the source stories; anything a story calls reported or a rumor is not shown as settled fact.',
@@ -86,7 +87,7 @@ export const judgeReel = (item, { evidence = reelEvidence, ...options } = {}) =>
     ...options,
     evidence,
     noun: 'reel',
-    prompt: REEL_PROMPT,
+    prompt: reelPrompt,
     shapeOf: () => validateReelItem(item).filter((f) => /^(body|onScreenText|sources|video)/.test(f)),
     platform: () => `short video for ${item.targets.join(', ')}; ${item.video.durationSec} seconds`,
     words: () => `ON-SCREEN TEXT:\n${item.onScreenText.join('\n')}`,
@@ -102,6 +103,7 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
     if (shape.length) throw new Error(shape.join(' '));
     if (proof.sheets?.length !== SHEETS || proof.sheets.some((s) => !s?.length)) throw new Error('the frames are incomplete');
     if (strict && !String(proof.sourceText ?? '').trim()) throw new Error('there is no source text to check the facts against');
+    if (strict && typeof prompt !== 'function') throw new Error(`there is no strict prompt for a ${noun}`);
     const lost = item.sources.filter((id) => !proof.sourceText.includes(`STORY ${id}:\n`));
     if (lost.length) throw new Error(`no text for ${lost.join(', ')}`);
   } catch (err) {
@@ -111,7 +113,7 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
     caller: 'social-draft-judge',
     priority: 'P1',
     model,
-    system: `${prompt}${strict ? `\n${STRICT_PROMPT}` : ''}\nReturn only JSON matching the required schema.`,
+    system: `${typeof prompt === 'function' ? prompt(strict) : prompt}${strict ? `\n${STRICT_PROMPT}` : ''}\nReturn only JSON matching the required schema.`,
     user: [
       `TODAY (UTC): ${now().toISOString().slice(0, 10)}`,
       `PLATFORM: ${platform()}`,
