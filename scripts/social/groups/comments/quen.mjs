@@ -100,8 +100,13 @@ function readResults(dir, groupsDir, state, now, log) {
     sent.posted = [...result.statuses.values()].filter((status) => status === 'posted').length;
     sent.trouble = result.trouble;
     sent.removed = result.removed.length;
-    // A check that got no answer is asked again the next day (until it is too old).
-    for (const { date: from } of (sent.checks ?? []).filter(({ id }) => !result.answered.includes(id))) if (state.days[from]?.checked === date) delete state.days[from].checked;
+    // An answered check is never asked again (so a removal is recorded once); the day of one that got no answer is asked again the next day, for that one only (until it is too old).
+    for (const check of sent.checks ?? []) {
+      const from = state.days[check.date];
+      if (!from) continue;
+      if (result.answered.includes(check.id)) from.answered = [...new Set([...(from.answered ?? []), check.id])];
+      else if (from.checked === date) delete from.checked;
+    }
     // A comment of ours that is gone is a removal, as if the owner had reported it: the group is out until a person has looked. Without a group, it is a warning.
     for (const id of result.removed) {
       const { groupId } = (sent.checks ?? []).find((check) => check.id === id);
@@ -139,7 +144,11 @@ function checksDue(dir, state, today) {
     if (!sent.read || sent.checked || !sent.posted || date >= today) continue;
     if (Date.parse(today) - Date.parse(date) > CHECK_DAYS * DAY_MS) { sent.checked = 'expired'; continue; }
     const day = readDay(dir, date);
-    const posted = (day?.cards ?? []).filter((card) => card.quen === 'posted');
+    // A day file that is gone leaves nothing to look at; that is not a check.
+    if (!day) { sent.checked = 'gone'; continue; }
+    const answered = new Set(sent.answered ?? []);
+    const posted = day.cards.filter((card) => card.quen === 'posted' && !answered.has(card.id));
+    if (!posted.length) { sent.checked = 'done'; continue; }
     for (const card of posted) checks.push({ id: card.id, url: card.url, text: card.options[0], groupId: card.groupId ?? null, date });
     dates.push(date);
   }
@@ -182,7 +191,11 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
   writeState(dir, state);
   if (expected) { for (const card of cards) card.quen = 'sent'; writeDay(dir, day); }
   const line = `Read ${taskFile(dir, today).replace(/\\/g, '/')} and do it.`;
-  if (await bridge.send(id, line)) return expected ? `${cards.length} cards sent to Quen, ${checked.checks.length} to check` : 'no-expected-profile: Quen was only asked to report the profile name; nothing is posted until quen.json has expectedProfileName';
+  if (await bridge.send(id, line)) {
+    // The setup day's cards are all answered (skipped), so that its counts are made.
+    if (!expected) writeDay(dir, day);
+    return expected ? `${cards.length} cards sent to Quen, ${checked.checks.length} to check` : 'no-expected-profile: Quen was only asked to report the profile name; nothing is posted until quen.json has expectedProfileName';
+  }
   delete state.days[today];
   for (const date of checked.dates) delete state.days[date].checked;
   writeState(dir, state);

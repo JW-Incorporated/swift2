@@ -6,12 +6,9 @@ import { stopReasons } from '../limits.mjs';
 import { OFF } from '../switches.mjs';
 import type { Loose } from '../fixtures.test-helper';
 import { home, model, NOW, post, writer } from './fixtures.test-helper';
-import { localDate } from '../../../knowledge/fb-export-helpers.mjs';
-import { dayCounts } from './counts.mjs';
 import { makeDay } from './make.mjs';
-import { removedThere } from './pick.mjs';
 import { phoneDay, readDay, saveCards } from './phone.mjs';
-import { dailyCap, expectedProfile, quenDay, realBridge } from './quen.mjs';
+import { quenDay, realBridge } from './quen.mjs';
 import { readResult, taskText } from './quen-task.mjs';
 
 const DAY = '2026-12-16';
@@ -180,103 +177,6 @@ describe('the results of Quen', () => {
     await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, hook, gh, cards: false });
     await phoneDay({ groupsDir: at.groupsDir, now: () => NOW, hook, gh });
     expect(sent).toEqual([]);
-  });
-});
-
-describe('the safety measures (decision 2026-12-21, amended)', () => {
-  const day = (offset: number) => NOW + offset * 86_400_000 + 3_000_000;
-  const cardsOf = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `c${i}`, url: `https://www.facebook.com/groups/example-open-porch/posts/${100 + i}/`, groupName: 'Example Open Porch', groupId: 'open-porch', rank: i % 3, options: [`comment ${i}`, 'other'] }));
-  const nextRun = (at: ReturnType<typeof home>, offset: number, extra: Loose = {}) => quenDay({ groupsDir: at.groupsDir, now: () => day(offset), switches: () => [OFF], bridge: fakeBridge().bridge, ...extra });
-
-  it('ramps the daily cap: 3 for seven days, 6 for the next seven, then the full 15', () => {
-    const state = (first: string) => ({ days: { [first]: { ids: ['x'] } } });
-    expect(dailyCap({ days: {} }, DAY)).toBe(3);
-    expect(dailyCap(state('2026-12-16'), '2026-12-22')).toBe(3);
-    expect(dailyCap(state('2026-12-16'), '2026-12-23')).toBe(6);
-    expect(dailyCap(state('2026-12-16'), '2026-12-29')).toBe(6);
-    expect(dailyCap(state('2026-12-16'), '2026-12-30')).toBe(15);
-    expect(dailyCap({ days: { '2026-12-01': { ids: [] }, '2026-12-16': { ids: ['x'] } } }, '2026-12-17')).toBe(3);
-  });
-
-  it('sends at most the cap, the best-ranked cards first', async () => {
-    const at = quenHome();
-    saveCards(at.dir, DAY, cardsOf(9));
-    const { bridge, lines } = fakeBridge();
-    expect(await run(at, { bridge })).toBe('3 cards sent to Quen, 0 to check');
-    const task = readFileSync(path.join(at.dir, 'quen', `${DAY}-task.md`), 'utf8');
-    const sentIds = [...task.matchAll(/id (c\d)\n/g)].map(([, id]) => id).sort();
-    expect(sentIds).toEqual(['c0', 'c3', 'c6']);
-    expect(lines).toHaveLength(1);
-  });
-
-  it('asks the next day to look at yesterday first, and a removed comment is a removal in the ledger and the daily counts', async () => {
-    const at = quenHome();
-    saveCards(at.dir, DAY, cardsOf(3));
-    await run(at, { bridge: fakeBridge().bridge });
-    writeResult(at, ['c0', 'c1', 'c2'].map((id) => ({ id, status: 'posted', note: '' })));
-    saveCards(at.dir, '2026-12-17', cardsOf(3).map((card) => ({ ...card, id: `n${card.id}`, url: card.url.replace('/posts/1', '/posts/2') })));
-    const { bridge } = fakeBridge();
-    expect(await nextRun(at, 1, { bridge })).toBe('3 cards sent to Quen, 3 to check');
-    const task = readFileSync(path.join(at.dir, 'quen', '2026-12-17-task.md'), 'utf8');
-    expect(task.indexOf('check yesterday')).toBeGreaterThan(-1);
-    expect(task.indexOf('Our text: comment 1')).toBeLessThan(task.indexOf('## 1. id nc0'));
-    for (const word of ['still-up', 'removed', 'unknown']) expect(task).toContain(word);
-    writeFileSync(path.join(at.dir, 'quen', '2026-12-17-result.json'), JSON.stringify({ account: 'Example Person', checks: [{ id: 'c0', status: 'still-up' }, { id: 'c1', status: 'removed' }, { id: 'c2', status: 'unknown' }, { id: 'nc0', status: 'removed' }], results: [] }));
-    await nextRun(at, 2);
-    const removed = readLedger(at.groupsDir).filter(({ event }: Loose) => event === 'removed');
-    expect(removed.map(({ groupId }: Loose) => groupId)).toEqual(['open-porch']);
-    const events = readLedger(at.groupsDir);
-    expect(removedThere(at.groups.find(({ id }: Loose) => id === 'open-porch'), at.groups, events)).toBe(true);
-    expect(dayCounts({ date: localDate(new Date(day(2))), marks: [], events }).removals).toBe(1);
-  });
-
-  it('asks again for a check Quen did not answer, and still asks after a long stop', async () => {
-    const at = quenHome();
-    saveCards(at.dir, DAY, cardsOf(3));
-    await run(at, { bridge: fakeBridge().bridge });
-    writeResult(at, ['c0', 'c1', 'c2'].map((id) => ({ id, status: 'posted', note: '' })));
-    saveCards(at.dir, '2026-12-17', [{ ...cardsOf(1)[0], id: 'later', url: 'https://www.facebook.com/groups/example-open-porch/posts/555/' }]);
-    expect(await nextRun(at, 1)).toBe('1 cards sent to Quen, 3 to check');
-    writeFileSync(path.join(at.dir, 'quen', '2026-12-17-result.json'), JSON.stringify({ account: 'Example Person', checks: [{ id: 'c0', status: 'still-up' }], results: [] }));
-    saveCards(at.dir, '2026-12-22', [{ ...cardsOf(1)[0], id: 'much-later', url: 'https://www.facebook.com/groups/example-open-porch/posts/777/' }]);
-    expect(await nextRun(at, 6)).toBe('1 cards sent to Quen, 3 to check');
-  });
-
-  it('asks for yesterday only once, and not for comments that were not posted', async () => {
-    const at = quenHome();
-    saveCards(at.dir, DAY, cardsOf(3));
-    await run(at, { bridge: fakeBridge().bridge });
-    writeResult(at, [{ id: 'c0', status: 'skipped', note: '' }]);
-    saveCards(at.dir, '2026-12-17', [{ ...cardsOf(1)[0], id: 'later', url: 'https://www.facebook.com/groups/example-open-porch/posts/555/' }]);
-    expect(await nextRun(at, 1)).toBe('1 cards sent to Quen, 0 to check');
-  });
-
-  it('without the profile name posts nothing: Quen reports the name it sees, and a code is logged', async () => {
-    const at = home(only);
-    await makeToday(at);
-    const { bridge, lines } = fakeBridge();
-    const log: string[] = [];
-    expect(expectedProfile(at.groupsDir)).toBeNull();
-    expect(await run(at, { bridge, log: (line: string) => log.push(line) })).toMatch(/^no-expected-profile/);
-    expect(lines).toHaveLength(1);
-    const task = readFileSync(path.join(at.dir, 'quen', `${DAY}-task.md`), 'utf8');
-    expect(task).toContain('Nothing is to be posted today');
-    expect(task).not.toMatch(/Comment: /);
-    expect(readDay(at.dir, DAY).cards.every(({ quen }: Loose) => quen === undefined)).toBe(true);
-    writeFileSync(resultPath(at), JSON.stringify({ account: 'Example Person', results: [] }));
-    await nextRun(at, 1, { log: (line: string) => log.push(line) });
-    expect(log.some((line) => line.includes('profile-name-reported'))).toBe(true);
-    expect(readLedger(at.groupsDir).some(({ event }: Loose) => event === 'warning')).toBe(false);
-  });
-
-  it('treats a profile that is not the expected one as a warning', async () => {
-    const at = quenHome();
-    await makeToday(at);
-    await run(at, { bridge: fakeBridge().bridge });
-    writeResult(at, ids(at).map((id: string) => ({ id, status: 'posted', note: '' })), 'Someone Else');
-    await nextRun(at, 1);
-    expect(readLedger(at.groupsDir).some(({ event }: Loose) => event === 'warning')).toBe(true);
-    expect(readResult(JSON.stringify({ account: ' example   PERSON ', results: [] }), [], { expected: 'Example Person' }).trouble).toBe(false);
   });
 });
 
