@@ -24,6 +24,7 @@
 // transport failure: see definiteAnswerOrAmbiguous below.
 
 import { oauth1Header } from './oauth1.mjs';
+import { tagCaptionLinks } from './caption-links.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { isLfsPointerBuffer } from './lfs-pointer.mjs';
 import { GRAPH_VERSION, createTweet, parseResponse, publishContainer } from './platforms.mjs';
@@ -88,7 +89,7 @@ export async function postVideoToInstagram(item, creds, mediaBaseUrl, options = 
     body: JSON.stringify({
       media_type: 'REELS',
       video_url: mediaUrlFor(item.media[0], mediaBaseUrl),
-      caption: item.body,
+      caption: tagCaptionLinks(item.body, 'instagram'),
       share_to_feed: true,
       access_token: creds.accessToken,
     }),
@@ -188,5 +189,5 @@ export async function postVideoToX(item, creds, mediaBaseUrl, options = {}) {
   requireVideo(item, 'X');
   const mediaId = await uploadXVideo(item, creds, mediaBaseUrl, options);
   if (item.altText?.[0]) await trySetXVideoAltText(mediaId, item.altText[0], creds);
-  return createTweet({ text: item.body, media: { media_ids: [mediaId] } }, creds, definiteAnswerOrAmbiguous('X tweet create for a video'));
+  return createTweet({ text: tagCaptionLinks(item.body, 'x'), media: { media_ids: [mediaId] } }, creds, definiteAnswerOrAmbiguous('X tweet create for a video'));
 }

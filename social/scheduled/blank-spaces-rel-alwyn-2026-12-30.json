@@ -1,0 +1,58 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-alwyn-2026-12-30",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-30T20:00:00Z",
+  "title": "The one that does not fit on the screen",
+  "body": "i opened joe alwyn's stretch on taylor's timeline and it did not fit on my phone 🤍\n\nsix years, and she put out five new albums in them. reputation, lover, folklore, evermore, midnights!! six songs are filed there, and sweet nothing is the one i always look for.\n\nthe whole bar is to scale, on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #folklore #midnights",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-alwyn-2026-12-30.jpg"
+  ],
+  "video": {
+    "sha256": "6a10c4d2ea447105bec6582ff5defda6a169e2421a7c58e9d43e4ff125d8090d",
+    "bytes": 5358037,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "This one doesn’t fit on the screen.",
+    "Joe Alwyn, to scale.",
+    "Six songs filed here.",
+    "Six years. Five new albums.",
+    "Next on the bar: 5 months, 3 songs.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-reputation-she-leaves-big-machine-for-republic-and-owns-her-masters-goi",
+    "vault-reputation-a-disco-ball-balmain-look-for-the-2018-amas",
+    "vault-lover-shes-billboards-first-ever-woman-of-the-decade",
+    "vault-folklore-folklore-makes-her-the-first-artist-to-top-both-charts-at-on",
+    "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-",
+    "vault-midnights-midnights-debuts-at-no-1-on-the-billboard-200"
+  ],
+  "campaign": "reel:blank-spaces-rel-alwyn",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, when, how long to scale, and the six songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then who and how long to scale on the real page. Who, when, how long to scale, and the six songs the site files there. Weak spot: a past partner is named, so it gives dates and songs only and says nothing of why it ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

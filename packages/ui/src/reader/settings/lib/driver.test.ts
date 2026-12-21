@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { HostNotifications, HostWebPush } from '../../../host/types';
-import { APP_DENIED_HINT, fromNotifications, fromWebPush, selectDriver } from './driver';
+import { APP_DENIED_HINT, NotRegisteredError, fromNotifications, fromWebPush, selectDriver } from './driver';
 
 const PREFS = { settings: { masterEnabled: true, snoozeUntil: null, dailyCap: 3, quietStart: 22, quietEnd: 8, digestHour: 9 }, prefs: [] };
 const notif = (over: Partial<HostNotifications> = {}): HostNotifications => ({
@@ -80,6 +80,64 @@ describe('fromWebPush keeps the device id in its closure', () => {
     await d.savePrefs({ settings: {} });
     expect(web.loadPrefs).toHaveBeenCalledWith('second');
     expect(web.savePrefs).toHaveBeenCalledWith('second', { settings: {} });
+  });
+});
+
+describe('fromWebPush: granted permission is not registration', () => {
+  const grant = (permission: string) =>
+    Object.defineProperty(globalThis, 'Notification', { configurable: true, value: { permission } });
+  afterEach(() => {
+    delete (globalThis as { Notification?: unknown }).Notification;
+  });
+  const http = (status: number) => Object.assign(new Error(`HTTP ${status}`), { status });
+
+  it('granted with no live subscription reads as default, so the enable button shows', async () => {
+    grant('granted');
+    expect(await fromWebPush(webPush({ hasSubscription: vi.fn().mockResolvedValue(false) }), 'K').permission()).toBe('default');
+    expect(await fromWebPush(webPush({ hasSubscription: vi.fn().mockRejectedValue(new Error('x')) }), 'K').permission()).toBe('default');
+    expect(await fromWebPush(webPush({ hasSubscription: vi.fn().mockResolvedValue(true) }), 'K').permission()).toBe('granted');
+    expect(await fromWebPush(webPush(), 'K').permission()).toBe('granted');
+    grant('denied');
+    expect(await fromWebPush(webPush({ hasSubscription: vi.fn().mockResolvedValue(false) }), 'K').permission()).toBe('denied');
+  });
+
+  it('a 404 never re-registers once the permission is no longer granted (no prompt without a tap)', async () => {
+    grant('default');
+    const web = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn() });
+    await expect(fromWebPush(web, 'K').loadPrefs()).rejects.toBeInstanceOf(NotRegisteredError);
+    expect(web.subscribe).not.toHaveBeenCalled();
+  });
+
+  it('a 404 on prefs re-registers once and retries with the new id', async () => {
+    grant('granted');
+    const loadPrefs = vi.fn().mockRejectedValueOnce(http(404)).mockResolvedValue(PREFS);
+    const web = webPush({ getDeviceId: () => 'old', loadPrefs, subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'new' }) });
+    expect(await fromWebPush(web, 'K').loadPrefs()).toBe(PREFS);
+    expect(web.subscribe).toHaveBeenCalledWith('K');
+    expect(loadPrefs.mock.calls).toEqual([['old'], ['new']]);
+  });
+
+  it('a 404 on save re-registers once too', async () => {
+    grant('granted');
+    const savePrefs = vi.fn().mockRejectedValueOnce(http(404)).mockResolvedValue(PREFS);
+    const web = webPush({ savePrefs, subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'd' }) });
+    expect(await fromWebPush(web, 'K').savePrefs({ settings: {} })).toBe(PREFS);
+    expect(savePrefs).toHaveBeenCalledTimes(2);
+  });
+
+  it('a 404 that re-registering cannot fix throws NotRegisteredError, never the raw HTTP text', async () => {
+    grant('granted');
+    const failing = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn().mockResolvedValue({ status: 'vapid_not_configured' }) });
+    await expect(fromWebPush(failing, null).loadPrefs()).rejects.toBeInstanceOf(NotRegisteredError);
+    const still404 = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(404)), subscribe: vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'd' }) });
+    await expect(fromWebPush(still404, 'K').loadPrefs()).rejects.toBeInstanceOf(NotRegisteredError);
+    expect(still404.subscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('other HTTP errors pass through without re-registering', async () => {
+    const web = webPush({ loadPrefs: vi.fn().mockRejectedValue(http(500)) });
+    await expect(fromWebPush(web, 'K').loadPrefs()).rejects.toThrow('HTTP 500');
+    expect(web.subscribe).not.toHaveBeenCalled();
   });
 });
 

@@ -34,6 +34,12 @@
 #     immediately before the merge, which pins --match-head-commit;
 #   - if anything fails after the stamp is pushed, the stamp commit is reverted
 #     (or the PR closed) so no valid stamp is left on an unmerged branch.
+# Peer review (docs/decisions.md 2026-12-17): with SOCIAL_JUDGE_KEY set the stamp is kind `peer-review`
+# (lib/queue.mjs PEER_REVIEW_KIND), minted only when every draft's signed judge record passes the peer
+# review too (lib/peer-review.mjs) and the deterministic duplicate check passes again against the
+# poster's newest posted records and main's queue; it signs the judge record's verdict hash. This is
+# the path that replaces the owner's ✅ for every queue item. stamp-tree-auto.mjs also refuses under
+# SOCIAL_FREEZE itself.
 # Content auto-merge (auto-merge-content.yml) still declines every queue PR;
 # this workflow is the only thing that merges a `tree/draft/*` one.
 name: social-tree-approve
@@ -141,6 +147,10 @@ jobs:
           node scripts/social/tree-approve-gate.mjs gate --pr "$PR" --actor "$ACTOR" \
             --meta "$RUNNER_TEMP/meta.json" --base "$MERGE_BASE" --head "$HEAD_SHA" --out "$RUNNER_TEMP/gate"
 
+      # The poster's newest posted records over main's, for the duplicate check at stamp time (data only).
+      - name: Lay the poster's posted records over main
+        run: node scripts/social/rolling-view.mjs social-poster/state-rolling
+
       # Data only: blobs from the pinned head commit, written over main's checkout
       # so the trusted check-drafts sees exactly what would merge.
       - name: Materialise the PR's files as data
@@ -159,8 +169,11 @@ jobs:
       - name: Mint the tree-auto stamp (main's check-drafts first, credentials scrubbed; writes nothing if it fails)
         id: stamp
         env:
+          # The draft's new LFS pictures are only on its head (lib/image-ledger.mjs, data only).
+          LFS_MEDIA_REF: ${{ steps.pin.outputs.head_sha }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
         run: |
           set -euo pipefail
           mapfile -t QUEUE < "$RUNNER_TEMP/gate/queue-files.txt"
@@ -229,6 +242,21 @@ jobs:
           git fetch --no-tags --depth=1 origin "$MERGE_BASE"
           node scripts/social/tree-approve-gate.mjs gate --pr "$PR" --actor "$ACTOR" \
             --meta "$RUNNER_TEMP/meta2.json" --base "$MERGE_BASE" --head "$STAMP_SHA" --out "$RUNNER_TEMP/gate2"
+
+      # The heads-up with the veto (scripts/social/peer-heads-up.mjs), for the stamp commit, confirmed delivered
+      # BEFORE the merge: no message, no merge. A failure here fails the run, and the step below removes the stamp.
+      - name: Send the heads-up with the veto (a draft without one is held, never merged)
+        id: headsup
+        if: steps.stamp.outputs.pending != 'true'
+        env:
+          STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
+          LFS_MEDIA_REF: ${{ steps.commit.outputs.stamp_sha }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          mapfile -t QUEUE < "$RUNNER_TEMP/gate/queue-files.txt"
+          node scripts/social/peer-heads-up.mjs --pr "$PR" --head "$STAMP_SHA" --repo "$REPO" \
+            --facebook-crosspost "${{ secrets.FB_PAGE_ID != '' }}" "${QUEUE[@]}"
 
       - name: Squash-merge (pinned to the stamp commit)
         id: merge

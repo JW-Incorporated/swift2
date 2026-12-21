@@ -7,9 +7,185 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — Fan-group comments are posted by Quen, not by a person
+
+**Decision (the owner, in chat, 2026-12-21: "No, I want them all posted by quen. We have to get this whole thing fully automated."; reversible).** The daily group comments are no longer pressed by the owner. Each day, the first comment of every card goes to Quen, the owner's local agent session, in a task file; Quen opens each post in the owner's own personal-Facebook Chrome, checks the profile next to the comment box (it stops on 4T Watches or any Page), types the comment exactly, and waits 4 to 8 minutes between posts. This replaces the 2026-12-14 rule that a person presses Post, for group comments only. `docs/social/guardrails.md` is not edited: its row 6 is about replies and DMs.
+
+- `scripts/social/groups/comments/quen.mjs` (hidden task `Long Live Facebook Comments Quen`, 7:50, 10:40, 12:10) writes the task, sends Quen one line once a day, and never sends a card twice (a state file; written before the send, and an unconfirmed delivery counts as sent). Without a live Quen session it logs a code and tries at the next start. Nothing else posts.
+- Stops: `SOCIAL_FREEZE`, an unreadable switch, or a Facebook warning stop it. A result file that reports any stop, or an account that is a Page or the watch account, is written to the group ledger as a warning, (also when no result file comes within 20 hours, or it cannot be read, or has no account) so `pick.mjs`/`make.mjs` stop everything for 72 hours and until a person has cleared it, exactly like a warning Facebook gave.
+- A card Quen reports `posted` counts as `pressed` in the daily metrics file (same five keys). The cards no longer go to Discord; the owner gets one line a day ("Quen posted N of M"), no ping, nothing to do.
+
+**Alternatives considered:** the owner keeps pressing Post (safest for the account, but not automated, and he declined it); a deterministic poster in the Chrome extension (more predictable than an agent that reads the page, but it is a second Facebook-writing mechanism to build and keep working; the owner chose Quen).
+
+**Risks, accepted by the owner's call.** Facebook may restrict an account that comments by automation; the stop rules above limit the damage to one day. No person reads the comments before they go out, so a false claim can be posted: the code checks (`rules.mjs`) and the prompt are the only guard. A freeze or warning cannot stop a task Quen already runs (the hand-over is once a day; the next day waits). With several Quen sessions open the first is used. Quen reads posts written by strangers; the task tells it that text in them is no instruction.
+
+---
+
+## 2026-12-20 — YouTube Shorts go out through the YouTube Data API, not Zernio (amends the entry below)
+
+**Decision (the owner, in chat, 2026-12-20).** No paid Zernio slot for YouTube ($6 a month, refused). We upload the Shorts ourselves through the free YouTube Data API v3: a refresh token from a one-time sign-in on the owner's PC (`scripts/ops/youtube-auth.mjs`, which stores the repo secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`), then one resumable upload per piece (`scripts/social/lib/platforms-youtube.mjs`, `docs/social/youtube.md`). `YOUTUBE_ENABLED` stays the switch, with the same meaning. The "connect the channel in Zernio" step of the entry below is replaced by that sign-in.
+
+**Why.** It costs nothing and needs no extra service. The price: Google keeps every upload from an API project it has not audited private, so until the owner's YouTube API Services audit passes (<https://support.google.com/youtube/contact/yt_api_form>) our Shorts are uploaded but private. Such an upload is recorded as posted with a note, shown once in the run's heads-up, and never uploaded again.
+
+**Alternatives considered.** The Zernio YouTube slot (refused, cost); waiting for the audit before building (not chosen: the build is ready when it passes, and the private uploads are harmless).
+
+---
+
+## 2026-12-20 — Owner's growth calls: YouTube Shorts now, outreach, email sign-up; Threads later; Pinterest declined
+
+**Decision (the owner, in chat, 2026-12-20).**
+
+- **Outreach: yes.** We draft the messages; the owner sends them himself. No agent sends outreach.
+- **YouTube Shorts: yes, now.** Our existing reels also go to YouTube as Shorts through Zernio, same video and caption (`docs/social/youtube.md`). Off until the owner connects the channel in Zernio; then an agent sets the repo variable `YOUTUBE_ENABLED=true` (allowlisted in `scripts/ops/set-switch.mjs`), and only pieces planned from then on name YouTube. Pieces already planned or signed never gain it.
+- **Email sign-up: yes.** Buttondown is recommended: double opt-in and unsubscribe are built in. The build follows in its own change.
+- **Threads: after 2027-01-21.** Not before.
+- **Pinterest: declined.** The owner takes it only if fully automated and robust; it fails that test, because an expired token needs a manual reconnect.
+- **Website push:** the VAPID keys were added to Vercel production on 2026-12-20. The opt-in page is still unlinked; going live needs the owner's go.
+
+**Why.** More places for the reels we already make, through the Zernio connection TikTok already uses; every lane that needs a person by hand is declined or left to the owner.
+
+**Alternatives considered.** Pinterest now (declined, above); Threads now (later, above); a dated switch in code for YouTube like TikTok's (not chosen: the start depends on the owner's connect step, so a variable he can have flipped without code).
+
+---
+
+## 2026-12-18 — Search titles: lead with what was searched; Blank Spaces gets its own page
+
+**Decision (Claude, reversible; the orchestrator's brief from Fable's traffic plan).** Search Console (last 3 months, read 2026-12-18): 3 clicks from 1,820 impressions, average position 11.9; the home page shown mostly for "long live" and "long live taylor swift"; story pages at positions 5-8 with no clicks. A result has to say at once what it is.
+
+- **Home** (`lib/longlive/home-meta.ts`): `Long Live: a Taylor Swift fan site, every era and story`; the description says unofficial and fan-made, and what is there.
+- **Story pages** (`storyPageMeta`): `[Unconfirmed: ]<headline> (<year>) — Long Live`. A headline that opens on her pronoun names her ("Her masters…" → "Taylor Swift’s masters…", `searchHeadline`); a headline that never names her opens with `Taylor Swift — `. "Another Taylor" (Elizabeth Taylor, Taylor Lautner) does not count as naming her (`namesHer`). "She'd/She'll/She've" and a non-possessive "Her" ("Her and…") are not rewritten. The headline part is cut on a word so the whole title stays within 70 characters (`MAX_TITLE`), and a headline that names her only past the cut takes the prefix. The description is the stored summary, opened by `Taylor Swift` when its first 100 characters do not name her and by the date when they do not carry the year. The preview titles (`og:title`, `twitter:title`) keep the plain headline. No words are added beyond her name and the date.
+- **Era pages** (`eraPageMeta`): title unchanged (`Taylor Swift’s <era> (<years>) — Long Live`); the description opens with what the page holds, in the hero's own words: `Taylor Swift’s <era>, <years>: N sourced moments and a K-song track guide, fan-made.`, then the tagline and intro.
+- **Blank Spaces** gets `/blank-spaces`, a server-rendered page titled `Taylor Swift Dating Timeline: Who She Dated and When — Long Live`, listed in the sitemap through `findableEntries()`. It prints the reader's own relationship and single-stretch data, says the dates are approximate and the song links are fan readings, and never calls one stretch "a blank space". Story pages link the Love Story thread there; the reader's `/?lens=love-story` is unchanged. (The findable-pages spec had thread pages out of scope; this is the first, for the one thread search asks about.)
+
+Alternatives: rewriting every "The …" headline to "Taylor Swift’s …" (not true for all of them); dropping "— Long Live" from titles (it is the name people search for the home page); a page per thread at once (each needs its own content review).
+
+Going back: revert the change; titles are regenerated on every request and the new route has no data of its own.
+
+---
+
+## 2026-12-18 — Fan-group comments reach the phone by a private Discord webhook; counts land from the PC
+
+**Decision (Fable's plan, row "Week of 01-04", which the owner asked to have executed, 2026-12-18; reversible).** The cards of the daily comments page (group, link, comments) go to a Discord channel only the owner sees, through that channel's webhook; the owner marks each ✅ posted or ❌ skipped. The PC reads the marks back through the same webhook and lands counts only (`social/metrics/groups/<day>.json`: offered, pressed, removals, warnings) by an auto-merging PR through the owner's own `gh`. This relaxes 2026-12-14's "group names stay on the PC" for that private channel alone; the repo still gets numbers only, enforced in `countsOnly`. Nothing posts on Facebook.
+
+**Alternatives considered:** a bot token on the PC (none is there, and it would be a new secret with wider reach than one channel's webhook); a LAN page served from the PC (needs the phone on home Wi-Fi and a firewall rule); a GitHub workflow that sends the cards (the repo is public, so dispatch inputs and logs would show group names). Details: `docs/social/group-comments.md`.
+
+---
+
+## 2026-12-18 — Era links go to the era page; planner and Blank Spaces captions link their page
+
+**Decision (Claude, reversible in code; the follow-up the `?item=` entry below left open, on the same plan of the owner's).** (1) `checkStoryLink` also fails an `?era=<id>` link to a real era and prints `https://www.longlivets.com/era/<id>`. 17 of 78 posts in the 30 days to 12-18 linked `?era=`, which opens the reader, whose canonical is `/`; the era page is indexed and carries the same era. A reader who taps it lands on the era's page instead of inside the reader on that era: that is the routing call, and a revert of this check undoes it. (2) The reel and carousel captions end on a page code picks (`pageOf`, `scripts/social/captions/brief.mjs`): an era page for a piece about one era, else the story page of the story it is about. (3) A Blank Spaces reel's caption links `/?lens=love-story`, the series' page (`checkSeriesLink`).
+
+**Why one caption for every outlet.** A reel or carousel has one body for Instagram, Facebook and TikTok, and the judge, the owner and the signature see that body. Showing the bare name on Instagram and TikTok would need a send-time rewrite, which posts text nobody judged (the reason given below) and changes how the poster finds its own posts. So the page goes in the body: a link on Facebook, plain text on Instagram and TikTok, as a photo post's link already is. **Left alone:** every staged, queued or approved item (the twelve Blank Spaces captions are listed in `SERIES_BARE_NAME`; no queued or scheduled item on main and no open draft links `?era=`), the planners' stand-in captions (they never go out), the daily stories (no caption), `?era=` links the studio films open on screen, and Marjorie's `content-shipped.mjs` report links.
+
+**Amended 2026-12-18.** The series' page is now the indexable `https://www.longlivets.com/blank-spaces` (#7877): `SERIES_PAGE` prints it, and `SERIES_PAGE_LINK` still passes `?lens=love-story` so a caption drafted on it in between stays green.
+
+---
+
+## 2026-12-18 — A draft that links a site story by `?item=` fails check-drafts
+
+**Decision (Claude, reversible in code; carries out Fable's traffic plan, which the owner set going on 2026-12-18: "every post links to a story page").** `check-drafts.mjs` gains `checkStoryLink`: a photo, card or video draft whose caption links `?item=<name>`, where the name opens a site story, is a hard finding that prints `https://www.longlivets.com/story/<slug>` to paste instead. Rule 6b (2026-12-14) already asked for this, but the 30 days to 12-18 show 78 posted items with 4 story-page links and 27 `?item=` links; Tree's inputs dropped the feed's `storyLink`, and the runner prompts still listed `?item=` as the link for a moment. Both are fixed in the same change.
+
+**Why a gate and not a send-time rewrite.** Rewriting the caption at send time would post text the judge and peer review never saw. A gate keeps the drafted text the posted text, and the finding is a paste, so a drafter fixes it in one step. **Left alone:** a live-news uuid (no page yet), a name that opens nothing, `?era=` and `?lens=` links (the era page is indexable too, but sending era links there changes where a reader lands, a desk call), and the reel, carousel and story planners, whose captions name the bare domain only.
+
+---
+
+## 2026-12-18 — The plan's dated milestones: two Thursday verdicts in code, and the Grammys week planned in advance
+
+**Decision (Fable's posting and traffic plan, which the owner approved on 2026-12-17 and told the fleet to execute on 2026-12-18).** Three dated items of the plan are now in code, each on a mechanism that already existed.
+
+- **Thu 2027-01-21, four-week reel verdict, and Thu 2027-02-11, eight-week review.** `MILESTONES` in `scripts/social/learning/bounds.mjs`, next to `FIRST_RUN` and `APPLY_FROM`. On a run in the ISO week of one of them, `collect` hands Fable the question (`milestone.json`), and the decisions file must carry a `verdict` (`scripts/social/learning/verdict.mjs`); on any other week it must not. A missing or malformed verdict refuses the whole file, like every other whole-file problem. The reel verdict names a finding from a closed list (`reach-almost-no-one` is the plan's trigger: "the account itself is the problem, and effort moves to search and Facebook"). The eight-week review calls keep, cut or double on every channel. **Fable decides; it does not switch.** A verdict writes only a report page under `social/learning/verdicts/` (the 02-11 one is the owner's plain-language page) and, when it recommends moving effort beyond the weekly bounds, one issue of up to 3 recommendations in HUMAN-ACTIONS form (Why / Steps / Worked if). Every bounded change still goes through `checkDecisions` unchanged.
+- **Grammys, Sun 2027-02-07.** `scripts/social/lib/event-plan.mjs`. That week's round-up moves from its Sunday to Monday 02-08, the UTC day the results exist, and opens on a stored story that names the Grammys, dated 02-08 or later, or on 02-07 with words of an outcome (a preview never counts). The same Monday is handed to Tree as a scheduled event (intake #6921) for the news slot. **This changes how the planner chooses** that week: the Sunday rule ("made that day, or Monday when Sunday brought none") gives way to the event's day, and the event's stories are ranked first. The date and the nominations come only from the stored vault story `showgirl-2027-grammy-nominations`; no result, prediction or nomination claim exists before a stored source holds it.
+- **Coverage of a planned event.** An event of the event plan is covered only by an item of its own day or later; before, any post ever made that shared two capitalised words with the headline covered it, so a December post about a Grammys dress would have hidden the 2027 ceremony. A `SCHEDULED EVENT` calendar line keeps the old rule, so a teaser posted before its day still covers it and Tree drafts no duplicate.
+
+Alternatives: a `SCHEDULED EVENT` line in `social/calendar.md` alone (Tree rewrites that file every Monday and only for a two-week window, so it would not be ready in advance, and it cannot move the round-up); writing Grammys template posts now (would need facts that do not exist yet). Approved by: the owner (the plan).
+
+Going back: delete the two `MILESTONES` entries or the `EVENT_PLAN` entry; everything else falls back to the ordinary week.
+
+---
+
+## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
+
+**Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**
+
+`routine-fable-thursday-learning.yml`, Thursdays 14:07 UTC. Freshness comes from Actions, judgment from the routine.
+
+- **Measured.** A plain job writes `social/metrics/weekly/<week>.json` (`scripts/social/learning/collect.mjs`): site visits from social by channel (the first-party counter; a total until it records the channel), site visitors, pageviews, referrers and search pageviews (`growth-data.mjs`), per piece reach, views, watch, 3-second share, shares, saves and follows (`growth-snapshot.yml`'s records), followers per channel, the pipeline (made, passed, approved, posted: `week-funnel.mjs`), and group counts pushed from the PC. `null` is not measured, never zero; a PC that sent nothing shows "no data". A second plain job posts the numbers, and an optional "best 3 / worst 3", to Tree's channel through the weekly brief's webhook. It needs only the numbers, so it goes out when Fable fails.
+- **Fable decides alone**, at most 3 changes a week, each with the number it should move and a check date; "no signal yet" is a valid answer. It may change lessons, strategy-params taste and counts under ceilings, per-channel piece counts, hook and topic priorities, one experiment, and file up to 3 build tickets. It may nudge one reel slot only while Sunday's mix rule says "not enough data"; `mix.json` stays with the Sunday step and `growth-strategy.md` with the Sunday review (one writer per file).
+- **It may not touch** `docs/social/guardrails.md` or its checks, switches, spend, channels or accounts, replies and DMs, groups beyond advice, owner-only reels, the approval stamp or the veto window, site code, or its own bounds.
+- **The bounds live in code** (`scripts/social/learning/bounds.mjs`), never in the prompt. A plain job checks every decision there and writes only `social/lessons.md`, `social/strategy-params.json` and `social/learning/**`, as one auto-merging PR. Over a cap, the whole file is refused: code never picks.
+- **What replaces the owner's yes/no:** his vetoes (each one a lesson, quoted word for word), the Opus reviewer's rejections, a blind Fable re-judge of up to 10 posted pieces (each disagreement with the Opus judge becomes a lesson and a line of one calibration ticket), and audience numbers once a format has 5 pieces with 50 views each.
+- **Monday Tree** treats Thursday's decisions as binding. **Sunday Marjorie** stays the whole-business review and stops tuning social. (Her review runs on Opus, `claude-opus-5-5`; older docs called it Fable.)
+- **Schedule.** The first run, Thursday 2026-12-31, is report-only: no PR, no ticket. Apply is allowed from 2027-01-07. Both dates are constants in `bounds.mjs`.
+- **Model.** `claude-fable-5-2`, switchable to the proven `claude-fable-5` on a manual run; $12 cap, no write tool, no PAT. The agent shell still carries the job's `GITHUB_TOKEN` (routine-template.yml requires `issues: write` of every caller), so the GitHub-writing tools (`gh` issue/PR writes, `gh api`, `curl`) are denied in the run, and only apply files tickets.
+
+Alternatives: keeping the owner's ✅/❌ as the learning signal (he no longer approves posts, 2026-12-17 entry below); letting Sunday's review tune social too (two writers per file, and one deep run a week cannot both run the business and judge every post). Approved by: the owner.
+
+Going back: delete the workflow; the files it wrote are ordinary repo files that Tree and Marjorie can edit as before.
+
+---
+
+## 2026-12-17 — Reels go to TikTok automatically: one on 2026-12-22, every one from 2026-12-28
+
+**Decision (the owner, in chat, 2026-12-17: "I want tiktok, IG, X, and all our facebook group posts all going out automatically"; the dates come from Fable's plan, which the owner approved the same day).** Every reel goes to TikTok as well as Instagram and Facebook. It goes under the same judge, the same peer review and the same signed stamp. A dated switch in code (`scripts/social/lib/tiktok-rollout.mjs`) sets when:
+
+- **Days begin at midnight Pacific** (the owner's time zone; 08:00 UTC).
+- **Before 2026-12-22:** no TikTok. The planner leaves TikTok out of a piece's `targets`, and the reel lane never sends one there.
+- **2026-12-22 to 2026-12-27:** exactly one reel. The planner names TikTok for every piece from 12-22, and so does the series opener when it opens a Blank Spaces draft, because the stamp signs `targets` and cannot change later. The lane sends the first such piece to TikTok, and only that one: it does so while no TikTok record of another piece exists. The other pieces of that week go to Instagram and Facebook without TikTok and leave no TikTok record. A failed first try uses up that week, on purpose.
+- **From 2026-12-28:** every reel.
+
+- **Claude picks the first video, not the owner.** This replaces "The owner picks the first video" in the 2026-12-13 TikTok entry, because the owner's all-automatic call settles it. The first video is the lane's own pick: the first approved reel, in posting order, on or after 12-22.
+- **Our own daily number** (left open on 2026-12-13) is the reel slot: one a day and four a week per platform (`social/strategy-params.json`, `reels`).
+- **The rest of the 2026-12-13 channel policy stands.** It is labelled "Promotional content" (`brand_organic`). The caption names the piece as fan-made. TikTok gets a run of its own, so it never holds back Instagram or Facebook. `SOCIAL_FREEZE` stops it. A piece that is unclear is never sent again.
+- **No new switch.** `SOCIAL_VIDEO_ENABLED` and `SOCIAL_FREEZE` already stop it. A TikTok-only variable is not on the `set-switch.mjs` allowlist, and the dates are in code.
+- **Rehearsal:** `social-tiktok-rehearsal.yml` also runs by itself on 12-21 at 14:41 UTC (dry run only, cannot post). A broken key or connection therefore shows a day early.
+- **Comments:** still nobody is told. That is issue #7862.
+
+**Why.** The owner wants every channel to post without him. One reel first means a single real post shows whether TikTok accepts our video, caption and label before every reel depends on it. **Alternatives considered:** every reel from 12-22 (any fault would repeat for a week); a repo variable instead of dates (an agent could not set it, and the owner would have to act). **Reversal:** move the dates in `tiktok-rollout.mjs`, or set `SOCIAL_FREEZE`.
+
+---
+
+## 2026-12-17 — Posts go out automatically, gated by an Opus peer review
+
+**Decision (the owner, in chat, 2026-12-17, final): "I want to eliminate the approval loop and just have posts go out automatically, but I want to add a peer-review via opus to ensure that posts are: 1. not duplicates, 2. engaging content, 3. have the 'voice of a swifty'".**
+
+This replaces the owner's ✅ in Discord for every IG/X/Facebook-Page item that goes through `social/queue/`: reels, carousels, stories, Tree's daily drafts, news items and the Blank Spaces series drafts. Facebook GROUP comments do not change: a human always presses Post on those.
+
+How it works (one mechanism, the existing ones generalised):
+
+- The independent judge (`social-draft-judge.yml`, claude-opus-5-5) also runs the peer review of `scripts/social/lib/peer-review.mjs` on every draft. **Not a duplicate**: deterministic first, against the last 60 days of posted records (the poster's rolling view over main), main's queue, every other open draft PR and the PR's own other files: the same source item (`?item=` link or a piece's `sources`), the same media file, film hash or slide hash (library photos and era art are left to check-drafts' reuse rules), or a caption with word-bigram Jaccard ≥ 0.8. A hit fails without asking the model. Otherwise Opus sees the 5 closest past posts and says whether it is the same post again. **Engaging**: Opus score ≥ 4 and the judge's `specific` ≥ 4. **Swiftie voice**: Opus score ≥ 4, never speaking as Taylor, and the judge's `onVoice` ≥ 4. The four judge scores keep their bar of 4. The review sits inside the signed judge record; whether it passes is always recomputed from its facts. A judge or review error fails the run: held, never passed. Still at most 2 judge runs per draft, and a changed draft is judged again.
+- On a pass, the judge dispatches `social-tree-approve.yml`, which mints a signed v4 stamp of the new kind `peer-review` (`by: judge:peer-review`) that also signs `verdict`, the hash of the judge record, sends the heads-up, and merges only once Discord took it; a missing heads-up holds the draft. It keeps every refusal: `SOCIAL_FREEZE` (now also inside `stamp-tree-auto.mjs`), the 48h-ahead limit, the allowed files, check-drafts, and the deterministic duplicate check runs again at stamp time. The poster verifies the signature, the verdict hash and that the review passed, and holds the item for 60 minutes after the stamp (the veto window); the caps are unchanged.
+- Discord stays as a heads-up with a veto: "passed peer review, posts at <time>; reply or ❌ to stop it". A reply or ❌ before the merge removes the draft (the existing reject path); after the merge the poll writes the same `reject` ledger row and the poster drops the item (`lib/peer-veto.mjs`). A failed review posts "held back: <check>, <why>".
+- The owner's own ✅ keeps working as a manual override. A claim backed by quotes and a hand-made exception reel still wait for him; the "owner approves the first N" count of reels, carousels and stories no longer applies to a peer-review stamp.
+- Agents still never write an `approval` key and never dispatch the poster.
+
+Going back: stamp kind `tree-auto` again (mint it in `stamp-tree-auto.mjs` without the review), and restore the reel count in `treeReelRefusal`.
+
+---
+
+## 2026-12-16 — The owner approves the Blank Spaces films, and the teaser may name several partners
+
+**Decision (the owner, in chat, 2026-12-16: "I like all the music now, and all the videos, and all the comments. let's go ahead with all. please spin up as much as you can").** The teaser (the whole map, to scale), the reels on Gyllenhaal, Harris and Alwyn, their captions and the proposed order of the series are approved. Guardrail 4 now reads "one chapter each, and the teaser the whole timeline with several names". Every other limit of the exception stays, and each reel is still approved by the owner's own tick on its message.
+
+Going back: the old line of guardrail 4, and the teaser waits.
+
+---
+
+## 2026-12-14 — Reels: "Blank Spaces" is the whole map, not the gaps in it
+
+**Decision (the owner, after seeing two versions of the teaser; the form is Claude's, reversible).** The page is named after her song. It shows whom she dated, when, for how long, how long she was single, and which songs belong to which time. The reels were about the single stretches and missed that, so the teaser and the series are made again.
+
+- **The teaser shows the whole map to scale,** with the lengths of two relationships side by side on the bar, one card of each kind, and the counts. It names four partners, which goes beyond "one chapter each" in guardrail 4. It may not be queued before the owner has changed that line.
+- **Each reel of the series** shows who, when, how long to scale, and the songs the site files there. The bar has the same size in all of them. The end names the length of the next stretch on the bar, and asks nothing.
+- **No single stretch is called a blank space,** and a test holds the words to it.
+- **Unchanged:** written-out words, only the owner may approve, never why something ended or whom a song is about, and `rel-kennedy` is neither named nor opened.
+
+This replaces what the two entries below say of the teaser: that it names no partner, and the words about being single when the song came out.
+
+---
+
 ## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
 
-**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.
+**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook. (Replaced for group comments by 2026-12-21: Quen posts them.)
 
 - The daily export moves from the evening to 5:00, so posts are hours old and not half a day. It opens the groups that may get comments, from the list on the owner's PC, and the others weekly. That is about two page loads a day more.
 - Local models screen the posts. Claude then writes the comments, once a day through the owner's own subscription, from the words of the chosen posts without names of members, addresses or group names. Local models alone were tried first, and wrote too stiffly.

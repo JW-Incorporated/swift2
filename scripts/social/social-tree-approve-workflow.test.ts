@@ -58,7 +58,7 @@ describe('social-tree-approve.yml', () => {
     expect(wf).toContain('git fetch --no-tags --depth=1 origin "refs/heads/$HEAD_REF"');
     expect(wf).toContain('[ "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" ]');
     expect(wf).toContain('git show "$HEAD_SHA:$f" > "$f"');
-    expect(wf).not.toMatch(/pulls\/\$PR\/files|--paginate|QUEUE_RE|MEDIA_RE|\.svg|gh pr checkout|contents\/\$f/);
+    expect(wf).not.toMatch(/pulls\/\$PR\/files|--paginate|\bQUEUE_RE\b|\bMEDIA_RE\b|\.svg|gh pr checkout|contents\/\$f/);
     expect(at('--head "$HEAD_SHA" --out "$RUNNER_TEMP/gate"')).toBeLessThan(at('git show "$HEAD_SHA:$f"'));
     expect(at('git show "$HEAD_SHA:$f"')).toBeLessThan(at('stamp-tree-auto.mjs'));
   });
@@ -97,10 +97,10 @@ describe('social-tree-approve.yml', () => {
     };
     expect(step('stamp-tree-auto.mjs --pr')).toMatch(/^name: Mint the tree-auto stamp[^\n]*\n {8}id: stamp\n/);
     const guard = "\n        if: steps.stamp.outputs.pending != 'true'\n";
-    for (const needle of ['git push origin "HEAD:refs/heads/$HEAD_REF"\n          echo "stamp_sha=', 'gh pr checks "$PR"', '--out "$RUNNER_TEMP/gate2"', 'gh pr merge "$PR"']) {
+    for (const needle of ['git push origin "HEAD:refs/heads/$HEAD_REF"\n          echo "stamp_sha=', 'gh pr checks "$PR"', '--out "$RUNNER_TEMP/gate2"', 'node scripts/social/peer-heads-up.mjs', 'gh pr merge "$PR"']) {
       expect(step(needle), needle).toContain(guard);
     }
-    expect(wf.split(guard)).toHaveLength(5);
+    expect(wf.split(guard)).toHaveLength(6);
     expect(wf).not.toMatch(/continue-on-error|always\(\)/);
     expect(step('stamp-tree-auto.mjs --pr')).not.toMatch(/\|\||set \+e/);
     expect(at('id: stamp')).toBeLessThan(at("if: steps.stamp.outputs.pending != 'true'"));

@@ -115,6 +115,8 @@ export function knowledgeDocToItem(doc: KnowledgeDoc): RetrievedItem {
     status: knowledgeDocStatus(doc),
     date: doc.date ?? doc.recencyDate ?? 'undated',
     sources: toItemSources(doc.sources),
+    // The worker projects each live item into `knowledge_doc` as `current:<id>`.
+    ...(doc.id.startsWith('current:') ? { live: true as const } : {}),
   };
 }
 
@@ -126,6 +128,7 @@ function currentItemToItem(item: CurrentItem): RetrievedItem {
     status: toItemStatus(item.status),
     date: item.observedOn,
     sources: toItemSources(item.sources),
+    live: true,
   };
 }
 

@@ -5,15 +5,16 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
+import { tagCaptionLinks, taggedCaptionLength } from './caption-links.mjs';
 import { plannerJudgeProblem } from './made-by.mjs';
-import { ownerOnlyReel } from './owner-only-reels.mjs';
+import { ownerOnlyFault, ownerOnlyReel } from './owner-only-reels.mjs';
 import { REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { VIDEO_BOUNDS } from './video-library.mjs';
 
 export const REEL_KIND = 'reel';
 export const CAROUSEL_KIND = 'carousel';
 export const STORY_KIND = 'story';
-export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok'];
+export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok', 'youtube'];
 /** Posting order: news first, then pieces tied to a date, then the rest. */
 export const REEL_TIMINGS = ['news', 'dated', 'evergreen'];
 export const REEL_POSTER_PREFIX = '/social/library/reels/';
@@ -35,6 +36,9 @@ export const reelPosterPath = (reelId) => `${REEL_POSTER_PREFIX}${reelId}.jpg`;
 export const reelAssetName = (item) => `${item.reelId}-${item.video.sha256.slice(0, 12)}.mp4`;
 /** Same caption, whatever a platform did to the spaces. */
 export const sameCaption = (a, b) => String(a ?? '').replace(/\s+/g, ' ').trim() === String(b ?? '').replace(/\s+/g, ' ').trim();
+
+/** Is `posted` this item's caption on `platform`, tagged (lib/caption-links.mjs) or as drafted (a post sent before tagging)? */
+export const captionMatches = (posted, body, platform) => sameCaption(posted, tagCaptionLinks(body, platform)) || sameCaption(posted, body);
 /** One record per piece AND platform: this name is the double-post key. */
 export const reelRecordName = (reelId, platform) => `${reelId}--${platform}.json`;
 
@@ -84,6 +88,8 @@ export function reelApprovalProblem(item, { v, by, at, ...approval }) {
   if (!REEL_PLAN_ACCEPTED) return `no ${noun} can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)`;
   if (v === 4 && item.claims !== undefined) return 'it backs a big claim with quotes (`claims`); only the owner may approve that';
   if (v === 4 && ownerOnlyReel(item)) return 'it was made by hand under an exception (lib/owner-only-reels.mjs); only the owner may approve that';
+  const unfit = ownerOnlyFault(item);
+  if (unfit) return unfit;
   if (v !== 4) {
     if (v !== 5 || !approval[field]) return `a ${noun} is approved only with a ✅ on its own message, the one that holds its ${field}`;
     if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a ${noun}`;
@@ -113,7 +119,7 @@ export function validateReelItem(item, { file } = {}) {
   );
   need(item.platform === undefined, 'platform: a reel has `targets` instead; one item covers every platform.');
   need(item.extraSlot === undefined, 'extraSlot: reels have their own slot; use `timing: "news"`.');
-  need(isText(item.body) && item.body.length <= REEL_MAX_CAPTION, `body: the caption is required, at most ${REEL_MAX_CAPTION} characters.`);
+  need(isText(item.body) && taggedCaptionLength(item.body, REEL_TARGETS) <= REEL_MAX_CAPTION, `body: the caption is required, at most ${REEL_MAX_CAPTION} characters once its links carry the outlet tag.`);
   need(ISO_INSTANT.test(item.scheduledAt ?? '') && !Number.isNaN(Date.parse(item.scheduledAt)), 'scheduledAt: required, an ISO-8601 instant with a timezone: the first moment it may go out.');
   need(REEL_TIMINGS.includes(item.timing), `timing: required, one of ${REEL_TIMINGS.join(', ')}.`);
   if (item.timing === 'dated' || item.expiresAt !== undefined) {
@@ -132,5 +138,7 @@ export function validateReelItem(item, { file } = {}) {
   need(Number.isInteger(v.bytes) && v.bytes > 0 && v.bytes <= VIDEO_BOUNDS.maxBytes, `video.bytes: required, at most ${VIDEO_BOUNDS.maxBytes} (8 MB).`);
   need(VIDEO_BOUNDS.sizes.some(([w, h]) => w === v.width && h === v.height), `video.width/height: must be ${VIDEO_BOUNDS.sizes.map((s) => s.join('x')).join(' or ')}.`);
   need(v.durationSec >= VIDEO_BOUNDS.minDurationSec && v.durationSec <= VIDEO_BOUNDS.maxDurationSec, `video.durationSec: must be ${VIDEO_BOUNDS.minDurationSec} to ${VIDEO_BOUNDS.maxDurationSec}.`);
+  const unfit = ownerOnlyFault(item);
+  need(!unfit, unfit);
   return findings;
 }

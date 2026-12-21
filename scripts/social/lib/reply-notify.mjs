@@ -126,13 +126,15 @@ function handle(name) {
 }
 
 function safeLink(url) {
-  return /^https:\/\/([a-z0-9-]+\.)?(instagram|facebook|fb)\.com\//i.test(url ?? '') ? url : '';
+  return /^https:\/\/([a-z0-9-]+\.)?(instagram|facebook|fb|tiktok)\.com\//i.test(url ?? '') ? url : '';
 }
 
 const HEADLINES = {
   ig_comment: (i) => `💬 New IG comment on "${i.post}"`,
   ig_reply: (i) => `💬 New IG reply on "${i.post}"`,
   fb_comment: (i) => `💬 New FB comment on "${i.post}"`,
+  tt_comment: (i) => `💬 New TikTok comment on "${i.post}"`,
+  tt_reply: (i) => `💬 New TikTok reply on "${i.post}"`,
   ig_mention: () => '📣 New IG mention/tag',
   ig_dm: () => '✉️ New IG DM',
 };

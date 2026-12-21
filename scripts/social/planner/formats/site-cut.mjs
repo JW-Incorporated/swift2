@@ -238,7 +238,8 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
       rail: railShot('rail', { lens: THEMES[theme] }, order.startsWith('rail') ? way('theme') : way('proof')),
       looks: { ...half, least: 12, go: titled(stories.slice(0, 4), 0) },
       look: { ...half, go: (len) => titled(two.shift(), 2 - two.length)(len) },
-    }, ending(rail('back', { lens: THEMES[theme], from: 0.9, to: 0.1, seconds: 3.6 }), way('wins')));
+    // As long as the other endings' films: at a slow tempo its six beats outlast a fixed 3.6 s.
+    }, ending(rail('back', { lens: THEMES[theme], from: 0.9, to: 0.1, seconds: Math.max(3.6, cut.film(7, 1.1)) }), way('wins')));
   } else {
     const tap = cut.after(RUN_UP.tap1);
     const decode = (clue, i, frame) => ({

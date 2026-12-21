@@ -1,0 +1,55 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-2023-2027-01-01",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-01T20:00:00Z",
+  "title": "Five months, three songs",
+  "body": "i always forget how short this stretch is. five months on taylor's timeline, and she was in the middle of the eras tour the whole time ✨\n\nthe smallest man who ever lived, loml and so long, london are all filed right there, and then all three turned up on the tortured poets department. so long, london is the one i play the most.\n\nit's to scale on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #ttpd #erastour",
+  "media": [
+    "/social/library/reels/blank-spaces-single-2023-2027-01-01.jpg"
+  ],
+  "video": {
+    "sha256": "b388a2acb50b41f29c3f96126be2c8f7726fc9b5663204307f12dcc9ec3d83d5",
+    "bytes": 4347995,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "The Eras Tour was already on.",
+    "5 months, to scale.",
+    "Three songs filed here.",
+    "Then The Tortured Poets Department.",
+    "Next on the bar: 3 years so far.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-midnights-a-black-versace-gown-with-gold-buttons-at-the-2023-vmas",
+    "vault-ttpd-a-new-crystal-bodysuit-and-a-dress-covered-in-lyrics",
+    "vault-midnights-billionaire-status-from-the-music-alone"
+  ],
+  "campaign": "reel:blank-spaces-single-2023",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. How long to scale, and the three songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then how long, to scale, on the real page. How long to scale, and the three songs the site files there. Weak spot: the site's own note names a reported romance in these months, so the film never calls them single and says only the length and the songs.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

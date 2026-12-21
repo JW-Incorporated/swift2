@@ -56,6 +56,13 @@ describe('postToX', () => {
     expect(opts.headers.Authorization).toMatch(/^OAuth /);
   });
 
+  it('sends site links tagged for X', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { data: { id: '1' } }));
+    vi.stubGlobal('fetch', fetchMock);
+    await postToX({ body: 'more: https://www.longlivets.com/?era=red&utm_campaign=thread' }, creds, MEDIA_BASE_URL);
+    expect(JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body).text).toBe('more: https://www.longlivets.com/?era=red&utm_campaign=thread&utm_source=x&utm_medium=social');
+  });
+
   it('uploads a single image, then attaches its media_id to the tweet', async () => {
     const calls: string[] = [];
     const fetchMock = vi.fn(async (url: string, opts?: { body: unknown; headers: Record<string, string> }) => {
@@ -247,6 +254,18 @@ describe('postToInstagram', () => {
 
     const result = await postToInstagram({ body: 'caption', media: ['/eras/red.png'] }, igCreds, MEDIA_BASE_URL);
     expect(result).toEqual({ id: 'post-1', url: 'https://www.instagram.com/longlivetscom/' });
+  });
+
+  it('sends site links tagged for Instagram', async () => {
+    const bodies: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, opts: { body?: string } = {}) => {
+      if (url === `${base}/media`) { bodies.push(String(opts.body)); return jsonResponse(200, { id: 'container-1' }); }
+      if (url.startsWith('https://graph.facebook.com/v25.0/container-1?fields=status_code')) return jsonResponse(200, { status_code: 'FINISHED' });
+      if (url === `${base}/media_publish`) return jsonResponse(200, { id: 'post-1' });
+      throw new Error(`unexpected fetch to ${url}`);
+    }));
+    await postToInstagram({ body: 'more: https://www.longlivets.com/?era=red&utm_campaign=thread', media: ['/eras/red.png'] }, igCreds, MEDIA_BASE_URL);
+    expect(JSON.parse(bodies[0]).caption).toBe('more: https://www.longlivets.com/?era=red&utm_campaign=thread&utm_source=instagram&utm_medium=social');
   });
 
   it('rejects when the container response is 2xx but has no id', async () => {

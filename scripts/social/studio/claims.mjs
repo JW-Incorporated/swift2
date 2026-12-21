@@ -108,6 +108,12 @@ function soloFault(id, { date }, archive, words) {
 /** What can be counted about a chapter of "Blank Spaces", from the site's own dates, songs and eras. */
 const CHAPTER_FACTS = {
   months: { unit: /^months?$/, count: ({ start, end }) => distance(start, end, 'months') },
+  // As the site's own label counts: June to September is 3.
+  calendar: {
+    unit: /^months?$/,
+    count: ({ start, end }) =>
+      distance(`${start.slice(0, 7)}-01`, `${end.slice(0, 7)}-01`, 'months'),
+  },
   years: { unit: /^years?$/, count: ({ start, end }) => distance(start, end, 'years') },
   songs: { unit: /^songs?$/, count: ({ songs }) => songs.length },
   // Each era is one new album; her re-recordings are not eras.
@@ -118,49 +124,43 @@ const CHAPTER_FACTS = {
   },
 };
 
-/** "Eight blank spaces": the chapters of the thread in which she was on her own. Those with somebody have a name. */
-function soloCount(words, { chapters }) {
-  const real = [...(chapters?.values() ?? [])].filter(({ name }) => !name).length;
-  return numberIn(words) === real &&
-    words.filter(counts).length === 1 &&
-    words.slice(1).join(' ') === 'blank spaces'
+/** What can be counted over the whole of "Blank Spaces": the men she was with, the stretches on her own, and the songs filed in either. */
+const MAP_COUNTS = {
+  relationships: { unit: 'relationships', count: (all) => all.filter(({ name }) => name).length },
+  solo: { unit: 'single stretches', count: (all) => all.filter(({ name }) => !name).length },
+  songs: { unit: 'songs', count: (all) => all.flatMap(({ songs }) => songs).length },
+};
+function mapCount(words, { count: what }, { chapters }) {
+  const { unit, count } = MAP_COUNTS[what];
+  const real = count([...(chapters?.values() ?? [])]);
+  return numberIn(words) === real && words.slice(1).join(' ') === unit
     ? null
-    : `there are ${real} blank spaces`;
-}
-
-/** "Another one", said of a song: the site files it in this solo chapter. */
-function songFault({ chapter: id, song }, words, archive, said) {
-  const chapter = archive.chapters?.get(id);
-  const fault = chapterFault(chapter);
-  if (fault) return `${id} ${fault}`;
-  if (words.join(' ') !== 'another one')
-    return 'only "another one" points at the chapter of a song';
-  if (indexOfWords(said, tokens(song)) < 0) return `the text does not name ${song}`;
-  if (chapter.name) return `${id} is not a blank space`;
-  return chapter.songs.some(({ title }) => title === song) ? null : `${song} is not filed in ${id}`;
+    : `there are ${real} ${unit}`;
 }
 
 /** A number said of a chapter, counted again. "This one" is no number: it points at the chapter. */
 function chapterFact({ chapter: id, fact }, words, archive) {
-  const chapter = archive.chapters?.get(id);
-  const fault = chapterFault(chapter);
+  const known = archive.chapters?.get(id);
+  const fault = chapterFault(known, { open: true });
+  // One that has not ended is counted to the day the film is made.
+  const chapter = known && { ...known, end: known.end ?? archive.today ?? new Date().toISOString().slice(0, 10) };
   if (fault) return `${id} ${fault}`;
   if (fact === 'itself')
     return words.join(' ') === 'this one' ? null : 'only "this one" points at a chapter';
   const { unit, count } = CHAPTER_FACTS[fact];
-  if (!unit.test(words.at(-1))) return `it does not say ${fact}`;
+  if (!unit.test(words.at(-1))) return `it does not say ${fact === 'calendar' ? 'months' : fact}`;
   const real = count(chapter, archive);
   return numberIn(words) === real && words.filter(counts).length <= (counts(words.at(-1)) ? 2 : 1)
     ? null
-    : `${id} has ${real} ${fact}`;
+    : `${id} has ${real} ${fact === 'calendar' ? 'months' : fact}`;
 }
 
-function claimFault(claim, archive, shown, said) {
+function claimFault(claim, archive, shown) {
   const words = tokens(claim.says);
   if (claim.fact) return chapterFact(claim, words, archive);
-  if (claim.song) return songFault(claim, words, archive, said);
-  if (claim.count === 'solo') return soloCount(words, archive);
-  if (claim.count) return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
+  if (claim.count === 'eras')
+    return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
+  if (claim.count) return mapCount(words, claim, archive);
   if (claim.clue) {
     const clue = archive.clues.get(claim.clue);
     if (clue?.confirmed !== true) return `${claim.clue} is not a confirmed clue`;
@@ -214,7 +214,7 @@ export function claimFindings(reel, archive) {
     for (const claim of claims) {
       const part = tokens(claim.says);
       const at = indexOfWords(words, part);
-      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive, shown, words);
+      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive, shown);
       if (fault) found.push(`text "${said}" claims "${claim.says}", but ${fault}`);
       else part.forEach((_, n) => backed.add(at + n));
     }

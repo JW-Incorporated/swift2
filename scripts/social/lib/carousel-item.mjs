@@ -5,6 +5,7 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
+import { taggedCaptionLength } from './caption-links.mjs';
 import { CAROUSEL_KIND, REEL_ID_RE, REEL_TIMINGS } from './reel-item.mjs';
 
 export { CAROUSEL_KIND };
@@ -61,7 +62,7 @@ export function validateCarouselItem(item, { file } = {}) {
     `targets: required, a list without repeats out of ${CAROUSEL_TARGETS.join(', ')}.`,
   );
   for (const field of ['platform', 'extraSlot', 'reelId', 'video']) need(item[field] === undefined, `${field}: does not belong on a carousel.`);
-  need(isText(item.body) && item.body.length <= MAX_CAPTION, `body: the caption is required, at most ${MAX_CAPTION} characters.`);
+  need(isText(item.body) && taggedCaptionLength(item.body, CAROUSEL_TARGETS) <= MAX_CAPTION, `body: the caption is required, at most ${MAX_CAPTION} characters once its links carry the outlet tag.`);
   need(ISO_INSTANT.test(item.scheduledAt ?? '') && !Number.isNaN(Date.parse(item.scheduledAt)), 'scheduledAt: required, an ISO-8601 instant with a timezone: the first moment it may go out.');
   need(REEL_TIMINGS.includes(item.timing), `timing: required, one of ${REEL_TIMINGS.join(', ')}.`);
   if (item.timing === 'dated' || item.expiresAt !== undefined) {

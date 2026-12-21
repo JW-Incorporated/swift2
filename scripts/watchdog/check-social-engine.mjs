@@ -23,6 +23,7 @@ import { REEL_TARGETS } from '../social/lib/reel-item.mjs';
 import { MIX_COPY, MIX_FILE, readMix } from '../social/lib/mix-file.mjs';
 import { readPostMetrics } from '../social/lib/post-metrics.mjs';
 import { readReels } from '../social/lib/reel-records.mjs';
+import { isPrivateNote } from '../social/lib/platforms-youtube.mjs';
 import { SETTLE_HOURS, measuredPieces } from '../social/lib/reel-results.mjs';
 import { unreadNumbers } from '../social/lib/reel-unread.mjs';
 import { loadStrategyParams } from '../social/lib/strategy-params.mjs';
@@ -42,7 +43,7 @@ const TOKEN_READ_HOURS = 72;
 /** The first run that can write the health file. A file that is missing is no fault until 72 hours after this. */
 const FIRST_READ = Date.parse('2026-12-14T12:00:00Z');
 
-const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
 export const TITLES = {
   quiet: 'Watchdog: no reel published for 2 days although reels were due',
   failing: (p) => `Watchdog: reels keep failing on ${NAMES[p]}`,
@@ -168,7 +169,8 @@ export function findProblems({ reels, records, health, mixDamaged = false, env, 
   if (reelsRun(env, params)) {
     const state = { ...reels, records, health };
     const failing = new Map(REEL_TARGETS.map((p) => [p, failingOn(p, state, at)]).filter(([, problem]) => problem));
-    const pieces = measuredPieces(reels.published, records);
+    // A YouTube upload Google locked to private (unaudited API project) reads 0 views for everybody: no verdict on reach.
+    const pieces = measuredPieces(reels.published.filter((p) => !isPrivateNote(p.note)), records);
     problems.push(...failing.values(), ...REEL_TARGETS.map((p) => unseenOn(p, pieces, at)), quiet(state, at, failing), unread(state, at), mixDamaged ? damagedMix : null);
   }
   return problems.filter(Boolean);

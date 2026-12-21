@@ -11,6 +11,7 @@ import { openReelLedger, pieceOf } from './reel-ledger.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
 import { OUTCOME } from './run-report.mjs';
 import { scrub } from './reply-sources.mjs';
+import { TIKTOK_EVERY_REEL_FROM, TIKTOK_FIRST_DAY, mayGoToTikTok } from './tiktok-rollout.mjs';
 
 export const REEL_MAX_ATTEMPTS = 3;
 export const REEL_HARD_DAILY_MAX = 2; // strategy-params can ask for 1 or 2, never more
@@ -21,6 +22,8 @@ export const GIVE_UP_SETTLING_HOURS = 48;
 export const START_WITHIN_MINUTES = 15;
 /** TikTok can take minutes. It gets a run without the others, so it never delays them or their records. */
 const SLOW = 'tiktok';
+/** YouTube uploads the whole video in one call, so it gets a run of its own as well. */
+const SLOW_ONES = new Set([SLOW, 'youtube']);
 
 const freezeUnread = async () => {
   throw new Error('nobody gave the lane a way to read it');
@@ -55,10 +58,10 @@ const weekOf = (at) => {
  * Pushes to `outcomes`; a thrown error is one outlet's outcome, never the run's.
  * Returns true when it started to send a piece, so that a later lane waits.
  */
-export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, clock = Date.now, sleep, log = console.log }) {
+export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, tiktokMay = mayGoToTikTok, clock = Date.now, sleep, log = console.log }) {
   const { noun, idOf } = format;
   const ledger = await openReelLedger({ root, now, required: queued.length > 0, owns: format.owns, idOf });
-  const clean = (err) => scrub(scrub(err?.message ?? err, env.IG_ACCESS_TOKEN), env.ZERNIO_API_KEY);
+  const clean = (err) => ['ZERNIO_API_KEY', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'].reduce((text, name) => scrub(text, env[name]), scrub(err?.message ?? err, env.IG_ACCESS_TOKEN));
   const report = (kind, item, platform, rest) => outcomes.push({ kind, file: reelRecordName(idOf(item), platform), platform, ...rest });
 
   const succeed = async (item, platform, result) => {
@@ -98,7 +101,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
   };
 
   // 1. Settle what an earlier run left unclear. Publishes nothing; runs with the switches off too.
-  await settle((platform) => platform !== SLOW);
+  await settle((platform) => !SLOW_ONES.has(platform));
 
   // 2. The queue, in order: news, dated, the rest.
   const today = utcDateOnly(now);
@@ -108,13 +111,23 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     return days.filter(([r, at]) => r.platform === platform && idOf(r) !== id && within(format.oneDay ? r.scheduledAt : at)).length;
   };
   let sent = false;
+  // TikTok's start by date (lib/tiktok-rollout.mjs). A piece it holds back goes without TikTok and leaves no TikTok record.
+  const tiktokOf = (records) => [...records.values()].filter((r) => r.platform === SLOW);
+  const tiktokHeld = (item) =>
+    item.targets.includes(SLOW) && !ledger.isDone(item, SLOW) && !ledger.stateOf(item, SLOW) &&
+    !tiktokMay({ now, others: [...tiktokOf(ledger.posted), ...tiktokOf(ledger.failed), ...tiktokOf(ledger.open)].filter((r) => idOf(r) !== idOf(item)).length });
 
   for (const { full, data: item } of [...queued].sort((a, b) => compareReels(a.data, b.data))) {
     const recordOf = (platform) => ledger.stateOf(item, platform);
+    const held = tiktokHeld(item);
+    if (held) log(`social-poster: ${noun} ${idOf(item)} goes without TikTok: TikTok gets one reel from ${TIKTOK_FIRST_DAY} and every reel from ${TIKTOK_EVERY_REEL_FROM}.`);
+    // An outlet that is not connected at all (YouTube without its secrets) is left out, like TikTok before its day: no record, no red.
+    const unset = new Set(item.targets.filter((t) => !ledger.isDone(item, t) && !ledger.stateOf(item, t) && adapters[t]?.notConnected?.(env)));
+    const without = (t) => (held && t === SLOW) || unset.has(t);
     const finishIfDone = async () => {
-      if (item.targets.every((t) => ledger.isDone(item, t))) await rm(full, { force: true });
+      if (item.targets.every((t) => ledger.isDone(item, t) || without(t))) await rm(full, { force: true });
     };
-    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear');
+    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear' && !without(t));
     const overdueHours = hoursOverdue(item, now);
 
     if (now.getTime() >= reelDeadline(item)) {
@@ -127,6 +140,8 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       continue;
     }
     if (Date.parse(item.scheduledAt) > now.getTime()) continue;
+    // Said in the run report once the piece is due (a skip without overdue hours never turns the run red), since it will not go there later.
+    for (const t of unset) report(OUTCOME.SKIPPED, item, t, { error: `goes without ${t}: ${adapters[t].notConnected(env)}. This piece is not sent there later` });
     if (!format.enabled(env, params)) {
       for (const platform of open) report(OUTCOME.SKIPPED, item, platform, { error: format.off, overdueHours });
       continue;
@@ -145,11 +160,12 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       else ready.push(platform);
     }
     if (!ready.length) continue;
-    const others = ready.filter((p) => p !== SLOW);
+    const others = ready.filter((p) => !SLOW_ONES.has(p));
+    const slow = ready.filter((p) => SLOW_ONES.has(p));
     if (others.length && ready.length > others.length) {
-      // Fewest tries first, so a failing outlet cannot keep TikTok waiting. A tie goes to the others.
+      // Fewest tries first, so a failing outlet cannot keep TikTok and YouTube waiting. A tie goes to the others.
       const tries = (p) => recordOf(p)?.attempts ?? 0;
-      ready = Math.min(...others.map(tries)) <= tries(SLOW) ? others : [SLOW];
+      ready = Math.min(...others.map(tries)) <= Math.min(...slow.map(tries)) ? others : slow;
       log(`social-poster: ${noun} ${idOf(item)} goes to ${ready.join(' and ')} in this run; the rest follows in a later one.`);
     }
 
@@ -228,7 +244,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     await finishIfDone();
   }
 
-  // Looking TikTok up can take minutes as well, so only when this run sent nothing.
-  if (!sent) await settle((platform) => platform === SLOW);
+  // Looking TikTok and YouTube up can take minutes as well, so only when this run sent nothing.
+  if (!sent) await settle((platform) => SLOW_ONES.has(platform));
   return sent;
 }

@@ -11,7 +11,7 @@ import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
 import { SERIES } from './lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS, ownerOnlyReel } from './lib/owner-only-reels.mjs';
-import { judgedContent, reelApprovalProblem, reelAssetName, reelDeadline } from './lib/reel-item.mjs';
+import { judgedContent, reelApprovalProblem, reelAssetName, reelDeadline, validateReelItem } from './lib/reel-item.mjs';
 import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -89,14 +89,13 @@ describe('in Tree\'s workflow', () => {
   const record = (r: { reelId: string }) => writeFileSync(path.join(root, `social/posted/${r.reelId}--instagram.json`), JSON.stringify(r));
   const stamp = (options = {}) => stampTreeAuto([FILE], { pr: 9, at: new Date().toISOString(), key: KEY, judgeKey: 'j', root, checkDraftsImpl: () => ({ ok: true, output: '' }), readMediaImpl: () => Buffer.from('p'), ...options } as never);
 
-  it('waits for the owner before the fifth, without a red run, and then for the judge', () => {
+  it('no longer waits for the owner\'s first ones: with the peer review it waits only for the judge, without a red run', () => {
     five.slice(0, 4).forEach(record);
-    expect(stamp()).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringMatching(/waiting for the owner.*4 of them/) });
+    expect(stamp()).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('waiting for the judge') });
     const said: string[] = [];
     expect(runCli(['--pr', '9', FILE], { env: { SOCIAL_JUDGE_KEY: 'j' }, stampImpl: () => stamp(), log: (l: string) => said.push(l) } as never)).toBe(0);
-    expect(said.join()).toContain('waiting for the owner');
-    record(five[4]);
-    expect(stamp()).toMatchObject({ pending: true, reason: expect.stringContaining('waiting for the judge') });
+    expect(said.join()).toContain('waiting for the judge');
+    expect(said.join()).not.toContain('waiting for the owner');
     writeFileSync(path.join(root, FILE), JSON.stringify(reelItem({ scheduledAt: new Date(Date.now() - 15 * 86_400_000).toISOString() })));
     expect(stamp()).toMatchObject({ ok: false, reason: expect.stringContaining('expired') });
     plan.accepted = false;
@@ -118,7 +117,7 @@ describe('in Tree\'s workflow', () => {
 });
 
 describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', () => {
-  const [[id, { stories, lifted, films }]] = Object.entries(OWNER_ONLY_REELS);
+  const [[id, { stories, lifted, films, retired }]] = Object.entries(OWNER_ONLY_REELS);
   const as = (tree: boolean, item: Record<string, unknown>) => reelApprovalProblem(item as never, tree
     ? { v: 4, by: 'tree:auto', at: new Date().toISOString() } as never
     : { v: 5, by: SOCIAL_APPROVERS[0], at: new Date().toISOString(), video: (item.video as { sha256: string }).sha256 } as never);
@@ -129,6 +128,39 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
     ['renamed, with its words', { onScreenText: lifted[0].toUpperCase().split(', ') }],
     ['renamed, with its story', { sources: [Object.keys(stories)[0]] }],
   ];
+
+  const queued = (change: object) => validateReelItem(reelItem(change) as never).join(' ');
+  it.each(Object.values(OWNER_ONLY_REELS).flatMap((reel) => reel.retired))('a retired version is still known and cannot be queued, whoever approves it: %s', (sha256) => {
+    const change = { video: { ...reelItem().video, sha256 } };
+    expect(ownerOnlyReel(reelItem(change) as never)).not.toBeNull();
+    expect(as(true, reelItem(change))).toContain('only the owner may approve');
+    expect(as(false, reelItem(change))).toContain('was retired');
+    expect(queued(change)).toContain('was retired');
+  });
+
+  it('knows every version the owner turned down, and none of them is also allowed', () => {
+    expect(retired).toEqual(expect.arrayContaining(['4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1', '16c94d7a02a631cfcf0116b6cca98fc0d5fbffc0a6618a5accd323729f2653fb']));
+    const all = Object.values(OWNER_ONLY_REELS);
+    expect(all.flatMap((reel) => reel.films).filter((file) => all.some((reel) => reel.retired.includes(file)))).toEqual([]);
+  });
+
+  it.each([
+    'the two years she was single before calvin harris have shake it off, blank space AND bad blood.',
+    'of course the page is called blank spaces, after the song.',
+    'i love that blank space came out in 2014.',
+    "it's all to scale on the blank spaces page at longlivets.com.",
+  ])('a caption may name the map and the song: %s', (body) => expect(queued({ reelId: id, media: [`/social/library/reels/${id}.jpg`], body })).toBe(''));
+
+  it.each([
+    [{ body: 'i could scroll her blank spaces for hours.' }],
+    [{ body: "next up: a blank space that's a whole album." }],
+    [{ title: 'An older blank space' }],
+    [{ onScreenText: ['Eight blank spaces on her timeline.'] }],
+  ])('a caption, title or line may not call one stretch a blank space: %j', (change) => {
+    expect(queued({ reelId: id, ...change })).toContain('the name of the whole map');
+    expect(as(false, reelItem({ reelId: id, ...change }))).toContain('the name of the whole map');
+    expect(queued(change)).toBe('');
+  });
 
   it.each(disguises)('never counts with a stamp of Tree, only with the owner\'s: %s', (_n, change) => {
     expect(as(true, reelItem())).toBeNull();

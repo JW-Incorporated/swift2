@@ -3,6 +3,10 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #193 · 2026-12-21 · done · Add a card in Zernio, then pick the new YouTube channel — "auto-closed: variable-equals YOUTUBE_ENABLED true passed 2026-12-21" · by auto-close
+- #192 · 2026-12-20 · done · Take down or correct two posts about a withdrawn story — "auto-closed: issue-closed 7910 passed 2026-12-20" · by auto-close
+- #188 · 2026-12-19 · done · #7534 has had no activity for 4 days — "auto-closed: issue-closed 7534 passed 2026-12-19" · by auto-close · <!-- marjorie-chase: 96h issue=7534 -->
+- #189 · 2026-12-19 · done · #7535 has had no activity for 4 days — "auto-closed: issue-closed 7535 passed 2026-12-19" · by auto-close · <!-- marjorie-chase: 96h issue=7535 -->
 - #187 · 2026-12-14 · done · Let the poster see the emergency stop — "auto-closed: workflow-green social-reel-rehearsal.yml passed 2026-12-14" · by auto-close
 - #138 · 2026-12-13 · done · Let Instagram posts also post to the Facebook Page — "auto-closed: issue-closed 5820 passed 2026-12-13" · by auto-close
 - #179 · 2026-12-12 · skip · #7201 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7201 -->

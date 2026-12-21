@@ -2,6 +2,7 @@
   {
     "name": "gentle-piano",
     "title": "Gentle piano",
+    "family": "calm round-up",
     "feel": "calm, piano",
     "kinds": [
       "week"
@@ -10,12 +11,385 @@
     "start": 0.45,
     "bar": 2.03,
     "seconds": 20,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 8.59,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.79,
+        "fadeTo": 15
+      }
+    ],
     "bytes": 802638,
     "sha256": "0894ede7dad369f2b545d98fa2fc005cf9f95eeed1b75459917e322887c90fd0"
   },
   {
+    "name": "piano-and-cello",
+    "title": "Piano and cello",
+    "family": "calm round-up",
+    "feel": "calm round-up, piano and cello",
+    "kinds": [
+      "week"
+    ],
+    "bpm": 67.98,
+    "start": 0.03,
+    "bar": 3.56,
+    "seconds": 41.44,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.753,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 10.753,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.814,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 21.345,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 28.406,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1659911,
+    "sha256": "800b34c4f03956ce865a69723eabc90ab60c2eadc35aa9ed9ec501b387752faa"
+  },
+  {
+    "name": "solo-fingerpicked-guitar",
+    "title": "Solo fingerpicked guitar",
+    "family": "calm round-up",
+    "feel": "calm round-up, solo fingerpicked guitar",
+    "kinds": [
+      "week"
+    ],
+    "bpm": 82.97,
+    "start": 0.02,
+    "seconds": 40.21,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 8.84,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.732,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.518,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 23.303,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 26.196,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1610960,
+    "sha256": "6defd3c842f0081fb105fd2616b3650b7e9adc47c0ca6e63cee6861ec520b116"
+  },
+  {
+    "name": "slow-piano-and-strings",
+    "title": "Slow piano and strings",
+    "family": "calm round-up",
+    "feel": "calm round-up, slow piano and strings",
+    "kinds": [
+      "week"
+    ],
+    "bpm": 63.99,
+    "start": 0.02,
+    "seconds": 40.11,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 7.663,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.414,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 18.915,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.666,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 26.416,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1607118,
+    "sha256": "8cbea51f7df2b15d0fccacdab07cb1221e058ae9bfad794096114fa46cba1c12"
+  },
+  {
+    "name": "guitar-with-a-soft-melody",
+    "title": "Guitar with a soft melody",
+    "family": "calm round-up",
+    "feel": "calm round-up, guitar with a soft melody",
+    "kinds": [
+      "week"
+    ],
+    "bpm": 92.02,
+    "start": 0.02,
+    "seconds": 41.47,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.593,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.201,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 18.417,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 23.633,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 28.849,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1661841,
+    "sha256": "a4b6a431d3b04f7c59d05a4b4e44a25a1ee6daf5dc77ee8dc3b4a1cfd0975f5d"
+  },
+  {
+    "name": "mellow-guitar-groove",
+    "title": "Mellow guitar groove",
+    "family": "cosy indie-folk",
+    "feel": "cosy indie-folk, mellow guitar groove",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 90,
+    "start": 0.03,
+    "seconds": 20,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.837,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.503,
+        "fadeTo": 15
+      }
+    ],
+    "bytes": 802635,
+    "sha256": "a68b72a8b5069ef55e2c2818d767e5c2c8c9d3dab4e868b385d24cd3051b8bb3"
+  },
+  {
+    "name": "porch-fingerpicking",
+    "title": "Porch fingerpicking",
+    "family": "cosy indie-folk",
+    "feel": "cosy indie-folk, porch fingerpicking",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 95.98,
+    "start": 0.01,
+    "seconds": 39.77,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.164,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 12.665,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.666,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.667,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.668,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1593675,
+    "sha256": "15d5f02d20192bf3e1df8dfcaa3cae002373b2ea1342593043d54ca2f9a63971"
+  },
+  {
+    "name": "dusty-road",
+    "title": "Dusty road",
+    "family": "cosy indie-folk",
+    "feel": "cosy indie-folk, dusty road",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 84.99,
+    "start": 0.02,
+    "seconds": 39.26,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 8.634,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.457,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.105,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.753,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 28.401,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1572546,
+    "sha256": "2337b6afa997b4a0e867c79f3caac3cc7880685e41fadc4cc25366351529b8c9"
+  },
+  {
+    "name": "fiddle-reel",
+    "title": "Fiddle reel",
+    "family": "cosy indie-folk",
+    "feel": "cosy indie-folk, fiddle reel",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 106.98,
+    "start": 0.3,
+    "seconds": 40.16,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 9.136,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.622,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 18.109,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.596,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.083,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1609027,
+    "sha256": "c87a232f815ebb8a089c38bc9a2f414cf5ee30f3721c7cc3f08a81066700945e"
+  },
+  {
+    "name": "nostalgic-waltz",
+    "title": "Nostalgic waltz",
+    "family": "cosy indie-folk",
+    "feel": "cosy indie-folk, nostalgic waltz",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 99.95,
+    "start": 0,
+    "seconds": 41.25,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 9.167,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 12.768,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 18.171,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 23.574,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.176,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1652231,
+    "sha256": "b74c1943b0445e5f87f013e863de9099a674e6ef94d621932385b61bf4c7874a"
+  },
+  {
     "name": "sunny-strum",
     "title": "Sunny strum",
+    "family": "warm country-pop",
     "feel": "warm, strummed",
     "kinds": [
       "on-this-day",
@@ -24,12 +398,151 @@
     "bpm": 105,
     "start": 0.03,
     "seconds": 20,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 9.603,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.889,
+        "fadeTo": 15
+      }
+    ],
     "bytes": 802636,
     "sha256": "c7345fae214269fcb86ce816e694a1a016cc3bc1c57a9c1a899141b807d56f8c"
   },
   {
+    "name": "piano-and-band",
+    "title": "Piano and band",
+    "family": "warm country-pop",
+    "feel": "warm country-pop, piano and band",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 82.99,
+    "start": 0.01,
+    "seconds": 40.2,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 8.838,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.73,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.513,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 23.297,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 26.189,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1610950,
+    "sha256": "cd841e228f8b1f6f373b0faa35c1ec7e2ceaa45cd433de8f0bd07a7f4bdaa81e"
+  },
+  {
+    "name": "lively-fiddle",
+    "title": "Lively fiddle",
+    "family": "warm country-pop",
+    "feel": "warm country-pop, lively fiddle",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 95.01,
+    "start": 0.02,
+    "seconds": 40.17,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.266,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 12.792,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.844,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.896,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.949,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1609989,
+    "sha256": "20c175466247666777e4d138c72a6ef1a3577806c772fc933d1c3ebd7f8b10ec"
+  },
+  {
+    "name": "open-road-strum",
+    "title": "Open road strum",
+    "family": "warm country-pop",
+    "feel": "warm country-pop, open road strum",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 120,
+    "start": 0.01,
+    "seconds": 39.79,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.15,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 12.15,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 18.15,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.15,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 28.15,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1594631,
+    "sha256": "534effa6ee4dde5ba68742fcef3851470a22b9b6f0f8a3a57a82276898486ac5"
+  },
+  {
     "name": "moody-guitar-beat",
     "title": "Moody guitar beat",
+    "family": "dark dramatic pop",
     "feel": "dark, guitar",
     "kinds": [
       "clue",
@@ -39,7 +552,145 @@
     "start": 0.02,
     "bar": 0.68,
     "seconds": 20,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.506,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.174,
+        "fadeTo": 15
+      }
+    ],
     "bytes": 802637,
     "sha256": "ed77456a229431d65e3949bda395a42a6273b668c352e1a13aa5c2821f71de2d"
+  },
+  {
+    "name": "mournful-cello-and-piano",
+    "title": "Mournful cello and piano",
+    "family": "dark dramatic pop",
+    "feel": "dark dramatic pop, mournful cello and piano",
+    "kinds": [
+      "clue",
+      "site-cut"
+    ],
+    "bpm": 70,
+    "start": 0.02,
+    "seconds": 40.32,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.448,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.876,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.305,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 20.733,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.591,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1615760,
+    "sha256": "023cfa82e53cd0766b46022c98107f9c76e515a653e0ce683281495a52c96027"
+  },
+  {
+    "name": "midnight-guitar-and-cello",
+    "title": "Midnight guitar and cello",
+    "family": "dark dramatic pop",
+    "feel": "dark dramatic pop, midnight guitar and cello",
+    "kinds": [
+      "clue",
+      "site-cut"
+    ],
+    "bpm": 85.01,
+    "start": 0.02,
+    "seconds": 39.25,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 8.63,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 11.453,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.099,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 22.746,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 28.392,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1572561,
+    "sha256": "0fec9370a228796a4ed65b0de8d1f2079cd4760b89556ba06ec91eeca5491391"
+  },
+  {
+    "name": "somber-cello",
+    "title": "Somber cello",
+    "family": "dark dramatic pop",
+    "feel": "dark dramatic pop, somber cello",
+    "kinds": [
+      "clue",
+      "site-cut"
+    ],
+    "bpm": 70,
+    "start": 0.45,
+    "seconds": 40.32,
+    "cuts": [
+      {
+        "seconds": 12,
+        "fadeFrom": 10.448,
+        "fadeTo": 12
+      },
+      {
+        "seconds": 15,
+        "fadeFrom": 13.876,
+        "fadeTo": 15
+      },
+      {
+        "seconds": 20,
+        "fadeFrom": 17.305,
+        "fadeTo": 20
+      },
+      {
+        "seconds": 25,
+        "fadeFrom": 20.733,
+        "fadeTo": 25
+      },
+      {
+        "seconds": 30,
+        "fadeFrom": 27.591,
+        "fadeTo": 30
+      }
+    ],
+    "bytes": 1615748,
+    "sha256": "be3a00fbff35a726a8414f24ab00e2c218fa76a5ad931faf0738a9ae130c0b76"
   }
 ]

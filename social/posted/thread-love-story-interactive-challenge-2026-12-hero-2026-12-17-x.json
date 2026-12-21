@@ -1,0 +1,67 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "fearless-tour-2009-4",
+  "media": [
+    "/social/library/photos/taylor-fearless-tour-2009-4.jpg"
+  ],
+  "mediaCredit": "calmdownlove (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg",
+  "altText": [
+    "Wide view of Taylor Swift performing on a brightly lit stage in front of a large video wall during a 2009 Fearless-era concert."
+  ],
+  "scheduledAt": "2026-12-17T22:00:00Z",
+  "campaign": "thread:love-story:interactive-challenge:2026-12-hero",
+  "body": "exactly one card in Blank Spaces has zero songs on it. a whole summer romance that barely left a lyrical trace, and i did NOT guess which one 😭 still sitting here a little stunned about it honestly\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Calendar 2026-12-17 beat: Blank Spaces thread hero, December, angle interactive-challenge, link /?lens=love-story, utm_campaign=thread. Redraft of refused PR #7816 (judge: specific 3, thin detail): now carries a concrete, checkable lens fact. Source supabase/seed/lenses/relationships.mjs: of the ten entries, exactly one (rel-kennedy) has songs: [] and its note reads 'A summer romance near the Kennedy family compound in Hyannis Port — barely left a lyrical trace.' Caption names no person. Confirmed-only (the lens covers publicly confirmed relationships), nothing on the #36 blocklist. Different ask from the IG half (Rule C). Photo is the precomputed beat pick, viewed via fetch-photo: Taylor with guitar center stage, Fearless Tour 2009, matches alt; caption claims nothing about it. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "A one-minute ask with a real, surprising answer in the lens: the single chapter with no songs at all. First-person and a little sheepish, which is how a fan actually shares a find.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-16T11:15:52.687Z",
+      "fromBodyHash": "sha256:05d49646bd6f2af9b8f98ed3891515728ee1b435642b239faa03e20602b1bb4a",
+      "changes": "I cut the call to action at the end (\"open the lens, find it, and tell me if you got there faster than i did\"). That was the only formula frame the judge flagged. In its place is a short first-person line about still being stunned, so it ends as plain gush instead of an engagement prompt. The opening, the factual claims (one card with zero songs, a summer romance that barely left a lyrical trace) and the link are unchanged, so voice and specificity should hold. It's well under 280 characters and shares almost no wording with the Instagram caption."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-16T11:16:11.899Z",
+      "bodyHash": "sha256:2d03d8fa8298aba769dd14434619838b548450b4c82e598e5e073b934680913f",
+      "sig": "26b52371fb23c2552db7f296d0a23fc609466a0e223e05ed2c565be5ba832619"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-16T11:17:06.584Z",
+    "pr": 7818,
+    "message": "social-tree-approve run 49783838422",
+    "contentHash": "sha256:c494c42303ffc12509f6e1771914ed72ef8ffef5ce63f0f935e6f45f0dc4e140",
+    "mediaDigest": "sha256:53d1f06ef0f6ccd0b60617b4a615d206f37151abeb52d89ef6103d5a1a400247",
+    "sig": "hmac-sha256:34e1f278fd6576fe87de18d16ed832a9f980dd79f09d5777de40f940f044127a"
+  },
+  "postedAt": "2026-12-17T22:26:32.119Z",
+  "platformPostId": "2133690410052506082",
+  "url": "https://x.com/longlivetscom/status/2133690410052506082"
+}

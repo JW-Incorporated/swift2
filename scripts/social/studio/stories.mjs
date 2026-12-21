@@ -2,7 +2,7 @@
 // than the pixels: is each one settled, is it under its own era, may social
 // touch its topic. Nothing is assumed fine: a story that is not found, or
 // whose standing cannot be shown, is refused.
-import { byHandFindings, chapterFault, exceptionFor, lineOf } from './by-hand.mjs';
+import { AS_IF_ENDED, byHandFindings, chapterFault, exceptionFor, lineOf } from './by-hand.mjs';
 import { claimFindings } from './claims.mjs';
 import { storyFault } from './standing.mjs';
 import { blockedTopic, politicalSource } from './topics.mjs';
@@ -117,9 +117,18 @@ function sceneFindings(options, archive, byHand) {
     const dots = archive.trails.get(options.trail);
     return dots ? dots.flatMap(dotFindings) : [`"${options.trail}" is not a trail`];
   }
-  if (options.scene === 'chapter') {
-    const fault = byHand ? chapterFault(archive.chapters?.get(options.chapter)) : SHUT;
-    return fault ? [`${options.chapter} ${fault}`] : [];
+  if (options.scene === 'chapter')
+    return [options.chapter, options.first].flatMap((id) => {
+      const fault = byHand
+        ? id && chapterFault(archive.chapters?.get(id), { open: id === options.chapter })
+        : id && SHUT;
+      return fault ? [`${id} ${fault}`] : [];
+    });
+  if (options.scene === 'chapter-rows') {
+    if (!byHand) return [`${options.from} ${SHUT}`];
+    return archive.chapters?.has(options.from)
+      ? []
+      : [`${options.from} is not a chapter in the archive`];
   }
   if (
     PRIVATE_LENSES.some((lens) => options.lens === lens || options.path?.includes(`lens=${lens}`))
@@ -144,15 +153,22 @@ export function storyFindings(reel, archive, { byHand = false } = {}) {
   const found = byHand ? byHandFindings(reel) : [];
   if (
     !byHand &&
-    reel.text.some(({ claims }) => claims?.some(({ chapter }) => chapter !== undefined))
+    reel.text.some(({ claims }) =>
+      claims?.some(({ chapter, count }) => chapter !== undefined || (count ?? 'eras') !== 'eras'),
+    )
   )
-    found.push(`a claim names a chapter, which ${SHUT}`);
+    found.push(`a claim names a chapter or counts them, which ${SHUT}`);
   for (const [name, options] of Object.entries(reel.scenes))
     found.push(...sceneFindings(options, archive, byHand).map((why) => `scene "${name}": ${why}`));
+  const open = Object.values(reel.scenes).some(
+    ({ scene, chapter }) => scene === 'chapter' && archive.chapters?.get(chapter)?.end === null,
+  );
   for (const item of reel.text) {
     const line = lineOf(item);
     const hit = exception?.lifted.includes(line) ? null : blockedTopic(line);
     if (hit) found.push(`text "${line}" touches ${hit.topic}`);
+    const ended = open && AS_IF_ENDED.exec(line);
+    if (ended) found.push(`text "${line}" says "${ended[0]}" of a chapter that has not ended`);
   }
   return [...found, ...claimFindings(reel, archive)];
 }

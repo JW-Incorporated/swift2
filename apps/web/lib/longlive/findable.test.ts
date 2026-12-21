@@ -34,7 +34,9 @@ describe('findable pages: every page is distinct and worth indexing', () => {
   it('gives every era a unique description of a useful length', () => {
     expect(new Set(metas.map(({ meta }) => meta.description)).size).toBe(ERAS.length);
     for (const { era, meta } of metas) {
-      expect(meta.description.startsWith(`${era.yearLabel}: `)).toBe(true);
+      // What the page holds comes first, in the hero's own words, before the tagline.
+      expect(meta.description.startsWith(`Taylor Swift’s ${eraPhrase(era)}, ${era.yearLabel}: ${contentForEra(era.id).length} sourced moments`), era.id).toBe(true);
+      expect(meta.description, era.id).toMatch(/-song track guide, fan-made\. /);
       expect(meta.description.length).toBeGreaterThanOrEqual(110);
       expect(meta.description.length).toBeLessThanOrEqual(156);
     }
@@ -80,11 +82,12 @@ describe('findable pages: sitemap completeness', () => {
   const urls = sitemap().map((entry) => entry.url);
 
   it('lists every findable path exactly once, and one per era', () => {
-    // The eras come first; the story pages after them are checked in story.test.ts.
+    // The eras come first, then the Blank Spaces timeline; the story pages after them are checked in story.test.ts.
     expect(findablePaths().slice(0, ERAS.length)).toEqual(ERAS.map((era) => eraPath(era.id)));
+    expect(findablePaths()[ERAS.length]).toBe('/blank-spaces');
     expect(
       findablePaths()
-        .slice(ERAS.length)
+        .slice(ERAS.length + 1)
         .every((path) => path.startsWith('/story/')),
     ).toBe(true);
     for (const path of findablePaths()) {

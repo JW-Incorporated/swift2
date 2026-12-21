@@ -10,17 +10,20 @@
 import { eras } from '../../../supabase/seed/eras-data.mjs';
 import { eraIdOf } from '../../lib/story-slug.mjs';
 import { blockedTopic } from '../links/topics.mjs';
+import { withoutCaptionLinks } from './caption-links.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
 import { capitalsIn, carriesClaim, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
 
-/** The last slide asks one of these and points to the site. */
+/** The last slide says one of these and points to the site. It asks nothing: a question to the reader reads as a quiz. */
 export const END_LINES = [
-  'Which one were you there for?',
-  'Which one do you still think about?',
-  'Which one still gives you chills?',
-  'Which one should we tell next?',
+  'There are more where these came from.',
+  'Each of these has a longer story.',
+  'More of these are on the way.',
+  'The small details are the good part.',
 ];
+/** The questions the last slide used to ask, still taken on a carousel that was made with one. Never chosen again. */
+const RETIRED_END_LINES = ['Which one were you there for?', 'Which one do you still think about?', 'Which one still gives you chills?', 'Which one should we tell next?'];
 export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
 export const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
@@ -46,11 +49,14 @@ function claimIssues(item, cover, stories) {
     else bound.add(word);
   }
   const says = stories.map((s) => new Set(claimsIn(toldBy(s))));
-  for (const [where, text, backed] of [['the cover', cover, (c) => says.every((s) => s.has(c))], ['the caption', item.body, (c) => says.some((s) => s.has(c))]]) {
+  for (const [where, text, backed] of [['the cover', cover, (c) => says.every((s) => s.has(c))], ['the caption', wordsOfCaption(item.body), (c) => says.some((s) => s.has(c))]]) {
     for (const claim of claimsIn(text)) if (!bound.has(claim) && !(says.length && backed(claim))) issues.push(`${where}: the claim "${claim}" is not in ${where === 'the cover' ? 'every one' : 'any'} of the stories; say it otherwise or bind it in \`claims\``);
   }
   return issues;
 }
+
+/** The caption without its links: a page's address is code's, not a claim, and a slug or an era id holds numbers and words no story has to say. */
+const wordsOfCaption = withoutCaptionLinks;
 
 /** Is one still what its archive story says? Also used by the daily stories (lib/story-facts.mjs). */
 export function factSlideIssues(slide, story) {
@@ -99,13 +105,13 @@ export function carouselFactIssues(item, archive) {
     last = when;
   }
   const end = item.slides.at(-1);
-  if (!END_LINES.includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
+  if (![...END_LINES, ...RETIRED_END_LINES].includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
 
   const cover = item.slides[0];
   const told = stories.map(toldBy).join(' ');
   const numbers = new Set([...numbersIn(told), String(factSlides(item).length)]);
   const words = new Set(wordsOf(told));
-  for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', item.body]]) {
+  for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', wordsOfCaption(item.body)]]) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);

@@ -43,7 +43,7 @@ Afterwards delete the branch (`git push origin --delete tree/draft/rehearsal-<id
 
 **Not in the list, on purpose**
 
-- TikTok: a reel goes there only when `targets` names it, and the planner names Instagram and Facebook. It needs `ZERNIO_API_KEY` in the `social` environment and the sender, [`tiktok.md`](tiktok.md).
+- TikTok: a reel goes there only when `targets` names it. The planner names it from 2026-12-22, and the lane sends one reel that week and every reel from 2026-12-28 (`lib/tiktok-rollout.mjs`). It needs `ZERNIO_API_KEY` in the `social` environment and the sender, [`tiktok.md`](tiktok.md).
 - Stories on Facebook: decided after the first live story, [`stories.md`](stories.md), "Facebook: off until the first live story".
 - Group posts: they have their own switch, [`group-posts.md`](group-posts.md).
 
