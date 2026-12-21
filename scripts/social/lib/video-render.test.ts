@@ -257,10 +257,12 @@ describe('the index helpers', () => {
     expect(validateVideoLibrary(upsertEntry([a, b], again))).toEqual([]);
   });
 
-  it('pickNewest takes the first moments with no video at all, capped, never an Instagram-only one', () => {
+  it('pickNewest takes the first moments with no video at all, capped, never an Instagram-only or media-less one', () => {
     const moments = [
       { id: 'vault-a-item', mediaKind: 'photo' },
       { id: 'vault-b-item', mediaKind: 'instagram' },
+      // A media-less fan/fashion row from the sheet (issue #7233) has no lead image to render from.
+      { id: 'vault-bare-item', mediaKind: null },
       { id: 'vault-c-item', mediaKind: 'video' },
       { id: 'Bad Id', mediaKind: 'photo' },
       { id: 'vault-d-item', mediaKind: 'thumbnail' },
