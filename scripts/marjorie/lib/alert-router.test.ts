@@ -1,5 +1,4 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { TITLES as SILENCE_TITLES } from '../../watchdog/check-social-silence.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -48,6 +47,7 @@ describe('matchAlertTitle', () => {
     ['Watchdog: the reel planner needs a look', 'reel-planner'],
     ['Watchdog: the format planner check itself fails', 'format-planner'],
     ['Watchdog: the reel planner check itself fails', 'reel-planner'],
+    ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {
@@ -80,10 +80,6 @@ describe('matchAlertTitle', () => {
       'Watchdog: live feed item fails publish gate',
       'Watchdog: push dispatch stopped ticking',
       'Watchdog: push dispatch heartbeat unknown',
-      'Watchdog: nothing posted to social in over 48h',
-      // Titles built in scripts/watchdog/check-social-silence.mjs (kept loud on purpose: no handler yet).
-      ...Object.values(SILENCE_TITLES),
-      'Watchdog: social posting-gap check could not run',
       'Watchdog: who may approve a social post was changed',
     ]);
 
@@ -93,7 +89,6 @@ describe('matchAlertTitle', () => {
     const watchdogTitles = [
       ...new Set(
         [
-          ...Object.values(SILENCE_TITLES).map((x) => [null, x]),
           ...readFileSync(
             fileURLToPath(new URL('../../../.github/workflows/watchdog.yml', import.meta.url)),
             'utf8',

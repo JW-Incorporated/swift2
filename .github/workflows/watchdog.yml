@@ -1135,75 +1135,19 @@ jobs:
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
         run: node scripts/marjorie/chat-alarm.mjs sweep
 
-      # Social posting-gap alarm (#5881). Everything the watchdog already
-      # watches on the social lane is an INPUT — a failed daily-draft run
-      # (#5697), a poster that errored. Nothing watched the OUTCOME: a lane
-      # that drafts, approves and dispatches perfectly while every send
-      # silently no-ops looks green all the way down, and detection waited for
-      # the weekly Monday scorecard (which has itself died). Logic, the 48h
-      # threshold, the SOCIAL_FREEZE carve-out and the #longlive-tree line all
-      # live in scripts/watchdog/check-posting-gap.mjs (unit-tested,
-      # deterministic, zero AI) — same shape as the vault-run and
-      # push-heartbeat checks. Daily-only: a 48-hour question does not need an
-      # hourly look. Two titles, mutually exclusive, so "no posts" and "the
-      # check itself broke" can never both stand — the push-heartbeat pattern.
-      #
-      # The #longlive-tree line is sent by this plain job, never by an agent,
-      # and only when upsert-alert.sh reported an actual state change — the
-      # same "never re-ping a standing alert" rule it applies to #marjorie,
-      # read off its own stdout rather than by changing a shared script with
-      # ~25 other call sites.
-      #
-      # Both titles are unknown to alert-notify.mjs's HANDLER_CLASS, so they
-      # take the unknown-title default and stay loud in #marjorie
-      # (docs/ops/watchdog-notifications.md — that default is why a new
-      # condition needs no edit there). Classify them only if Marjorie starts
-      # handling this one herself.
-      - name: Social posting-gap alarm
-        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
-          DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
-          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          set -uo pipefail
-          GAP_TITLE="Watchdog: nothing posted to social in over 48h"
-          BROKEN_TITLE="Watchdog: social posting-gap check could not run"
-          UPSERT_LOG=/tmp/posting-gap-upsert.log
-          STATUS=0
-          node scripts/watchdog/check-posting-gap.mjs --alert-body /tmp/posting-gap.md || STATUS=$?
-          if [ "$STATUS" -eq 1 ]; then
-            ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$GAP_TITLE" /tmp/posting-gap.md \
-              | tee "$UPSERT_LOG"
-            scripts/watchdog/upsert-alert.sh close "$BROKEN_TITLE" /tmp/posting-gap.md
-            if grep -q '^opened new watchdog-alert: ' "$UPSERT_LOG"; then
-              ALERT_URL=$(grep -m1 '^opened new watchdog-alert: ' "$UPSERT_LOG" | cut -d' ' -f4)
-              node scripts/watchdog/check-posting-gap.mjs --tree-ping open --alert-url "$ALERT_URL"
-            fi
-          elif [ "$STATUS" -eq 0 ]; then
-            scripts/watchdog/upsert-alert.sh close "$GAP_TITLE" /tmp/posting-gap.md | tee "$UPSERT_LOG"
-            scripts/watchdog/upsert-alert.sh close "$BROKEN_TITLE" /tmp/posting-gap.md
-            if grep -q '^closed watchdog-alert ' "$UPSERT_LOG"; then
-              node scripts/watchdog/check-posting-gap.mjs --tree-ping recovered
-            fi
-          else
-            echo "::warning::check-posting-gap.mjs exited $STATUS — posting liveness is unverified, not clear."
-            scripts/watchdog/upsert-alert.sh close "$GAP_TITLE" /tmp/posting-gap.md
-            ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$BROKEN_TITLE" /tmp/posting-gap.md
-          fi
-
       # Social silence alarms (2026-12-21: nothing posted for 70 hours, no
-      # alert). The 48h posting-gap step above runs once a day and was 4h late;
-      # this one runs on EVERY trigger, the home clock's hourly runs included.
-      # (a) nothing on Instagram/X/Facebook for over 30h while SOCIAL_FREEZE is
-      # off; (b) Tree's daily draft green two days in a row but no tree/draft PR
-      # opened, or "calendar drafting skipped" both days. Private YouTube
-      # uploads and Threads never write social/posted/, so neither counts.
+      # alert). They replace the daily 48h posting-gap step (#5881), which ran
+      # once a day and saw 46.5h on 12-20 because it started 4h late; keeping
+      # both would page twice for one outage. This one runs on EVERY trigger,
+      # the home clock's hourly runs included.
+      # (a) nothing on Instagram/X/Facebook for over 40h while SOCIAL_FREEZE is
+      # off (40h: the record holds ordinary 47-48h gaps); (b) Tree's daily draft
+      # green two days in a row but no tree/draft PR opened, or "calendar
+      # drafting skipped" both days. Private YouTube uploads and Threads never
+      # write social/posted/, so neither counts. A freeze lifted inside a window
+      # is not silence: the lift time comes from the variables API, which the
+      # job token may not read, so FREEZE_READ_TOKEN (the poster's PAT) goes to
+      # that one call only (the script strips it from everything else).
       # Logic and the self-alert live in check-social-silence.mjs; it opens and
       # closes through upsert-alert.sh with ALERT_IF_OPEN=skip, so a standing
       # alert is not re-announced every hour.
@@ -1216,12 +1160,20 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -uo pipefail
-          # Same additive overlay as social-poster.yml: the ledger branch can hold posts main's copy lacks (stuck fold-back PR).
-          git fetch -q origin social-ledger && git archive FETCH_HEAD social/posted | tar -x || echo "::warning::social-ledger overlay failed; reading main's social/posted only"
-          node scripts/watchdog/check-social-silence.mjs --alerts
+          # Same additive overlay as social-poster.yml (the ledger branch can hold posts main's copy lacks,
+          # stuck fold-back PR), but into a temp folder and a named ref: later steps keep main's tree and FETCH_HEAD.
+          OVERLAY="$RUNNER_TEMP/social-silence-ledger"
+          mkdir -p "$OVERLAY"
+          if git fetch -q --no-write-fetch-head origin +social-ledger:refs/silence/social-ledger; then
+            git archive refs/silence/social-ledger social/posted | tar -x -C "$OVERLAY" || echo "::warning::social-ledger overlay failed; reading main's social/posted only"
+          else
+            echo "::warning::social-ledger fetch failed; reading main's social/posted only"
+          fi
+          SILENCE_EXTRA_POSTED="$OVERLAY/social/posted" node scripts/watchdog/check-social-silence.mjs --alerts
 
       # Facebook cross-post alarm (#5820). A failed cross-post must not fail the
       # poster (the Instagram post is live), so 60+ in a row hid inside green

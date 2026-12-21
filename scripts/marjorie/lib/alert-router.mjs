@@ -129,6 +129,10 @@ const EXACT_TITLES = new Map([
   ['Watchdog: the check for withdrawn stories itself fails', 'withdrawn-story-posted'],
   ['Watchdog: the format planner needs a look', 'format-planner'],
   ['Watchdog: the format planner check itself fails', 'format-planner'],
+  // scripts/watchdog/check-social-silence.mjs TITLES; its test fails when one has no row here.
+  ['Watchdog: nothing posted to Instagram, X or Facebook in over 40h', 'social-silence'],
+  ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
+  ['Watchdog: the social silence check itself fails', 'social-silence'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).
