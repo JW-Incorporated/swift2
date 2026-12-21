@@ -2,9 +2,19 @@
 
 <!-- ha-format: 2 -->
 
-> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #195 🔴 [BLOCKING] Let Claude reach the new Quen window (~1 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** You want Quen to post the Facebook group comments. The old Quen (4T Watches window) stopped taking messages, so Claude opened a new Quen window in the Swift2 folder. Claude can only send it work after you allow that once, by design.
+**Steps:**
+1. Click the new Quen window (opened 08:25, folder Swift2).
+2. Type `/remote on` and press Enter, then choose Allow/Yes in the box that asks.
+3. Leave the window open.
+**Worked if:** Claude's `agent-bridge list` shows a quen row whose folder ends in Swift2.
 
 ## #194 🟢 [UPGRADE] Type a postal address into the newsletter footer (~1 min)
 <!-- ha filed=2026-12-20 -->
