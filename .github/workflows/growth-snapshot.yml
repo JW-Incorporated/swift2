@@ -38,6 +38,13 @@ permissions:
   contents: write
   pull-requests: write
 
+# The home clock (scripts/ops/clock-table.json) starts it at 11:05 UTC; the cron below is only the
+# backup. A second start the same day rewrites the same day file, so a double run is harmless;
+# this keeps two from overlapping.
+concurrency:
+  group: growth-snapshot
+  cancel-in-progress: false
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest

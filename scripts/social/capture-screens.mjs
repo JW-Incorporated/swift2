@@ -29,6 +29,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { isMain } from '../lib/is-main.mjs';
 import { resolveTarget, VIEWPORTS } from './lib/capture-targets.mjs';
+import { markRecorder } from './lib/recorder-mark.mjs';
 
 function parseArgs(argv) {
   const out = {};
@@ -124,6 +125,7 @@ export async function openSitePage(browser, { baseUrl, target, viewport, hide = 
     deviceScaleFactor: viewport.deviceScaleFactor,
     bypassCSP: true,
   });
+  await markRecorder(context);
   const page = await context.newPage();
   await page.goto(new URL(target.path, baseUrl).toString(), { waitUntil: 'networkidle' });
   // Floating widgets that follow the viewport (FeedbackButton's "report an

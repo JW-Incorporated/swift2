@@ -21,5 +21,10 @@
   { "workflow": "social-reel-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "08:40", "runName": "social-reel-planner (make)", "inputs": { "mode": "make" } },
   { "workflow": "social-format-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "09:00", "runName": "social-format-planner (make)", "inputs": { "mode": "make" } },
   { "workflow": "social-format-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "11:30", "runName": "social-format-planner (second)", "inputs": { "mode": "second" } },
-  { "workflow": "social-series-drafts.yml", "minGapMinutes": 55 }
+  { "workflow": "social-series-drafts.yml", "minGapMinutes": 55 },
+  { "workflow": "routine-tree-weekly-plan.yml", "minGapMinutes": 7200, "notBeforeUtc": "10:00", "weekdaysUtc": [1, 2], "runName": "routine-tree-weekly-plan (plan)", "inputs": { "mode": "plan" } },
+  { "workflow": "growth-snapshot.yml", "minGapMinutes": 1200, "notBeforeUtc": "11:05" },
+  { "workflow": "social-new-on-site.yml", "minGapMinutes": 1200, "notBeforeUtc": "07:41" },
+  { "workflow": "routine-fable-thursday-learning.yml", "minGapMinutes": 7200, "notBeforeUtc": "14:07", "weekdaysUtc": [4], "notBeforeDateUtc": "2026-12-31" },
+  { "workflow": "social-tiktok-rehearsal.yml", "minGapMinutes": 1380, "notBeforeUtc": "14:41", "onlyOnDateUtc": "2026-12-21" }
 ]

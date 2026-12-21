@@ -385,6 +385,15 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    can post. An unreadable feedback ledger or a torn line is a warning.
 6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
    (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
+7. **One refused pair never strands the others** (2026-12-21, #7897). A draft PR clears as a whole, so one pair the
+   judge finally refused used to hold back every pair that had passed. When the final verdict refuses something and
+   at least one pair (grouped by `campaign`; a file with no campaign is its own group) cleared every judge score and
+   all three peer checks, `drop-refused-pairs.mjs` removes the refused pairs' files and their own pictures from the PR
+   branch (a `social: independent judge scores (refused pairs dropped, ...)` commit), comments what went, and
+   dispatches `social-tree-approve.yml` for the rest; kept files are untouched and approval re-verifies every signed
+   record. The rescue is skipped for that PR (the branch stays open for the approval); a draft with no cleared pair is
+   rescued as before. Trade-off: a split draft gives up its same-day rescue, so if approval later refuses the
+   remainder (for example a `scheduledAt` over 48h ahead) it waits for the stale-draft sweep.
 
 The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
 dispatch the poster.

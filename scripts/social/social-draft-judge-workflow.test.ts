@@ -121,6 +121,7 @@ describe('social-draft-judge.yml', () => {
     const scripts = [...new Set((wf.match(/scripts\/social\/[A-Za-z0-9-]+\.mjs/g) ?? []))];
     expect(scripts.sort()).toEqual([
       'scripts/social/calibrate-judge.mjs',
+      'scripts/social/drop-refused-pairs.mjs',
       'scripts/social/judge-drafts.mjs',
       'scripts/social/judge-target.mjs',
       'scripts/social/peer-heads-up.mjs',
