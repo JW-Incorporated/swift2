@@ -27,6 +27,14 @@ so far".
 
 Stories: 71
 
+## Taylor Swift Essay Writer's Move Sparks Online Skepticism
+
+- first seen: 2026-12-21 19:51 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A reported move by a writer known for essays on Taylor Swift has generated skepticism among online followers. The reaction reflects a mix of curiosity and doubt regarding the writer's intentions or the authenticity of the claim.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-essay-writer-reported-121603595.html
+
 ## Backcountry Magazine Features Editor's Note on Skigirl Life
 
 - first seen: 2026-12-21 18:52 UTC | category: business | importance: 5
@@ -592,11 +600,3 @@ Stories: 71
 - summary: A Las Vegas showgirl has initiated a second lawsuit against Taylor Swift. Details regarding the reasons for the lawsuit have not been disclosed in the brief news item.
 - sources:
   - [unverified] KLAS 8 News Now — https://www.8newsnow.com/entertainment-news/las-vegas-showgirl-sues-taylor-swift-for-second-time/
-
-## Taylor Swift's Upcoming Album May Reflect Her Early Career
-
-- first seen: 2026-12-18 19:36 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Yahoo reports that Taylor Swift's next album might revisit themes or styles from her beginnings as an artist. Fans may anticipate a nostalgic return to her roots with this forthcoming release.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-next-album-could-182228222.html
