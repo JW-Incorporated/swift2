@@ -51,6 +51,12 @@ describe('which drafts still count as held', () => {
     const bad = draft(16, { critique: { judge: held } });
     expect(liveItems([owner, bad], NOW)).toEqual([owner]);
   });
+  it('times an approved item from its stamp, as the poster does', () => {
+    const fresh = draft(17, { scheduledAt: '2026-12-18T20:00:00Z', approval: { at: '2026-12-21T01:00:00Z' } });
+    expect(liveItems([fresh], NOW)).toHaveLength(1);
+    const old = draft(18, { scheduledAt: '2026-12-21T20:00:00Z', approval: { at: '2026-12-18T01:00:00Z' } });
+    expect(liveItems([old], NOW)).toHaveLength(0);
+  });
   it('lets one held half kill its whole PR, but an expired half only itself', () => {
     const ok = draft(9);
     const bad = draft(9, { critique: { judge: held } });

@@ -2,7 +2,7 @@
 // draft, so dead ones (expired, red checks, conflicting, refused by the judge) kept the calendar drafting
 // switched off and nothing new was written. Dead drafts stay visible to the photo ledger and the duplicate
 // checks; they just do not count as held. Pure: callers pass `now` and, for a PR draft, `pr` on the item.
-import { isStaleDue } from './queue.mjs';
+import { isStaleApproved, isStaleDue } from './queue.mjs';
 import { peerReviewPassed } from './peer-review.mjs';
 import { ownerOnlyReel } from './owner-only-reels.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './judge-rubric.mjs';
@@ -26,7 +26,10 @@ export function deadReason(item, nowMs) {
   const data = item?.data;
   if (!data) return null;
   const when = Date.parse(data.scheduledAt);
-  if (Number.isFinite(when) && isStaleDue(data, new Date(nowMs))) return 'expired: past its 48h posting window';
+  // The poster times an approved item from its stamp, an unapproved one from scheduledAt.
+  const stamped = Number.isFinite(Date.parse(data.approval?.at));
+  const stale = stamped ? isStaleApproved(data, new Date(nowMs)) : Number.isFinite(when) && isStaleDue(data, new Date(nowMs));
+  if (stale) return 'expired: past its 48h posting window';
   const pr = item.pr;
   if (pr?.failingChecks?.length) return `failed: ${pr.failingChecks.join(', ')} red on the PR`;
   if (pr?.mergeable === 'CONFLICTING') return 'unmergeable: the PR conflicts with main';
