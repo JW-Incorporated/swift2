@@ -2,7 +2,7 @@
 
 <!-- ha-format: 2 -->
 
-> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
@@ -14,17 +14,6 @@
 1. Open https://buttondown.com/settings/email (Chrome tab is open), click the Mailing address box under Sender, type the address. It saves itself.
 2. Reply `done` here.
 **Worked if:** the Mailing address box is filled when the page is reloaded.
-
-## #193 🟢 [UPGRADE] Add a card in Zernio, then pick the new YouTube channel (~3 min)
-<!-- ha filed=2026-12-20 -->
-<!-- ha verify: variable-equals YOUTUBE_ENABLED true -->
-
-**Why:** Claude made the channel "Long Live Fan Timeline" (@longlivets.timeline) on 12-20. Zernio's two free slots are used (Long Live TikTok, 4T Watches TikTok), so a third costs $6/month, and the card is yours to enter.
-**Steps:**
-1. In the open Zernio tab (https://zernio.com/dashboard/connections, profile Long Live, Connect YouTube), enter your card, click Add card.
-2. In the Google window, pick the "Long Live Fan Timeline" channel (not your personal one) and allow.
-3. Reply `done` here; Claude then turns on `YOUTUBE_ENABLED` and watches the first Short.
-**Worked if:** the repo variable `YOUTUBE_ENABLED` is `true` (Claude sets it after your reply); this item then closes itself.
 
 ## #191 🟢 [UPGRADE] Tell us what Instagram's Account Status screen says (~2 min)
 <!-- ha filed=2026-12-17 -->
