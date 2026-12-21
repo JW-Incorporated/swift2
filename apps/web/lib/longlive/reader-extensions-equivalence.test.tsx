@@ -30,6 +30,14 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 afterEach(() => vi.restoreAllMocks());
 
+const escapeHtml = (text: string) =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#x27;');
+
 describe('WP2.2-E: merch and songMoods through the extension provider', () => {
   it('serves the very same merch and mood data the direct imports hold', () => {
     const { result } = renderHook(() => ({ merch: useMerch(), moods: useSongMoods() }), {
@@ -99,8 +107,17 @@ describe('WP2.2-E: merch and songMoods through the extension provider', () => {
     expect(lone).toBe(html([]));
     expect(lone).toBe(html(SONG_MOODS));
     expect(lone).toContain(String(MERCH_CATALOGUE.shopTheLook.length));
-    for (const item of MERCH_CATALOGUE.officialStore.slice(0, 12)) {
-      expect(lone).toContain(item.url.replaceAll('&', '&amp;'));
+    // A sold-out card has no shop link by design (MerchCard), and its JSON-LD
+    // `offers.url` lapses 7 days after `verifiedAt`, so its url is not a
+    // stable marker. Check every first-page card by name, and the shop link
+    // (as an href, never the JSON-LD) only where the card is in stock.
+    const firstPage = MERCH_CATALOGUE.officialStore.slice(0, 12);
+    expect(firstPage.some((item) => item.inStock !== false)).toBe(true);
+    for (const item of firstPage) {
+      expect(lone).toContain(escapeHtml(item.item));
+      if (item.inStock !== false) {
+        expect(lone).toContain(`href="${escapeHtml(item.url)}"`);
+      }
     }
   });
 
