@@ -7,6 +7,11 @@
 //      that pick.mjs and make.mjs stop everything until a person has cleared it
 //   2. unless SOCIAL_FREEZE is on or a warning stands: writes today's task file and sends Quen one
 //      line, once a day. A card that went to Quen on an earlier day never goes again
+// Safety (decision 2026-12-21, amended): the daily cap ramps up from 3 (first week) to 6 (second) to the
+// full 15, best-ranked cards first; each task first asks Quen to look at the comments of the day
+// before (a removed one is a ledger "removed", so its group is out); and the task names the exact
+// personal profile from <groups>/quen.json, or, without it, only asks Quen to report the name it
+// sees and posts nothing.
 // Nothing else ever posts. No Quen session: a code in the log and the next start tries again.
 // The log says numbers and codes. No text, name or address.
 import { execFile } from 'node:child_process';
@@ -31,6 +36,27 @@ const LATE_MS = 20 * 3_600_000;
 /** agent-bridge exit codes that say nothing was delivered (usage, no session, unreachable, busy). Any other code, and a timeout, count as sent: never send twice. */
 const NOT_DELIVERED = new Set([2, 3, 4, 5]);
 
+/** The first week of Quen posting gets this many a day, the second week twice as many, then the full MAX_COMMENTS. */
+const WEEK_CAP = 3;
+/** Long enough to outlast a 72-hour stop after a warning; the day files are kept 8 days. */
+const CHECK_DAYS = 8;
+const DAY_MS = 86_400_000;
+
+/** How many comments today may hold. Counted from the first day cards went to Quen. */
+export function dailyCap(state, today) {
+  const first = Object.entries(state.days).filter(([, sent]) => sent.ids.length).map(([date]) => date).sort()[0];
+  const age = first ? Math.max(0, Math.round((Date.parse(today) - Date.parse(first)) / DAY_MS)) : 0;
+  return age < 7 ? WEEK_CAP : age < 14 ? 2 * WEEK_CAP : MAX_COMMENTS;
+}
+
+/** The exact name of the owner's personal profile, from the local file <groups>/quen.json. Never in the repo, never logged. Null when missing. */
+export function expectedProfile(groupsDir) {
+  try {
+    const name = JSON.parse(readFileSync(path.join(groupsDir, 'quen.json'), 'utf8'))?.expectedProfileName;
+    return typeof name === 'string' && name.trim() ? name.trim() : null;
+  } catch { return null; }
+}
+
 const quenDir = (dir) => path.join(dir, 'quen');
 const taskFile = (dir, date) => path.join(quenDir(dir), `${date}-task.md`);
 const resultFile = (dir, date) => path.join(quenDir(dir), `${date}-result.json`);
@@ -54,15 +80,16 @@ export const realBridge = {
 
 /** Reads the result of every day sent and not read yet. Gives how many cards Quen posted. */
 function readResults(dir, groupsDir, state, now, log) {
+  const expected = expectedProfile(groupsDir);
   for (const [date, sent] of Object.entries(state.days)) {
     if (sent.read) continue;
     const there = existsSync(resultFile(dir, date));
     // No result 20 hours after the send, or one that cannot be read, is treated as a stop: nobody knows what happened on Facebook.
     const overdue = now - Date.parse(sent.at) >= LATE_MS;
     if (!there && !overdue) continue;
-    let result = { statuses: new Map(), trouble: true };
+    let result = { statuses: new Map(), trouble: true, removed: [], answered: [] };
     if (there) {
-      try { result = readResult(readFileSync(resultFile(dir, date), 'utf8'), sent.ids); } catch { log(`${date}: result-unreadable`); }
+      try { result = readResult(readFileSync(resultFile(dir, date), 'utf8'), sent.ids, { expected: sent.setup ? null : expected, named: sent.named, checkIds: (sent.checks ?? []).map(({ id }) => id) }); } catch { log(`${date}: result-unreadable`); }
     } else log(`${date}: result-missing`);
     const day = readDay(dir, date);
     if (day) {
@@ -72,6 +99,16 @@ function readResults(dir, groupsDir, state, now, log) {
     sent.read = true;
     sent.posted = [...result.statuses.values()].filter((status) => status === 'posted').length;
     sent.trouble = result.trouble;
+    sent.removed = result.removed.length;
+    // A check that got no answer is asked again the next day (until it is too old).
+    for (const { date: from } of (sent.checks ?? []).filter(({ id }) => !result.answered.includes(id))) if (state.days[from]?.checked === date) delete state.days[from].checked;
+    // A comment of ours that is gone is a removal, as if the owner had reported it: the group is out until a person has looked. Without a group, it is a warning.
+    for (const id of result.removed) {
+      const { groupId } = (sent.checks ?? []).find((check) => check.id === id);
+      record(groupsDir, groupId ? { event: 'removed', at: new Date(now).toISOString(), groupId } : { event: 'warning', at: new Date(now).toISOString() });
+    }
+    if (result.removed.length) log(`${date}: ${result.removed.length} earlier comments found removed`);
+    if (sent.setup) log(`${date}: profile-name-reported: put it in quen.json as expectedProfileName`);
     // Like a warning from Facebook: everything waits until a person has cleared it.
     if (result.trouble) { record(groupsDir, { event: 'warning', at: new Date(now).toISOString() }); log(`${date}: Quen stopped or did not answer, a warning is in the ledger`); }
     writeState(dir, state);
@@ -82,7 +119,7 @@ function readResults(dir, groupsDir, state, now, log) {
 async function tell(dir, state, hook, log) {
   for (const [date, sent] of Object.entries(state.days)) {
     if (!sent.read || sent.told || !hook) continue;
-    try { await hook.send(sent.trouble ? `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date} and stopped. Group comments wait until a person clears the warning.` : `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date}.`); sent.told = true; writeState(dir, state); } catch (error) { log(`${date}: the note to the owner failed (${error.message})`); }
+    try { await hook.send(sent.setup ? `Quen only looked at the profile name on ${date}; nothing was posted until quen.json names the profile.` : sent.trouble ? `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date} and stopped. Group comments wait until a person clears the warning.` : `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date}.${sent.removed ? ` ${sent.removed} earlier comments were found removed.` : ''}`); sent.told = true; writeState(dir, state); } catch (error) { log(`${date}: the note to the owner failed (${error.message})`); }
   }
 }
 
@@ -92,6 +129,21 @@ function forget(dir, now) {
     const file = path.join(quenDir(dir), name);
     if (name !== 'state.json' && now - statSync(file).mtimeMs >= KEEP_MS) rmSync(file, { force: true });
   }
+}
+
+/** The comments Quen posted on the last days, to look at again, and the days they come from. A day older than CHECK_DAYS is let go. */
+function checksDue(dir, state, today) {
+  const checks = [];
+  const dates = [];
+  for (const [date, sent] of Object.entries(state.days).sort()) {
+    if (!sent.read || sent.checked || !sent.posted || date >= today) continue;
+    if (Date.parse(today) - Date.parse(date) > CHECK_DAYS * DAY_MS) { sent.checked = 'expired'; continue; }
+    const day = readDay(dir, date);
+    const posted = (day?.cards ?? []).filter((card) => card.quen === 'posted');
+    for (const card of posted) checks.push({ id: card.id, url: card.url, text: card.options[0], groupId: card.groupId ?? null, date });
+    dates.push(date);
+  }
+  return { checks, dates };
 }
 
 /** One start. Everything that touches the world can be passed in. Gives one line for the log. */
@@ -112,23 +164,29 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
   const day = readDay(dir, today);
   if (!day) return 'no page today';
   const before = new Set(Object.values(state.days).flatMap(({ ids }) => ids));
-  const cards = day.cards.filter((card) => !before.has(card.id) && !card.quen).slice(0, MAX_COMMENTS);
+  const expected = expectedProfile(groupsDir);
+  // Best of each group first (rank 0), then in page order; the ramp decides how many.
+  const ranked = day.cards.map((card, index) => ({ card, index })).filter(({ card }) => !before.has(card.id) && !card.quen).sort((a, b) => (a.card.rank ?? 0) - (b.card.rank ?? 0) || a.index - b.index).map(({ card }) => card);
+  // Without the profile name nothing is posted: one card is only looked at, and never counts as sent.
+  const cards = expected ? ranked.slice(0, dailyCap(state, today)) : ranked.slice(0, 1);
   // What Quen does not get is answered, so that counting the day never waits for it.
-  for (const card of day.cards) if (!card.quen && !cards.includes(card) && !card.messages.length) card.quen = 'skipped';
+  for (const card of day.cards) if (!card.quen && (!expected || !cards.includes(card)) && !card.messages.length) card.quen = 'skipped';
   if (!cards.length) { writeDay(dir, day); return 'nothing new to post'; }
   const id = await bridge.find();
   if (!id) return 'no-quen-session: the next start tries again';
-  writeWhole(taskFile(dir, today), taskText(today, cards, resultFile(dir, today).replace(/\\/g, '/')));
+  const checked = expected ? checksDue(dir, state, today) : { checks: [], dates: [] };
+  writeWhole(taskFile(dir, today), taskText(today, cards, resultFile(dir, today).replace(/\\/g, '/'), { expected, checks: checked.checks }));
   // Written down before sending, so that a crash or a lost answer never sends a second time.
-  state.days[today] = { at: new Date(at).toISOString(), ids: cards.map((card) => card.id) };
+  state.days[today] = expected ? { at: new Date(at).toISOString(), ids: cards.map((card) => card.id), named: true, checks: checked.checks.map(({ id, groupId, date }) => ({ id, groupId, date })) } : { at: new Date(at).toISOString(), ids: [], setup: true };
+  for (const date of checked.dates) state.days[date].checked = today;
   writeState(dir, state);
-  for (const card of cards) card.quen = 'sent';
-  writeDay(dir, day);
-  if (await bridge.send(id, `Read ${taskFile(dir, today).replace(/\\/g, '/')} and do it.`)) return `${cards.length} cards sent to Quen`;
+  if (expected) { for (const card of cards) card.quen = 'sent'; writeDay(dir, day); }
+  const line = `Read ${taskFile(dir, today).replace(/\\/g, '/')} and do it.`;
+  if (await bridge.send(id, line)) return expected ? `${cards.length} cards sent to Quen, ${checked.checks.length} to check` : 'no-expected-profile: Quen was only asked to report the profile name; nothing is posted until quen.json has expectedProfileName';
   delete state.days[today];
+  for (const date of checked.dates) delete state.days[date].checked;
   writeState(dir, state);
-  for (const card of cards) delete card.quen;
-  writeDay(dir, day);
+  if (expected) { for (const card of cards) delete card.quen; writeDay(dir, day); }
   return 'not delivered: the next start tries again';
 }
 
