@@ -405,6 +405,9 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    or a missing facts record is a hold, never a pass, and the channel gets the usual "held back: facts, ..." line. The
    Discord message is the same heads-up with a veto; `SOCIAL_FREEZE`, the 48h rule, the caps, the signed stamps, the
    content rules and the retired hashes of `lib/owner-only-reels.mjs` are unchanged.
+   A claim or hand-made piece judged before this check, with no `review.facts`, counts as not judged: the sweep
+   (`judge-target.mjs`, `needsFactsJudge`) dispatches the judge for it even when the PR head is the bot's own judge commit
+   (never a stamp), and once the record has `facts` it is not swept again.
 
 The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
 dispatch the poster.

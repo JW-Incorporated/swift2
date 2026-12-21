@@ -25,6 +25,12 @@ const at = (needle: string) => {
 };
 
 describe('social-draft-judge.yml', () => {
+  it('judges again on our own judge commit only for a strict piece without facts, never on a stamp (docs/decisions.md 2026-12-21)', () => {
+    expect(wf).toContain('judge-target.mjs needs-facts --repo "$REPO"');
+    expect(wf).toContain('^social:\\ (independent\\ judge\\ scores|judge\\ rewrite)\\ ');
+    expect(at('judge-target.mjs needs-facts')).toBeLessThan(at('git worktree add --detach "$RUNNER_TEMP/pr"'));
+  });
+
   it("skips the run when the PR head is this machinery's own commit (judge, rewrite or approval stamp)", () => {
     expect(wf).toContain('HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")');
     expect(wf).toContain('HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")');

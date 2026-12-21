@@ -206,9 +206,26 @@ jobs:
             && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
             || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
             && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
-            echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
-            echo "count=0" >> "$GITHUB_OUTPUT"
-            exit 0
+            # The one exception (docs/decisions.md 2026-12-21): a claim or hand-made piece judged before the strict facts check
+            # existed has no `review.facts`, so it is judged again even on top of our own judge commit. Once the judge has
+            # written its facts record this is false, so it cannot loop. The files are read as data only.
+            # Only on our own judge commit, never on a stamp: judging on top of a stamp voids it (PR #7853).
+            [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite)\  ]] || { echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."; echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; }
+            STALE="$RUNNER_TEMP/stale-check"
+            mkdir -p "$STALE"
+            gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status != "removed") | .filename' | while IFS= read -r f; do
+              [[ "$f" =~ ^social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json$ ]] || continue
+              git show "$HEAD_SHA:$f" > "$STALE/$(basename "$f")" || true
+            done
+            shopt -s nullglob
+            STALE_FILES=("$STALE"/*.json)
+            NEEDS="$(node scripts/social/judge-target.mjs needs-facts --repo "$REPO" "${STALE_FILES[@]}")"
+            if ! grep -q '^needs-facts=true$' <<<"$NEEDS"; then
+              echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
+              echo "count=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "head commit $HEAD_SHA is ours, but a strict piece has no facts check yet; judging it again."
           fi
           # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
           if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
