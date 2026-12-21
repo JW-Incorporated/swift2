@@ -11333,6 +11333,7 @@ export default {
         'moment:vault-tloas-four-songs-in-the-adult-contemporary-top-10-a-first-in-the-c',
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
         'moment:vault-tloas-a-record-16th-no-1-i-knew-it-i-knew-you-tops-adult-pop-airpl',
+        'moment:vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r',
       ],
       year: 2026,
       month: 7,
@@ -19216,6 +19217,9 @@ export default {
       // Stereogum read directly this run. WWD and Deadline were in the ticket
       // and not reloaded; two established outlets already carry every fact.
       slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
+      relatedIds: [
+        'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
+      ],
       year: 2026,
       month: 12,
       day: 7,
@@ -19627,6 +19631,10 @@ export default {
       // (a Facebook post and an unrelated NBC New York Halloween story) are
       // not sources for this and are not cited.
       slug: 'showgirl-patient-zero-pop-airplay-30th-top-10-ties-rihanna',
+      relatedIds: [
+        'moment:vault-tloas-one-shy-of-rihanna-i-knew-it-i-knew-you-takes-her-29th-pop-a',
+        'moment:vault-tloas-i-knew-it-i-knew-you-tops-pop-airplay-a-record-extending-16t',
+      ],
       year: 2026,
       month: 10,
       day: 27,
