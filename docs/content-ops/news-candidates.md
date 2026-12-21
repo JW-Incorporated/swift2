@@ -27,6 +27,14 @@ so far".
 
 Stories: 71
 
+## Backcountry Magazine Features Editor's Note on Skigirl Life
+
+- first seen: 2026-12-21 18:52 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Backcountry Magazine includes an editor's note that discusses the life and experiences of a skigirl.
+- sources:
+  - [unverified] Backcountry Magazine — https://backcountrymagazine.com/stories/editors-note-the-life-of-a-skigirl/
+
 ## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Issue
 
 - first seen: 2026-12-21 18:01 UTC | category: business | importance: 5
@@ -592,11 +600,3 @@ Stories: 71
 - summary: Yahoo reports that Taylor Swift's next album might revisit themes or styles from her beginnings as an artist. Fans may anticipate a nostalgic return to her roots with this forthcoming release.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-next-album-could-182228222.html
-
-## Taylor Swift Discusses Past Pregnancy Rumors
-
-- first seen: 2026-12-18 18:36 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift reflected on her previous experiences with pregnancy rumors, expressing discomfort while discussing the topic. This resurfacing of her statements highlights ongoing interest in her personal life.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/i-m-pretty-uncomfortable-talking-about-that-now-taylor-swift-s-past-experience-with-pregnancy-rumors-resurfaces-as-travis-kelce-stays-silent-12484494
