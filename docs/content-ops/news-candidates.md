@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
+
+## Taylor Swift Nears Chart Milestone Alongside Rihanna and Mariah Carey
+
+- first seen: 2026-12-21 13:06 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is on the verge of achieving a significant chart milestone that would place her alongside music icons Rihanna and Mariah Carey. This accomplishment is highlighted in a Forbes article.
+- sources:
+  - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/21/taylor-swift-is-one-chart-space-away-from-joining-rihanna-and-mariah-carey-in-a-special-club/
+
+## Cleveland Magazine Reviews Year Featuring Taylor Swift's Bratenahl Home
+
+- first seen: 2026-12-21 13:06 UTC | category: business | importance: 4
+- verification_status: rumor | source_count: 1
+- summary: Cleveland Magazine includes Taylor Swift's Bratenahl home in its year-end review, highlighting notable events and figures from the area.
+- sources:
+  - [unverified] Cleveland Magazine — https://clevelandmagazine.com/articles/an-asteroid-a-big-boy-and-taylor-swifts-bratenahl-home-cle-daily-year-in-review/
 
 ## Hamilton County Seeks Increased Concert Events at Paycor Stadium
 
@@ -62,10 +78,11 @@ Stories: 75
 ## Opinion Piece Discusses Christmas Movies and Music
 
 - first seen: 2026-12-21 09:06 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: An opinion article from USA Today explores the theme that the best Christmas movies and music may not be primarily focused on the holiday itself. The piece emphasizes broader themes beyond traditional holiday narratives.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-game-status-110116163.html
 
 ## Vanity Fair Writer Discusses Taylor Swift's Harassment Experience
 
@@ -611,27 +628,3 @@ Stories: 75
 - summary: An article from Skift explores how the absence of significant events like the World Cup and Taylor Swift's performances in 2027 might affect U.S. tourism. The discussion centers on the implications for the industry and what this means for future event planning.
 - sources:
   - [unverified] Skift — https://skift.com/2026/12/18/megaevents-calendar-2027-us-inbound-tourism/
-
-## Taylor Swift Dons New LBD at Chiefs’ WAGS Holiday Party
-
-- first seen: 2026-12-18 12:36 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was seen wearing a festive little black dress at a holiday party for the Chiefs' WAGS, signaling a shift from her previous iconic white dress era.
-- sources:
-  - [established] People — https://people.com/taylor-swift-black-holiday-dress-december-2026-12266347
-
-## Endometriosis Compared to Taylor Swift in Medical Discussion
-
-- first seen: 2026-12-18 12:36 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: An article from Newsweek explores the similarities between endometriosis and Taylor Swift in the context of medicine, highlighting the disease's rising awareness and advocacy movement.
-- sources:
-  - [established] Newsweek — https://www.newsweek.com/endometriosis-taylor-swift-medicine-12839052
-
-## Taylor Swift Faces New Lawsuit in 'The Life of a Showgirl' Case
-
-- first seen: 2026-12-18 12:36 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is facing another legal challenge as the lawsuit involving 'The Life of a Showgirl' intensifies. Details regarding the allegations and implications of the lawsuit are yet to be fully disclosed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-sued-again-life-113027189.html
