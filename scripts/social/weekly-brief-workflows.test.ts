@@ -203,3 +203,21 @@ describe('#7792: send-brief finds the plan PR even after auto-merge landed it', 
     expect(findStep).toMatch(/\[ "\$AGE_SECONDS" -gt 3600 \]/);
   });
 });
+
+describe('#7977: the agent job accepts a bot-started dispatch', () => {
+  // The bug: run 50866172062 died in 1.7s with "Workflow initiated by
+  // non-human actor: github-actions (type: Bot). Add bot to allowed_bots
+  // list." The `run` job called routine-template.yml with no `allowed_bots`,
+  // so every bot dispatch of this workflow -- social-event-status.yml and
+  // social-approval-poll.mjs (mode=replan) and the home clock (mode=plan),
+  // all on a GITHUB_TOKEN -- was refused before the session started, and
+  // nothing else writes social/calendar.md.
+  const runJob = readWorkflow('.github/workflows/routine-tree-weekly-plan.yml')
+    .split(/^ {2}run:$/m)[1]
+    .split(/^ {2}[a-z-]+:$/m)[0];
+
+  it('passes allowed_bots: github-actions to routine-template.yml', () => {
+    expect(runJob).toContain('uses: ./.github/workflows/routine-template.yml');
+    expect(runJob).toContain('allowed_bots: github-actions');
+  });
+});
