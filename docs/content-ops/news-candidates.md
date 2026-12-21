@@ -27,6 +27,30 @@ so far".
 
 Stories: 71
 
+## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Issue
+
+- first seen: 2026-12-21 18:01 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift is currently facing a second lawsuit regarding a dispute related to her 'Showgirl' project. The legal matter continues to evolve as details emerge.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-faces-second-lawsuit-163540437.html
+
+## NFL WAGs Holiday Parties Feature Swift-themed Frenzy
+
+- first seen: 2026-12-21 18:01 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: An inside look at NFL WAGs Christmas parties highlights incredible gifts and focused on a Taylor Swift frenzy, showcasing the unique vibe of these events.
+- sources:
+  - [unverified] Daily Mail — https://news.google.com/rss/articles/CBMingFBVV95cUxNQ3ZHTG9MSHpSM29RMmtSeXMwY19nNElSSDl1M0prbGktNGVPeFdKUUQyRHM3Wi1xVEVZY1FNMWJTR0RtX3lNM0NTbW1QVG9TVVBLX3l5WldOX0pKVHBpNllVWGNhUGtreFNlXzRJUndfczByX3RLRmNuRUVSYWx3QzByUWlKQlJuV1htM1E4OGE5bnVUd3pMSW5EWVdIUQ?oc=5
+
+## Justine Bateman Responds to Taylor Swift on Hollywood Sexism Claims
+
+- first seen: 2026-12-21 18:01 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Justine Bateman has publicly rejected Taylor Swift's assertions regarding sexism in Hollywood, arguing that such claims undermine the achievements of successful women prior to Swift. This statement highlights ongoing discussions in the entertainment industry.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/justine-bateman-rejects-taylor-swifts-170055643.html
+
 ## Key Fashion Moments of 2026 Featuring Taylor Swift
 
 - first seen: 2026-12-21 17:01 UTC | category: fashion | importance: 5
@@ -576,27 +600,3 @@ Stories: 71
 - summary: Taylor Swift reflected on her previous experiences with pregnancy rumors, expressing discomfort while discussing the topic. This resurfacing of her statements highlights ongoing interest in her personal life.
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/i-m-pretty-uncomfortable-talking-about-that-now-taylor-swift-s-past-experience-with-pregnancy-rumors-resurfaces-as-travis-kelce-stays-silent-12484494
-
-## Betting Odds on Possible Pregnancy Announcement for Travis Kelce and Taylor Swift
-
-- first seen: 2026-12-18 17:38 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Men's Journal reports on the betting odds regarding a potential pregnancy announcement from Travis Kelce and Taylor Swift. The odds suggest speculation about the timing of any announcement.
-- sources:
-  - [unverified] Men's Journal — https://www.mensjournal.com/sports/betting-odds-suggest-when-travis-kelce-taylor-swift-will-announce-pregnancy
-
-## Taylor Swift's 37th Birthday Celebration Includes Karlie Kloss
-
-- first seen: 2026-12-18 17:38 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently celebrated her 37th birthday with unexpected guests, notably including model Karlie Kloss. The event highlights Swift's connections and friendships within the celebrity community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-141500925.html
-
-## Randy Newman Discusses New Song Inspired by Taylor Swift
-
-- first seen: 2026-12-18 17:38 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Randy Newman revealed he was inspired by Taylor Swift for his new song. He shared the details of this musical connection in a recent interview with People.com.
-- sources:
-  - [established] People — https://people.com/randy-newman-told-taylor-swift-new-song-inspired-by-her-12392657
