@@ -126,6 +126,7 @@ already started inside the entry's gap. Never run the script by hand. An entry:
 | `notBeforeUtc` | "HH:MM": not before this UTC time of the day |
 | `weekdaysUtc` | UTC weekdays it may start on, 0 = Sunday (`[1, 2]` = Monday, with Tuesday as the catch-up) |
 | `onlyOnDateUtc` / `notBeforeDateUtc` | one UTC day only / not before that day |
+| `retryOnceAfterFailure` | one start inside the gap that concluded `failure` does not hold the next start; a second failure, a run still going, or a cancelled/timed-out/startup-failed start does. A failure in a late job (e.g. send-brief) also reruns the whole workflow, at most once (the weekly plan) |
 | `disabled` | row kept but never dispatched (give `disabledReason`) |
 
 Rule for adding one: **a double run must be harmless or held by a guard (two clock callers racing inside the same minute is the one gap, which is why the costly rows carry the guard and a gap well under a week).** Keep the cron as the
