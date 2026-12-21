@@ -60,6 +60,8 @@ export function expectedProfile(groupsDir) {
 const quenDir = (dir) => path.join(dir, 'quen');
 const taskFile = (dir, date) => path.join(quenDir(dir), `${date}-task.md`);
 const resultFile = (dir, date) => path.join(quenDir(dir), `${date}-result.json`);
+/** What Quen posted that day, to look at again: kept here because counting the day (phone.mjs, after two days) empties the day file. Goes after eight days, like the task file. */
+const checksFile = (dir, date) => path.join(quenDir(dir), `${date}-checks.json`);
 const statePath = (dir) => path.join(quenDir(dir), 'state.json');
 const readState = (dir) => (existsSync(statePath(dir)) ? JSON.parse(readFileSync(statePath(dir), 'utf8')) : { days: {} });
 const writeState = (dir, state) => writeWhole(statePath(dir), `${JSON.stringify(state, null, 1)}\n`);
@@ -95,6 +97,8 @@ function readResults(dir, groupsDir, state, now, log) {
     if (day) {
       for (const card of day.cards) if (card.quen === 'sent') card.quen = result.statuses.get(card.id) ?? 'skipped';
       writeDay(dir, day);
+      const posted = day.cards.filter((card) => card.quen === 'posted').map((card) => ({ id: card.id, url: card.url, text: card.options[0], groupId: card.groupId ?? null }));
+      if (posted.length) writeWhole(checksFile(dir, date), `${JSON.stringify(posted, null, 1)}\n`);
     }
     sent.read = true;
     sent.posted = [...result.statuses.values()].filter((status) => status === 'posted').length;
@@ -143,13 +147,12 @@ function checksDue(dir, state, today) {
   for (const [date, sent] of Object.entries(state.days).sort()) {
     if (!sent.read || sent.checked || !sent.posted || date >= today) continue;
     if (Date.parse(today) - Date.parse(date) > CHECK_DAYS * DAY_MS) { sent.checked = 'expired'; continue; }
-    const day = readDay(dir, date);
-    // A day file that is gone leaves nothing to look at; that is not a check.
-    if (!day) { sent.checked = 'gone'; continue; }
+    // A checks file that is gone leaves nothing to look at; that is not a check.
+    if (!existsSync(checksFile(dir, date))) { sent.checked = 'gone'; continue; }
     const answered = new Set(sent.answered ?? []);
-    const posted = day.cards.filter((card) => card.quen === 'posted' && !answered.has(card.id));
+    const posted = JSON.parse(readFileSync(checksFile(dir, date), 'utf8')).filter((card) => !answered.has(card.id));
     if (!posted.length) { sent.checked = 'done'; continue; }
-    for (const card of posted) checks.push({ id: card.id, url: card.url, text: card.options[0], groupId: card.groupId ?? null, date });
+    for (const card of posted) checks.push({ ...card, date });
     dates.push(date);
   }
   return { checks, dates };

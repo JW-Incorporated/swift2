@@ -9,7 +9,7 @@ import { localDate } from '../../../knowledge/fb-export-helpers.mjs';
 import { dayCounts } from './counts.mjs';
 import { makeDay } from './make.mjs';
 import { removedThere } from './pick.mjs';
-import { readDay, saveCards } from './phone.mjs';
+import { countDay, readDay, saveCards } from './phone.mjs';
 import { dailyCap, expectedProfile, quenDay } from './quen.mjs';
 import { readResult } from './quen-task.mjs';
 
@@ -89,6 +89,9 @@ describe('the safety measures (decision 2026-12-21, amended)', () => {
     saveCards(at.dir, '2026-12-18', oneCard('stopped-day', 666));
     expect(await nextRun(at, 2)).toMatch(/^stopped/);
     expect(await nextRun(at, 4)).toMatch(/^stopped/);
+    // Meanwhile the first day is counted, which empties its day file: the checks still stand.
+    expect(await countDay(at.dir, DAY, { hook: null, events: readLedger(at.groupsDir) })).not.toBeNull();
+    expect(readDay(at.dir, DAY).cards).toEqual([]);
     record(at.groupsDir, { event: 'cleared', at: iso(5) });
     saveCards(at.dir, '2026-12-22', oneCard('much-later', 777));
     expect(await nextRun(at, 6)).toBe('1 cards sent to Quen, 2 to check');
@@ -123,10 +126,11 @@ describe('the safety measures (decision 2026-12-21, amended)', () => {
     expect(await nextRun(at, 1)).toBe('1 cards sent to Quen, 0 to check');
   });
 
-  it('asks nothing for a day whose day file is gone, and does not ask for it again', async () => {
+  it('asks nothing for a day whose checks file is gone, and does not ask for it again', async () => {
     const at = quenHome();
     await postedYesterday(at);
-    rmSync(path.join(at.dir, 'phone', `${DAY}.json`));
+    await nextRun(at, 0.5, { bridge: fakeBridge({ session: null }).bridge });
+    rmSync(path.join(at.dir, 'quen', `${DAY}-checks.json`));
     saveCards(at.dir, '2026-12-17', oneCard('later', 555));
     expect(await nextRun(at, 1)).toBe('1 cards sent to Quen, 0 to check');
     expect(JSON.parse(readFileSync(path.join(at.dir, 'quen', 'state.json'), 'utf8')).days[DAY].checked).toBe('gone');
