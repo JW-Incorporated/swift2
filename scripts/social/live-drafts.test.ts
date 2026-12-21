@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BACKLOG_SKIP_AT, buildDraftInputs } from './lib/draft-inputs.mjs';
+import { bodyHash } from './lib/judge-rubric.mjs';
 import { deadReason, liveItems } from './lib/live-drafts.mjs';
 
 const NOW = Date.parse('2026-12-21T12:00:00Z');
-const judge = (over: Record<string, unknown> = {}) => ({ model: 'm', scores: { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 }, review: { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {} }, ...over });
+const judge = (over: Record<string, unknown> = {}) => ({ model: 'claude-opus-5-5', sig: 'abc', bodyHash: bodyHash('b'), scores: { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 }, review: { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {} }, ...over });
 const held = judge({ review: { v: 1, duplicateHit: 'same source as a queued item', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null, notes: {} } });
 const draft = (n: number, data: Record<string, unknown> = {}, pr: Record<string, unknown> = {}) => ({ ref: `PR #${n} x.json`, path: 'x.json', pr: { number: n, failingChecks: [], mergeable: 'MERGEABLE', ...pr }, data: { platform: 'x', scheduledAt: '2026-12-21T20:00:00Z', body: 'b', critique: { judge: judge() }, ...data } });
 
@@ -33,6 +34,22 @@ describe('which drafts still count as held', () => {
   });
   it('keeps an owner-only reel the peer review does not decide', () => {
     expect(liveItems([draft(8, { claims: [], critique: { judge: held } })], NOW)).toHaveLength(1);
+  });
+  it('does not treat a record that is about to be judged again as a verdict', () => {
+    const noReview = { ...held, review: undefined };
+    expect(liveItems([draft(11, { critique: { judge: noReview } })], NOW)).toHaveLength(1);
+    expect(liveItems([draft(12, { critique: { judge: { ...held, sig: '' } } })], NOW)).toHaveLength(1);
+    expect(liveItems([draft(13, { critique: { judge: { ...held, bodyHash: bodyHash('older body') } } })], NOW)).toHaveLength(1);
+    expect(liveItems([draft(14, { critique: { judge: { ...held, model: 'older-model' } } })], NOW)).toHaveLength(1);
+  });
+  it('drops a draft that passes the peer review but scores below 4 on a judge dimension', () => {
+    const low = judge({ scores: { onVoice: 4, specific: 4, formula: 3, notEmbarrassed: 4 } });
+    expect(liveItems([draft(15, { critique: { judge: low } })], NOW)).toHaveLength(0);
+  });
+  it('keeps an owner-only item even when a caption in its PR was held back', () => {
+    const owner = draft(16, { claims: [] });
+    const bad = draft(16, { critique: { judge: held } });
+    expect(liveItems([owner, bad], NOW)).toEqual([owner]);
   });
   it('lets one held half kill its whole PR, but an expired half only itself', () => {
     const ok = draft(9);
