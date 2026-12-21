@@ -109,8 +109,14 @@ function seenOf(item, sources, film) {
   if (!film) return null;
   const byId = new Map(sources.map((s) => [s.id, s]));
   const beats = Array.isArray(item.film) ? item.film : null;
-  const shown = beats ? [...new Set(beats.flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : sources.map((s) => s.id);
-  const opened = beats ? [...new Set(beats.filter((b) => OPENS.test(b.shows)).flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : [];
+  const every = sources.map((s) => s.id);
+  const named = beats ? [...new Set(beats.flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : every;
+  // A web of clues (and any film whose shots name no story) draws its stories as dots and decoded clues, not as pages
+  // with their headline: all of them are what the film is about, and none is "passed by". Held to the shots alone,
+  // no caption could pass, and the piece waited for days (site-web-clues-1, 12-18 to 12-20).
+  const whole = item.madeWith?.structure === 'web' || named.length === 0;
+  const shown = whole ? every : named;
+  const opened = whole ? every : beats ? [...new Set(beats.filter((b) => OPENS.test(b.shows)).flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : [];
   const words = (beats ? beats.flatMap((b) => b.words ?? []) : item.onScreenText).filter((w) => !ADDRESS.has(w));
   const pictures = beats ? beats.flatMap((b) => b.picture ?? []) : [];
   return { text: [...words, ...shown.map((id) => titleOf(byId.get(id))), ...pictures].filter(Boolean).join('\n'), lead: opened.length ? opened : shown.slice(0, 1), eras: film.eras };

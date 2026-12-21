@@ -67,6 +67,18 @@ describe('what the viewer sees', () => {
     expect(await faultsOf(old, lines(['cream lace and a banjo for Mean is my whole personality now', 'She played Mean on a banjo in a cream lace dress']))).toMatch(/never sees/);
   });
 
+  it('a web of clues draws its stories as dots and clues: every one of them is seen, none is passed by', async () => {
+    const web = cut({ reelId: 'site-web-clues-1-2026-12-19', madeWith: { structure: 'web', eras: [] }, onScreenText: ['follow the dots', 'longlivets.com'], sources: [SHORTS, TOUR], film: [
+      { at: 0, until: 4, shows: 'the web of clues', words: ['follow the dots'] },
+      { at: 4, until: 8, shows: 'a clue and what it meant' },
+      { at: 8, until: 11, shows: 'a trail of clues', words: ['longlivets.com'] },
+    ] });
+    const b = await briefFor(web);
+    expect(b.seen.lead).toEqual([SHORTS, TOUR]);
+    const tour = lines(['8,964 fans at the singapore opener and not one gap', '8,964 fans at the opener']);
+    expect(await faultsOf(web, tour)).not.toMatch(/never sees|passes by/);
+  });
+
   it('tells the writer the film shot by shot, the story it opens first and the others as support', async () => {
     const b = await briefFor(cut());
     expect(b.sources.map((s: Loose) => s.id)).toEqual([SHORTS, TOUR]);

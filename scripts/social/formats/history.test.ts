@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RETIRED_PREFIX, retiredComment } from '../retire-stale-drafts.mjs';
 import { dayStories } from './choose.mjs';
-import { historyOf, readHistory, tidiedAway } from './history.mjs';
+import { branchOf, historyOf, readHistory, tidiedAway } from './history.mjs';
+import { mayTryAgain } from './place.mjs';
 import { roomFor, roomForPick } from './week.mjs';
 
 type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; theme?: string; body?: string; judgedDown?: boolean };
@@ -58,6 +59,28 @@ describe('the history', () => {
     // Closed by a person: his no outranks the score.
     expect(remember('CLOSED', { item: low }).judgedDown).toBeUndefined();
     expect(remember('CLOSED', { item: carousel(scores(5)), tidied: true }).judgedDown).toBeUndefined();
+  });
+  it('a reel counts its drafts, so that a second try is the last', () => {
+    const REEL = 'site-era-speak-now-2026-12-16';
+    const reel = (...states: string[]) => (historyOf({ items, branches: states.map((state, i) => ({ number: 10 + i, ref: `tree/draft/reel-${REEL}${i ? '-retry' : ''}`, state, date: '2026-12-16' })), today: DAY } as never) as { pieces: Piece[] }).pieces;
+    expect(reel('CLOSED')).toMatchObject([{ kind: 'reel', id: REEL, drafts: 1, pr: { number: 10, state: 'CLOSED' } }]);
+    // The second try is the same piece: one entry, two drafts.
+    expect(reel('CLOSED', 'OPEN')).toMatchObject([{ id: REEL, drafts: 2, pr: { state: 'OPEN' } }]);
+    expect(reel('CLOSED', 'CLOSED')).toHaveLength(1);
+    expect(branchOf({ mediaKind: 'reel', reelId: REEL }, { retry: true } as never)).toBe(`tree/draft/reel-${REEL}-retry`);
+    expect(branchOf({ mediaKind: 'reel', reelId: REEL })).toBe(`tree/draft/reel-${REEL}`);
+  });
+  it('a reel is tried a second time only when the judge refused it, the clean-up closed it and nobody else did', () => {
+    const first = { kind: 'reel', id: 'r', drafts: 1, pr: { number: 3, state: 'CLOSED' } };
+    const yes = () => true;
+    expect(mayTryAgain(first, yes)).toBe(true);
+    expect(mayTryAgain(first, () => false)).toBe(false); // the owner's no, or a hold as a duplicate
+    expect(mayTryAgain({ ...first, drafts: 2 }, yes)).toBe(false); // there was a second try already
+    expect(mayTryAgain({ ...first, retry: true }, yes)).toBe(false);
+    expect(mayTryAgain({ ...first, pr: { number: 3, state: 'OPEN' } }, yes)).toBe(false);
+    expect(mayTryAgain({ ...first, pr: { number: 3, state: 'MERGED' } }, yes)).toBe(false);
+    expect(mayTryAgain(undefined, yes)).toBe(false);
+    expect(mayTryAgain({ kind: 'reel', id: 'r', counts: true }, yes)).toBe(false); // from queue/posted/failed
   });
   it('believes a clean-up only from our own comments', () => {
     const by = (comment: object) => tidiedAway({ number: 7, repo: 'o/r', gh: () => JSON.stringify([{ body: retiredComment('open 49h'), ...comment }]) });

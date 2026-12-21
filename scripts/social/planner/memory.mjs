@@ -75,7 +75,8 @@ export function recall({ items, branches, made, readDraft, today, scheduled = []
   for (const { data } of [...items.queue, ...items.posted, ...items.failed]) if (data.mediaKind === 'reel') entries.set(data.reelId, entryFromItem(data));
   const drafts = branches.filter(({ ref }) => ref.startsWith(BRANCH)).sort((a, b) => (a.state === 'CLOSED') - (b.state === 'CLOSED'));
   for (const { number, ref, state, date } of drafts) {
-    const id = ref.slice(BRANCH.length);
+    // The branch of a second try (formats/history.mjs RETRY_SUFFIX) is the same piece.
+    const id = ref.slice(BRANCH.length).replace(/-retry$/, '');
     if (entries.has(id)) continue;
     // Past the longest rest that needs more than the name, the name is enough.
     const item = Date.parse(today) - Date.parse(date) <= 2 * REST_DAYS.words * DAY_MS ? readDraft({ number, id }) : null;
