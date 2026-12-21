@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
+
+## Christmas Edition Quiz Challenges Participants
+
+- first seen: 2026-12-21 15:01 UTC | category: music | importance: 3
+- verification_status: single_source | source_count: 1
+- summary: A new quiz has been launched featuring a Christmas edition that tests participants on differentiating between AI-generated content and real-life elements. Fans are encouraged to challenge themselves and achieve top marks.
+- sources:
+  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/bitesize/articles/zv74tcw?at_medium=RSS&at_campaign=rss
+
+## Speculation on Taylor Swift's Attendance at Chiefs vs Patriots Game
+
+- first seen: 2026-12-21 15:01 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: There are signs suggesting that Taylor Swift may attend the Chiefs vs Patriots game tonight, according to Cosmopolitan. Fans are eager to see if she will make an appearance at the event.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759788/is-taylor-swift-at-chiefs-patriots-game-tonight/
+
+## Erin Andrews Shares Her Favorite Holiday Gifts
+
+- first seen: 2026-12-21 15:01 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Erin Andrews has revealed her top holiday gifts, which include a range of sports merchandise and a silk sleep mask. The selection showcases her personal taste and holiday spirit.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/21/style/erin-andrews-on-gift-ideas-and-seeing-taylor-swift-in-her-designs/
 
 ## Olivia Rodrigo Takes Number One Album Record from Taylor Swift
 
@@ -106,6 +130,7 @@ Stories: 75
 - verification_status: corroborated | source_count: 2
 - summary: An opinion article from USA Today explores the theme that the best Christmas movies and music may not be primarily focused on the holiday itself. The piece emphasizes broader themes beyond traditional holiday narratives.
 - sources:
+  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQWGtCVmZsQ0s2RURxcEU3RmdvQ3N5a0xobnJjU2VJbzVGMTNKNk9TX0VjX0ZpSkNOaV90Z1BaWnZkQXlIQUdmX0JKNmp4VkxDclhWX0I4cDFuQ2JQSDEtVDRqNVVZUDNpN3NpSHFHcFJzcWpMT19INUxqU3BPcmlNMEFPdzg1bjk4MUFrNDQ1Y0tvcTJ2bG9xMmYzRzRHalJScGFxTVlNZEtFWGxxdmpyWDBWdy1ZUVc0RVZkb2lWTWMwQVRlekRsZG5rR2U5c2d2aVQtZmpMT21rTzJwTkNOTEhhSnFJUW12X25fU3E1bVZjaHI0UERpRNIB-AFBVV95cUxOYnphU3dmMnVLU0YzbmJ5ZWEyempValRkbWlrdmRITXoxQzRKWnRaSTVZWUt6dk83VjYxLUNla0RhVDJubTBLMUJLS1VPZ3ZMZnVMX3M4REY4NEhiUER0NmFOVlUzN1RjWHpFN0lLSEZPeE84SnpYVGRGMmUxcW1LUlZDaGpOVWJqcXExclZZM2FJMXAyaS02QnFDay1USEU5NGZ6VWx3eFprbmE5NGJqSGdPMFUxdXR2Skl4dzZvUEt2dF9BZjdaWUJXaS1jUjJseUZrdDNZNUFiS1RSUDB2eEpXc2dfdDJRdUd1TjRSd09mM2RUMndBLQ?oc=5
   - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-game-status-110116163.html
 
@@ -599,41 +624,3 @@ Stories: 75
 - summary: Taylor Swift and her manager Tree Paine played a role in Simu Liu’s recent proposal, as reported by Cinemablend. Details on their involvement have caught the attention of fans and media alike.
 - sources:
   - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/taylor-swift-tree-paine-involved-simu-liu-proposal
-
-## Randy Newman Releases Song Inspired by Taylor Swift
-
-- first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Legendary songwriter Randy Newman has debuted a studio version of "Take Me Back (My Night of Glory)" and reflects on his unique experience with Taylor Swift, describing it as significant in his life.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/randy-newman-taylor-swift-paul-mccartney-carole-king-level-1236410070/
-  - [established] Entertainment Weekly — https://ew.com/randy-newman-new-song-about-taylor-swift-12393902
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/19/taylor-swift-and-travis-kelce-baby-rumors-now-have-betting-odds.html
-  - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/
-  - [unverified] VICE — https://www.vice.com/en/article/why-one-of-the-greatest-songwriters-of-all-time-compared-taylor-swift-to-paul-mccartney-and-bruce-springsteen/
-
-## Randy Newman Releases Song Inspired by Taylor Swift
-
-- first seen: 2026-12-18 14:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Randy Newman has released a new song titled "Take Me Back (My Night Of Glory)" that draws inspiration from Taylor Swift. The release adds to the ongoing discussion of Swift's influence on contemporary artists.
-- sources:
-  - [unverified] Consequence of Sound — https://consequence.net/2026/12/randy-newman-take-me-back-my-night-of-glory-song-about-taylor-swift-stream/
-  - [established] Stereogum — https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music
-
-## Taylor Swift's New York City Song Analyzed for Depth
-
-- first seen: 2026-12-18 14:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent discussion highlights how Taylor Swift's song about New York City, previously considered superficial, is being reevaluated for its deeper meanings.
-- sources:
-  - [unverified] Vocal — https://vocal.media/beat/taylor-swifts-song-about-new-york-city-used-to-seem-superficial
-
-## Taylor Swift's Oscar Campaign Highlighted by Los Angeles Times
-
-- first seen: 2026-12-18 14:36 UTC | category: business | importance: 8
-- verification_status: single_source | source_count: 1
-- summary: According to the Los Angeles Times, Taylor Swift is putting in significant effort in her campaign for an Oscar this season. The article notes her dedication and hard work towards achieving this prestigious award.
-- sources:
-  - [established] Los Angeles Times — https://www.latimes.com/entertainment-arts/awards/newsletter/2026-12-18/taylor-swift-toy-story-5-oscars-original-song
