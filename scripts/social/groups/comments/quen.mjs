@@ -26,6 +26,8 @@ import { commentsDir, writeWhole } from './store.mjs';
 
 const BRIDGE = path.join(homedir(), '.agent-bridge', 'bin', 'agent-bridge.mjs');
 const KEEP_MS = 8 * 86_400_000;
+/** A day sent this long ago with no result is a stop. */
+const LATE_MS = 20 * 3_600_000;
 /** agent-bridge exit codes that say nothing was delivered (usage, no session, unreachable, busy). Any other code, and a timeout, count as sent: never send twice. */
 const NOT_DELIVERED = new Set([2, 3, 4, 5]);
 
@@ -53,18 +55,25 @@ export const realBridge = {
 /** Reads the result of every day sent and not read yet. Gives how many cards Quen posted. */
 function readResults(dir, groupsDir, state, now, log) {
   for (const [date, sent] of Object.entries(state.days)) {
-    if (sent.read || !existsSync(resultFile(dir, date))) continue;
-    let result;
-    try { result = readResult(readFileSync(resultFile(dir, date), 'utf8'), sent.ids); } catch (error) { log(`${date}: result not readable (${error.message})`); continue; }
+    if (sent.read) continue;
+    const there = existsSync(resultFile(dir, date));
+    // No result 20 hours after the send, or one that cannot be read, is treated as a stop: nobody knows what happened on Facebook.
+    const overdue = now - Date.parse(sent.at) >= LATE_MS;
+    if (!there && !overdue) continue;
+    let result = { statuses: new Map(), trouble: true };
+    if (there) {
+      try { result = readResult(readFileSync(resultFile(dir, date), 'utf8'), sent.ids); } catch { log(`${date}: result-unreadable`); }
+    } else log(`${date}: result-missing`);
     const day = readDay(dir, date);
     if (day) {
-      for (const card of day.cards) if (result.statuses.has(card.id)) card.quen = result.statuses.get(card.id);
+      for (const card of day.cards) if (card.quen === 'sent') card.quen = result.statuses.get(card.id) ?? 'skipped';
       writeDay(dir, day);
     }
     sent.read = true;
     sent.posted = [...result.statuses.values()].filter((status) => status === 'posted').length;
+    sent.trouble = result.trouble;
     // Like a warning from Facebook: everything waits until a person has cleared it.
-    if (result.trouble) { record(groupsDir, { event: 'warning', at: new Date(now).toISOString() }); log(`${date}: Quen stopped, a warning is in the ledger`); }
+    if (result.trouble) { record(groupsDir, { event: 'warning', at: new Date(now).toISOString() }); log(`${date}: Quen stopped or did not answer, a warning is in the ledger`); }
     writeState(dir, state);
   }
 }
@@ -73,7 +82,7 @@ function readResults(dir, groupsDir, state, now, log) {
 async function tell(dir, state, hook, log) {
   for (const [date, sent] of Object.entries(state.days)) {
     if (!sent.read || sent.told || !hook) continue;
-    try { await hook.send(`Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date}.`); sent.told = true; writeState(dir, state); } catch (error) { log(`${date}: the note to the owner failed (${error.message})`); }
+    try { await hook.send(sent.trouble ? `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date} and stopped. Group comments wait until a person clears the warning.` : `Quen posted ${sent.posted} of ${sent.ids.length} comments on ${date}.`); sent.told = true; writeState(dir, state); } catch (error) { log(`${date}: the note to the owner failed (${error.message})`); }
   }
 }
 
@@ -98,14 +107,18 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
   const stop = [...stopReasons(readLedger(groupsDir), at), ...switches().filter((reason) => reason !== OFF)];
   if (stop.length) return `stopped (${stop.length})`;
   if (state.days[today]) return 'sent today already';
+  const waiting = Object.entries(state.days).find(([, sent]) => !sent.read);
+  if (waiting) return `waiting-for-result ${waiting[0]}`;
   const day = readDay(dir, today);
   if (!day) return 'no page today';
   const before = new Set(Object.values(state.days).flatMap(({ ids }) => ids));
   const cards = day.cards.filter((card) => !before.has(card.id) && !card.quen).slice(0, MAX_COMMENTS);
-  if (!cards.length) return 'nothing new to post';
+  // What Quen does not get is answered, so that counting the day never waits for it.
+  for (const card of day.cards) if (!card.quen && !cards.includes(card) && !card.messages.length) card.quen = 'skipped';
+  if (!cards.length) { writeDay(dir, day); return 'nothing new to post'; }
   const id = await bridge.find();
   if (!id) return 'no-quen-session: the next start tries again';
-  writeWhole(taskFile(dir, today), taskText(today, cards));
+  writeWhole(taskFile(dir, today), taskText(today, cards, resultFile(dir, today).replace(/\\/g, '/')));
   // Written down before sending, so that a crash or a lost answer never sends a second time.
   state.days[today] = { at: new Date(at).toISOString(), ids: cards.map((card) => card.id) };
   writeState(dir, state);

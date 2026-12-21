@@ -54,6 +54,7 @@ describe('handing the day to Quen', () => {
     const { bridge, lines } = fakeBridge();
     await run(at, { bridge });
     const old = readDay(at.dir, DAY).cards;
+    writeResult(at, old.map(({ id }: Loose) => ({ id, status: 'posted', note: '' })));
     saveCards(at.dir, '2026-12-17', [...old, { id: 'fresh-1', url: 'https://www.facebook.com/groups/example-open-porch/posts/99/', groupName: 'Example Open Porch', options: ['a new one', 'another'] }]);
     expect(await quenDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000 + 3_000_000, switches: () => [OFF], bridge })).toBe('1 cards sent to Quen');
     const task = readFileSync(path.join(at.dir, 'quen', '2026-12-17-task.md'), 'utf8');
@@ -135,6 +136,19 @@ describe('the results of Quen', () => {
     expect(readLedger(at.groupsDir).filter(({ event }: Loose) => event === 'warning')).toHaveLength(1);
   });
 
+  it('waits for the result of an earlier day, then treats a missing or broken one as a stop', async () => {
+    const { at } = await sentDay();
+    const { bridge, lines } = fakeBridge();
+    const soon = (hours: number) => quenDay({ groupsDir: at.groupsDir, now: () => NOW + 3_000_000 + hours * 3_600_000, switches: () => [OFF], bridge });
+    saveCards(at.dir, '2026-12-17', [{ id: 'fresh-1', url: 'https://www.facebook.com/groups/example-open-porch/posts/99/', groupName: 'Example Open Porch', options: ['x', 'y'] }]);
+    expect(await soon(17)).toBe(`waiting-for-result ${DAY}`);
+    writeFileSync(resultPath(at), '{"account": "Example Person", broken');
+    expect(await soon(21)).toMatch(/^stopped/);
+    expect(readLedger(at.groupsDir).filter(({ event }: Loose) => event === 'warning')).toHaveLength(1);
+    expect(readDay(at.dir, DAY).cards.every(({ quen }: Loose) => quen === 'skipped')).toBe(true);
+    expect(lines).toEqual([]);
+  });
+
   it('treats a post under a Page or the watch account as a warning', async () => {
     const { at } = await sentDay();
     writeResult(at, ids(at).map((id: string) => ({ id, status: 'posted', note: '' })), '4T Watches');
@@ -164,9 +178,16 @@ describe('the results of Quen', () => {
 
 describe('the files', () => {
   it('reads a result, and refuses what is not one', () => {
-    expect(readResult(JSON.stringify({ account: 'Example Person', results: [{ id: 'a', status: 'posted' }, { id: 'zzz', status: 'posted' }, { id: 'b', status: 'weird' }] }), ['a', 'b', 'c'])).toMatchObject({ trouble: false, statuses: new Map([['a', 'posted'], ['b', 'skipped'], ['c', 'skipped']]) });
+    expect(readResult(JSON.stringify({ account: 'Example Person', results: [{ id: 'a', status: 'posted' }, { id: 'zzz', status: 'posted' }, { id: 'b', status: 'skipped' }] }), ['a', 'b', 'c'])).toMatchObject({ trouble: false, statuses: new Map([['a', 'posted'], ['b', 'skipped'], ['c', 'skipped']]) });
+    const stop = (row: Loose, account: unknown = 'Example Person') => readResult(JSON.stringify({ account, results: [row] }), ['a']).trouble;
+    expect(stop({ id: '1', status: 'stopped' })).toBe(true);
+    expect(stop({ id: 'a', status: ' Stopped ' })).toBe(true);
+    expect(stop({ id: 'a', status: 'weird' })).toBe(true);
+    expect(stop({ id: 'a', status: 'posted' }, null)).toBe(true);
+    expect(stop({ id: 'a', status: 'posted' }, '')).toBe(true);
     expect(() => readResult('{}', ['a'])).toThrow();
-    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }])).toContain('## 1. id a\nLink: https://x/\nComment: one');
+    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json')).toContain('exactly this path (C:/x/r.json)');
+    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json')).toContain('## 1. id a\nLink: https://x/\nComment: one');
   });
   it('asks the bridge for a quen session only', () => {
     expect(typeof realBridge.find).toBe('function');
