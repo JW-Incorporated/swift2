@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 72
+
+## Choreographer Discusses Challenges of Eras Tour
+
+- first seen: 2026-12-21 16:01 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift’s choreographer shares insights about the Eras Tour, highlighting some challenges faced during the production. The comments reflect on the demands and complexities involved in staging the tour.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-choreographer-gets-honest-135707250.html
 
 ## Christmas Edition Quiz Challenges Participants
 
@@ -600,27 +608,3 @@ Stories: 74
 - summary: Taylor Swift has been spotted in new photos with Brittany Mahomes, leading to increased speculation about potential baby news. This sighting has generated buzz among fans and media alike.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-appears-in-new-brittany-mahomes-photos-as-baby-rumors-ramp-up
-
-## Taylor Swift Celebrates 37th Birthday with Surprise Celebrity Guests
-
-- first seen: 2026-12-18 15:36 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's 37th birthday party featured a guest list that included several famous personalities, surprising some fans with the attendees. The event showcased Swift's connections in the celebrity world.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/entertainment/taylor-swifts-37th-birthday-guest-list-was-full-of-famous-faces-including-one-fans-didnt-expect
-
-## Taylor Swift's Rhode Island mansion seawall rebuild raises shoreline access concerns
-
-- first seen: 2026-12-18 15:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's mansion in Rhode Island underwent a seawall rebuild following Hurricane Sandy damage, involving boulders placed on sand historically regarded as public beach, raising issues related to state shoreline access laws.
-- sources:
-  - [unverified] The Watchers - Watching the world evolve and transform — https://watchers.news/2026/12/18/taylor-swifts-rhode-island-mansion-had-its-seawall-damaged-by-hurricane-sandy-the-state-approved-rebuild-put-boulders-on-sand-long-treated-as-public-beach-in-a-state-whose-constitution-guarantees/
-
-## Taylor Swift and Tree Paine Linked to Simu Liu's Proposal
-
-- first seen: 2026-12-18 15:36 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and her manager Tree Paine played a role in Simu Liu’s recent proposal, as reported by Cinemablend. Details on their involvement have caught the attention of fans and media alike.
-- sources:
-  - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/taylor-swift-tree-paine-involved-simu-liu-proposal
