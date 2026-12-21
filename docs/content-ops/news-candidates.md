@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 75
+
+## Hamilton County Seeks Increased Concert Events at Paycor Stadium
+
+- first seen: 2026-12-21 12:06 UTC | category: tour | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Hamilton County officials are advocating for more major concerts to be held at Paycor Stadium, aiming to boost local entertainment options and economic activity in the area.
+- sources:
+  - [established] Axios — https://www.axios.com/local/cincinnati/2026/12/21/county-wants-more-taylor-swift-like-concerts-at-paycor
+
+## US News Quiz Includes Question About Taylor Swift's Marriage
+
+- first seen: 2026-12-21 12:06 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A quiz published by The Times for 2026 features a question about the location of Taylor Swift's marriage. This highlights public interest in her personal life.
+- sources:
+  - [unverified] The Times — https://www.thetimes.com/us/news-today/article/news-quiz-2026-taylor-swift-oscars-world-cup-trump-jkj6hprlr
 
 ## May Jeong's Vanity Fair Article Sparks Controversy Among Swifties
 
