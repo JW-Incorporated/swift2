@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 69
+
+## Olivia Rodrigo Breaks Taylor Swift's Record Set for 2026
+
+- first seen: 2026-12-21 20:51 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Olivia Rodrigo has surpassed Taylor Swift to claim a record set for 2026, according to SheKnows. This achievement highlights Rodrigo's rising prominence in the music industry.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105943/olivia-rodrigo-taylor-swift-2026-album-record/
 
 ## Taylor Swift Essay Writer's Move Sparks Online Skepticism
 
@@ -576,27 +584,3 @@ Stories: 71
 - summary: Ahead of the Chiefs-Patriots game, Travis Kelce and Taylor Swift were seen sharing a sweet moment. The pair's public appearances have fueled rumors, including speculation about pregnancy, which Kelce addressed subtly in recent comments.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-share-204239751.html
-
-## Taylor Swift's Former Beverly Hills Home Sells for $6.9 Million
-
-- first seen: 2026-12-18 20:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's former estate in Beverly Hills, known for being the place where she wrote '1989', has been sold for $6.9 million.
-- sources:
-  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/taylor-swift-former-beverly-hills-home-where-she-wrote-1989-sells/
-
-## Pajiba Highlights Major Celebrity and Pop Culture Stories for 2026
-
-- first seen: 2026-12-18 20:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Pajiba has compiled a list of the biggest celebrity and pop culture stories expected in 2026. The article showcases trends and significant events likely to impact the entertainment industry in the future.
-- sources:
-  - [unverified] Pajiba — https://www.pajiba.com/celebrities_are_better_than_you/taylor-swift-kelly-clarkson-world-cup-robert-pattinson-biggest-celebrity-pop-culture-stories-of-2026.php
-
-## Showgirl Files Second Lawsuit Against Taylor Swift
-
-- first seen: 2026-12-18 20:36 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A Las Vegas showgirl has initiated a second lawsuit against Taylor Swift. Details regarding the reasons for the lawsuit have not been disclosed in the brief news item.
-- sources:
-  - [unverified] KLAS 8 News Now — https://www.8newsnow.com/entertainment-news/las-vegas-showgirl-sues-taylor-swift-for-second-time/
