@@ -112,8 +112,8 @@ as expected and still alerts on any iOS/Android divergence.
 ## Home clock (the table that beats GitHub's late cron)
 
 GitHub's own cron starts jobs hours late or not at all (Monday plan 13h and 21h late,
-daily numbers up to 21h late, 2026-12-21). The owner's PC runs
-`scripts/ops/clock-dispatch.mjs` every few minutes (`bot-chat-poll.yml` is the
+daily numbers up to 21h late, 2026-12-21). the 5-minute poll workflow runs
+`scripts/ops/clock-dispatch.mjs` (`bot-chat-poll.yml` is the
 primary caller, `watchdog.yml` the backup); it reads `scripts/ops/clock-table.json`
 and dispatches each workflow on `main` unless a `schedule`/`workflow_dispatch` run
 already started inside the entry's gap. Never run the script by hand. An entry:
@@ -128,7 +128,7 @@ already started inside the entry's gap. Never run the script by hand. An entry:
 | `onlyOnDateUtc` / `notBeforeDateUtc` | one UTC day only / not before that day |
 | `disabled` | row kept but never dispatched (give `disabledReason`) |
 
-Rule for adding one: **a double run must be impossible or harmless.** Keep the cron as the
+Rule for adding one: **a double run must be harmless or held by a guard (two clock callers racing inside the same minute is the one gap, which is why the costly rows carry the guard and a gap well under a week).** Keep the cron as the
 backup only if a second start is safe: `social-new-on-site` (same-day feed, no-op when
 unchanged), `growth-snapshot` (rewrites the same day file; has a concurrency group) and
 `social-tiktok-rehearsal` (a dry run, never posts). The two that are not harmless, the
@@ -136,7 +136,7 @@ Monday plan (a second plan PR and brief) and the Thursday loop (a paid Fable run
 `once` job in their workflow: `scripts/ops/ran-this-week.mjs` holds back a **cron** start
 when another run (a replan does not count) already started this ISO week. Manual and clock
 starts always go. The weekly plan's run title is `routine-tree-weekly-plan (plan|replan)` for
-this reason. Rows added 2026-12-21: weekly plan (Mon/Tue from 10:00, 6-day gap), growth
+this reason. Rows added 2026-12-21: weekly plan (Mon/Tue from 10:00, 5-day gap), growth
 snapshot (from 11:05, 20h gap), new-on-site (from 07:41, 20h gap), Thursday loop (Thu from
 14:07 and not before 2026-12-31), TikTok test (2026-12-21 only, from 14:41). Retire the TikTok
 row after that day. `social-poster.yml` keeps its own dispatch rules. Not yet moved: the daily

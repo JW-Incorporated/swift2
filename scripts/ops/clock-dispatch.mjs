@@ -56,7 +56,7 @@ export function dispatchOne(entry, { gh, repo, now, log }) {
     }
   }
   try {
-    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '20', '--json', 'createdAt,event,displayTitle']);
+    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '40', '--json', 'createdAt,event,displayTitle']);
     // workflow_run-event runs are not clock starts; only schedule/workflow_dispatch runs count.
     const last = JSON.parse(out || '[]').find((r) =>
       (r.event === 'schedule' || r.event === 'workflow_dispatch')
