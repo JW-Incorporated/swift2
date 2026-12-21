@@ -9,7 +9,7 @@ import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, JUDGE_SYSTEM_PROMPT, parse
 import { ownerOnlyProof } from './owner-only-proof.mjs';
 import { fetchPublicLivePayload, visibleLiveItems } from './live-news-public.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
-import { validateReelItem } from './reel-item.mjs';
+import { strictReview, validateReelItem } from './reel-item.mjs';
 import { FRAMES_PER_SHEET, SHEETS, contactSheets, inspectReel } from './reel-video.mjs';
 import { siteItemText } from './site-item-reference.mjs';
 import { clueSourceText } from './clue-source.mjs';
@@ -25,6 +25,14 @@ export const REEL_JUDGE_SCHEMA = {
   properties: { ...JUDGE_SCHEMA.properties, ...Object.fromEntries(CHECKS.map((c) => [c, { type: 'boolean' }])), checks_reason: { type: 'string' } },
   required: [...JUDGE_SCHEMA.required, ...CHECKS, 'checks_reason'],
 };
+
+/** Added for a piece nobody else ticks (strictReview in lib/reel-item.mjs, docs/decisions.md 2026-12-21): the judge lists every fact it cannot find in the sources. */
+export const STRICT_SCHEMA = {
+  ...REEL_JUDGE_SCHEMA,
+  properties: { ...REEL_JUDGE_SCHEMA.properties, everyFactSupported: { type: 'boolean' }, unsupported_facts: { type: 'string' } },
+  required: [...REEL_JUDGE_SCHEMA.required, 'everyFactSupported', 'unsupported_facts'],
+};
+export const STRICT_PROMPT = 'This piece is posted with no person looking at it, so check it strictly. everyFactSupported: go through every factual statement in the caption, on screen and in the frames (each date, name, number, duration and quote) and find it in <reference>. true only when EVERY one is stated there; a fact that only sounds right, is missing from <reference>, or is in <reference> with a different date, name, number or duration is NOT supported. unsupported_facts: each such statement, or an empty string when there is none. When <reference> is empty or too thin to check a fact, answer false.';
 
 const REEL_PROMPT = [
   JUDGE_SYSTEM_PROMPT,
@@ -86,12 +94,14 @@ export const judgeReel = (item, { evidence = reelEvidence, ...options } = {}) =>
 
 /** One post the judge looks at: two sheets of pictures, the caption, its words on screen and its stories. */
 export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), evidence, noun, prompt, shapeOf = () => [], platform, words }) {
+  const strict = strictReview(item);
   let proof;
   try {
     proof = await evidence(item);
     const shape = shapeOf();
     if (shape.length) throw new Error(shape.join(' '));
     if (proof.sheets?.length !== SHEETS || proof.sheets.some((s) => !s?.length)) throw new Error('the frames are incomplete');
+    if (strictReview(item) && !String(proof.sourceText ?? '').trim()) throw new Error('there is no source text to check the facts against');
     const lost = item.sources.filter((id) => !proof.sourceText.includes(`STORY ${id}:\n`));
     if (lost.length) throw new Error(`no text for ${lost.join(', ')}`);
   } catch (err) {
@@ -101,19 +111,19 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
     caller: 'social-draft-judge',
     priority: 'P1',
     model,
-    system: `${prompt}\nReturn only JSON matching the required schema.`,
+    system: `${prompt}${strict ? `\n${STRICT_PROMPT}` : ''}\nReturn only JSON matching the required schema.`,
     user: [
       `TODAY (UTC): ${now().toISOString().slice(0, 10)}`,
       `PLATFORM: ${platform()}`,
       '<caption>', strip(item.body), '</caption>',
       '<reference>', strip(`${words()}\n\n${proof.sourceText}`), '</reference>',
     ].join('\n'),
-    schema: REEL_JUDGE_SCHEMA,
+    schema: strict ? STRICT_SCHEMA : REEL_JUDGE_SCHEMA,
     images: proof.sheets.map((buffer) => ({ buffer, mimeType: 'image/jpeg' })),
   });
   if (response.status !== 'ok') return { status: response.status, reason: response.reason ?? 'unknown' };
   const parsed = parseJudgeOutput(response.data);
-  if (!parsed || CHECKS.some((c) => typeof response.data[c] !== 'boolean')) return { status: 'invalid', reason: 'invalid_scores' };
+  if (!parsed || CHECKS.some((c) => typeof response.data[c] !== 'boolean') || (strict && typeof response.data.everyFactSupported !== 'boolean')) return { status: 'invalid', reason: 'invalid_scores' };
   const why = String(response.data.checks_reason ?? '').trim();
   // The record keeps four scores, so a failed check lands on the one it belongs to and blocks approval there.
   const failCheck = (dim, check) => {
@@ -125,5 +135,8 @@ export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_
   failCheck('specific', 'claimsSupported');
   failCheck('notEmbarrassed', 'onScreenTextMatches');
   failCheck('notEmbarrassed', 'noSiteError');
-  return { status: 'ok', scores: Object.fromEntries(JUDGE_DIMENSIONS.map((d) => [d, parsed.scores[d]])), reasons: parsed.reasons };
+  const unsupported = String(response.data.unsupported_facts ?? '').trim();
+  // A true answer that still lists something unsupported is read as false.
+  const facts = strict ? { supported: response.data.everyFactSupported === true && unsupported === '', unsupported } : undefined;
+  return { status: 'ok', scores: Object.fromEntries(JUDGE_DIMENSIONS.map((d) => [d, parsed.scores[d]])), reasons: parsed.reasons, ...(facts ? { facts } : {}) };
 }

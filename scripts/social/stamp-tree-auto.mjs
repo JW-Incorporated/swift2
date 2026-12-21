@@ -18,7 +18,8 @@
 // GITHUB_OUTPUT (the workflow then skips every later step) because
 // social-draft-judge.yml dispatches approval itself once the draft clears
 // (docs/decisions.md 2026-12-02). A reel ends the same way while the owner still
-// approves the first ones himself (docs/social/reels.md). Every other outcome that is not a stamp
+// approves the first ones himself (docs/social/reels.md), which a peer-review stamp no longer waits for. A claim or a hand-made
+// reel is stamped only by the peer review, at its strict bar (docs/decisions.md 2026-12-21). Every other outcome that is not a stamp
 // exits 1.
 //
 // With SOCIAL_JUDGE_KEY set (production) the stamp is kind `peer-review` (docs/decisions.md 2026-12-17):
@@ -35,7 +36,6 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
-import { ownerOnlyReel } from './lib/owner-only-reels.mjs';
 import { treeReelRefusal } from './lib/reel-approval.mjs';
 import { hasOwnLane, reelApprovalProblem } from './lib/reel-item.mjs';
 import { findDuplicate, verdictHash } from './lib/peer-review.mjs';
@@ -139,10 +139,10 @@ export function stampTreeAuto(
 
   const pieces = items.filter(hasOwnLane);
   for (const kind of new Set(pieces.map((item) => item.mediaKind))) {
-    const why = treeReelRefusal({ kind, claims: pieces.some((item) => item.mediaKind === kind && item.claims !== undefined), ownerOnly: pieces.some((item) => item.mediaKind === kind && ownerOnlyReel(item)), posted: readPostedImpl(root), key, judgeKey, peerReviewed: Boolean(judgeKey) });
+    const why = treeReelRefusal({ kind, posted: readPostedImpl(root), key, judgeKey, peerReviewed: Boolean(judgeKey) });
     if (why?.wait) return { ok: false, pending: true, reason: `${why.reason}; nothing stamped`, stamped: [] };
     if (why) return refuse(why.reason);
-    const expired = pieces.map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);
+    const expired = pieces.map((item) => reelApprovalProblem(item, { v: 4, at, kind: judgeKey ? PEER_REVIEW_KIND : TREE_AUTO_KIND })).find(Boolean);
     if (expired) return refuse(expired);
   }
 

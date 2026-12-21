@@ -361,15 +361,16 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    (`failedPeerChecks`). A model error or timeout fails the step, so nothing is dispatched. The rewrite pass,
    the two-runs-per-draft cap and "a changed body is judged again" are unchanged; a signed record from before
    the review is judged again.
-2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. (A piece that waits for the owner himself, a
-   claim or a hand-made exception, gets his approval message from `social-approval-notify.yml` instead.)
+2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. Nothing waits for the owner's ✅ (2026-12-21): a
+   claim backed by quotes or a hand-made exception reel is held to the strict bar (item 8) and then goes the same way.
 3. **Stamp** (`stamp-tree-auto.mjs`, main-only `social` environment). With `SOCIAL_JUDGE_KEY` set it requires a
    passing review on every file, re-runs the deterministic duplicate check against main as it is now, refuses
    under `SOCIAL_FREEZE`, keeps the 48h-ahead, allowed-files and check-drafts refusals, and mints
    `{ v: 4, kind: 'peer-review', by: 'judge:peer-review', verdict: verdictHash(critique.judge), … }`, HMAC-signed
    with `SOCIAL_APPROVAL_KEY` (`approvalSigPayload` appends `verdict` for this kind only; `tree-auto` stamps
-   verify as before). The workflow merges it. A claim backed by quotes and an owner-only exception reel still
-   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp. Right before
+   verify as before). The workflow merges it. A claim backed by quotes and a hand-made exception reel are stamped only by the
+   peer review (a `tree-auto` stamp is refused for them), at the strict bar of item 8; the "owner approves the first N"
+   count does not apply to a peer-review stamp. Right before
    the merge the workflow sends the heads-up (`peer-heads-up.mjs`: "passed peer review, posts at <time>; reply or ❌
    to stop it", bound to the stamp commit) and merges only when Discord took every message; anything else fails the
    run, and the stamp is removed.
@@ -394,6 +395,16 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    record. The rescue is skipped for that PR (the branch stays open for the approval); a draft with no cleared pair is
    rescued as before. Trade-off: a split draft gives up its same-day rescue, so if approval later refuses the
    remainder (for example a `scheduledAt` over 48h ahead) it waits for the stale-draft sweep.
+8. **Strict bar for a claim or a hand-made reel** (2026-12-21, owner decision). A piece with `claims`, or a reel made by
+   hand under an exception (`strictReview` in `lib/reel-item.mjs`), has no person look at it, so the visual judge answers
+   one more check in the same call, `everyFactSupported`: every date, name, number, duration and quote it shows is found
+   in the sources it was given (the stories, and for a hand-made reel the chapters of Blank Spaces from
+   `lib/owner-only-proof.mjs`), each unsupported one listed. It is stored as `critique.judge.review.facts`, signed with the
+   scores. The piece passes only with every fact supported, none listed, every judge score at 4 or more and `specific` at
+   `STRICT_SPECIFIC_MIN` (5, against 4 for an ordinary post). A judge error, an empty source text, a missing source story
+   or a missing facts record is a hold, never a pass, and the channel gets the usual "held back: facts, ..." line. The
+   Discord message is the same heads-up with a veto; `SOCIAL_FREEZE`, the 48h rule, the caps, the signed stamps, the
+   content rules and the retired hashes of `lib/owner-only-reels.mjs` are unchanged.
 
 The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
 dispatch the poster.

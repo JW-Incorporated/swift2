@@ -86,13 +86,11 @@ describe('social-draft-judge.yml', () => {
     expect(wf).not.toMatch(/Dispatch social-tree-approve[\s\S]{0,200}steps\.rewrite/);
   });
 
-  it('sends no heads-up itself (the approval run does, before its merge); only a piece the owner alone may approve gets his message, after the commit with the scores', () => {
+  it('sends no heads-up itself (the approval run does, before its merge) and asks the owner for nothing: no piece waits for his tick (docs/decisions.md 2026-12-21)', () => {
     expect(wf).not.toContain('Send the owner the heads-up');
-    const step = wf.slice(wf.indexOf('- name: Send the owner the message of a piece only he may approve'));
-    expect(wf.indexOf('- name: Send the owner the message of a piece only he may approve')).toBeGreaterThan(wf.indexOf('id: push'));
-    expect(step).toContain('peer-heads-up.mjs --owner-waits');
-    expect(step).toMatch(/^[^\n]+\n\s+if: steps\.push\.outputs\.pushed == 'true' && \(steps\.judge\.outputs\.all_pass == 'true'/);
-    expect(step).toContain('gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"');
+    expect(wf).not.toContain('Send the owner the message');
+    expect(wf).not.toContain('--owner-waits');
+    expect(wf).not.toContain('social-approval-notify.yml');
   });
 
   it('comments both judge passes and the rewrite on the PR as one comment', () => {
@@ -124,7 +122,6 @@ describe('social-draft-judge.yml', () => {
       'scripts/social/drop-refused-pairs.mjs',
       'scripts/social/judge-drafts.mjs',
       'scripts/social/judge-target.mjs',
-      'scripts/social/peer-heads-up.mjs',
       'scripts/social/rescue-refused-draft.mjs',
       'scripts/social/rewrite-drafts.mjs',
       'scripts/social/rolling-view.mjs',

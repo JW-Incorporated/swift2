@@ -8,10 +8,6 @@
 // A run whose stamps are all `tree-auto` (no SOCIAL_JUDGE_KEY, the rollout path) needs no heads-up: exit 0.
 // Reads the stamped queue files from main's checkout (written there by the workflow, data only).
 //
-// --owner-waits <file …> (used by social-draft-judge.yml) prints owner-waits=true when a judged piece still
-// waits for the owner himself (a claim backed by quotes, or a hand-made exception reel): those get his
-// approval message from social-approval-notify.yml, because the approval run stamps nothing for them.
-//
 // Usage: SOCIAL_APPROVAL_WEBHOOK_URL=… node scripts/social/peer-heads-up.mjs --pr N --head SHA --repo OWNER/NAME
 //          [--facebook-crosspost true|false] <social/queue/file.json …>
 import { readFileSync } from 'node:fs';
@@ -20,7 +16,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildApprovalPrompt, sendApprovalPrompt } from './approval-prompt.mjs';
 import { groupPosts, headsUpLine } from './lib/approval-post.mjs';
 import { isPeerReviewStamp } from './lib/peer-veto.mjs';
-import { ownerOnlyReel } from './lib/owner-only-reels.mjs';
 import { hasOwnLane } from './lib/reel-item.mjs';
 import { loadVideoLibrary } from './lib/video-library.mjs';
 
@@ -57,9 +52,6 @@ export async function sendHeadsUp(files, { pr, headSha, repo, webhook, facebookC
   return { ok: true, sent: result.delivered.length };
 }
 
-/** True when one of these pieces is approved by the owner only, so it needs his message, not a heads-up. */
-export const ownerWaits = (items) => items.some((item) => hasOwnLane(item) && (item.claims !== undefined || ownerOnlyReel(item)));
-
 function arg(argv, name) {
   const i = argv.indexOf(`--${name}`);
   return i === -1 ? undefined : argv[i + 1];
@@ -68,10 +60,6 @@ function arg(argv, name) {
 export async function runCli(argv, { env = process.env, log = console.log, error = console.error, sendImpl = sendHeadsUp } = {}) {
   const valued = new Set(['--pr', '--head', '--repo', '--facebook-crosspost']);
   const files = argv.filter((a, i) => !a.startsWith('--') && !valued.has(argv[i - 1]));
-  if (argv.includes('--owner-waits')) {
-    log(`owner-waits=${ownerWaits(files.map((f) => JSON.parse(readFileSync(f, 'utf8'))))}`);
-    return 0;
-  }
   let videos = [];
   try {
     videos = loadVideoLibrary(ROOT);

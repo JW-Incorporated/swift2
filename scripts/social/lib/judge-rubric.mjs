@@ -4,7 +4,7 @@
 // trusted plain-node check-drafts and the judge CLI share one definition.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { failedPeerChecks } from './peer-review.mjs';
-import { judgedContent } from './reel-item.mjs';
+import { judgedContent, strictReview } from './reel-item.mjs';
 
 export const JUDGE_MODEL = 'claude-opus-5-5';
 export const JUDGE_DIMENSIONS = ['onVoice', 'specific', 'formula', 'notEmbarrassed'];
@@ -108,7 +108,7 @@ export function buildJudgeRecord({ model, scores, body, at }) {
  * JUDGE_MIN_SCORE, bound to the current body so a later edit voids it). With a
  * `key` the HMAC signature (bound to `file`) must also verify, so a record the
  * drafter wrote itself is refused. With `requireReview` the peer review must also pass all three checks
- * (lib/peer-review.mjs; docs/decisions.md 2026-12-17).
+ * (lib/peer-review.mjs; docs/decisions.md 2026-12-17), and the strict facts check for a claim or hand-made piece (2026-12-21).
  */
 export function checkJudge(item, { required = false, key = '', file = '', requireReview = false } = {}) {
   const judge = item?.critique?.judge;
@@ -145,7 +145,7 @@ export function checkJudge(item, { required = false, key = '', file = '', requir
       findings.push(`judge: ${dim} is ${scores[dim]}, needs ${JUDGE_MIN_SCORE} (independent social judge).`);
     }
   }
-  if (requireReview) for (const f of failedPeerChecks(judge)) findings.push(`peer review: ${f.check} failed — ${f.why}.`);
+  if (requireReview) for (const f of failedPeerChecks(judge, { strict: strictReview(item) })) findings.push(`peer review: ${f.check} failed — ${f.why}.`);
   return findings;
 }
 

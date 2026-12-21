@@ -133,8 +133,8 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
     // Open decision of the owner: may Tree approve reels, carousels and stories? Until he says so, no (docs/social/reels.md).
     // With the plan accepted, stamp-tree-auto.mjs decides: it holds the key that proves the owner's first approvals.
     if (hasOwnLane(item) && !REEL_PLAN_ACCEPTED) fail(`${q}: a ${item.mediaKind} is not approved by this workflow; nobody has decided yet that it may be`);
-    // Whether a quote proves a claim is a person's call, for good. With the plan accepted the stamper waits for him instead of failing.
-    if (item.claims !== undefined && !(hasOwnLane(item) && REEL_PLAN_ACCEPTED)) fail(`${q}: it backs a big claim with quotes (\`claims\`); only the owner may approve that`);
+    // `claims` belongs only on a reel or carousel, where the peer review holds it to the strict bar (docs/decisions.md 2026-12-21).
+    if (item.claims !== undefined && !(hasOwnLane(item) && REEL_PLAN_ACCEPTED)) fail(`${q}: \`claims\` (a big claim backed by quotes) belongs only on a reel or a carousel`);
     for (const m of referencedMedia(item)) referenced.add(m);
   }
   for (const m of mediaFiles) {
