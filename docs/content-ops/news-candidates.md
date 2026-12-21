@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 70
+
+## Taylor Swift Attends Chiefs vs. Patriots Game Featuring Travis Kelce
+
+- first seen: 2026-12-21 23:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance at the Chiefs vs. Patriots game has garnered attention due to her relationship with Travis Kelce. This event highlights the intersection of her career and personal life.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105863/taylor-swift-chiefs-vs-patriots-2026/
 
 ## Swifties Respond to Vanity Fair Article About Taylor Swift
 
@@ -588,19 +596,3 @@ Stories: 71
 - summary: Taylor Swift's former residence in Beverly Crest has been sold, as reported by The Real Deal. The property attracted attention in the real estate market following its listing.
 - sources:
   - [unverified] The Real Deal — https://therealdeal.com/la/2026/12/18/former-taylor-swift-home-in-beverly-crest-sells/
-
-## Taylor Swift and Travis Kelce Plan Private Celebration
-
-- first seen: 2026-12-18 23:01 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift and Travis Kelce are set to have their own celebration after Kelce missed Swift's 37th birthday bash. The details of their private plans remain under wraps.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-own-120011137.html
-
-## Randy Newman Discusses Taylor Swift's Response to His Song
-
-- first seen: 2026-12-18 23:01 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Randy Newman has shared insights into Taylor Swift's reaction to his song that references her. The details highlight their artistic interaction and Swift's perspective on the piece.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105628/randy-newman-new-song-inspired-by-taylor-swift/
