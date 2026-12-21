@@ -111,10 +111,10 @@ function seenOf(item, sources, film) {
   const beats = Array.isArray(item.film) ? item.film : null;
   const every = sources.map((s) => s.id);
   const named = beats ? [...new Set(beats.flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : every;
-  // A web of clues (and any film whose shots name no story) draws its stories as dots and decoded clues, not as pages
+  // A web of clues draws its stories as dots and decoded clues, not as pages
   // with their headline: all of them are what the film is about, and none is "passed by". Held to the shots alone,
   // no caption could pass, and the piece waited for days (site-web-clues-1, 12-18 to 12-20).
-  const whole = item.madeWith?.structure === 'web' || named.length === 0;
+  const whole = item.madeWith?.structure === 'web';
   const shown = whole ? every : named;
   const opened = whole ? every : beats ? [...new Set(beats.filter((b) => OPENS.test(b.shows)).flatMap((b) => b.stories ?? []))].filter((id) => byId.has(id)) : [];
   const words = (beats ? beats.flatMap((b) => b.words ?? []) : item.onScreenText).filter((w) => !ADDRESS.has(w));

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { RETIRED_PREFIX, retiredComment } from '../retire-stale-drafts.mjs';
 import { dayStories } from './choose.mjs';
 import { branchOf, historyOf, readHistory, tidiedAway } from './history.mjs';
-import { mayTryAgain } from './place.mjs';
+import { judgedOnScores, mayTryAgain } from './place.mjs';
 import { roomFor, roomForPick } from './week.mjs';
 
 type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; theme?: string; body?: string; judgedDown?: boolean };
@@ -81,6 +81,14 @@ describe('the history', () => {
     expect(mayTryAgain({ ...first, pr: { number: 3, state: 'MERGED' } }, yes)).toBe(false);
     expect(mayTryAgain(undefined, yes)).toBe(false);
     expect(mayTryAgain({ kind: 'reel', id: 'r', counts: true }, yes)).toBe(false); // from queue/posted/failed
+  });
+  it('a duplicate hold or a "speaks as her" hold is no score to try again on', () => {
+    const low = (review?: object) => ({ critique: { judge: { sig: 'x', scores: Object.fromEntries(JUDGE_DIMENSIONS.map((d: string) => [d, 3])), ...(review ? { review } : {}) } } });
+    expect(judgedOnScores(low())).toBe(true);
+    expect(judgedOnScores(low({ sameAsPast: false, speaksAsTaylor: false }))).toBe(true);
+    expect(judgedOnScores(low({ duplicateHit: 'x', sameAsPast: null }))).toBe(false);
+    expect(judgedOnScores(low({ sameAsPast: true }))).toBe(false);
+    expect(judgedOnScores(low({ speaksAsTaylor: true }))).toBe(false);
   });
   it('believes a clean-up only from our own comments', () => {
     const by = (comment: object) => tidiedAway({ number: 7, repo: 'o/r', gh: () => JSON.stringify([{ body: retiredComment('open 49h'), ...comment }]) });

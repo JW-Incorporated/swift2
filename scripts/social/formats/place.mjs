@@ -45,6 +45,9 @@ function readPiece(dir, id) {
  * second try that dies as well, an owner's "no" and a piece held back as a duplicate never come round again.
  * `refused` says whether the PR was judged down and tidied away, not turned down by anybody.
  */
+/** Scored below the bar, and not held back by the peer review as a duplicate or as speaking for her: a second try would meet the same. */
+export const judgedOnScores = (item) => scoredTooLow(item) && !item.critique.judge.review?.duplicateHit && item.critique.judge.review?.sameAsPast !== true && item.critique.judge.review?.speaksAsTaylor !== true;
+
 export const mayTryAgain = (piece, refused) => Boolean(piece?.pr && piece.drafts === 1 && piece.pr.state === 'CLOSED' && !piece.retry && refused(piece.pr));
 
 /** The reels of a folder that may become drafts now, in their order; each refusal is named. `refused` as in `mayTryAgain`. */
@@ -57,13 +60,15 @@ export function reelsToOpen({ dir, history, params, now, env = process.env, log 
     const before = history.pieces.find((p) => p.kind === 'reel' && p.id === item.reelId);
     // Its first draft held a place in the week; the second try takes that place and does not need another.
     const again = before && mayTryAgain(before, ({ number }) => refused({ number, id: item.reelId }));
-    if (again) before.counts = false;
     const why = before && !again ? 'it was a draft before'
       : now >= reelDeadline(item) ? 'its time is over'
-      : roomFor('reel', date, history, params) <= 0 ? 'the week is full' : null;
+      : roomFor('reel', date, again ? { pieces: history.pieces.filter((p) => p !== before) } : history, params) <= 0 ? 'the week is full' : null;
     if (why) log(`left out ${item.reelId}: ${why}`);
     else {
-      if (again) log(`second try for ${item.reelId}: its first draft was refused by the judge and closed unseen`);
+      if (again) {
+        before.counts = false;
+        log(`second try for ${item.reelId}: its first draft was refused by the judge and closed unseen`);
+      }
       ids.push(item.reelId);
       history.pieces.push({ kind: 'reel', id: item.reelId, date, counts: true, stories: [] });
     }
@@ -111,12 +116,14 @@ async function main() {
   const params = loadStrategyParams(ROOT);
   const items = readItems(ROOT);
   const common = { dir: path.resolve(values.dir), params, now: Date.now() };
-  const history = historyOf({ items, branches: draftBranches() });
-  const repo = process.env.GITHUB_REPOSITORY || JSON.parse(runGh(['repo', 'view', '--json', 'nameWithOwner'])).nameWithOwner;
-  const refused = ({ number, id }) => scoredTooLow(draftItem({ number, id, repo })) && tidiedAway({ number, repo });
+  const repo = () => process.env.GITHUB_REPOSITORY || JSON.parse(runGh(['repo', 'view', '--json', 'nameWithOwner'])).nameWithOwner;
+  const refused = ({ number, id }) => judgedOnScores(draftItem({ number, id, repo: repo() })) && tidiedAway({ number, repo: repo() });
+  const history = () => historyOf({ items, branches: draftBranches() });
+  // Only a reel can have a second try; a story or a carousel makes no extra call to GitHub.
+  const retry = () => readPiece(common.dir, values.id).item.mediaKind === 'reel' && mayTryAgain(history().pieces.find((p) => p.kind === 'reel' && p.id === values.id), ({ number }) => refused({ number, id: values.id }));
   const out = positionals[0] === 'reels'
-    ? { ids: JSON.stringify(reelsToOpen({ ...common, history, refused })) }
-    : await putPiece({ ...common, id: values.id, root: ROOT, items, openers: await recentPostedOpeners(), retry: mayTryAgain(history.pieces.find((p) => p.kind === 'reel' && p.id === values.id), ({ number }) => refused({ number, id: values.id })) });
+    ? { ids: JSON.stringify(reelsToOpen({ ...common, history: history(), refused })) }
+    : await putPiece({ ...common, id: values.id, root: ROOT, items, openers: await recentPostedOpeners(), retry: retry() });
   for (const [name, value] of Object.entries(out)) {
     console.log(`${name}: ${value}`);
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);

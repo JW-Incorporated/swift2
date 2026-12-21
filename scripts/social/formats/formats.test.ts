@@ -405,6 +405,10 @@ describe('opening a draft', () => {
     const four = ['x', 'y', 'z'].map((id) => piece({ kind: 'reel', id, date: '2026-12-16', counts: true }));
     expect(list(dir, [first('a'), ...four], { refused })).toEqual(['a']);
     expect(list(dir, [first('a'), ...four])).toEqual([]);
+    // A second try that is left out gives nothing back: the place of the first draft stays held.
+    const pieces = [first('a'), ...four];
+    list(dir, pieces, { refused, now: Date.parse('2027-02-01T00:00:00Z') });
+    expect(pieces[0].counts).toBe(true);
     const { pr } = await put(dir, 'a', { store: vi.fn(), retry: true });
     expect(pr.branch).toBe('tree/draft/reel-a-retry');
     expect(pr.title).toContain('second try');
