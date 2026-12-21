@@ -190,12 +190,17 @@ async function readBack(client, id) {
   }
 }
 
+/** How the ledger note of a video that Google kept private begins. The reach alarm reads it, so it is one constant. */
+export const PRIVATE_NOTE = 'uploaded but PRIVATE:';
+/** True for the note of a post that Google locked to private: nobody can see it, so its 0 views say nothing. */
+export const isPrivateNote = (note) => typeof note === 'string' && note.startsWith(PRIVATE_NOTE);
+
 /** The ledger note for a video that is not public, or undefined when it is. */
 export function privacyNote(video) {
   if (!video) return 'uploaded, but its privacy could not be read back. Look at YouTube Studio; it is not uploaded again';
   if (DEAD.has(video.uploadStatus)) return `uploaded, but YouTube ${video.uploadStatus} it${video.rejectionReason ? ` (${video.rejectionReason})` : ''}. It is not uploaded again; look at YouTube Studio`;
   if (video.privacyStatus === 'public') return undefined;
-  if (video.privacyStatus === 'private') return 'uploaded but PRIVATE: YouTube keeps every upload from an API project it has not audited private, until the owner\'s YouTube API Services audit passes (docs/social/youtube.md). It is not uploaded again; once the audit passes, make it public in YouTube Studio';
+  if (video.privacyStatus === 'private') return `${PRIVATE_NOTE} YouTube keeps every upload from an API project it has not audited private, until the owner's YouTube API Services audit passes (docs/social/youtube.md). It is not uploaded again; once the audit passes, make it public in YouTube Studio`;
   return `uploaded as "${video.privacyStatus ?? 'unknown'}", not public. It is not uploaded again; look at YouTube Studio`;
 }
 
