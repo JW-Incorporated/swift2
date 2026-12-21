@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 71
 
 ## Taylor Swift Discusses Future Family Plans with Close Friends
 
@@ -601,27 +601,3 @@ Stories: 74
 - summary: At her recent birthday party, Taylor Swift opted for a dress from a Canadian brand that appeared familiar to observers. The choice has attracted attention from fans and media alike.
 - sources:
   - [unverified] The Globe and Mail — https://www.theglobeandmail.com/life/style/fashion-and-beauty/article-taylor-swift-wore-canadian-label-sentaler-to-her-birthday-party/
-
-## Rumors Surface About Taylor Swift's Pregnancy with Travis Kelce
-
-- first seen: 2026-12-18 04:26 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A Hollywood insider has sparked rumors that Taylor Swift is pregnant with Travis Kelce's child, following hints dropped by Kelce regarding fatherhood. The speculation has attracted attention across multiple media outlets.
-- sources:
-  - [unverified] The Comeback — https://thecomeback.com/articles/everyone-is-so-happy-for-taylor-and-travis-longtime-hollywood-insider-reports-that-taylor-swift-is-pregnant.html
-
-## Taylor Swift Attends Holiday Party Amid Pregnancy Rumors
-
-- first seen: 2026-12-18 03:27 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift attended a Chiefs WAGs’ holiday party where she attempted to conceal her alleged pregnancy, leading to further speculation. Photos from the event have sparked increased interest in her personal life.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5076977163541-taylor-swift-did-her-best-to-try-hide-her-pregnancy-at-chiefs-wags-holiday-party-and-it-only-sparked-more-rumors-photos
-
-## Fans Speculate on Taylor Swift's IG Bio Amid Pregnancy Rumors
-
-- first seen: 2026-12-18 03:27 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's fans are interpreting a change in her Instagram bio as a hint related to pregnancy, fueling ongoing speculation about the singer's personal life. This comes amid heightened buzz regarding her potential pregnancy.
-- sources:
-  - [unverified] BollywoodShaadis — https://www.bollywoodshaadis.com/articles/taylor-swift-87750
