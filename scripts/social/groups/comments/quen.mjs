@@ -150,7 +150,8 @@ function checksDue(dir, state, today) {
     // A checks file that is gone leaves nothing to look at; that is not a check.
     if (!existsSync(checksFile(dir, date))) { sent.checked = 'gone'; continue; }
     const answered = new Set(sent.answered ?? []);
-    const posted = JSON.parse(readFileSync(checksFile(dir, date), 'utf8')).filter((card) => !answered.has(card.id));
+    let posted;
+    try { posted = JSON.parse(readFileSync(checksFile(dir, date), 'utf8')).filter((card) => !answered.has(card.id)); } catch { sent.checked = 'gone'; continue; }
     if (!posted.length) { sent.checked = 'done'; continue; }
     for (const card of posted) checks.push({ ...card, date });
     dates.push(date);
