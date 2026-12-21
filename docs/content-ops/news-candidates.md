@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 71
+
+## Key Fashion Moments of 2026 Featuring Taylor Swift
+
+- first seen: 2026-12-21 17:01 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: An article highlights ten pivotal fashion moments from 2026, with a focus on contributions from Taylor Swift and Chanel. The piece explores the impact of these events on the fashion industry during the year.
+- sources:
+  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/rjfyx8rbxx
 
 ## Choreographer Discusses Challenges of Eras Tour
 
@@ -592,19 +600,3 @@ Stories: 72
 - summary: Randy Newman revealed he was inspired by Taylor Swift for his new song. He shared the details of this musical connection in a recent interview with People.com.
 - sources:
   - [established] People — https://people.com/randy-newman-told-taylor-swift-new-song-inspired-by-her-12392657
-
-## Randy Newman Praises Taylor Swift's Talent
-
-- first seen: 2026-12-18 16:41 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Randy Newman believes Taylor Swift's talent places her at the same level as Paul McCartney, noting it's fortunate that someone with such popularity also possesses genuine skill.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-says-taylor-swift-162134107.html
-
-## Taylor Swift Seen with Brittany Mahomes Amid Baby Rumors
-
-- first seen: 2026-12-18 16:41 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been spotted in new photos with Brittany Mahomes, leading to increased speculation about potential baby news. This sighting has generated buzz among fans and media alike.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-appears-in-new-brittany-mahomes-photos-as-baby-rumors-ramp-up
