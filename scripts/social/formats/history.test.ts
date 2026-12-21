@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RETIRED_PREFIX, retiredComment } from '../retire-stale-drafts.mjs';
-import { dayStories, loadPool } from './choose.mjs';
+import { dayStories } from './choose.mjs';
 import { historyOf, readHistory, tidiedAway } from './history.mjs';
 import { roomFor, roomForPick } from './week.mjs';
 
@@ -17,18 +17,24 @@ const pr = (state: string, ref = `tree/draft/carousel-opening-nights-${DAY}`) =>
 const remember = (state: string, { item = carousel(), tidied = false }: { item?: object | null; tidied?: boolean } = {}) =>
   (historyOf({ items, branches: [pr(state)], today: '2026-12-17', readDraft: () => item, tidied: () => tidied } as never) as { pieces: Piece[] }).pieces[0];
 const { JUDGE_DIMENSIONS } = await import('../lib/judge-rubric.mjs');
+// A fixture pool, not the real archive (#7821): loadPool() reads the untracked
+// apps/web/public/content bundle, which publish-content-bundle.test.ts renames
+// away for a few seconds, so a parallel run of this file saw ENOENT. The rest
+// is day-story logic, which needs no real corpus.
+const dayStory = (id: string, interest: number) => ({ id, title: `${id} headline`, lead: 'A lead.', eraId: 'midnights', category: 'milestone', date: { year: 2021, month: 1, day: 7 }, interest });
+const pool = { archive: [], posts: [], stories: [dayStory('vault-top', 40), dayStory('vault-next', 30)] };
 
 describe('the history', () => {
   it('the stories of an open, a refused and a tidied draft rest, read from its queue item', () => {
     for (const state of ['OPEN', 'MERGED', 'CLOSED']) expect(remember(state)).toMatchObject({ stories: ['vault-a', 'vault-b'], theme: 'opening-nights', body: 'old words' });
     expect(remember('CLOSED', { item: null })).toMatchObject({ stories: [], theme: 'opening-nights', date: DAY });
   });
-  it('so a day story that was refused is not told by another format either', async () => {
-    const pool = { ...(await loadPool()), posts: [] };
+  it('so a day story that was refused is not told by another format either', () => {
     const date = '2027-01-07';
     const ctx = (pieces: Piece[]) => ({ ...pool, params: {}, history: { pieces } }) as never;
     const [best] = dayStories(date, ctx([]));
-    expect(dayStories(date, ctx([remember('CLOSED', { item: carousel({ sources: [best.id] }) })])).map((s) => s.id)).not.toContain(best.id);
+    expect(best.id).toBe('vault-top');
+    expect(dayStories(date, ctx([remember('CLOSED', { item: carousel({ sources: [best.id] }) })])).map((s) => s.id)).toEqual(['vault-next']);
   });
   it('the clean-up frees neither the place in the week nor the day; the owner\'s no frees the place', () => {
     const room = (piece: Piece) => roomFor('carousel', DAY, { pieces: [piece] } as never, {});

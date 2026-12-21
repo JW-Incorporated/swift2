@@ -11,8 +11,9 @@
 // visits from the first-party counter instead (lib/growth-campaign-visits.mjs, #4719).
 //
 // A top-10 list cannot answer "is search working" or "are the 850+ story pages
-// being read" (#7747), so this module also pulls a wide (`BREAKDOWN_LIMIT` rows)
-// aggregate of referrers and paths for both weeks and sums it here:
+// being read" (#7747), so this module also pulls a wide (`BREAKDOWN_LIMIT` rows,
+// the API's documented maximum) aggregate of referrers and paths for both weeks
+// and sums it here:
 // `search` (pageviews/visitors per search engine), `findable` (pageviews on
 // every /era/ and /story/ page) and `appReviewPageviews` (/privacy + /support,
 // which is app-store review traffic, not fans). Those two calls fail soft — the
@@ -26,8 +27,15 @@
 // is never estimated.
 const API = 'https://api.vercel.com/v1/query/web-analytics/visits';
 const TOP = 10;
-/** Row cap for the wide breakdown aggregates; a week of real paths is far under it. */
-const BREAKDOWN_LIMIT = 500;
+/**
+ * Row cap for the wide breakdown aggregates. The documented maximum for the
+ * aggregate endpoint's `limit` is 100 (min 1, max 100, default 10) — anything
+ * above it is rejected with HTTP 400, which is what silently emptied the
+ * search/findable counters on their first real run (#7938). Rows past the cap
+ * are grouped into `Others` by Vercel, so hitting it makes the sums a floor;
+ * `breakdown()` says so in its note.
+ */
+export const BREAKDOWN_LIMIT = 100;
 
 export const NO_TOKEN_NOTE =
   'Traffic not collected: VERCEL_TOKEN is not set in this environment (the weekly-review workflow\'s collect job sets it; a local run does not).';
