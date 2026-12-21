@@ -248,10 +248,11 @@ Stories: 72
 ## Randy Newman Performs with Taylor Swift After Years in Wheelchair
 
 - first seen: 2026-12-19 14:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Randy Newman recently performed alongside Taylor Swift, marking a notable moment after having been in a wheelchair for several years. The collaboration highlights both artists' talents and Newman’s return to the stage.
 - sources:
   - [established] People — https://people.com/randy-newman-wheelchair-years-before-performing-taylor-swift-12393551
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/randy-newman-says-had-wheelchair-210335974.html
 
 ## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
 
