@@ -8544,7 +8544,7 @@ export default {
         ],
         // Shop pass (2026-07-26): the Agolde jeans are curl-verified live and
         // in stock (agolde.com, price matches the $248 sourced above); linked
-        // below. The GiR "Alpine Collegiate Polo" in Sandstone Combo is still
+        // then, removed 2026-12-20 (see below). The GiR "Alpine Collegiate Polo" in Sandstone Combo is still
         // unlinkable -- the exact colorway is delisted from guestinresidence.com
         // (404), and the only live listing (Shopbop's "Cashmere Alpine
         // Collegiate Polo") carries just the Midnight Combo colorway, itself
@@ -8553,20 +8553,10 @@ export default {
         // The Sezane belt could not be verified either way this pass --
         // sezane.com returns 403 to both curl and the fetch tool (bot
         // protection), so it's skipped rather than guessed.
-        products: [
-          {
-            brand: 'Agolde',
-            item: 'Low Slung Baggy Jean',
-            retailer: 'agolde.com',
-            url: 'https://agolde.com/products/low-slung-baggy-reset',
-            matchTier: 'unscored',
-            kind: 'bottom',
-            imageUrl: 'https://cdn.shopify.com/s/files/1/0269/4076/8349/files/A9079-1556_LOW_SLUNG_BAGGY_RESET_0011.jpg?v=1774553487',
-            price: '$248.00',
-            inStock: false,
-            verifiedAt: '2026-12-21T00:00:00.000Z'
-          },
-        ],
+        // Stylist upkeep 2026-12-20: the Agolde "Low Slung Baggy Reset" page now
+        // 404s (/products/low-slung-baggy-reset and its .json both gone, and the
+        // storefront redirects to the homepage), so the product entry was removed.
+        // Re-checked 2026-12-21 (.json still 404).
       },
     },
     {
@@ -11343,6 +11333,7 @@ export default {
         'moment:vault-tloas-four-songs-in-the-adult-contemporary-top-10-a-first-in-the-c',
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
         'moment:vault-tloas-a-record-16th-no-1-i-knew-it-i-knew-you-tops-adult-pop-airpl',
+        'moment:vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r',
       ],
       year: 2026,
       month: 7,
@@ -18945,8 +18936,19 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive, a vintage piece from the Kansas City boutique Westside Storey. Her earrings were Cartier\'s Grain de Café drops, a $12,000 pair in yellow and white gold set with six small diamonds. Cartier is a house the couple has shared for a while: they were spotted in matching Cartier Love Unlimited bracelets in the months before the wedding. The Chiefs won 17-10 and moved to 9-3.',
+          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive, a vintage piece from the Kansas City boutique Westside Storey. Her earrings were Cartier\'s Grain de Café drops, a $12,000 pair in yellow and white gold set with six small diamonds. Cartier is a house the couple has shared for a while: they were spotted in matching Cartier Love Unlimited bracelets in the months before the wedding. The Chiefs won 17-10 and moved to 9-3.\n\nThe gala was no side errand. Taylor was on the cover of THR\'s Women in Entertainment issue and accepted the Sherry Lansing Leadership Award, presented by Greta Gerwig. Her appearance at SoFi the next night came as a surprise.',
         sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/',
+            source_title: 'Taylor Swift Makes Surprise Cameo at Chiefs Game in L.A.',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-20',
+            reliability_score: 4,
+            notes:
+              'Published Dec. 4, 2026; page text read directly. Corroborates the SoFi appearance, the box with Dakota Johnson and Alana Haim, the white Chiefs sweater, the last away game (AFC Championship vs. Baltimore, January 2024), and the WIE cover story and Sherry Lansing Leadership Award presented by Greta Gerwig.',
+          },
           {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/',
@@ -19215,6 +19217,9 @@ export default {
       // Stereogum read directly this run. WWD and Deadline were in the ticket
       // and not reloaded; two established outlets already carry every fact.
       slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
+      relatedIds: [
+        'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
+      ],
       year: 2026,
       month: 12,
       day: 7,
@@ -19626,6 +19631,10 @@ export default {
       // (a Facebook post and an unrelated NBC New York Halloween story) are
       // not sources for this and are not cited.
       slug: 'showgirl-patient-zero-pop-airplay-30th-top-10-ties-rihanna',
+      relatedIds: [
+        'moment:vault-tloas-one-shy-of-rihanna-i-knew-it-i-knew-you-takes-her-29th-pop-a',
+        'moment:vault-tloas-i-knew-it-i-knew-you-tops-pop-airplay-a-record-extending-16t',
+      ],
       year: 2026,
       month: 10,
       day: 27,
