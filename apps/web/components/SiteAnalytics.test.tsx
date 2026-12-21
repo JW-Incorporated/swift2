@@ -26,6 +26,21 @@ describe('beforeSend', () => {
   });
 });
 
+describe('beforeSend edge cases', () => {
+  it('drops the event for a HeadlessChrome user agent', () => {
+    vi.stubGlobal('navigator', { webdriver: false, userAgent: 'Mozilla/5.0 HeadlessChrome/120' });
+    expect(beforeSend(event)).toBeNull();
+  });
+
+  it('keeps the event when storage throws', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    expect(beforeSend(event)).toBe(event);
+    vi.restoreAllMocks();
+  });
+});
+
 describe('isOwnAutomatedBrowser', () => {
   it('flags headless user agents and passes real ones', () => {
     expect(isOwnAutomatedBrowser({ userAgent: 'Mozilla/5.0 HeadlessChrome/120' })).toBe(true);

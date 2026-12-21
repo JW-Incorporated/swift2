@@ -4,7 +4,7 @@ import { markRecorder, RECORDER_FLAG_KEY } from './recorder-mark.mjs';
 
 describe('recorder mark', () => {
   it('uses the same key the site reads', () => {
-    const site = readFileSync('apps/web/lib/own-browser.ts', 'utf8');
+    const site = readFileSync(new URL('../../../apps/web/lib/own-browser.ts', import.meta.url), 'utf8');
     expect(site).toContain(`RECORDER_FLAG_KEY = '${RECORDER_FLAG_KEY}'`);
   });
 
