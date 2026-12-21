@@ -15,13 +15,14 @@ function parse(text, fallback) {
   }
 }
 
-const FIELDS = 'number,createdAt,headRefOid,labels,files,statusCheckRollup,state';
+const FIELDS = 'number,createdAt,headRefOid,labels,files,statusCheckRollup,state,mergeable';
 
 export const toDraftPr = (pr) => ({
   number: pr.number,
   createdAt: pr.createdAt,
   headRefOid: pr.headRefOid,
   state: pr.state ?? 'OPEN',
+  mergeable: pr.mergeable ?? null,
   labels: (pr.labels ?? []).map((l) => l.name),
   queuePaths: (pr.files ?? []).map((f) => f.path).filter((p) => QUEUE_PATH_RE.test(p)),
   failingChecks: (pr.statusCheckRollup ?? []).filter((c) => (c.conclusion ?? c.state) === 'FAILURE').map((c) => c.name ?? c.context),
@@ -38,15 +39,17 @@ export function readDraftPr(runGh, number) {
   return pr && pr.state === 'OPEN' ? toDraftPr(pr) : null;
 }
 
+const prInfo = (pr) => ({ number: pr.number, failingChecks: pr.failingChecks ?? [], mergeable: pr.mergeable ?? null });
+
 /** Parsed queue items of one PR, read at its head commit; `data: null` when unreadable. */
 export function readPrQueueItems(runGh, repo, pr) {
   return pr.queuePaths.map((path) => {
     try {
       const raw = parse(runGh(['api', `repos/${repo}/contents/${path}?ref=${pr.headRefOid}`]), null);
       const data = raw?.content ? parse(Buffer.from(raw.content, 'base64').toString('utf8'), null) : null;
-      return { ref: `PR #${pr.number} ${path}`, path, data };
+      return { ref: `PR #${pr.number} ${path}`, path, data, pr: prInfo(pr) };
     } catch {
-      return { ref: `PR #${pr.number} ${path}`, path, data: null };
+      return { ref: `PR #${pr.number} ${path}`, path, data: null, pr: prInfo(pr) };
     }
   });
 }
