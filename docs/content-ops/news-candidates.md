@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## May Jeong's Vanity Fair Article Sparks Controversy Among Swifties
+
+- first seen: 2026-12-21 11:06 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: May Jeong, a journalist, has faced backlash from Taylor Swift fans due to her recent hit piece published in Vanity Fair. The article has generated significant discussion within the fan community.
+- sources:
+  - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3378863/who-may-jeong-journalist-behind-viral-taylor-swift-hit-piece-vanity-fair
 
 ## Journalist Investigating Taylor Swift Forced to Leave Home Due to Threats
 
