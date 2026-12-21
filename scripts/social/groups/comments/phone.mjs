@@ -36,8 +36,8 @@ export const SKIPPED = '❌';
 
 const phoneDir = (dir) => path.join(dir, 'phone');
 const dayFile = (dir, date) => path.join(phoneDir(dir), `${date}.json`);
-const readDay = (dir, date) => (existsSync(dayFile(dir, date)) ? JSON.parse(readFileSync(dayFile(dir, date), 'utf8')) : null);
-const writeDay = (dir, day) => writeWhole(dayFile(dir, day.date), `${JSON.stringify(day, null, 1)}\n`);
+export const readDay = (dir, date) => (existsSync(dayFile(dir, date)) ? JSON.parse(readFileSync(dayFile(dir, date), 'utf8')) : null);
+export const writeDay = (dir, day) => writeWhole(dayFile(dir, day.date), `${JSON.stringify(day, null, 1)}\n`);
 
 /** From make.mjs, for every page it makes. A post that was there before keeps its messages. */
 export function saveCards(dir, date, posts) {
@@ -45,7 +45,7 @@ export function saveCards(dir, date, posts) {
   const known = new Map(before.cards.map((card) => [card.id, card]));
   const cards = posts.map(({ id, url, groupName, options }) => known.get(id) ?? { id, url, groupName, options, messages: [] });
   // A card that went out stays counted, even when a later page of the day no longer has it.
-  const gone = before.cards.filter((card) => card.messages.length && !cards.some(({ id }) => id === card.id));
+  const gone = before.cards.filter((card) => (card.messages.length || card.quen) && !cards.some(({ id }) => id === card.id));
   writeDay(dir, { ...before, cards: [...cards, ...gone] });
 }
 
@@ -89,7 +89,7 @@ export async function sendDay(dir, date, hook) {
   if (!day) return 0;
   let sent = 0;
   for (const [index, card] of day.cards.entries()) {
-    if (card.messages.length) continue;
+    if (card.messages.length || card.quen) continue;
     const messages = [];
     for (const text of [header(card, index + 1, day.cards.length), ...card.options]) {
       if (messages.length || sent) await hook.wait(GAP_MS);
@@ -104,13 +104,18 @@ export async function sendDay(dir, date, hook) {
 
 const markOf = (names) => (names.includes(POSTED) ? 'posted' : names.includes(SKIPPED) ? 'skipped' : null);
 
-/** The counts of a day that is over, or null while one of its cards is not out. Then the texts go. */
+/** What Quen reported for a card (quen.mjs), as a mark. 'sent' is not an answer yet. */
+const quenMark = (status) => (status === 'posted' ? 'posted' : 'skipped');
+
+/** The counts of a day that is over, or null while one of its cards has no answer. Then the texts go. */
 export async function countDay(dir, date, { hook, events }) {
   const day = readDay(dir, date);
   if (!day || day.counts) return day?.counts ?? null;
-  if (day.cards.some(({ messages }) => !messages.length) || (day.cards.length && !hook)) return null;
+  // A card Quen took is answered by its result file; any other card by the owner's mark on its message.
+  if (day.cards.some((card) => card.quen === 'sent' || (!card.quen && !card.messages.length))) return null;
+  if (day.cards.some((card) => !card.quen) && !hook) return null;
   const marks = [];
-  for (const card of day.cards) marks.push(markOf(await hook.marks(card.messages[0])));
+  for (const card of day.cards) marks.push(card.quen ? quenMark(card.quen) : markOf(await hook.marks(card.messages[0])));
   writeDay(dir, { date, cards: [], counts: dayCounts({ date, marks, events }), pushed: false });
   return readDay(dir, date).counts;
 }
@@ -118,7 +123,7 @@ export async function countDay(dir, date, { hook, events }) {
 const daysOf = (dir) => (existsSync(phoneDir(dir)) ? readdirSync(phoneDir(dir)).filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).map((name) => name.slice(0, 10)).sort() : []);
 
 /** One start. Everything that touches the world can be passed in. Gives one line for the log. */
-export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh, log = () => {} }) {
+export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh, log = () => {}, cards = true }) {
   const dir = commentsDir(groupsDir);
   const today = localDate(new Date(now()));
   const ripe = localDate(new Date(now() - COUNT_AFTER_DAYS * 86_400_000));
@@ -134,8 +139,8 @@ export async function phoneDay({ groupsDir = dataDir(), now = Date.now, hook, gh
     }
     rmSync(dayFile(dir, date), { force: true });
   }
-  const sent = hook ? await sendDay(dir, today, hook) : 0;
-  if (!hook) log('no webhook in phone.env: the cards stay on the page only, and no day is counted');
+  const sent = hook && cards ? await sendDay(dir, today, hook) : 0;
+  if (!hook && cards) log('no webhook in phone.env: the cards stay on the page only, and no day is counted');
   let events = null;
   const counted = [];
   for (const date of daysOf(dir).filter((date) => date <= ripe)) {
@@ -179,7 +184,8 @@ if (isMain(import.meta.url, process.argv[1])) {
     if (process.argv.includes('--probe')) {
       if (!url) throw new Error('There is no webhook address in phone.env yet.');
       console.log(await probe(commentsDir(dataDir()), discordHook(url)));
-    } else log(await phoneDay({ hook: url && discordHook(url), log }));
+    } // Quen posts the comments now (quen.mjs): the owner gets no cards, only the counts go on.
+    else log(await phoneDay({ hook: url && discordHook(url), log, cards: false }));
   } catch (error) {
     if (process.argv.includes('--check') || process.argv.includes('--probe')) console.error(error.message);
     else log(`failed: ${error.message}`);
