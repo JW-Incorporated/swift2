@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 82
+
+## Mandy Moore Comments on Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-22 20:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Choreographer Mandy Moore addresses the widespread speculation regarding Taylor Swift's potential pregnancy, stating, 'Everybody's talking about it.'
+- sources:
+  - [unverified] National News Desk — https://thenationaldesk.com/news/entertainment/choreographer-mandy-moore-on-taylor-swift-pregnancy-rumors-everybodys-talking-about-it
+
+## Choreographer Mandy Moore Comments on Taylor Swift's Pregnancy Rumors
+
+- first seen: 2026-12-22 20:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Mandy Moore, Taylor Swift's choreographer, stated that she is unaware of any pregnancy rumors surrounding the singer, expressing support if the rumors are true. She emphasized her lack of information on the topic.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/taylor-swifts-choreographer-mandy-moore-200256651.html
 
 ## Taylor Swift Receives Shoutout from 'The Gilded Age' Star
 
