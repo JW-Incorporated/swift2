@@ -263,7 +263,7 @@ export default {
       lastCheckedOn: '2026-12-22',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
-        'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. On 14 December 2026 the trade HITS Daily Double wrote that "insiders say a new (TV) album is coming early next year," without naming the album; nothing has been announced. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
+        'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. As Yahoo reported on 14 December 2026, the trade HITS Daily Double wrote that "insiders say a new (TV) album is coming early next year," without naming the album; nothing has been announced. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
       sources: [
         {
           name: 'Yahoo Entertainment (reporting HITS Daily Double)',

@@ -5593,7 +5593,7 @@ export default {
             sourceTier: 'established',
             lastCheckedOn: '2026-12-22',
             // Re-check 2026-12-22 source: https://www.bustle.com/entertainment/taylor-swift-travis-kelce-sang-at-wedding
-            note: 'Edelman\'s on-air recollection via Billboard; he hedged on the song. No location beyond MSG. Re-checked 2026-12-22: partially confirmed. Best man Jason Kelce, a second named guest, had already said Travis sang that night (Ross Tucker Football Podcast, July 21, per Bustle and ExtraTV), but nobody has named the song, so the Barry White part is still open.',
+            note: 'Edelman\'s recollection, quoted by Billboard; he hedged on the song and the couple haven\'t described a duet. Re-checked 2026-12-22: partially confirmed. On the Ross Tucker Football Podcast (July 21, per Bustle), host Tucker said Taylor and Travis sang, and best man Jason Kelce said "Trav can sing." The song is unnamed. Confirmed if the couple or a guest names it; fades after 45 quiet days.',
           },
           // PRIVACY-DROPPED (2026-07-19, docs/content-ops/privacy-redlines.md
           // Never-OK #1): an ET honeymoon-location rumor was cut here in
