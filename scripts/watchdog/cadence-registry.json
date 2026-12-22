@@ -2,7 +2,7 @@
   "jobs": [
     { "workflow": "a11y.yml", "maxAgeHours": 60, "output": "unaudited" },
     { "workflow": "appearance-discovery.yml", "maxAgeHours": 20, "output": "unaudited" },
-    { "workflow": "auto-merge-keepup.yml", "maxAgeHours": 3, "output": { "none": "a poll or sweep: a run with nothing to do is the normal case" } },
+    { "workflow": "auto-merge-keepup.yml", "maxAgeHours": 3, "output": { "alarm": "scripts/watchdog/check-content-prs.mjs", "what": "a content PR still open after 12 hours with a conflict or a red or missing build: the pass ran, and the PR it should have carried did not land" } },
     { "workflow": "backup-restore-drill.yml", "maxAgeHours": 1800, "output": "unaudited" },
     { "workflow": "bot-chat-poll.yml", "maxAgeHours": 6, "output": { "alarm": "scripts/marjorie/lib/clock-watch.mjs", "what": "the \"Clock is not firing\" alarm" } },
     { "workflow": "bot-failure-triage.yml", "maxAgeHours": 3, "output": { "none": "a poll or sweep: a run with nothing to do is the normal case" } },
