@@ -276,7 +276,7 @@ jobs:
       # A failed run must not leave a VALID stamp on an unmerged branch: revert the
       # stamp commit if it is still the head, otherwise close the PR.
       - name: Remove the stamp if the run failed after pushing it
-        if: failure() && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'
+        if: (failure() || cancelled()) && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'
         env:
           STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
           HEAD_REF: ${{ steps.pin.outputs.head_ref }}
