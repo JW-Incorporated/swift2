@@ -27,6 +27,14 @@ so far".
 
 Stories: 84
 
+## Taylor Swift Attends Chiefs Game in Baggy Jacket
+
+- first seen: 2026-12-22 23:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen supporting her husband Travis at a Chiefs game while wearing a baggy red jacket, which has sparked speculation about a rumored baby bump. Her appearance at the game drew attention despite the casual attire.
+- sources:
+  - [unverified] The Sun — https://www.the-sun.com/sport/17483989/taylor-swift-baby-bump-travis-kelce-chiefs-patriots/
+
 ## 'The Debut' Cast Discusses Competing With Taylor Swift at Awards
 
 - first seen: 2026-12-22 22:46 UTC | category: music | importance: 6
@@ -62,9 +70,10 @@ Stories: 84
 ## Taylor Swift Receives Shoutout from 'The Gilded Age' Star
 
 - first seen: 2026-12-22 19:54 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift has received a surprise shoutout from a star of 'The Gilded Age', highlighting her influence in the entertainment industry. This acknowledgment comes amidst her ongoing prominence and various endeavors.
 - sources:
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/tv/tv-news/gilded-age-kelley-curran-taylor-swift-scenes-carrie-coon-1236782522/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gets-surprise-shoutout-183951799.html
 
 ## Taylor Swift Choreographer Addresses Pregnancy Rumors
@@ -714,11 +723,3 @@ Stories: 84
 - summary: Taylor Swift is garnering attention ahead of the Patriots-Chiefs game, as rumors about a possible pregnancy circulate. Fans and media alike are focused on her appearance and any potential developments.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-chiefs-patriots/
-
-## Taylor Swift Hit Piece Writer Faces Death Threats, Flees Home
-
-- first seen: 2026-12-19 23:12 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The writer of a controversial piece about Taylor Swift has reportedly had to flee her home due to receiving death threats related to the article. This situation highlights the intense reactions that can arise from media coverage of public figures.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/nightmare-writer-taylor-swift-hit-225851107.html
