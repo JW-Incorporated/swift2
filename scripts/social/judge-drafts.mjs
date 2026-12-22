@@ -66,6 +66,7 @@ import { isReelItem, judgedContent, strictReview } from './lib/reel-item.mjs';
 import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
+import { peerPlatform, storyPeerPiece } from './lib/story-rubric.mjs';
 import { plannerMade } from './lib/made-by.mjs';
 import { cannotPostAsItStands } from './lib/live-drafts.mjs';
 import { verdictMarker, verdictOf } from './lib/judge-verdict.mjs';
@@ -138,7 +139,7 @@ export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_
     priority: 'P1',
     model,
     system: `${PEER_REVIEW_SYSTEM_PROMPT}\nReturn only JSON matching the required schema.`,
-    user: buildPeerReviewUserMessage({ platform: item.platform, body: item.body, nearest, now: now() }),
+    user: buildPeerReviewUserMessage({ platform: peerPlatform(item), piece: storyPeerPiece(item), body: item.body, nearest, now: now() }),
     schema: PEER_REVIEW_SCHEMA,
   });
   if (response.status !== 'ok') return { status: response.status, reason: `peer review: ${response.reason ?? 'unknown'}` };
