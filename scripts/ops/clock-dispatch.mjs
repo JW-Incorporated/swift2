@@ -23,7 +23,7 @@ const defaultGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: 
 const firstLine = (err) => String(err?.stderr || err?.message || err).trim().split('\n')[0];
 
 export function dispatchOne(entry, { gh, repo, now, log }) {
-  const { workflow, minGapMinutes, inputs = {}, runName, disabled, notBeforeUtc, weekdaysUtc, onlyOnDateUtc, notBeforeDateUtc } = entry;
+  const { workflow, minGapMinutes, inputs = {}, runName, disabled, notBeforeUtc, weekdaysUtc, onlyOnDateUtc, notBeforeDateUtc, retryOnceAfterFailure } = entry;
   if (disabled) {
     log(`${workflow}: disabled${entry.disabledReason ? ` (${entry.disabledReason})` : ''}`);
     return 'disabled';
@@ -56,14 +56,19 @@ export function dispatchOne(entry, { gh, repo, now, log }) {
     }
   }
   try {
-    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '40', '--json', 'createdAt,event,displayTitle']);
+    const out = gh(['run', 'list', '--repo', repo, '--workflow', workflow, '--limit', '40', '--json', 'createdAt,event,displayTitle,conclusion']);
     // workflow_run-event runs are not clock starts; only schedule/workflow_dispatch runs count.
-    const last = JSON.parse(out || '[]').find((r) =>
+    const starts = JSON.parse(out || '[]').filter((r) =>
       (r.event === 'schedule' || r.event === 'workflow_dispatch')
-      && (!runName || r.displayTitle === runName))?.createdAt;
+      && (!runName || r.displayTitle === runName));
+    const last = starts[0]?.createdAt;
     if (last) {
       const ageMs = now - Date.parse(last);
-      if (ageMs < minGapMinutes * 60_000) {
+      // retryOnceAfterFailure: a single failed start inside the gap does not hold the next one (a second failure does).
+      const inGap = starts.filter((r) => now - Date.parse(r.createdAt) < minGapMinutes * 60_000);
+      const retry = retryOnceAfterFailure && inGap.length === 1 && inGap[0].conclusion === 'failure';
+      if (retry) log(`${workflow}: last run failed ${Math.floor(ageMs / 60_000)}m ago - one retry`);
+      if (!retry && ageMs < minGapMinutes * 60_000) {
         log(`${workflow}: last run ${Math.floor(ageMs / 60_000)}m ago (<${minGapMinutes}m) - skipping`);
         return 'skipped';
       }
