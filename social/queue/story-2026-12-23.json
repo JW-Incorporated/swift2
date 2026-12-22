@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-23",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-23T08:00:00.000Z",
+  "expiresAt": "2026-12-24T00:00:00.000Z",
+  "body": "This or that. Louder in the car: Love Story or Enchanted? Fearless or Speak Now. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-23.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Fearless era. It reads: This or that. Louder in the car: Love Story or Enchanted? Fearless or Speak Now. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "fearless",
+      "otherEraId": "speak-now",
+      "title": "Louder in the car: Love Story or Enchanted?",
+      "options": [
+        "Fearless",
+        "Speak Now"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "fe765fdf8909f7ff336efa1b49d43475c5369b62423aa43959222fffe5aa708d",
+      "bytes": 358205
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
