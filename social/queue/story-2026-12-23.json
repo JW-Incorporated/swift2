@@ -32,5 +32,32 @@
     }
   ],
   "sources": [],
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T16:37:02.544Z",
+      "bodyHash": "sha256:5453e74eb59a0b0879ff3303bb90c87185282bdf1260256759c30c3be6b15c38",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts asks fans to choose between Love Story and Enchanted. Post 3 talks about Love Story (Taylor's Ve…",
+          "engaging": "It sets two much-loved songs from back-to-back eras against each other. Asking which one you sing louder in the car mak…",
+          "voice": "\"Louder in the car\" is a specific, relatable picture, the sort of thing one fan would ask another. Pitting Fearless aga…"
+        }
+      },
+      "sig": "f9377e42437e24cec34c56d4376362d0ace21671b4f9321e5c333d48f990d962"
+    }
+  }
 }
