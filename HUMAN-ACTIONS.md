@@ -2,9 +2,22 @@
 
 <!-- ha-format: 2 -->
 
-> **12 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **13 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #198 🔴 [BLOCKING] Sign Quen's own Chrome in to your personal Facebook (~4 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** Quen now posts the group comments only from its own Chrome, kept apart from the one that holds 4T Watches. That Chrome needs your personal Facebook sign-in and Quen's helper, once. Until then no comment is posted.
+**Steps:**
+1. Find the Chrome window Claude opened on Facebook (its own profile, no other tabs).
+2. Sign in with your personal Facebook account. Stay on your personal profile, not a Page.
+3. Sign in to nothing else there. If Chrome offers "Turn on sync", click No thanks.
+4. In that window open `chrome://extensions`, switch on Developer mode, click Load unpacked.
+5. Paste `%USERPROFILE%\.qwen\browser-use\chrome-extension\packages\chrome-extension\dist\extension` and click Select Folder.
+6. Close that Chrome window.
+**Worked if:** Claude's first Quen check run reports your profile name instead of `not-signed-in` or `extension-not-connected`.
 
 ## #197 🔴 [BLOCKING] Confirm Tree's Claude subscription token is actually set (~3 min)
 <!-- ha filed=2026-12-21 -->
