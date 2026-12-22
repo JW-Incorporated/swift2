@@ -31,6 +31,8 @@ without a vision is guessing.
 
 - Competing / adjacent apps and what fans love or hate about them (app
   store reviews, Reddit r/TaylorSwift, fan forums are gold).
+  For Reddit, use the local `reddit-read` tool (`docs/research/reddit-read.md`):
+  read-only, threads are leads, never sources.
 - What Swifties do online that no app serves well yet.
 - Current moment: tours, releases, fandom events coming up that create
   windows of opportunity.
