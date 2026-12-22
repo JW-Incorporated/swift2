@@ -32,8 +32,8 @@ describe('which drafts still count as held', () => {
     expect(liveItems([draft(6, { critique: { judge: held } })], NOW)).toHaveLength(0);
     expect(liveItems([draft(7, { critique: { judge: held }, approval: { at: '2026-12-21T01:00:00Z' } })], NOW)).toHaveLength(1);
   });
-  it('keeps an owner-only reel the peer review does not decide', () => {
-    expect(liveItems([draft(8, { claims: [], critique: { judge: held } })], NOW)).toHaveLength(1);
+  it('drops a claim or hand-made reel the peer review held back: the owner\'s tick no longer rescues it', () => {
+    expect(liveItems([draft(8, { mediaKind: 'reel', claims: [], critique: { judge: held } })], NOW)).toHaveLength(0);
   });
   it('does not treat a record that is about to be judged again as a verdict', () => {
     const noReview = { ...held, review: undefined };
@@ -46,10 +46,10 @@ describe('which drafts still count as held', () => {
     const low = judge({ scores: { onVoice: 4, specific: 4, formula: 3, notEmbarrassed: 4 } });
     expect(liveItems([draft(15, { critique: { judge: low } })], NOW)).toHaveLength(0);
   });
-  it('keeps an owner-only item even when a caption in its PR was held back', () => {
-    const owner = draft(16, { claims: [] });
+  it('lets a held caption kill its whole PR, a claim reel included', () => {
+    const owner = draft(16, { mediaKind: 'reel', claims: [] });
     const bad = draft(16, { critique: { judge: held } });
-    expect(liveItems([owner, bad], NOW)).toEqual([owner]);
+    expect(liveItems([owner, bad], NOW)).toEqual([]);
   });
   it('times an approved item from its stamp, as the poster does', () => {
     const fresh = draft(17, { scheduledAt: '2026-12-18T20:00:00Z', approval: { at: '2026-12-21T01:00:00Z' } });

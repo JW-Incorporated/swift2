@@ -19,6 +19,8 @@ function fakeBridge({ session = 'quen-1' as string | null, delivered = true } = 
   const lines: string[] = [];
   return { lines, bridge: { find: async () => session, send: async (_id: string, line: string) => { lines.push(line); return delivered; } } };
 }
+/** A home whose owner has said which profile is theirs (a made-up name), as quen.json does on the real PC. */
+const quenHome = (posts = only) => { const at = home(posts); writeFileSync(path.join(at.groupsDir, 'quen.json'), JSON.stringify({ expectedProfileName: 'Example Person' })); return at; };
 const run = (at: ReturnType<typeof home>, extra: Loose = {}) => quenDay({ groupsDir: at.groupsDir, now: () => NOW + 3_000_000, switches: () => [OFF], ...extra });
 const resultPath = (at: ReturnType<typeof home>, date = DAY) => path.join(at.dir, 'quen', `${date}-result.json`);
 const ids = (at: ReturnType<typeof home>) => readDay(at.dir, DAY).cards.map(({ id }: Loose) => id);
@@ -33,38 +35,40 @@ const gh = async (args: string[]) => {
 
 describe('handing the day to Quen', () => {
   it('writes the task from the cards and sends one line, once a day', async () => {
-    const at = home(only);
+    const at = quenHome();
     await makeToday(at);
     const { bridge, lines } = fakeBridge();
-    expect(await run(at, { bridge })).toBe('3 cards sent to Quen');
+    expect(await run(at, { bridge })).toBe('3 cards sent to Quen, 0 to check');
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatch(/^Read \S+2026-12-16-task\.md and do it\.$/);
     const task = readFileSync(path.join(at.dir, 'quen', `${DAY}-task.md`), 'utf8');
     const day = readDay(at.dir, DAY);
     for (const card of day.cards) { expect(task).toContain(`id ${card.id}`); expect(task).toContain(`Link: ${card.url}`); expect(task).toContain(`Comment: ${card.options[0]}`); expect(task).not.toContain(card.options[1]); }
     expect(task).toContain('Never use or touch any 4T Watches account.');
+    expect(task).toContain('exactly this personal profile: "Example Person"');
+    expect(task).toContain('any other name or identity');
     expect(day.cards.map(({ quen }: Loose) => quen)).toEqual(['sent', 'sent', 'sent']);
     expect(await run(at, { bridge })).toBe('sent today already');
     expect(lines).toHaveLength(1);
   });
 
   it('never sends a card that went to Quen on an earlier day', async () => {
-    const at = home(only);
+    const at = quenHome();
     await makeToday(at);
     const { bridge, lines } = fakeBridge();
     await run(at, { bridge });
     const old = readDay(at.dir, DAY).cards;
     writeResult(at, old.map(({ id }: Loose) => ({ id, status: 'posted', note: '' })));
     saveCards(at.dir, '2026-12-17', [...old, { id: 'fresh-1', url: 'https://www.facebook.com/groups/example-open-porch/posts/99/', groupName: 'Example Open Porch', options: ['a new one', 'another'] }]);
-    expect(await quenDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000 + 3_000_000, switches: () => [OFF], bridge })).toBe('1 cards sent to Quen');
+    expect(await quenDay({ groupsDir: at.groupsDir, now: () => NOW + 86_400_000 + 3_000_000, switches: () => [OFF], bridge })).toBe('1 cards sent to Quen, 3 to check');
     const task = readFileSync(path.join(at.dir, 'quen', '2026-12-17-task.md'), 'utf8');
     expect(task).toContain('id fresh-1');
-    for (const { id } of old) expect(task).not.toContain(`id ${id}`);
+    for (const { id } of old) expect(task).not.toContain(`## 1. id ${id}`);
     expect(lines).toHaveLength(2);
   });
 
   it('sends nothing under SOCIAL_FREEZE, with an unreadable switch, or after a warning', async () => {
-    const at = home(only);
+    const at = quenHome();
     await makeToday(at);
     const { bridge, lines } = fakeBridge();
     expect(await run(at, { bridge, switches: () => ['SOCIAL_FREEZE is on'] })).toBe('stopped (1)');
@@ -74,25 +78,25 @@ describe('handing the day to Quen', () => {
   });
 
   it('tries again at the next start when there is no Quen session, or the line did not arrive', async () => {
-    const at = home(only);
+    const at = quenHome();
     await makeToday(at);
     expect(await run(at, { bridge: fakeBridge({ session: null }).bridge })).toMatch(/^no-quen-session/);
     const lost = fakeBridge({ delivered: false });
     expect(await run(at, { bridge: lost.bridge })).toMatch(/^not delivered/);
     expect(readDay(at.dir, DAY).cards.every(({ quen }: Loose) => quen === undefined)).toBe(true);
     const ok = fakeBridge();
-    expect(await run(at, { bridge: ok.bridge })).toBe('3 cards sent to Quen');
+    expect(await run(at, { bridge: ok.bridge })).toBe('3 cards sent to Quen, 0 to check');
     expect(ok.lines).toHaveLength(1);
   });
 
   it('says there is no page when make.mjs made none', async () => {
-    expect(await run(home(only), { bridge: fakeBridge().bridge })).toBe('no page today');
+    expect(await run(quenHome(), { bridge: fakeBridge().bridge })).toBe('no page today');
   });
 });
 
 describe('the results of Quen', () => {
   async function sentDay() {
-    const at = home(only);
+    const at = quenHome();
     await makeToday(at);
     const { bridge } = fakeBridge();
     await run(at, { bridge });
@@ -186,8 +190,8 @@ describe('the files', () => {
     expect(stop({ id: 'a', status: 'posted' }, null)).toBe(true);
     expect(stop({ id: 'a', status: 'posted' }, '')).toBe(true);
     expect(() => readResult('{}', ['a'])).toThrow();
-    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json')).toContain('exactly this path (C:/x/r.json)');
-    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json')).toContain('## 1. id a\nLink: https://x/\nComment: one');
+    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json', { expected: 'Example Person' })).toContain('exactly this path (C:/x/r.json)');
+    expect(taskText(DAY, [{ id: 'a', url: 'https://x/', options: ['one', 'two'] }], 'C:/x/r.json', { expected: 'Example Person' })).toContain('## 1. id a\nLink: https://x/\nComment: one');
   });
   it('asks the bridge for a quen session only', () => {
     expect(typeof realBridge.find).toBe('function');

@@ -121,7 +121,7 @@ async function collect({ groups, events, dir, now, ask, claude, log }) {
       const options = byClaude ? comments && pickTwo(post, comments, { earlier, today }, refused) : local[index].value;
       if (!options || !fitsToday(options, today)) continue;
       today.push(...options);
-      posts.push({ ...post, id: fingerprint(post.url).slice(0, 16), groupName: group.name, options });
+      posts.push({ ...post, id: fingerprint(post.url).slice(0, 16), groupName: group.name, rank: written, options });
       written += 1;
     }
     const failed = local?.length && local.every(({ status }) => status === 'rejected') ? local[0].reason.message : null;

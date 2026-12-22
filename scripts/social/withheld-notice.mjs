@@ -25,7 +25,7 @@ import { isMain } from '../lib/is-main.mjs';
 import { hasCurrentJudgeRecord, listPages, QUEUE_RE, readQueueItem, resolveTarget } from './judge-target.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
 import { heldBackLine } from './lib/peer-review.mjs';
-import { hasOwnLane, judgedContent, reelDeadline, reelRecordName } from './lib/reel-item.mjs';
+import { hasOwnLane, judgedContent, reelDeadline, reelRecordName, strictReview } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { lateStory } from './lib/story-lead.mjs';
 import { ghApiJson } from './tree-approve-gate.mjs';
@@ -120,7 +120,7 @@ export function heldBackLines(repo, pr, drafts) {
   const lines = [];
   for (const { name, item } of drafts) {
     const judge = item?.critique?.judge;
-    const held = judge?.review ? heldBackLine(judge) : null;
+    const held = judge?.review ? heldBackLine(judge, { strict: strictReview(item) }) : null;
     const post = item?.campaign || name;
     if (!held || seen.has(post)) continue;
     seen.add(post);

@@ -129,6 +129,22 @@ describe('weekday and date limits', () => {
     expect(at(plan, '2026-12-22T10:30:00Z', [{ createdAt: '2026-12-21T10:03:00Z', event: 'workflow_dispatch', displayTitle: title }])).toBe('skipped');
     expect(at(plan, '2026-12-28T10:01:00Z', [{ createdAt: '2026-12-21T23:00:00Z', event: 'schedule', displayTitle: title }])).toBe('dispatched');
   });
+  it('retries the Monday plan once after a failed start, never twice, never while one runs', () => {
+    const failed = { createdAt: '2026-12-21T18:10:00Z', event: 'workflow_dispatch', displayTitle: title, conclusion: 'failure' };
+    expect(at(plan, '2026-12-21T19:30:00Z', [failed])).toBe('dispatched');
+    const retry = { createdAt: '2026-12-21T19:30:00Z', event: 'workflow_dispatch', displayTitle: title, conclusion: 'failure' };
+    expect(at(plan, '2026-12-21T20:30:00Z', [retry, failed])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: '' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: 'success' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: 'cancelled' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, displayTitle: 'routine-tree-weekly-plan (replan)' }])).toBe('dispatched');
+  });
+  it('only rows that ask for it retry after a failure', () => {
+    const failed = { createdAt: '2026-10-06T11:50:00Z', event: 'schedule', conclusion: 'failure' };
+    const { gh, dispatched } = fakeGh({ 'a.yml': [failed] });
+    go(gh, [T[0]]);
+    expect(dispatched()).toEqual([]);
+  });
   it('a mid-week replan never holds back the next Monday plan', () => {
     const replan = { createdAt: '2026-12-27T20:00:00Z', event: 'workflow_dispatch', displayTitle: 'routine-tree-weekly-plan (replan)' };
     expect(at(plan, '2026-12-28T10:01:00Z', [replan])).toBe('dispatched');

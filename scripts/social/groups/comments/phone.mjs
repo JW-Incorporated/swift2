@@ -43,7 +43,7 @@ export const writeDay = (dir, day) => writeWhole(dayFile(dir, day.date), `${JSON
 export function saveCards(dir, date, posts) {
   const before = readDay(dir, date) ?? { date, cards: [], counts: null, pushed: false };
   const known = new Map(before.cards.map((card) => [card.id, card]));
-  const cards = posts.map(({ id, url, groupName, options }) => known.get(id) ?? { id, url, groupName, options, messages: [] });
+  const cards = posts.map(({ id, url, groupName, groupId, rank, options }) => known.get(id) ?? { id, url, groupName, groupId, rank, options, messages: [] });
   // A card that went out stays counted, even when a later page of the day no longer has it.
   const gone = before.cards.filter((card) => (card.messages.length || card.quen) && !cards.some(({ id }) => id === card.id));
   writeDay(dir, { ...before, cards: [...cards, ...gone] });

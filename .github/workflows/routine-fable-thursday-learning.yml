@@ -204,6 +204,7 @@ jobs:
       max_budget_usd: 12
       pre_run_artifact: thursday-evidence
       post_run_artifact: thursday-decisions
+      allowed_bots: github-actions # the home clock dispatches on GITHUB_TOKEN; claude-code-action refuses bot-started runs otherwise
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 

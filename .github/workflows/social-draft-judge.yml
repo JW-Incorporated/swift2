@@ -206,9 +206,26 @@ jobs:
             && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
             || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
             && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
-            echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
-            echo "count=0" >> "$GITHUB_OUTPUT"
-            exit 0
+            # The one exception (docs/decisions.md 2026-12-21): a claim or hand-made piece judged before the strict facts check
+            # existed has no `review.facts`, so it is judged again even on top of our own judge commit. Once the judge has
+            # written its facts record this is false, so it cannot loop. The files are read as data only.
+            # Only on our own judge commit, never on a stamp: judging on top of a stamp voids it (PR #7853).
+            [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite)\  ]] || { echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."; echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; }
+            STALE="$RUNNER_TEMP/stale-check"
+            mkdir -p "$STALE"
+            gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status != "removed") | .filename' | while IFS= read -r f; do
+              [[ "$f" =~ ^social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json$ ]] || continue
+              git show "$HEAD_SHA:$f" > "$STALE/$(basename "$f")" || true
+            done
+            shopt -s nullglob
+            STALE_FILES=("$STALE"/*.json)
+            NEEDS="$(node scripts/social/judge-target.mjs needs-facts --repo "$REPO" "${STALE_FILES[@]}")"
+            if ! grep -q '^needs-facts=true$' <<<"$NEEDS"; then
+              echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
+              echo "count=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "head commit $HEAD_SHA is ours, but a strict piece has no facts check yet; judging it again."
           fi
           # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
           if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
@@ -345,22 +362,8 @@ jobs:
             gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
           fi
 
-      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Only a
-      # piece that still waits for the owner himself (a claim, a hand-made exception reel) gets his approval
-      # message here, for this commit, because the approval run stamps nothing for it.
-      - name: Send the owner the message of a piece only he may approve
-        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
-        env:
-          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: |
-          set -euo pipefail
-          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          # Capture first: a crash must fail this step, never read as "nothing waits for the owner".
-          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
-          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
-            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
-          fi
-
+      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Nothing waits
+      # for the owner's tick any more, not even a claim or a hand-made reel (docs/decisions.md 2026-12-21).
       - name: Dispatch social-tree-approve once every score and the peer review clear
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
         env:
@@ -429,20 +432,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
-      - name: Send the owner the message of a piece only he may approve (cleared pairs)
-        if: steps.dropcommit.outputs.pushed == 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: |
-          set -euo pipefail
-          FILES=()
-          while IFS= read -r f; do if [ -f "$f" ]; then FILES+=("$f"); fi; done < "$RUNNER_TEMP/files.txt"
-          [ "${#FILES[@]}" -gt 0 ] || exit 0
-          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
-          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
-            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
-          fi
       - name: Upload the judge summaries for the rescue job
         if: steps.verdict.outputs.refused == 'true'
         uses: actions/upload-artifact@v7
