@@ -52,7 +52,7 @@
     "./reader/legal/*": "./src/reader/legal/*.tsx"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-slot": "^1.5.4",
     "@swift2/content": "*",
     "@swift2/content-enrichment": "*",
     "@swift2/experience": "*",
