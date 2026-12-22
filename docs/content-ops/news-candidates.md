@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 76
+
+## Taylor Swift Wears Baggy Red Jacket at Husband's Game
+
+- first seen: 2026-12-22 09:22 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted in a baggy red jacket while supporting her husband, Travis, at a recent game. Her stylish appearance drew attention from fans and attendees alike.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/942364/taylor-swift-turns-heads-in-baggy-red-jacket-as-she-supports-husband-travis-at-game/
 
 ## Taylor Swift Faces Ongoing Pregnancy Rumors
 
@@ -119,7 +127,7 @@ Stories: 75
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 9
+- verification_status: corroborated | source_count: 10
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
@@ -127,6 +135,7 @@ Stories: 75
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
   - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
   - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-red-hot-052703452.html
