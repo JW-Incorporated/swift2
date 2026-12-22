@@ -4,8 +4,12 @@ import { STALE_DRAFT_HOURS } from '../lib/draft-prs.mjs';
 import { APPROVAL_LEAD_HOURS, JUDGE_HOURS } from '../lib/story-lead.mjs';
 import { weekOf } from '../planner/plan.mjs';
 
-/** `pick` is the share of "This or that" among the stories. */
-export const WEEK = Object.freeze({ reel: 4, carousel: 1, story: 5, pick: 2 });
+/**
+ * `pick` is the share of "This or that" among the stories. `reel` is the poster's own ceiling (REEL_HARD_WEEKLY_MAX,
+ * a test holds them together): the number that counts is `reels.maxPerPlatformPerWeek` of strategy-params, and a second,
+ * lower one here kept the planner at 4 whatever that file said (docs/decisions.md 2026-12-21).
+ */
+export const WEEK = Object.freeze({ reel: 7, carousel: 1, story: 5, pick: 2 });
 /** Wednesday and Sunday. Every other day without an anniversary stays empty: a question a day is wallpaper. */
 export const PICK_WEEKDAYS = Object.freeze([3, 0]);
 /** Thursday, and Friday when there was no draft for Thursday. */

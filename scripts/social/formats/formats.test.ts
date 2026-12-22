@@ -48,7 +48,8 @@ afterEach(() => vi.unstubAllEnvs());
 type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; title?: string; theme?: string };
 type Brief = { kind: string; story?: string; eras?: string[]; pieceId: string; facts: { story: string }[]; captions: string[] };
 const real = loadStrategyParams(ROOT);
-const params = { ...real, media: { ...real.media, allowedKinds: ['photo', 'reel', 'carousel', 'story'] } };
+// Four reels a week here, whatever the file says today: the file's number moves (the Thursday loop, docs/decisions.md 2026-12-21) and these tests are about the rule.
+const params = { ...real, media: { ...real.media, allowedKinds: ['photo', 'reel', 'carousel', 'story'] }, reels: { ...real.reels, maxPerPlatformPerWeek: 4 } };
 const pool = { ...(await loadPool()), posts: [] };
 const ctx = (pieces: Piece[] = []) => ({ ...pool, params, history: { pieces } }) as never;
 const piece = (over: Partial<Piece>): Piece => ({ kind: 'story', id: 'x', date: '2026-12-14', counts: true, stories: [], ...over });
