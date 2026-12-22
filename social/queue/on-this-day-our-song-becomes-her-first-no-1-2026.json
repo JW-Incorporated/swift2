@@ -138,5 +138,36 @@
     "tries": 1,
     "bodyHash": "sha256:5b107f5b66a5e37bd73a3c34a2220f8771d9fcc256f42b96995a7c008552fe55"
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T16:21:06.319Z",
+      "bodyHash": "sha256:c494bb09f53c3a7561dea261354495c53f0121115788ffa67d5e1207fc758c33",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Our Song or her first No. 1. They're about the 1989 elevator teaser, All Too Well and the …",
+          "engaging": "The 'best homework ever turned in' line is charming, and envying the talent show audience is something fans will relate…",
+          "voice": "It's lowercase, warm and personal ('i envy every single one of you'), with specific details like the ninth-grade talent…"
+        },
+        "facts": {
+          "supported": true,
+          "unsupported": ""
+        }
+      },
+      "sig": "7808c07890f8e9a995cdde7549c85fcb66e0a9346b1c31b1819d4ea1db12810e"
+    }
+  }
 }
