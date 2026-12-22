@@ -68,8 +68,10 @@ poster still as a photo instead of the video
 exactly `true`, no card is made ([`social/group-posts.md`](social/group-posts.md)).
 The daily Windows task `Long Live Facebook Comments Page` makes a page with comments
 for posts by others. The task `Long Live Facebook Comments Quen` hands them to Quen, the
-owner's local agent session, which posts them (7:50, 10:40, 12:10); `SOCIAL_FREEZE` and a
-Facebook warning stop it ([`social/group-comments.md`](social/group-comments.md)).
+owner's local agent session, one at a time (7:50, 10:40, 12:10; one run a day posts), in a
+Chrome profile kept for it. `SOCIAL_FREEZE`, a Facebook warning and the local stop file
+`~/.longlive/groups/quen.stop` stop it, also between two comments
+([`social/group-comments.md`](social/group-comments.md)).
 
 ### Paused lanes
 
