@@ -13,6 +13,7 @@ import { STARTING_WEEK } from './mix.mjs';
 import { ERA_IDS } from './material.mjs';
 import { LOOP_COUNT, bankMoods } from './music.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
+import { webSourceIds } from '../lib/clue-source.mjs';
 import { EVENT_PLAN } from '../lib/event-plan.mjs';
 
 const DAY_MS = 86_400_000;
@@ -21,8 +22,10 @@ const KEYS = [-5, -3, -1, 0, 2, 4, 6];
 const MAX_TRIES = 12;
 
 export { addDays, weekOf };
+/** Another piece, of any lane, has one of its sources: the peer review would hold it back as a repeat (taken.mjs). */
+const TAKEN = 'another piece shows it already';
 /** Reasons that say nothing about the candidate, only that its time has not come. */
-const NOT_YET = ['made not long ago', 'too few rested stories', 'its era was shown just now', 'the site cut next to it is told the same way', 'a clue to the same era was just made', 'its picture was shown just now'];
+const NOT_YET = [TAKEN, 'made not long ago', 'too few rested stories', 'its era was shown just now', 'the site cut next to it is told the same way', 'a clue to the same era was just made', 'its picture was shown just now'];
 
 /** An earlier piece of which only the name is left, with what the name and the archive say about it. */
 export function filledIn(entry, { material }) {
@@ -87,10 +90,14 @@ export async function pieceFor(candidate, entries, world) {
   const past = memory(entries, candidate.date);
   if (!past.keyRested(candidate)) return { why: 'made not long ago' };
   let ready = candidate;
+  // `world.taken` is what the peer review compares with (taken.mjs). The week's round-up is left to it: the week's news is its subject.
+  const free = (...ids) => !ids.some((id) => Object.hasOwn(world.taken ?? {}, id));
+  const web = candidate.structures?.[0] === 'web';
+  if (web ? !free(...webSourceIds(candidate.web)) : ['on-this-day', 'clue'].includes(candidate.kind) && !free(...(candidate.clue ? [candidate.clue.id] : []), ...candidate.stories.map(({ id }) => id))) return { why: TAKEN };
   if (candidate.kind === 'site-cut') {
     if (!past.structureRested('site-cut', candidate.structures[0])) return { why: 'the site cut next to it is told the same way' };
     if (!past.erasRested(candidate.eras)) return { why: 'its era was shown just now' };
-    const stories = chooseStories(candidate, (s) => past.storyRested(s));
+    const stories = chooseStories(candidate, (s) => past.storyRested(s) && (web || free(s.id)));
     if (stories.length < candidate.needs) return { why: 'too few rested stories' };
     ready = { ...candidate, stories };
   } else if (candidate.kind === 'on-this-day') {
