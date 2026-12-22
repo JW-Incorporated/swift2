@@ -389,6 +389,15 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    `MAX_APPROVE_ATTEMPTS` (3) attempts in a row have failed. At the bound the draft is held and the approval
    channel gets one line ("Not posted: PR #N passed the review, but approving it failed 3 times in a row"); if
    that line cannot be sent the judge run goes red.
+   **That judge run is the only thing that moves a draft after a failed approval, so the sweep watches it.** On
+   PR #7964 the run on the revert (50962684620) sat 19 minutes in the ffmpeg install, hit the job's 20-minute
+   limit and was cancelled; the sweep skipped the revert as a machinery commit, so nothing would ever have sent
+   approval again. Now `judge-target.mjs` treats a stamp-revert head like an unjudged draft for run counting
+   only: it starts the judge when no judge run for that head is running or has succeeded, at most two runs per
+   head (log line `dispatched approve-retry attempts=1/3`, or `approve-held attempts=3/3` when the run is only
+   there to tell the channel). Nothing is judged on that run. The ffmpeg install itself is bounded too: two
+   attempts under `sudo timeout`, 9 minutes for the step, so a stalled mirror gives a red run in minutes
+   (`revert-head-sweep.test.ts`).
 4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
    judge record on the item, and that its review passes. It also holds a peer-review item until
    `PEER_REVIEW_HOLD_MINUTES` (60) after the signed `approval.at`, whatever its `scheduledAt`: the veto window. The poll

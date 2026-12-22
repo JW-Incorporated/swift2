@@ -69,7 +69,8 @@
 # the draft. Skipping writes no judge record, so it can never let an unjudged
 # caption through: it only declines to move a head that approval has pinned.
 # The revert of a failed approval stamp is one of those commits too (PR #7964, 2026-12-22): nothing is judged
-# on it, and scripts/social/approve-retry.mjs sends approval again a bounded number of times.
+# on it, and scripts/social/approve-retry.mjs sends approval again a bounded number of times. That makes this
+# run the only thing that moves such a draft, so the sweep starts it again when it was cancelled or never ran.
 #
 # Peer review (docs/decisions.md 2026-12-17): the same judge run also gives every draft the three
 # peer checks of scripts/social/lib/peer-review.mjs (not a duplicate, engaging, Swiftie voice), the
@@ -281,14 +282,28 @@ jobs:
           node scripts/social/judge-target.mjs others --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/others.json"
 
       # Only a reel needs these: the judge looks at frames of the video (lib/reel-judge.mjs).
+      # Bounded: on PR #7964 (run 50962684620) the install sat here for 19 minutes, the job's 20 ran out and the run
+      # was cancelled. Now it gives up in minutes and the run is red, which the sweep retries once.
+      # `sudo timeout`, never `timeout sudo`: only root may signal the root process.
       - name: ffmpeg and ffprobe, when a reel is in the draft
         if: steps.pin.outputs.count != '0'
+        timeout-minutes: 9
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           if grep -Eq '"mediaKind": *"reel"' "${FILES[@]}" && ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+            for attempt in 1 2; do
+              if sudo timeout --kill-after=10 60 apt-get update -qq \
+                && sudo timeout --kill-after=10 170 apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; then
+                break
+              fi
+              if [ "$attempt" -eq 2 ]; then
+                echo "::error::ffmpeg could not be installed in 2 bounded attempts" >&2
+                exit 1
+              fi
+              echo "::warning::the ffmpeg install stalled or failed (attempt $attempt); trying once more"
+              sleep 5
+            done
           fi
 
       - name: Judge the captions
