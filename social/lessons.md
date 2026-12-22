@@ -34,6 +34,32 @@ a rule quiet for 8 consecutive weeks across ≥10 briefs is retired, not deleted
 -->
 
 
+### L005 — Write a launch or site-feature beat as a Taylor moment, never as a how-to
+
+- **Status:** active
+- **First seen:** 2026-12-19 (PR #7897)
+- **Times fired:** 1
+- **Last fired:** 2026-12-19 (PR #7897)
+- **Evidence:** [#7848 judge](https://github.com/JW-Incorporated/swift2/pull/7848), [#7850 judge](https://github.com/JW-Incorporated/swift2/pull/7850), [#7897 judge](https://github.com/JW-Incorporated/swift2/pull/7897)
+- **Codify:** —
+
+**You said:** "The lowercase and the 🥹 are a thin layer over a product how-to ("open any story, tap share, copy"). It reads like the site announcing a feature, not a Swiftie gushing about Taylor." (The independent judge on PR #7848. Not the owner; recorded here because five of the six `launch:story-pages` halves drafted 12-17 to 12-19 were scored under 4 on onVoice or notEmbarrassed for this one reason, and neither beat posted.)
+
+**So I:** A `launch:` beat, or any post about something the site does, opens on the Taylor moment the feature shows and stays on it: the feeling first, then one named or dated detail from that moment's own page. The feature gets one clause at most ("it has its own page now") and the link does the rest. Never tap-by-tap steps, never praise of the site or of our own sourcing, never the feature as the subject of the caption. When the calendar beat says "how-to", I show what a fan gets, not the path to it; if that cannot be written as a fan, the beat is skipped and named in the PR body.
+
+### L004 — Put no number, share or comparison in a piece that its sources do not state
+
+- **Status:** active
+- **First seen:** 2026-12-17 (PR #7830)
+- **Times fired:** 1
+- **Last fired:** 2026-12-17 (PR #7830)
+- **Evidence:** [#7830 judge](https://github.com/JW-Incorporated/swift2/pull/7830)
+- **Codify:** —
+
+**You said:** "Neither the reference nor the frames show the full bar's span, so that proportion can't be checked." (The independent judge on PR #7830, scoring `specific` 1 for a caption that said six years "take up almost a third of the bar". Not the owner; recorded here because a reel or a claim nobody else ticks is held on any fact its sources do not state, `docs/decisions.md` 2026-12-21.)
+
+**So I:** Every number, share, ranking and comparison in a caption, on screen or on a slide is one a source I hand the judge states in so many words. A figure I worked out myself (a proportion of a chart, a count across stories, "the longest", "the first") stays out unless a listed source says it; I never give the judge my own arithmetic as the proof. If the beat only works with the derived figure, I pick another beat.
+
 ### L003 — Score every caption against the judge's rubric before the draft PR opens, and rewrite anything under 4
 
 - **Status:** active
