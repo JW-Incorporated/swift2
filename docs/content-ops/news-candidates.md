@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 80
+
+## Taylor Swift Receives Shoutout from 'The Gilded Age' Star
+
+- first seen: 2026-12-22 19:54 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has received a surprise shoutout from a star of 'The Gilded Age', highlighting her influence in the entertainment industry. This acknowledgment comes amidst her ongoing prominence and various endeavors.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gets-surprise-shoutout-183951799.html
+
+## Taylor Swift Choreographer Addresses Pregnancy Rumors
+
+- first seen: 2026-12-22 19:54 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The choreographer for Taylor Swift has publicly commented on the ongoing rumors regarding her potential pregnancy. This statement comes amid speculation from fans and media.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-speaks-pregnancy-185734846.html
+
+## Taylor Swift Wears Festive Outfit at Travis Kelce's Game
+
+- first seen: 2026-12-22 19:54 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift showcased a festive look reminiscent of Mrs. Claus while attending Travis Kelce's pre-Christmas game. Her appearance highlights her support for Kelce during the event.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74770613/taylor-swift-red-dior-pea-coat-travis-kelce-pre-christmas-game-photos/
 
 ## Taylor Swift's Game Day Look Draws Comparison to Wedding Attire
 
@@ -150,10 +174,11 @@ Stories: 77
 ## Taylor Swift and Travis Kelce React to Viral Moment During Game
 
 - first seen: 2026-12-22 06:39 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: Taylor Swift and Travis Kelce's reactions to a humorous moment where a toss from Patrick Mahomes hit Kelce in the helmet have gone viral. The incident has attracted attention on social media.
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-kansas-city-star-1592484/5084275709917-kelce-taylor-swift-s-reactions-as-mahomes-toss-smacks-travis-in-helmet-go-viral
+  - [unverified] The Mary Sue — https://www.themarysue.com/woman-says-her-husband-left-taylor-swifts-wedding-invite-on-read-then-apologized-by-telling-her-it-wouldve-been-hot/
 
 ## Invitation to Taylor Swift's Wedding Deleted, Causing Surprise Reaction
 
