@@ -26,12 +26,20 @@ About 236 days of the year have a usable story for `day`.
 
 `social/queue/story-<day>.json`, `mediaKind: "story"`. The day is the UTC day of `scheduledAt`, and it is the name: a day has one story and one record per platform. `expiresAt` is the end of its kind on that day: 16:00 UTC for `day`, the next midnight UTC for `pick`; any other value is refused. `body` is the list of words on the still, for the approval, the judge and the record; it is never sent, because a story has no caption. The picture is a Git LFS file in `apps/web/public/social/library/stories/`, about 0.3 MB.
 
+## How the judge reads a story
+
+The judge's rubric and the peer reviewer's were written for captions: lowercase, first-person fan gush, no stock question lead. A story has no caption, and most of its words are fixed by the format. Read as a caption, every story fails for being a story: the only one scored so far (PR #7896, 2026-12-19) got formula 3 for "a stock this-or-that quiz lead with a reply call to action. That's normal for a story, but it's still one clear formula frame", and the peer reviewer, which was never told it was a story, gave voice 2 for its capitals and its "Reply with your pick".
+
+Since 2026-12-22 both are told what they are reading (`lib/story-rubric.mjs`): which words belong to the format (the label, the reply line, a headline copied from the archive), that a "This or that" question is the format and not a reflex, and that the score is for what was chosen for this one still: the question and the two things it sets against each other, or the moment it brings back. **The bar is the same**: 4 on every score, 4 on engaging and voice, every check on the still; a question no fan would care to answer still scores 3 or lower, and both texts say so. Captions are read exactly as before (`story-rubric.test.ts` holds the caption prompt and the peer reviewer's prompt to that). The peer reviewer's message also said `PLATFORM: undefined` for every reel, carousel and story, which have `targets`; it now names them.
+
+Not proven offline: the judge is a model, and the calibration set (`judge-calibration/social/`) holds captions only. The first story drafted after this lands shows whether a good one passes; the daily pass-rate alarm (`scripts/watchdog/check-judge-pass-rate.mjs`) counts stories with everything else.
+
 ## Approval
 
 The plan for reels ([`reels.md`](reels.md), "Who approves a reel") holds here too, behind the same switch. The owner accepted it on 2026-12-14. What differs:
 
 - **The message** holds the one still, the words on it and its end, and asks for the ✅ at least two hours before that, because stamp, tests and a poster run need time. After the end there is no message any more and a ✅ does nothing.
-- **A day to approve it.** An "On this day" ends at 16:00 UTC, 8 in the morning in California. So the message has to reach the owner 24 hours before the end, and it goes out when the judge has scored the story. The draft check therefore refuses a story drafted later than 26 hours before its end (two hours for the judge), or scored later than 24 hours before: for `day` that is 14:00 and 16:00 UTC of the day before, for `pick` 22:00 and 24:00 UTC. The planner has to open the PR before that. A story scored in time stays in time, so a late ✅ is not refused for it. The hours are in `lib/story-lead.mjs`.
+- **In time for the veto and the poster.** Nobody approves a story by hand any more (`docs/decisions.md` 2026-12-21), so no day is kept for a tick. After the judge has scored a story, three hours have to be left before its end: the 60-minute veto window, the build in the approval run, and two rounds of the poster. The draft check therefore refuses a story drafted later than 5 hours before its end (two more hours for the judge), or scored later than 3 hours before: for `day` that is 11:00 and 13:00 UTC of its own day, for `pick` 19:00 and 21:00 UTC. Until 2026-12-21 the limits were 26 and 24 hours, and a story the judge scored on its own day was thrown away. A story scored in time stays in time, so the merge is not refused for it. The hours are in `lib/story-lead.mjs`, and the three come from the veto window itself.
 - **The first five** he approves himself, counted apart from reels and carousels.
 
 ## Slots and switches

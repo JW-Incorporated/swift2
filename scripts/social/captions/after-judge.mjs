@@ -9,6 +9,7 @@ import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { isCarouselItem } from '../lib/carousel-item.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, bodyHash } from '../lib/judge-rubric.mjs';
 import { plannerMade } from '../lib/made-by.mjs';
+import { peerHoldLines, peerHoldName } from '../lib/rewrite-reasons.mjs';
 import { readItems } from '../lib/piece-memory.mjs';
 import { loadArchive } from '../links/stories.mjs';
 import { briefOf, needsCaption } from './brief.mjs';
@@ -31,11 +32,12 @@ async function surroundings(now) {
 }
 
 /** Same shape as rewriteItem: `{ item, outcome }`. The note stays in `captionBy`, because a planner's `critique` may hold the judge's record and nothing else. */
-export async function rewriteAfterJudge(item, { reasons = {}, claude = callClaude, now = () => new Date(), around = surroundings, brief = briefOf } = {}) {
+export async function rewriteAfterJudge(item, { reasons = {}, peer = [], claude = callClaude, now = () => new Date(), around = surroundings, brief = briefOf } = {}) {
   const same = (status, reason) => ({ item, outcome: { status, reason } });
   const scores = item.critique?.judge?.scores ?? {};
   const failed = JUDGE_DIMENSIONS.filter((d) => Number.isInteger(scores[d]) && scores[d] < JUDGE_MIN_SCORE);
-  if (!failed.length) return same('skipped', 'no failing judge record to rewrite from');
+  // `peer`: what the peer review held back and new words can mend (lib/rewrite-reasons.mjs).
+  if (!failed.length && !peer.length) return same('skipped', 'no failing judge record to rewrite from');
   if (item.captionBy.afterJudge) return same('skipped', 'already rewritten once — the one-rewrite cap is spent');
   if (failed.some((d) => NOT_THE_WORDS.test(reasons[d] ?? ''))) return same('skipped', 'the judge refused the pictures, and no caption mends that');
   let written;
@@ -43,14 +45,14 @@ export async function rewriteAfterJudge(item, { reasons = {}, claude = callClaud
     const with_ = await around(now().getTime());
     written = await writeCaption(await brief(item, with_), {
       ...with_, claude, now: now().getTime(), name: item.reelId ?? item.pieceId, tries: TRIES, budget: budgetOf(0, TRIES),
-      judged: { body: item.body, reasons: failed.map((d) => `${d} ${scores[d]} of 5: ${reasons[d] ?? 'no reason given'}`) },
+      judged: { body: item.body, reasons: [...failed.map((d) => `${d} ${scores[d]} of 5: ${reasons[d] ?? 'no reason given'}`), ...peerHoldLines(peer)] },
       check: async (body) => (isCarouselItem(item) ? carouselFactIssues({ ...item, body }, with_.archive) : []),
     });
   } catch (err) {
     return same('invalid', err.message);
   }
   if (written.status !== 'ok') return same('rejected', written.why);
-  const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed } } });
+  const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed: [...failed, ...peer.map(peerHoldName)] } } });
   delete next.critique; // its scores were for the old words
-  return { item: next, outcome: { status: 'ok', failed, changes: 'a new caption for the same pictures' } };
+  return { item: next, outcome: { status: 'ok', failed: [...failed, ...peer.map(peerHoldName)], changes: 'a new caption for the same pictures' } };
 }

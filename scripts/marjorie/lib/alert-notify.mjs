@@ -67,6 +67,8 @@ export const HANDLER_CLASS = new Map([
   ['reel-planner', 'redispatch'],
   // Posting or drafting has gone quiet: she diagnoses on the issue, but the owner hears of it the same hour.
   ['social-silence', 'escalate'],
+  // The judge holds back most drafts: the account goes quiet within days, and whether to fix the drafts or the judge is a call.
+  ['judge-pass-rate', 'escalate'],
 ]);
 
 /** Handler classes that end at a founder either way. */

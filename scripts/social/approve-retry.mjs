@@ -12,6 +12,10 @@
 // Approval is sent again, at most MAX_APPROVE_ATTEMPTS times in a row; past that the draft is held and the
 // approval channel is told once, in one line.
 //
+// This runs inside a judge run, so a judge run cancelled on a stamp revert would strand the draft. The sweep
+// (judge-target.mjs decidePr) therefore starts the judge again on a stamp-revert head, under its usual cap of two
+// runs per head commit.
+//
 // Read-only apart from that one Discord line. It never stamps, merges or dispatches: the workflow dispatches
 // social-tree-approve.yml itself when this prints retry=true.
 //
@@ -20,31 +24,12 @@
 import { appendFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
-import { MACHINERY_EMAIL, STAMP_REVERT_SUBJECT_RE, listPages } from './judge-target.mjs';
+import { listPages } from './judge-target.mjs';
+import { MAX_APPROVE_ATTEMPTS, failedAttempts, isStampRevert } from './lib/machinery-commits.mjs';
 import { ghApiJson, normalizePrNumber } from './tree-approve-gate.mjs';
 
-/** Approval attempts in a row that may fail after stamping before the draft is held. */
-export const MAX_APPROVE_ATTEMPTS = 3;
-const STAMP_SUBJECT_RE = /^social: tree-auto approval stamp /;
-
-const subjectOf = (c) => String(c?.commit?.message ?? '').split('\n')[0];
-const ours = (c) => c?.commit?.author?.email === MACHINERY_EMAIL;
-export const isStampRevert = (c) => ours(c) && STAMP_REVERT_SUBJECT_RE.test(subjectOf(c));
-const isStamp = (c) => ours(c) && STAMP_SUBJECT_RE.test(subjectOf(c));
-
-/**
- * How many approval attempts in a row ended with the stamp taken back: the reverts at the tip of the branch,
- * counted back to the first commit that is neither a stamp nor its revert. A new draft commit or a new judge
- * record in between starts the count again. `commits` = the PR's commits, oldest first.
- */
-export function failedAttempts(commits) {
-  let n = 0;
-  for (let i = commits.length - 1; i >= 0; i -= 1) {
-    if (isStampRevert(commits[i])) n += 1;
-    else if (!isStamp(commits[i])) break;
-  }
-  return n;
-}
+// The count and its bound live in lib/machinery-commits.mjs: the sweep (judge-target.mjs) reads the same ones.
+export { MAX_APPROVE_ATTEMPTS, failedAttempts, isStampRevert };
 
 /** `{ reverted, attempts, retry }`. `reverted` is false when the head is no stamp revert: then nothing is sent. */
 export function decideRetry({ repo, pr, ghApi = ghApiJson }) {

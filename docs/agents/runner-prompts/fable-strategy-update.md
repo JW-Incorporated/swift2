@@ -20,6 +20,8 @@ Write the COMPLETE new file to `.scratch/out/growth-strategy.md` with a shell he
 - the bullet lines under `## Owner direction (standing)` are exactly the current file's, character for character: you never add, reword, reorder or drop one (only the owner's own chat message adds an owner line, through a verified path; a plain job re-applies main's section onto your file, and refuses a file with an owner line main lacks). The `## Changelog` is append-only: keep every line and add `- <today UTC> — <what changed> — <why>`;
 - no section is empty, and the file is under 30,000 characters.
 
+**One thing the file never carries: a launch beat written as instructions for using the site** (social strategy §1(a) "Every beat is a Taylor moment", 2026-12-22, lesson L005). The independent judge is calibrated to refuse a caption about what the site does, so every beat of a launch arc is a Taylor moment with the feature in one clause. `scripts/social/launch-beat-docs.test.ts` fails the build on a rewrite that brings the instructions beat back, and the PR then never merges; if an owner steer asks for one, write the steer's intent as a Taylor moment and say so in the Changelog line.
+
 Keep it honest and specific: each bet ranked, each with the metric that proves it and the metric that kills it; mark anything unmeasured `(assumption)`; keep only what changed unless the steer reaches further. Do not write the owner's words anywhere except the Owner direction section.
 
 ## 4. Exit

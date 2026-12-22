@@ -18,6 +18,7 @@ import { recentPostedOpeners } from '../check-drafts.mjs';
 import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { isCarouselItem } from '../lib/carousel-item.mjs';
 import { draftBranches, draftItem, madeByRuns, readItems, runGh } from '../lib/piece-memory.mjs';
+import { resultsText } from '../lib/piece-results.mjs';
 import { loadArchive } from '../links/stories.mjs';
 import { briefOf, needsCaption } from './brief.mjs';
 import { recentCaptions } from './recent.mjs';
@@ -98,6 +99,8 @@ async function gather(now) {
   return {
     tried, archive, budget: budgetOf(calls), checkFor: carouselCheck(archive), posted: items.posted.map(({ data }) => data), openers: await recentPostedOpeners(),
     recent: recentCaptions({ items, branches: draftBranches(), now, readDraft: (draft) => draftItem({ ...draft, repo }) }),
+    // Last week's best and worst pieces with their numbers, from the files growth-snapshot.yml commits; '' when there is nothing to compare.
+    results: resultsText(ROOT, now),
   };
 }
 

@@ -1,11 +1,12 @@
 // What the plan remembers of earlier reels. There is no list of our own: an entry is read back from the reel's
 // queue item, in social/{queue,posted,failed} or in its draft PR (lib/piece-memory.mjs), and, when only the name
 // is left, from the name. What a name cannot say (mood, tune, order, wording) stands in the item, under `madeWith`.
-// Node's own modules only: due.mjs asks this before anything is installed.
+// Node's own modules and files of this repo only: due.mjs asks this before anything is installed.
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seriesTrack } from '../lib/blank-spaces-series.mjs';
+import { isWebId } from '../lib/clue-source.mjs';
 import { DRAFT_PREFIX, draftBranches, draftItem, madeByRuns, readItems, readScheduledItems, runGh } from '../lib/piece-memory.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -66,7 +67,7 @@ export const entryFromId = (id, date, counts = true) => ({ id, date: /\d{4}-\d\d
 /** The entry of a queue item or a record of one. */
 export const entryFromItem = (item, counts = true) => ({
   ...(seriesTrack(item.reelId) && { track: seriesTrack(item.reelId) }), ...item.madeWith, id: item.reelId, date: item.scheduledAt.slice(0, 10), kind: kindOf(item.reelId), counts,
-  stories: (item.sources ?? []).filter((id) => !id.startsWith('clue-')), caption: hashOf(item.body ?? ''),
+  stories: (item.sources ?? []).filter((id) => !isWebId(id)), caption: hashOf(item.body ?? ''),
 });
 
 /** Every reel there was, oldest first. A refused draft is kept with `counts: false`: it never returns, and takes no place in its week. */

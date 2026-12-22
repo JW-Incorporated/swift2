@@ -99,10 +99,30 @@ image or video for the X sibling instead (text-only X is banned).
 | Day | Post | Platform | Job | Media |
 |---|---|---|---|---|
 | 0 | **Announce** | IG + X sibling | One line on what it does. Not "we shipped" — "here's the thing you can now do." | IG: photo tile + the feature mid-use as slide 2. X: the SAME photo as its IG sibling |
-| +2 | **How-to** | IG | Literally where to tap. Assume the reader never found it. | Photo tile + the tap-path screens as later slides |
+| +2 | **A moment it leads to** | IG | One Taylor moment the feature brings a fan to, told the way a fan tells it: the feeling first, then one named or dated detail from that moment's own page. The feature gets one clause and the link does the rest. Never steps, never a tour of the screen (see "Every beat is a Taylor moment" below). | Photo tile + that moment as the feature shows it as slide 2 |
 | +4 | **Example output** | IG + X sibling | One real result the feature produced. The proof it's good. | Photo tile + a screenshot of that actual result |
 | +8 | **Callback** | X | Tie it to a fan use-case; invite a reply ("what did yours give you?"). | A real photo (image or video required) |
 | +14 | *(optional)* **What you did with it** | IG | Only if real replies/DMs exist to quote (with permission). Skip silently otherwise. | Photo tile + the quoted reply as a screenshot |
+
+**Every beat is a Taylor moment (corrected 2026-12-22; lesson L005).** Until
+this date the +2 beat was a how-to, briefed as a walk through the screen, step
+by step. That beat asked for the one thing the independent judge is calibrated
+to refuse: `judge-calibration/social/negatives.jsonl` holds a caption about
+what the site does (`neg-product-announcement-decode`) as a negative on
+`onVoice`, and the rubric names "brand-announcement tone" as unwanted. So the
+arc could not finish, and the record shows it: five of the six
+`launch:story-pages` halves drafted 12-17 to 12-19 were scored under 4 for
+reading like "the site announcing a feature, not a Swiftie gushing about
+Taylor" (PRs #7848, #7850, #7897) and neither the +2 nor the +4 beat posted;
+`launch:mood-chat` closed at 1 of 4 and `launch:shop-the-look` at 3 of 4.
+The judge is right and its bar does not move, so the brief moved. On every beat
+of an arc the subject of the caption is a Taylor moment, and the feature is how
+a fan gets to it: one clause at most, then the link. No beat is briefed as
+instructions for using the site, and no caption praises the site or its
+sourcing. A beat that cannot be written that way is skipped and named in the
+calendar ledger. `scripts/social/launch-beat-docs.test.ts` fails the build if
+the instructions beat comes back here, in the weekly plan prompt or in the
+growth strategy.
 
 **Timing.** Day 0 is the first evening slot ≥24h after the deploy is live on
 www.longlivets.com — never before, because the announce screenshot has to be of
@@ -1449,7 +1469,7 @@ the code is what actually ships and this file is the bug.
    sourcing path (Content Shift, Growth, Tree — the slower, already-judged
    lanes) is unaffected; a human already looks at those before they land.
 2. **Site screenshot** — `mediaKind: "site-screen"`, **Instagram only**, for
-   posts whose subject IS a product surface (a launch, a how-to). Must be a
+   posts whose subject IS a product surface (a launch arc beat). Must be a
    committed `/social/library/` asset. On Instagram, prefer a carousel: Taylor
    photo as the grid tile, the screenshot as slide 2 — the grid shows Taylor
    either way. **X site-screen posts are permanently prohibited**; the X
@@ -1473,8 +1493,8 @@ the code is what actually ships and this file is the bug.
    actual use (a real result on screen, not an empty state or a generic list
    view). It may never be: a bare landing page, a plain article/moment page,
    a letterboxed video-padding frame, or any screenshot whose only content is
-   "the site exists" rather than "look what the site does." If a launch or
-   how-to post has no genuinely cool visual to show, it is
+   "the site exists" rather than "look what the site does." If a launch
+   post has no genuinely cool visual to show, it is
    skipped (or carries a real photo) rather than shipping a flat screenshot —
    same "an empty slot beats a failed one" principle as the photo ladder.
    This is a caption/media judgment call for the drafter, and `check-drafts.mjs`

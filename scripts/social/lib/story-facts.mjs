@@ -3,11 +3,11 @@
 //   pick   a fixed question, plain or naming a song or thing of both (lib/story-picks.mjs), and the names of two eras
 // Runs when the still is built, in the draft gates, and right before it is sent.
 import { altOf, ERA_NAMES, factSlideIssues } from './carousel-facts.mjs';
-import { dayOf, sentences } from './story-item.mjs';
+import { PICK_NOTE, dayOf, sentences } from './story-item.mjs';
 import { questionsFor } from './story-picks.mjs';
 
 export const PICK_LINES = ['Which era are you in today?', 'Which one gets the next listen?', 'You can only keep one on repeat', 'Which era would you relive?', 'One has to win'];
-export const PICK_NOTE = 'Reply with your pick';
+export { PICK_NOTE };
 
 export const storyAlt = (slide) => altOf({ ...slide, title: sentences([slide.label, slide.title, slide.options?.join(' or ')]) });
 /** The sources a still must carry, so that a withdrawn story leads to it. */
