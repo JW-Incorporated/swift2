@@ -32,7 +32,7 @@ A repo variable, read like the other `*_ENABLED` switches: only the exact text `
 
 ## The owner's one-time steps
 
-1. **The channel**: "Long Live Fan Timeline", verified by phone at <https://www.youtube.com/verify>.
+1. **The channel**: "Long Live Fan Timeline" on Marjorie's Google account (`marjorieswift00@gmail.com`), verified by phone at <https://www.youtube.com/verify>.
 2. **A Google Cloud project** (free) at <https://console.cloud.google.com/>: enable "YouTube Data API v3"; on the OAuth consent screen choose External, add the scopes `youtube.upload` and `youtube.readonly`, and **publish the app** ("In production"; while it is "Testing", Google ends the refresh token after 7 days). Then Credentials, Create credentials, OAuth client ID, type **Desktop app**, and download its JSON.
 3. **Sign in once** on the owner's PC, from the repo folder, with the GitHub CLI signed in:
 
@@ -42,7 +42,7 @@ A repo variable, read like the other `*_ENABLED` switches: only the exact text `
 
    The browser opens Google's sign-in (the address is printed too). Pick the account or Brand Account that owns the channel and allow access; nothing is pasted. Google may first warn that the app is not verified: Advanced, then "Go to …" (it is our own app). The helper prints the channel title and, only when it is "Long Live Fan Timeline" (`--channel "<title>"` to expect another), `set YOUTUBE_CLIENT_ID`, `set YOUTUBE_CLIENT_SECRET`, `set YOUTUBE_REFRESH_TOKEN`. The values go to `gh secret set … --repo JW-Incorporated/swift2` on stdin: never printed, never written to disk.
 
-   A brand-new channel can read back with an empty title, so match it by id instead: `--channel-id UCeqprVDTrta_k_ducvR6y1Q` (Long Live Fan Timeline). `--no-open` stops the helper opening a second browser tab; open the printed address yourself. Done this way on 2026-12-20 (project `long-live-youtube`, client `longlive-shorts-uploader`, consent screen In production).
+   A brand-new channel can read back with an empty title, so match it by id instead: `--channel-id UCnARvC4kh0mFUnsTSbgIeLw` (Long Live Fan Timeline, @LongLiveFanTimeline, on **Marjorie's Google account** `marjorieswift00@gmail.com` since 2026-12-22; the owner wants Shorts posted from her account, not theirs. The 2026-12-20 channel `UCeqprVDTrta_k_ducvR6y1Q` on the owner's account was never used). `--no-open` stops the helper opening a second browser tab; open the printed address yourself. Done this way on 2026-12-20 (project `long-live-youtube`, client `longlive-shorts-uploader`, consent screen In production).
 4. **The audit**: submit the YouTube API Services audit form, <https://support.google.com/youtube/contact/yt_api_form>, for the project. **Until it passes, every upload stays private** (above). Google can take weeks.
 
 Then an agent sets the switch: `node scripts/ops/set-switch.mjs YOUTUBE_ENABLED true --reason "the owner signed the YouTube channel in"` (allowlisted, ledgered in `docs/ops/switch-ledger.md`). From the next planner run, new pieces go to YouTube too.
