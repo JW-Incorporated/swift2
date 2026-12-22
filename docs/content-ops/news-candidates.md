@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 70
+Stories: 71
+
+## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
+
+- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: After claims from an insider about Taylor Swift potentially being pregnant, odds for a baby announcement involving Swift and Travis Kelce have been discussed. The speculation surrounding their relationship continues to attract attention.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-announcement-odds/
+
+## Taylor Swift Reconnects with Former Close Friend After Years
+
+- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has reestablished a friendship with a woman who was previously very close to her after years of distance. This reunification has garnered attention in the media.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/lifestyle/music/2026/12/22/taylor-swift-brings-back-woman-who-was-once-inseparable-from-her-after-years-of-estrangement.html
 
 ## Taylor Swift Attends Chiefs vs. Patriots Game Featuring Travis Kelce
 
@@ -588,11 +604,3 @@ Stories: 70
 - summary: The article from USA Today highlights various celebrities, including Taylor Swift, who have undergone significant style transformations in 2026. It explores the evolving fashion choices of these stars.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/18/celebrity-transformations-2026/93282233007/
-
-## Taylor Swift's Former Home in Beverly Hills is Sold
-
-- first seen: 2026-12-19 00:23 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's former residence in Beverly Crest has been sold, as reported by The Real Deal. The property attracted attention in the real estate market following its listing.
-- sources:
-  - [unverified] The Real Deal — https://therealdeal.com/la/2026/12/18/former-taylor-swift-home-in-beverly-crest-sells/
