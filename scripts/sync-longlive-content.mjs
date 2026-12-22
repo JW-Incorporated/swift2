@@ -41,6 +41,7 @@ import { baseMomentId, claimMomentId } from './lib/moment-ids.mjs';
 import { coveredByOf } from './lib/covered-by.mjs';
 import { loadLedger, loadTree, storyNamesByRow } from './lib/seed-moments.mjs';
 import { publishedOnFrom } from './lib/published-on.mjs';
+import { byEraThenStory } from './lib/story-files.mjs';
 
 // slugify now lives in the dependency-free shared module (so the content-engine
 // can import it without @supabase/supabase-js); re-exported here because
@@ -696,7 +697,8 @@ export function seedItemToInput(item) {
 
 /** Fallback source: the local supabase/seed/content/*.mjs files. */
 async function fetchFromLocalFiles() {
-  const files = (await readdir(SEED_DIR)).filter((f) => f.endsWith('.mjs') && f !== '_example.mjs');
+  // Era file first, then its story files: the same order on every file system (scripts/lib/story-files.mjs).
+  const files = (await readdir(SEED_DIR)).filter((f) => f.endsWith('.mjs') && f !== '_example.mjs').sort(byEraThenStory);
 
   const byEra = {};
   const seenIdsByEra = {};

@@ -7,6 +7,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — A new story is a new seed file; the era file takes no new rows
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-21, "for all errors ensure they cannot ever recur"; a data layout, so recorded before the code; reversible, see below).** `supabase/seed/content/` keeps one era file per era (`<era>.mjs`) and gains story files beside it: `<era>.<YYYY-MM-DD>-<name>.mjs`, same shape (`{ eraSlug, items: [ … ] }`). Whoever adds a story writes a new story file. An era file may have its rows changed or removed, never added to. The same goes for the Vault Run's list of live items it has dealt with: new lines go in `supabase/seed/live-items-reviewed/<YYYY-MM-DD>.txt`, and `live-items-reviewed.txt` stays as the record up to today.
+
+**Why.** Every daily content PR appended its stories at the same last line of the same 20,000-line era file, so any two open content PRs conflicted, always. From 2026-12-15 to 12-20 a broken test (#7821) held the daily PRs open together; when it was fixed, #7806 and #7822 landed and #7857 and #7886 could not, and a week of stories (the Oscar shortlist, the birthday dinner) stayed off the site until the conflicts were resolved by hand on 12-21. Two files that do not exist yet cannot conflict.
+
+- **Enforced, not asked.** `check:story-urls` (it already loads the base and the head seed in CI) fails a PR whose era file has more rows than the base and says where the story goes instead (`eraFileGrowth`). `validate:content` checks a story file's name, that it says the era its name says, and that no story gets an id another file of the era already has (`storyFileErrors`, both in `scripts/lib/story-files.mjs`).
+- **What reads the files.** Every loader that lists the folder takes each `.mjs` in it and reads `eraSlug` from the file, so story files need nothing from them. The four that went by file name were changed in the same PR: `scripts/seed-content.mjs` (it emptied an era once per file), `apps/worker/src/extract/context-loader.ts`, `scripts/ops/pipeline-health/collect.mjs` and `scripts/marjorie/content-shipped.mjs`.
+- **Unchanged:** a story's id and slug come from its title and `slug`, never from the file it is in. Existing rows stay where they are; nothing is moved.
+
+**Alternatives considered:** a bot that rebases a conflicting content PR (it can only merge text, and text merges of this file go wrong silently: on 12-21 git joined two `relatedIds` lines into a duplicate key and dropped a link; and two appended blocks need a hand-written separator between them); `merge=union` in `.gitattributes` (GitHub does not apply it to pull requests, and it would produce the same broken joins); one file per day instead of per story (two lanes writing on the same day would both create it); a sub-folder per era (about twenty loaders list the folder flat).
+
+**Not solved by this, on purpose:** two PRs that change the same existing row, or the Clownbot lore file where every sweep bumps the same `updatedOn` line. Those are real conflicts that need a reader. The watchdog now reports any content PR that is still open after 12 hours with a conflict, a red build or as a draft (`scripts/watchdog/check-content-prs.mjs`), and `docs/agents/content-stuck-prs.md` says how to repair each.
+
+**Reversing it:** fold the story files back into the era files with a script. Ids and slugs do not move. `scripts/social/new-on-site.mjs` compares per file, so a fold has to carry its baseline along or the folded stories are announced again.
+
+---
+
 ## 2026-12-21 — No piece waits for the owner's ✅: a claim and a hand-made reel are cleared by the peer review at a stricter bar (supersedes part of 2026-12-17)
 
 **Decision (the owner, in chat, 2026-12-21: "I don't want to ever have to check anything off in discord. You check it off or make it so that the check mark is not required. Use intelligence to check things to make sure they're good."; reversible).** The 2026-12-17 sentence "a claim and a hand-made exception still wait for him" no longer holds. Every IG/X/Facebook-Page piece, those two kinds included, is cleared by the independent judge's peer review, and the Discord message is the heads-up with a veto ("reply or ❌ to stop it"). The owner's ✅ still works as an optional manual override and is never required.

@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { candidateLine, capped, pickForDay, REVIEWED_FILE, reviewedIds, selectCandidates, urlKey, vaultIndex } from './current-tier-candidates.mjs';
+import { candidateLine, capped, pickForDay, reviewedIds, reviewedText, selectCandidates, urlKey, vaultIndex } from './current-tier-candidates.mjs';
 
 const NOW = Date.parse('2026-12-13T00:00:00Z');
 const item = (over = {}) => ({
@@ -43,8 +45,23 @@ describe('selectCandidates', () => {
   });
 
   it('keeps the committed review list readable: every line is a comment or a decision', () => {
-    for (const line of readFileSync(REVIEWED_FILE, 'utf8').split(/\r?\n/).filter(Boolean)) {
+    for (const line of reviewedText().split(/\r?\n/).filter(Boolean)) {
       expect(line).toMatch(/^(#|[0-9a-f-]{36} (promoted|covered|rejected) \d{4}-\d\d-\d\d \S)/);
+    }
+  });
+
+  it('reads the old list and every day file of the folder, so a new day is a new file', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'reviewed-'));
+    try {
+      const [x, y, z] = ['1', '2', '3'].map((n) => n.repeat(8) + '-0000-4000-8000-000000000000') as [string, string, string];
+      writeFileSync(join(dir, 'old.txt'), `${x} covered 2026-12-12 a`);
+      mkdirSync(join(dir, 'days'));
+      writeFileSync(join(dir, 'days', '2026-12-22.txt'), `${y} promoted 2026-12-22 b\n`);
+      writeFileSync(join(dir, 'days', '2026-12-23.txt'), `${z} rejected 2026-12-23 c\n`);
+      expect([...reviewedIds(reviewedText(join(dir, 'old.txt'), join(dir, 'days')))]).toEqual([x, y, z]);
+      expect([...reviewedIds(reviewedText(join(dir, 'old.txt'), join(dir, 'none')))]).toEqual([x]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });

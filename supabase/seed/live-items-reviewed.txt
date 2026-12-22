@@ -1,6 +1,9 @@
 # Live news items the Vault Run has dealt with. scripts/vault/current-tier-candidates.mjs
 # never offers an id listed here again. One line each, newest last:
 #   <live item id> <promoted|covered|rejected> <UTC date> <vault moment title, or why not>
+# Since 2026-12-22 a new line goes in supabase/seed/live-items-reviewed/<UTC date>.txt, one file per day and
+# the same line format, so two open Vault Run PRs never add at the same last line. This file is the record up to
+# then; both are read.
 43575689-6245-426b-a3b9-41928c00704a covered 2026-12-12 Most decorated in VMAs history
 743c9418-c9b4-42e6-9098-7ea74ec5ec81 covered 2026-12-12 At a Toy Story 5 awards Q&A
 e1e8eb7b-337d-4187-8c9d-e11d60017f1a covered 2026-12-12 Julia Roberts interviews Taylor
