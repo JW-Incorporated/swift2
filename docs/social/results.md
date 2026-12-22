@@ -64,6 +64,17 @@ The site counts visits by kind of campaign and by channel, not by piece (`apps/w
 - "Won" and "Flopped" need as many pieces as the mix does: five that settled that week, with 50 views and a watch time. The winner also needs a lead of 25% over the usual result on the same platform. Otherwise it says "too early to say" and how many there were.
 - The first targets are those of the growth plan, section 8. Below five pieces: "not enough data yet". A piece counts once, however many platforms it is on. Pieces that are left out are counted in the text, and a missed goal is never rounded up to a met one.
 
+## What the writers are given
+
+Since 2026-12-21 the numbers go back to the two writers, every day, with no person and no model in between (`scripts/social/lib/piece-results.mjs`, tests beside it):
+
+- **What:** the pieces of the seven whole UTC days before today, ranked by views (reach where a platform gives no views): at most three that did best and three that did worst. Each has its kind, platform, day, first line, views, reach, for a video the average watch time of its length and the share that stayed past 3 seconds, and likes, comments, saves and shares when there were any.
+- **From:** the per-piece files `growth-snapshot.yml` commits daily (`social/metrics/posts/`), `social/posted/`, and for site visits the newest `social/metrics/weekly/<week>.json` of Thursday's `collect.mjs`. Site visits are the count of the piece's campaign family for that week, said to be shared by all its pieces; per piece they are not measured (above). Without a weekly file it says so.
+- **Honest lists:** a number that was not measured is left out, never shown as 0. A piece on several platforms is one row. A piece is never on both lists. A piece at the lowest score is never called best, and when many tie at the bottom the newest are listed and the tie is said. Fewer than two measured pieces, or all the same score: no list, and a sentence why.
+- **Tree** gets it as `results` in `.scratch/tree-inputs.json` (daily draft, event draft and weekly plan share that file); his daily and weekly prompts tell him to take subject, detail and opening from the best and not to open like the worst.
+- **The caption writer** gets it as a `<results>` block in its message (`captions/write.mjs`), marked as data, with the order that no number and no word of it may reach a caption.
+- Thursday's Discord list of best and worst uses the same ranking function.
+
 ## The mix
 
 `social/metrics/reels/mix.json` divides the open reel slots over the formats. It is decided once a week, on Sunday, for the Monday plan. The planner reads it with `loadMix(root)` from `scripts/social/lib/reel-mix.mjs` and gets `shares`, `dropped` and `reasons`. It starts with the Start column of the growth plan, section 3: 3 site cuts, 2 On this day, 1 of each other.

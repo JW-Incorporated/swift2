@@ -6,6 +6,7 @@
 //
 //   node scripts/social/learning/scorecard.mjs --weekly <weekly.json>
 import { readFileSync } from 'node:fs';
+import { rankPieces, scoreOf } from '../lib/piece-results.mjs';
 
 const CHANNEL_NAMES = { instagram: 'Instagram', facebook: 'Facebook', x: 'X', tiktok: 'TikTok', threads: 'Threads', youtube: 'YouTube', reddit: 'Reddit', discord: 'Discord', other: 'other', unknown: 'unknown' };
 const n = (v) => (v === null || v === undefined ? 'not measured' : String(v));
@@ -45,11 +46,9 @@ export function renderScorecard(w) {
   return lines.join('\n');
 }
 
-const scoreOf = (p) => (typeof p.views === 'number' ? p.views : typeof p.reach === 'number' ? p.reach : null);
-
 /** Best 3 and worst 3 by views (reach when a platform gives no views). `''` with fewer than 6 measured pieces, or when all score the same. */
 export function renderBestWorst(w) {
-  const ranked = w.pieces.filter((p) => scoreOf(p) !== null).sort((a, b) => scoreOf(b) - scoreOf(a));
+  const ranked = rankPieces(w.pieces); // the one ranking, shared with what the writers are given (lib/piece-results.mjs)
   if (ranked.length < 6 || scoreOf(ranked[0]) === scoreOf(ranked.at(-1))) return '';
   const line = (p) => `- ${plain(p.campaign ?? p.postId, 60)}${p.url ? ` <${p.url}>` : ''} (${CHANNEL_NAMES[p.platform] ?? p.platform}, ${p.mediaKind}): ${scoreOf(p)} ${typeof p.views === 'number' ? 'views' : 'reach'}`;
   return [`**Best 3 and worst 3 of ${w.week}** (react if you like; nothing waits on it)`, 'Best:', ...ranked.slice(0, 3).map(line), 'Worst:', ...ranked.slice(-3).reverse().map(line)].join('\n');
