@@ -93,7 +93,17 @@ export async function pieceFor(candidate, entries, world) {
   // `world.taken` is what the peer review compares with (taken.mjs). The week's round-up is left to it: the week's news is its subject.
   const free = (...ids) => !ids.some((id) => Object.hasOwn(world.taken ?? {}, id));
   const web = candidate.structures?.[0] === 'web';
-  if (web ? !free(...webSourceIds(candidate.web)) : ['on-this-day', 'clue'].includes(candidate.kind) && !free(...(candidate.clue ? [candidate.clue.id] : []), ...candidate.stories.map(({ id }) => id))) return { why: TAKEN };
+  let shown = [];
+  if (web) {
+    // One web that names a dot or a clue nobody confirmed is left out; the others and every other film are still made.
+    try {
+      shown = webSourceIds(candidate.web);
+    } catch (err) {
+      console.warn(`::warning::reel planner: ${candidate.key} is left out, its web cannot be shown (${err.message})`);
+      return { why: 'its web names something no source confirms' };
+    }
+  }
+  if (web ? !free(...shown) : ['on-this-day', 'clue'].includes(candidate.kind) && !free(...(candidate.clue ? [candidate.clue.id] : []), ...candidate.stories.map(({ id }) => id))) return { why: TAKEN };
   if (candidate.kind === 'site-cut') {
     if (!past.structureRested('site-cut', candidate.structures[0])) return { why: 'the site cut next to it is told the same way' };
     if (!past.erasRested(candidate.eras)) return { why: 'its era was shown just now' };

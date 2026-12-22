@@ -2,14 +2,16 @@
 // ends on. On 2026-12-21 its sources were two stories that are never on screen, so the caption was written about a
 // chart story, the judge found no source for anything in the frames, and the draft was held back (#7975). Before
 // that the same piece failed the caption step three days running (12-18 to 12-20).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { clueSourceText, isWebId, webSourceIds } from '../lib/clue-source.mjs';
 import { readSources } from '../lib/reel-judge.mjs';
 import { loadArchive } from '../studio/archive.mjs';
 import { FORMATS, composePiece } from './compose.mjs';
+import { makeWorld } from './fixture';
 import { loadMaterial } from './material.mjs';
 import { entryFromItem } from './memory.mjs';
 import { bankMoods } from './music.mjs';
+import { pieceFor } from './plan.mjs';
 import { queueItem } from './record.mjs';
 
 type Loose = ReturnType<typeof JSON.parse>;
@@ -75,4 +77,22 @@ describe('a film through the Clue Web, from the real archive', () => {
     }
     expect(made).toBeGreaterThan(0);
   }, 120_000);
+});
+
+describe('a web that names what nobody confirmed', () => {
+  it('is left out with a warning, and stops neither the plan nor the other films', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const web = (taps: string[]) => ({ kind: 'site-cut', key: 'site-web-clues-9', date: DAY, structures: ['web'], eras: [], stories: [], pool: [], needs: 2, web: { taps, open: ['clue-orange-door-showgirl'], trail: 'The Snake' } });
+    expect(await pieceFor(web(['Nobody drew this']), [], makeWorld() as never)).toEqual({ why: 'its web names something no source confirms' });
+    expect(warn.mock.calls[0][0]).toMatch(/^::warning::reel planner: site-web-clues-9 is left out, its web cannot be shown \(no confirmed text for egg-unknown-nobody-drew-this/);
+    // A sound web goes on to the planner's own rules.
+    expect((await pieceFor(web(['The Lover house']), [], makeWorld() as never)).why).toBe('too few rested stories');
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+  it('the planner\'s memory and the sources share one reading of what is a piece of the web', () => {
+    const item = { reelId: 'site-web-clues-1-2026-12-22', scheduledAt: '2026-12-22T20:00:00Z', body: 'b', sources: ['egg-loverhouse-mv', 'clue-orange-door-showgirl', 'vault-red-a'] };
+    expect(entryFromItem(item as never).stories).toEqual(item.sources.filter((id) => !isWebId(id)));
+    expect(entryFromItem(item as never).stories).toEqual(['vault-red-a']);
+  });
 });

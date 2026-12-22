@@ -1,11 +1,12 @@
 // What the plan remembers of earlier reels. There is no list of our own: an entry is read back from the reel's
 // queue item, in social/{queue,posted,failed} or in its draft PR (lib/piece-memory.mjs), and, when only the name
 // is left, from the name. What a name cannot say (mood, tune, order, wording) stands in the item, under `madeWith`.
-// Node's own modules only: due.mjs asks this before anything is installed.
+// Node's own modules and files of this repo only: due.mjs asks this before anything is installed.
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seriesTrack } from '../lib/blank-spaces-series.mjs';
+import { isWebId } from '../lib/clue-source.mjs';
 import { DRAFT_PREFIX, draftBranches, draftItem, madeByRuns, readItems, readScheduledItems, runGh } from '../lib/piece-memory.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -42,8 +43,6 @@ export const REST_DAYS = Object.freeze({ story: 45, clueStory: 27, anniversary: 
 export const REST_PIECES = Object.freeze({ opening: 2, mood: 2, structure: 1 });
 
 const hashOf = (body) => createHash('sha256').update(body.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
-/** A clue or a dot of the Clue Web among a piece's sources (lib/clue-source.mjs): on screen, and no story of the vault. */
-const isWebId = (id) => /^(?:clue|egg)-/.test(id);
 const kindOf = (id) => (/^(week|clue|on-this-day)-/.exec(id)?.[1] ?? (/^site-/.test(id) ? 'site-cut' : 'other'));
 
 /** What a queue item carries for the memory, next to what it says anyway. */
