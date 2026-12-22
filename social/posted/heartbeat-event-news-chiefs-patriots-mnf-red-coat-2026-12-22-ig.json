@@ -1,0 +1,80 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-22T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:chiefs-patriots-mnf-red-coat-2026-12-22",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "body": "OMG Taylor watching a football game is my favorite genre of content ❤️\n\nmonday night at Arrowhead, Chiefs vs Patriots, the week before Christmas, and she was up in the suite in a red coat cheering for Travis.\n\nthen THE moment: Mahomes threw to Travis, the ball bounced right off his helmet, and Taylor let out the most emphatic sigh and dropped her head. honestly, same.\n\n(this photo is an older red-carpet one, not Monday's look, but the red lipstick fits the mood)\n\nhttps://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8013: Taylor at the Chiefs vs. Patriots Monday Night Football game at Arrowhead Stadium, Kansas City, Mon Dec 21, 2026. Sources read: Fox News/OutKick (Dec 21, 2026: the game on ESPN MNF at Arrowhead; a Mahomes pass bounced off Kelce's helmet, Taylor had been cheering, then gave \"an emphatic sigh\" and put her head down in the suite) and Yahoo Sports (\"Taylor Swift wears red coat to watch Travis Kelce and Chiefs at Arrowhead Stadium\"), with Rolling Stone (\"Watch Taylor Swift Cheer on Travis Kelce at Monday Night Chiefs Game\") and Yahoo (\"Taylor Swift Attends Kansas City Chiefs' Pre-Christmas Game Against the New England Patriots\"). Coat designer and the score are left out (not read in a source). Pregnancy speculation some outlets attached is left out (blocklist). Photo is an earlier red-carpet shot, not from this game. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush first, then the dated detail a fan can check: Monday Night Football at Arrowhead, a Mahomes pass off Travis's helmet and Taylor's sigh in the suite. The caption is honest that the photo is an older red look, not this game.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T15:53:10.147Z",
+      "bodyHash": "sha256:6fe6c02a1fd916ec37b64c4271513005664b87cd79b2af94caf9ed5693d65fd2",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about Taylor at a Chiefs game. They cover the elevator album tease, the Sherry Lansing award…",
+          "engaging": "It's built around one specific, funny moment: the ball bouncing off Travis's helmet, then Taylor's sigh and head drop. …",
+          "voice": "It sounds like a real fan: warm and casual, with \"OMG\", \"my favorite genre of content\", \"THE moment\" and \"honestly, sam…"
+        }
+      },
+      "sig": "7d3de9d81290dfeb3d0fe42ba82ae5bea35bd18d3a15067efbc2aa5907f6196d"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-22T15:54:33.241Z",
+    "pr": 8014,
+    "message": "social-tree-approve run 51101756787",
+    "contentHash": "sha256:b0596874c8c3238537c87f2a2fb5770a90a46f76ec921b09e4142c9037301ed1",
+    "mediaDigest": "sha256:21cc216e93c89fd17d389ca5a0e0cfa7488969559e4ef8cb7eb6f43ef5b782f1",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:07b260dd230ea8a536c68e31a3dd475ebf5c73c5ad211f69fac6d1bc99a16f1f",
+    "sig": "hmac-sha256:2978147b42fa7555c34eaad3a325c1eba15b2e2c76fe80ce13f9402a2831e1e4"
+  },
+  "postedAt": "2026-12-22T17:02:00.598Z",
+  "platformPostId": "18149399557577942",
+  "url": "https://www.instagram.com/longlivetscom/",
+  "facebookPostId": "1165693196635001_122128606695407187",
+  "facebookUrl": "https://www.facebook.com/1165693196635001_122128606695407187"
+}

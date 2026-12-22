@@ -1,0 +1,75 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-23",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-23T08:00:00.000Z",
+  "expiresAt": "2026-12-24T00:00:00.000Z",
+  "body": "This or that. Louder in the car: Love Story or Enchanted? Fearless or Speak Now. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-23.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Fearless era. It reads: This or that. Louder in the car: Love Story or Enchanted? Fearless or Speak Now. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "fearless",
+      "otherEraId": "speak-now",
+      "title": "Louder in the car: Love Story or Enchanted?",
+      "options": [
+        "Fearless",
+        "Speak Now"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "fe765fdf8909f7ff336efa1b49d43475c5369b62423aa43959222fffe5aa708d",
+      "bytes": 358205
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T16:37:02.544Z",
+      "bodyHash": "sha256:5453e74eb59a0b0879ff3303bb90c87185282bdf1260256759c30c3be6b15c38",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts asks fans to choose between Love Story and Enchanted. Post 3 talks about Love Story (Taylor's Ve…",
+          "engaging": "It sets two much-loved songs from back-to-back eras against each other. Asking which one you sing louder in the car mak…",
+          "voice": "\"Louder in the car\" is a specific, relatable picture, the sort of thing one fan would ask another. Pitting Fearless aga…"
+        }
+      },
+      "sig": "f9377e42437e24cec34c56d4376362d0ace21671b4f9321e5c333d48f990d962"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-22T16:38:09.636Z",
+    "pr": 8018,
+    "message": "social-tree-approve run 51111762300",
+    "contentHash": "sha256:0aaa260b0edfac107f4ca6dedcd2648422676bb3a43c798c2e2f61242705e9eb",
+    "mediaDigest": "sha256:7ff5c746a8b1623edc4aa1e00b47b76d3cf98a0239c62285afd1e74d9bdd7966",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:0a974584658611a5a8749e5c9fd991281a17011dd444eca80ccda73538408c2f",
+    "sig": "hmac-sha256:cc289266ad691d7f5fde2403bb4ca64168cf48bc3bb3e9d8081af58bf63aa2f0"
+  }
+}

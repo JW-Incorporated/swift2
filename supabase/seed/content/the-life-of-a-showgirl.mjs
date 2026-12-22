@@ -4497,9 +4497,9 @@ export default {
             status: "unconfirmed",
             url: "https://www.deuxmoi.world/news/taylor-swift-stuns-super-bowl-2026-2027-tour",
             sourceTier: "social",
-            lastCheckedOn: "2026-12-04",
+            lastCheckedOn: "2026-12-22",
             note:
-              "A Deuxmoi blind item, lowest tier, self-flagged unconfirmed. No location. Resolves on an official tour announcement; fades if silent. Re-checked 2026-10-24, 2026-11-18: no tour announced. Re-checked 2026-12-04: still none. Taylor told THR (Dec. 2) she has \"no ideas\" yet for following the Eras Tour, which neither confirms nor debunks a 2027 start. Still live.",
+              "A Deuxmoi blind item, lowest tier, self-flagged unconfirmed. No location. Resolves on an official tour announcement; fades if silent. Re-checked 2026-10-24, 11-18, 12-04 and 12-22: no tour announced. Taylor told THR (Dec. 2) she has \"no ideas\" yet for following the Eras Tour, which neither confirms nor debunks a 2027 start. Still live.",
           },
           {
             // Rumor Desk 2026-12-14 (news digest). Yahoo read directly; it
@@ -5588,11 +5588,12 @@ export default {
               'Guest Julian Edelman said on the Dec. 3, 2026 episode of his Gronk & Jules Show that Taylor and Travis sang a duet at the wedding, with Travis taking on "a Barry White song or something" in front of a room full of musicians.',
             reportedBy: 'Billboard (Hannah Dailey)',
             reportedOn: '2026-12-03',
-            status: 'unconfirmed',
+            status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/music-news/taylor-swift-travis-kelce-duet-wedding-1236394121/',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-04',
-            note: 'One named guest\'s on-air recollection, quoted directly by Billboard; the couple have not described a duet themselves, and Edelman hedged on the song. Resolves confirmed if Taylor, Travis or a second named guest describes it, or debunked if either says it did not happen; fades after 45 quiet days. No location beyond MSG, already public.',
+            lastCheckedOn: '2026-12-22',
+            // Re-check 2026-12-22 source: https://www.bustle.com/entertainment/taylor-swift-travis-kelce-sang-at-wedding
+            note: 'Edelman\'s recollection, quoted by Billboard; he hedged on the song and the couple haven\'t described a duet. Re-checked 2026-12-22: partially confirmed. On the Ross Tucker Football Podcast (July 21, per Bustle), host Tucker said Taylor and Travis sang, and best man Jason Kelce said "Trav can sing." The song is unnamed. Confirmed if the couple or a guest names it; fades after 45 quiet days.',
           },
           // PRIVACY-DROPPED (2026-07-19, docs/content-ops/privacy-redlines.md
           // Never-OK #1): an ET honeymoon-location rumor was cut here in
@@ -10339,9 +10340,9 @@ export default {
             reportedOn: '2026-10-15',
             status: 'unconfirmed',
             url: 'https://www.billboard.com/music/awards/grammys-2027-best-song-visual-media-likely-nominees-1236361207/',
-            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony. Re-checked 2026-12-08: unchanged, and nothing resolves before the ceremony.',
+            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony. Re-checked 2026-12-08 and 2026-12-22: unchanged.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-08',
+            lastCheckedOn: '2026-12-22',
           },
           {
             claim:

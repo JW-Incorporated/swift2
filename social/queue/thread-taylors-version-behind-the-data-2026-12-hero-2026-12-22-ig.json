@@ -1,0 +1,80 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "Wikithebeavr (CC BY 4.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_TTPD_Dress.jpg",
+  "altText": [
+    "Taylor Swift on a dark stage in a full-skirted white dress printed with lines of handwriting, striding forward with her microphone thrust high above her tilted-back head, during The Tortured Poets Department set of the Eras Tour, June 2024."
+  ],
+  "scheduledAt": "2026-12-22T22:00:00Z",
+  "campaign": "thread:taylors-version:behind-the-data:2026-12-hero",
+  "photoId": "wikimedia-164040643",
+  "media": [
+    "/social/library/photos/wikimedia-164040643.jpg"
+  ],
+  "body": "still giddy about that night at sofi 😭 august 9, 2023, her final show in los angeles, and taylor just stood up there and announced 1989 (taylor's version) from the stage.\n\nthen the vault. five tracks none of us had heard a single note of, and the titles showed up as symbols before they showed up as words. the whole fandom turned into one giant puzzle group chat, and \"Slut!\" had everyone talking long before anybody actually heard it 🫠\n\nphoto: Wikithebeavr (CC BY 4.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?lens=taylors-version&utm_source=instagram&utm_medium=social&utm_campaign=thread\n\n#taylorswift #taylorsversion #1989taylorsversion #swifties #longlive",
+  "why": "Instagram sibling of the Dec 22 Taylor's Version behind-the-data hero. Same number as X (1989 TV's 5 vault tracks, all previously unreleased), different facet: the Aug 9, 2023 announcement from the stage at the final SoFi show and 'Slut!' driving talk before any audio. All from supabase/seed/lenses/rerecords.mjs rr-1989 (context, vaultHighlight, fanReaction), shown on the /?lens=taylors-version lens. Share hook is the decode memory itself. Photo is the pre-computed pick; its era is deliberately not named.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the giddy feeling of five never-heard songs, then the dated SoFi announcement and the symbol-title puzzle, all on the lens's 1989 card. The photo is a real credited Taylor shot, loosely tied to the subject.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-22T11:07:27.358Z",
+      "fromBodyHash": "sha256:d022e1e8b71c86e8ec17cef375b4707d11d86096c6c62461bc95253981bef207",
+      "changes": "I rewrote the caption to fix the three dimensions that scored low and kept the one that passed.\n\n- **onVoice:** I rewrote the capitalised, documentary-style announcement line (\"Taylor announced... on August 9, 2023\") as lowercase, first-person fan gush. The opener now reads \"still giddy about that night at sofi,\" so the feeling comes first and the date and venue details follow.\n- **formula:** I dropped the closing engagement question (\"which vault title did you work out first?\"). The post now ends on the \"Slut!\" detail. There are no em dashes, contrasts, closing aphorisms or calls to tag a friend.\n- **notEmbarrassed:** The caption now stays in one warm voice from start to finish, without switching from fan to narrator.\n- **specific (kept at 4):** Every original fact is still there: the August 9, 2023 date, the final SoFi show in LA, the announcement from the stage, five vault tracks nobody had heard, titles revealed as symbols first, fans solving them together, and \"Slut!\" getting talked about before anyone heard it. I added nothing new.\n- **Kept as is:** The photo credit, the Instagram link and the hashtags are unchanged. There are 2 emoji.\n- **Sibling check:** The wording and sentence structure are different from the X version, which opens with \"i love that we had to EARN these songs.\""
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T11:07:35.450Z",
+      "bodyHash": "sha256:fd4d3858f313cb82834efd8c5d7dca0d22d3c982bf8de5113a1d5887f2e84ae6",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the 1989 (Taylor's Version) announcement at SoFi or the vault track puzzle. The Love Story…",
+          "engaging": "It brings back a moment fans lived through together: the surprise announcement from the stage, the vault puzzle chaos, …",
+          "voice": "It's lowercase and warm, and \"still giddy\" and \"one giant puzzle group chat\" sound like a real fan sharing a memory. Th…"
+        }
+      },
+      "sig": "e65e145a35199727f8a538666e8226b1e9127513dbdc87b5159ff4fa8b2e29a6"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-22T11:08:43.434Z",
+    "pr": 8008,
+    "message": "social-tree-approve run 51041884209",
+    "contentHash": "sha256:3979e6b8cce497bd5e3f4a9eb107f0324a0dc189c88b9a7255d25ded4780e35f",
+    "mediaDigest": "sha256:d1fc0e0307fde079521e8263988d74b2439efe02917e06b87bf0191712c16967",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:2f1ce300a8c4de8c6f6d968768a6b4eaca51cd9fde2dd98679f28baf59fb3d94",
+    "sig": "hmac-sha256:ea176608dde7c971c87a702990aba9b6630f2c6280c0ee4897aa3d62efae12a1"
+  }
+}
