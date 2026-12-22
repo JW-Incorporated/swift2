@@ -51,6 +51,7 @@ import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { mayRewrite, rewriteAfterJudge } from './captions/after-judge.mjs';
 import { PEER_RUBRIC, peerHoldLines, peerHoldName, peerHolds } from './lib/rewrite-reasons.mjs';
+import { oneLine } from './lib/judge-verdict.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 const URL_RE = /https?:\/\/[^\s)]+/g;
@@ -276,10 +277,14 @@ export function openerContextFor(history, items) {
   return [...history.recentPosted, ...current.values()];
 }
 
-function summaryLine(file, outcome) {
-  if (outcome.status === 'ok') return `- \`${file}\`: rewritten (was below 4 on ${outcome.failed.join(', ')}) — ${outcome.changes || 'no note'}`;
-  if (outcome.status === 'skipped') return `- \`${file}\`: not rewritten (${outcome.reason})`;
-  return `- \`${file}\`: rewrite DISCARDED, the original caption stands (${outcome.reason})`;
+// `changes` and `reason` can be the model's own words, and this summary can be the last thing in the PR comment:
+// kept to one line with no HTML comment, so nothing in them is ever read as the judge's verdict marker (lib/judge-verdict.mjs).
+const NOTE_MAX = 500;
+export function summaryLine(file, outcome) {
+  const note = (text) => oneLine(text, NOTE_MAX);
+  if (outcome.status === 'ok') return `- \`${file}\`: rewritten (was below 4 on ${outcome.failed.join(', ')}) — ${note(outcome.changes) || 'no note'}`;
+  if (outcome.status === 'skipped') return `- \`${file}\`: not rewritten (${note(outcome.reason)})`;
+  return `- \`${file}\`: rewrite DISCARDED, the original caption stands (${note(outcome.reason)})`;
 }
 
 async function main() {

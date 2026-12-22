@@ -19,10 +19,11 @@ import { strictReview } from './reel-item.mjs';
 export const VERDICT_VERSION = 1;
 const MARK = 'social-judge-verdict';
 const WHY_MAX = 200;
-const oneLine = (text) => {
+/** Words a model wrote, made safe to print in the PR comment: one line, no HTML comment, no code span, at most `max` long. */
+export const oneLine = (text, max = WHY_MAX) => {
   // "--" would end the HTML comment the marker sits in, and a backtick would break the summary's code spans.
   const s = String(text ?? '').replace(/-{2,}/g, '-').replace(/[`<>]/g, ' ').replace(/\s+/g, ' ').trim();
-  return s.length > WHY_MAX ? `${s.slice(0, WHY_MAX - 1)}…` : s;
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 };
 
 /**
