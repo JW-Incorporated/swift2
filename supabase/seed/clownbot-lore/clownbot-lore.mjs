@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-12-20',
+  updatedOn: '2026-12-22',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -259,11 +259,16 @@ export default {
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-10 (Vault Run): no re-record announced; the Dec. 7-10 digest carries only fan readings. Status unchanged.
       // Rechecked 2026-12-12 (Vault Run): the Dec. 11-12 digest has fan theories of a birthday (Dec. 13) announcement (Billboard headline, not read: gated), but nothing announced. Status unchanged.
-      lastCheckedOn: '2026-12-12',
+      // Rechecked 2026-12-22 (Vault Run): nothing announced through Dec. 22; added the Dec. 14 HITS Daily Double "early next year" report (anonymous insiders, the vault carries it as an unconfirmed rumor). Status unchanged.
+      lastCheckedOn: '2026-12-22',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
-        'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
+        'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. On 14 December 2026 the trade HITS Daily Double wrote that "insiders say a new (TV) album is coming early next year," without naming the album; nothing has been announced. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
       sources: [
+        {
+          name: 'Yahoo Entertainment (reporting HITS Daily Double)',
+          url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/album-coming-early-next-taylor-140442398.html',
+        },
         {
           name: 'Rolling Stone',
           url: 'https://www.rollingstone.com/music/music-news/taylor-swift-reputation-taylors-version-not-releasing-1235351379/',
@@ -363,7 +368,8 @@ export default {
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has nothing on the orange-door videos or the AI accusations; status unchanged.
       // Rechecked 2026-12-10 (Vault Run): nothing new in the digest; status unchanged.
       // Rechecked 2026-12-12 (Vault Run): nothing in the Dec. 11-12 digest touches this; status unchanged.
-      lastCheckedOn: '2026-12-12',
+      // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
+      lastCheckedOn: '2026-12-22',
       headline: '#SwiftiesAgainstAI: the orange-door videos and the generative-AI accusations',
       detail:
         "Fans spotted artefacts in the orange-door promo videos — a bartender's finger blending into a napkin, gym equipment whose handles did not line up — and accused her team of using generative AI. The hashtag #SwiftiesAgainstAI came largely from inside the fandom, not from detractors. Reported widely; her team has neither confirmed nor denied it. Status stays `reported`, not `confirmed`: the accusation is documented, the AI use is not.",
@@ -411,7 +417,8 @@ export default {
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-10 (Vault Run): no release tied to the clue; status unchanged.
       // Rechecked 2026-12-12 (Vault Run): no release tied to the clue; fans are tipping a Dec. 13 birthday announcement (Billboard headline, gated), nothing announced. Status unchanged.
-      lastCheckedOn: '2026-12-12',
+      // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
+      lastCheckedOn: '2026-12-22',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
         'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among the debut re-record, Reputation, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
@@ -454,7 +461,8 @@ export default {
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-10 (Vault Run): no TS13 announcement; fans have moved on to bow and flower-pin readings (Vogue, Cosmopolitan, Dec. 9). Status unchanged.
       // Rechecked 2026-12-12 (Vault Run): no TS13 announcement; birthday-announcement theories (Billboard headline, gated) are speculation only. Status unchanged.
-      lastCheckedOn: '2026-12-12',
+      // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
+      lastCheckedOn: '2026-12-22',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
         'Fans have linked a floral lilac dress Taylor wore on a London outing to the lilac floor 13 of the elevator in the “Bejeweled” video, and argued that it foreshadows the main color of TS13. The visual details and the fan theory are documented; neither Taylor nor her team has confirmed any of it.',
