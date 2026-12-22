@@ -1,10 +1,6 @@
 {
   "mediaKind": "reel",
   "reelId": "blank-spaces-rel-gyllenhaal-2026-12-21",
-  "targets": [
-    "instagram",
-    "facebook"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-21T20:00:00Z",
   "title": "Three months, ten minutes",
@@ -94,5 +90,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:1dd85299ecd915e5c2f1d24a1f715c2e7728bbaeaa203f8322e3ebaa52ec5484",
     "sig": "hmac-sha256:51f480971bd737866bab95c85c2619ed007a07c4344dea7df7d5b25e6ecaa118"
-  }
+  },
+  "platform": "instagram",
+  "postedAt": "2026-12-22T06:01:49.638Z",
+  "platformPostId": "18188460736437870",
+  "url": "https://www.instagram.com/reel/DhPXXPXuOA7/"
 }
