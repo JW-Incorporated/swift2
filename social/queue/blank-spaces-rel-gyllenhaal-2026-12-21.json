@@ -61,7 +61,7 @@
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-22T02:57:50.588Z",
+      "at": "2026-12-22T03:11:42.094Z",
       "bodyHash": "sha256:7d983cd324db82f85432f0cdfbc1d95fd8bcdf84e194b9a390b21900e1ac9928",
       "review": {
         "v": 1,
@@ -71,16 +71,16 @@
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "None of the past posts covers the Jake Gyllenhaal / Red chapter. The earlier Blank Spaces posts were about John Mayer (…",
-          "engaging": "All Too Well (10 Minute Version) hitting No. 1 is a beloved win, and singing the whole thing start to finish is somethi…",
-          "voice": "It's lowercase and excited (\"a TEN minute song!!\"), and the scarf emoji is a real in-joke. The personal singalong confe…"
+          "duplicate": "The past Blank Spaces posts covered the John Mayer chapter and the 1989 solo chapter. This one covers the Jake Gyllenha…",
+          "engaging": "All Too Well (10 Minute Version) is one of the most-loved Swiftie topics. The no. 1 fact, the nod to The Moment I Knew …",
+          "voice": "It's lowercase and warm, with the scarf emoji in-joke and a personal line about singing the whole song start to finish …"
         },
         "facts": {
           "supported": true,
           "unsupported": ""
         }
       },
-      "sig": "a82242321423e14c4b50d8b7b1a59292610bc14a6d1b277897976cfb7cd55b17"
+      "sig": "bffe0b4bd27500bfaefd46e8ed9ef2cdf2c12d8a4ebc15d04aac72986ef72a98"
     }
   }
 }
