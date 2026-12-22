@@ -83,7 +83,7 @@ describe('social-tree-approve.yml', () => {
   });
 
   it('M5: a failure after the stamp was pushed reverts the stamp commit (or closes the PR)', () => {
-    expect(wf).toContain("if: failure() && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
+    expect(wf).toContain("if: (failure() || cancelled()) && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
     expect(wf).toContain('git revert --no-edit "$STAMP_SHA"');
     expect(wf).toContain('gh pr close "$PR"');
   });
