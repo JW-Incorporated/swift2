@@ -2,6 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { handlerClass, isFounderFacing } from '../marjorie/lib/alert-notify.mjs';
+import { matchAlertTitle } from '../marjorie/lib/alert-router.mjs';
 import { FIRST_RUN_GRACE_H, SELF_TITLE, TITLE, alertBody, collect, fetchLastSuccess, fetchRecentSuccesses, hasNewMember, labelOf, lastSuccessFrom, loadRegistry, main, staleness } from './check-cadence.mjs';
 import { cronIntervalHours, extractScheduleCrons } from './cron-maxage-hours.mjs';
 import { EXCLUDE, clockWorkflows, listScheduledWorkflows } from './scheduled-failures.mjs';
@@ -261,6 +263,18 @@ describe('main', () => {
     expect(body).toContain('- `x.yml`: last success 9h ago (expected within 3h)');
     expect(body).toContain('- y.yml (paused: Y_ENABLED is not true)');
     expect(body).not.toMatch(/—/);
+  });
+});
+
+describe('who hears of it', () => {
+  it('a dead watchdog pages the owner at once, by its own router row', () => {
+    expect(matchAlertTitle(SELF_TITLE)).toBe('watchdog-down');
+    expect(handlerClass(SELF_TITLE)).toBe('escalate');
+    expect(isFounderFacing(SELF_TITLE)).toBe(true);
+  });
+  it('a stale job goes to Marjorie first, as before (she re-dispatches once; the owner hears at 24h)', () => {
+    expect(matchAlertTitle(TITLE)).toBe('scheduled-workflows-not-succeeding');
+    expect(isFounderFacing(TITLE)).toBe(false);
   });
 });
 

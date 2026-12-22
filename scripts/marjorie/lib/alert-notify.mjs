@@ -67,6 +67,9 @@ export const HANDLER_CLASS = new Map([
   ['reel-planner', 'redispatch'],
   // Posting or drafting has gone quiet: she diagnoses on the issue, but the owner hears of it the same hour.
   ['social-silence', 'escalate'],
+  // Every pull request is blocked, or nothing is watching at all: the owner hears of it the same hour.
+  ['main-red', 'escalate'],
+  ['watchdog-down', 'escalate'],
 ]);
 
 /** Handler classes that end at a founder either way. */

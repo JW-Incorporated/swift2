@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isFounderFacing } from '../marjorie/lib/alert-notify.mjs';
+import { handlerClass, isFounderFacing } from '../marjorie/lib/alert-notify.mjs';
+import { matchAlertTitle } from '../marjorie/lib/alert-router.mjs';
 import { CI_WORKFLOW, TITLE, alertBody, main, redStreak } from './check-main-red.mjs';
 
 const build = (createdAt: string, conclusion: string | null, extra = {}) => ({ status: conclusion ? 'completed' : 'in_progress', conclusion, createdAt, url: `https://example.test/${createdAt}`, displayTitle: `push at ${createdAt}`, ...extra });
@@ -59,7 +60,9 @@ describe('main', () => {
     expect(calls[0].slice(0, 2)).toEqual(['open', TITLE]);
     expect(calls[0][2]).toMatchObject({ ALERT_IF_OPEN: 'skip', ALERT_MENTION_FOUNDER: '1' });
     expect(calls[0][3]).toContain('Turned red with: https://example.test/2026-12-21T18:13:54Z');
-    expect(calls[0][3]).toContain('Red builds in a row: 2');
+    expect(calls[0][3]).toContain('Red CI runs in a row: 2');
+    // It reads the whole run, and says so: not "the build check failed".
+    expect(calls[0][3]).toContain('The newest finished CI run (`ci.yml`) of a push to main failed');
   });
   it('closes on the first green build', () => {
     expect(go(DEC21.slice(1)).calls.map(([a, t]) => `${a}:${t}`)).toEqual([`close:${TITLE}`]);
@@ -76,6 +79,10 @@ describe('main', () => {
 describe('the page reaches a person within the hour', () => {
   it('is founder-facing: no routine holds the Discord line for 24 hours', () => {
     expect(isFounderFacing(TITLE)).toBe(true);
+  });
+  it('is loud by a rule, not by being unknown: its own router row, class escalate', () => {
+    expect(matchAlertTitle(TITLE)).toBe('main-red');
+    expect(handlerClass(TITLE)).toBe('escalate');
   });
   it('runs in watchdog.yml on every trigger, the hourly clock run included', () => {
     const text = readFileSync(path.join(__dirname, '../../.github/workflows/watchdog.yml'), 'utf8');

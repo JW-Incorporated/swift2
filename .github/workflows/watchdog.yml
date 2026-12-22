@@ -355,8 +355,8 @@ jobs:
         run: node scripts/watchdog/check-cadence.mjs --alerts
 
       # Red main (2026-12-21: red for seven hours, every PR blocked, nobody told). On EVERY trigger:
-      # the newest finished build of a push to main failed -> one alert, the owner paged when it
-      # opens; closes on the first green build. Logic: scripts/watchdog/check-main-red.mjs.
+      # the newest finished CI run (ci.yml, the whole run) of a push to main failed -> one alert,
+      # the owner paged when it opens; closes on the first green run. Logic: scripts/watchdog/check-main-red.mjs.
       - name: Main is red
         if: (!cancelled())
         timeout-minutes: 5

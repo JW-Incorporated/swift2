@@ -123,6 +123,8 @@ describe('isFounderFacing', () => {
       'format-planner',
       'reel-planner',
       'social-silence',
+      'main-red',
+      'watchdog-down',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();
     expect(HANDLER_CLASS.size).toBe(keys.length);

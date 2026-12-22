@@ -6,8 +6,10 @@
 // next morning's brief. This opens one alert and pages the owner on the first hourly look that
 // finds the newest finished build on main failed; it closes itself on the first green build.
 //
-// Only finished builds of pushes to main count. A build still running says nothing yet, and a
-// cancelled one was replaced by a newer push.
+// "A build" here is one whole run of ci.yml for a push to main, with all its jobs: the run's own
+// conclusion is read, not the single check named `build`. (That check is ci.yml's last job and
+// fails whenever another job of the run did, so the two agree.) Only finished runs count. One
+// still running says nothing yet, and a cancelled one was replaced by a newer push.
 //
 //   node scripts/watchdog/check-main-red.mjs            verdict only, opens nothing
 //   node scripts/watchdog/check-main-red.mjs --alerts   also open/close through upsert-alert.sh
@@ -42,12 +44,12 @@ const line = (r) => `${r.url} (${String(r.displayTitle ?? '').slice(0, 80)}, sta
 
 export function alertBody(streak) {
   return [
-    `**main is red.** The newest finished build on main failed, so the required \`build\` check fails on every open pull request until main is green again.`,
+    `**main is red.** The newest finished CI run (\`ci.yml\`) of a push to main failed. Every pull request is tested merged with main, so its required \`build\` check fails for the same reason until main is green again.`,
     '',
     `- Turned red with: ${line(streak.first)}`,
-    ...(streak.count > 1 ? [`- Newest red build: ${line(streak.newest)}`, `- Red builds in a row: ${streak.count}`] : []),
+    ...(streak.count > 1 ? [`- Newest red run: ${line(streak.newest)}`, `- Red CI runs in a row: ${streak.count}`] : []),
     '',
-    'Open the first red build, read the failed step, and fix or revert the change that broke it. This alert closes itself on the first green build.',
+    'Open the first red run, read the failed step, and fix or revert the change that broke it. This alert closes itself on the first green run.',
     '',
   ].join('\n');
 }
@@ -59,15 +61,15 @@ export function main({ env = process.env, argv = process.argv.slice(2), run = gh
     streak = redStreak(JSON.parse(run(['run', 'list', ...(repo ? ['--repo', repo] : []), '--workflow', CI_WORKFLOW, '--branch', 'main', '--event', 'push', '--limit', '30', '--json', 'databaseId,status,conclusion,createdAt,url,displayTitle'])));
   } catch (error) {
     // A lookup that failed proves nothing: the alert stays as it is.
-    log(`::warning::check-main-red: could not list builds on main (${error.message}); alert unchanged`);
+    log(`::warning::check-main-red: could not list the CI runs on main (${error.message}); alert unchanged`);
     return 0;
   }
-  log(streak ? `check-main-red: RED, ${streak.count} build(s) in a row since ${streak.first.createdAt}` : 'check-main-red: main is green');
+  log(streak ? `check-main-red: RED, ${streak.count} CI run(s) in a row since ${streak.first.createdAt}` : 'check-main-red: main is green');
   if (!argv.includes('--alerts')) return streak ? 1 : 0;
   const dir = mkdtempSync(path.join(tmpdir(), 'check-main-red-'));
   try {
     const file = path.join(dir, 'body.md');
-    writeFileSync(file, streak ? alertBody(streak) : 'The newest finished build on main is green.\n');
+    writeFileSync(file, streak ? alertBody(streak) : 'The newest finished CI run (`ci.yml`) of a push to main is green.\n');
     // Hourly: a standing alert is neither re-commented nor re-announced. The owner is paged when it opens.
     const status = streak ? upsert('open', TITLE, file, { ...env, ALERT_IF_OPEN: 'skip', ALERT_MENTION_FOUNDER: '1' }) : upsert('close', TITLE, file, env);
     return status === 0 ? 0 : 1;
