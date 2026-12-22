@@ -133,3 +133,20 @@ One title per problem. It opens once and closes itself, by the same route as the
 - TikTok's key has no end date that we can read.
 - When a part of the daily snapshot fails, the rest is still committed and the run ends red. Two red runs in a row raise the general "failed its last 2 scheduled runs" alert.
 - Without `--alerts` the script only prints.
+
+### Does every format still come out
+
+The alerts above look at one stage each, and the planners' own alerts go to Marjorie, who restarts a planner without telling anyone. So between 2026-12-14 and 12-21 eleven reels, swipe posts and stories were drafted, one was published, no story ever went out, and the owner heard nothing. `scripts/watchdog/check-format-output.mjs` (daily, `watchdog.yml` step "Format output alarm") counts what came out, per format, and reaches the owner's channel by the route of the silence alarms (Marjorie row `social-silence`, class `escalate`).
+
+| Format | Drafts are | 0 drafted for | 0 published for |
+|---|---|---|---|
+| Photo posts | `tree/draft/<date>` | 3 days | 3 days |
+| News posts | `tree/draft/<date>-event-<n>` | 7 days in which the news finder handed Tree a story at least a day ago | 7 days in which a news draft was opened at least two days ago |
+| Reels | `tree/draft/reel-*` | 4 days (the reel planner's number) | 7 days |
+| Swipe posts | `tree/draft/carousel-*` | 9 days (the format planner's number) | 14 days |
+| Stories | `tree/draft/story-*` | 5 days (the format planner's number) | 7 days |
+
+- One title per format, `Watchdog: <format> stopped coming out`, plus one for the check itself. Each opens once, is commented daily while it holds, and closes itself. The body names the leg and the funnel of the last 15 days (drafted, merged, closed unmerged, open, published).
+- Published means a record in `social/posted/` for Instagram, X or Facebook, on main or on the poster's ledger branch. A piece on several platforms counts once.
+- A format owes nothing while `SOCIAL_FREEZE` is set, while one of its switches is off, or before it has been on for a whole window (the switch ledger says since when). A freeze that changed inside a window leaves the alert as it is.
+- It does not replace the stage alerts: those say why, this says that.
