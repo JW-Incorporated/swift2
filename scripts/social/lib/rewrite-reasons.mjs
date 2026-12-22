@@ -4,6 +4,7 @@
 // from"), or was rewritten for its scores, passed them and was held on the peer check nobody had told the writer
 // about (#7897: 4/4/4/4 after the rewrite, held on engaging 3). It then died with a line in a PR nobody reads.
 //
+// A strict piece held only on `specific` 4 of 5 (every fact supported) is rewritten too: see SPECIFIC_ONLY.
 // The bar does not move: the rewrite is still one per draft, and its result goes back through the same judge and
 // the same peer review. A duplicate is not handed to the rewriter: new words do not make it another post.
 // Pure, so judge-drafts.mjs, rewrite-drafts.mjs, captions/after-judge.mjs and rescue-refused-draft.mjs share it.
@@ -12,6 +13,14 @@ import { strictReview } from './reel-item.mjs';
 
 /** The peer checks that new words can mend. */
 export const REWRITABLE_PEER_CHECKS = ['engaging', 'voice'];
+/**
+ * The strict bar's "facts" check holds a piece for two different reasons (docs/decisions.md 2026-12-21, addendum 2026-12-22).
+ * Only the second is mended by new words: every fact IS supported but the judge's `specific` is 4 and the bar is 5. An
+ * unsupported fact, or facts that were never checked, stays final: a rewrite cannot be trusted to remove or re-source them.
+ */
+export const SPECIFIC_ONLY = /^judge specific \d\/5, needs/;
+/** What the rewriter is told for a specific-only hold: sharper, and nothing new. */
+export const SPECIFIC_ONLY_NOTE = "every fact in the caption is backed by the sources, but the caption is not specific enough (a piece nobody else ticks needs a 5). Make it more specific using ONLY facts the story sources and the film already give you: a name, a date, a number or a detail that is there. Add no claim that they do not state.";
 /** The reviewer's own reason travels to the rewriter in full, up to this many characters (the signed record keeps 120). */
 export const PEER_REASON_MAX = 600;
 
@@ -32,14 +41,14 @@ export function peerHolds(item, full = {}) {
   // A duplicate ends it: on a deterministic hit the reviewer was never asked, so engaging and voice are only "not reviewed".
   if (failed.some((f) => f.check === 'duplicate')) return [];
   return failed
-    .filter((f) => REWRITABLE_PEER_CHECKS.includes(f.check))
+    .filter((f) => REWRITABLE_PEER_CHECKS.includes(f.check) || (f.check === 'facts' && SPECIFIC_ONLY.test(f.why)))
     // "judge onVoice 3/5" only repeats a low score the rewriter is already told about; "not reviewed" tells it nothing.
-    .filter((f) => !/^judge /.test(f.why) && f.why !== 'not reviewed')
-    .map((f) => ({ check: f.check, why: f.why, reason: clean(full?.[f.check]) }));
+    .filter((f) => f.check === 'facts' || (!/^judge /.test(f.why) && f.why !== 'not reviewed'))
+    .map((f) => ({ check: f.check, why: f.why, reason: f.check === 'facts' ? SPECIFIC_ONLY_NOTE : clean(full?.[f.check]) }));
 }
 
 /** One line per hold for the rewriter's <judge> block. */
-export const peerHoldLines = (holds) => holds.map((h) => `peer review, ${h.check}: ${clean(h.why)}${h.reason && !h.why.includes(h.reason) ? `. The reviewer wrote: ${h.reason}` : ''}`);
+export const peerHoldLines = (holds) => holds.map((h) => (h.check === 'facts' ? `peer review, facts: ${clean(h.why)}. ${h.reason}` : `peer review, ${h.check}: ${clean(h.why)}${h.reason && !h.why.includes(h.reason) ? `. The reviewer wrote: ${h.reason}` : ''}`));
 
 /** How a hold is named in a summary line and in the rescue's close comment. */
 export const peerHoldName = (h) => `peer review ${h.check}`;
