@@ -1,0 +1,142 @@
+{
+  "mediaKind": "reel",
+  "reelId": "on-this-day-our-song-becomes-her-first-no-1-2026",
+  "format": "on-this-day",
+  "targets": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-22T15:00:00Z",
+  "expiresAt": "2026-12-23T04:00:00Z",
+  "title": "Our Song becomes her first No. 1",
+  "body": "a song for a ninth-grade talent show doing six weeks at No. 1 on Hot Country Songs is the best homework ever turned in\neverybody sitting in that talent show audience, i envy every single one of you\n\nhttps://www.longlivets.com/story/our-song-becomes-her-first-no-1\na video made by fans #swiftie #taylorswift",
+  "media": [
+    "/social/library/reels/on-this-day-our-song-becomes-her-first-no-1-2026.jpg"
+  ],
+  "video": {
+    "sha256": "2e01b6edcb3045e3d9cbe67d30fc3ad4131da5dc407a36587f2ac97825e7d09d",
+    "bytes": 7885130,
+    "durationSec": 14.467,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "she wrote it for school",
+    "19 years ago today",
+    "it went to No. 1",
+    "and stayed six weeks",
+    "the school song, all grown up",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 1.4,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ],
+      "words": [
+        "she wrote it for school"
+      ]
+    },
+    {
+      "at": 1.4,
+      "until": 2.9,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ]
+    },
+    {
+      "at": 2.9,
+      "until": 4.3,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ],
+      "words": [
+        "19 years ago today"
+      ]
+    },
+    {
+      "at": 4.3,
+      "until": 5.8,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ]
+    },
+    {
+      "at": 5.8,
+      "until": 7.2,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ],
+      "words": [
+        "it went to No. 1"
+      ]
+    },
+    {
+      "at": 7.2,
+      "until": 8.7,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ]
+    },
+    {
+      "at": 8.7,
+      "until": 10.8,
+      "shows": "the page of a story",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ],
+      "words": [
+        "and stayed six weeks"
+      ]
+    },
+    {
+      "at": 10.8,
+      "until": 14.5,
+      "shows": "the page of a story",
+      "stories": [
+        "vault-debut-our-song-becomes-her-first-no-1"
+      ],
+      "words": [
+        "the school song, all grown up",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "vault-debut-our-song-becomes-her-first-no-1"
+  ],
+  "campaign": "reel:on-this-day",
+  "why": "Made by the reel planner: on-this-day, told as \"script: told\".",
+  "madeWith": {
+    "structure": "script",
+    "order": "told",
+    "opening": "photo-our-song-becomes-her-first-no-1",
+    "mood": "bank.piano-and-band",
+    "track": "bank.piano-and-band.20",
+    "feeling": 15,
+    "ask": 1,
+    "sign": 19,
+    "question": 541,
+    "eras": []
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-22T16:18:10.856Z",
+    "tries": 1,
+    "bodyHash": "sha256:5b107f5b66a5e37bd73a3c34a2220f8771d9fcc256f42b96995a7c008552fe55"
+  },
+  "madeBy": "planner"
+}
