@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 76
 
 ## Taylor Swift and Travis Kelce React to Viral Moment During Game
 
@@ -111,7 +111,7 @@ Stories: 77
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 8
+- verification_status: corroborated | source_count: 9
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
@@ -121,15 +121,8 @@ Stories: 77
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
   - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-red-hot-052703452.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-stuns-chiefs-red-021155917.html
-
-## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
-
-- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: After claims from an insider about Taylor Swift potentially being pregnant, odds for a baby announcement involving Swift and Travis Kelce have been discussed. The speculation surrounding their relationship continues to attract attention.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-announcement-odds/
 
 ## Taylor Swift Reconnects with Former Close Friend After Years
 
@@ -138,6 +131,14 @@ Stories: 77
 - summary: Taylor Swift has reestablished a friendship with a woman who was previously very close to her after years of distance. This reunification has garnered attention in the media.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/lifestyle/music/2026/12/22/taylor-swift-brings-back-woman-who-was-once-inseparable-from-her-after-years-of-estrangement.html
+
+## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
+
+- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: After claims from an insider about Taylor Swift potentially being pregnant, odds for a baby announcement involving Swift and Travis Kelce have been discussed. The speculation surrounding their relationship continues to attract attention.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-announcement-odds/
 
 ## Taylor Swift Attends Chiefs vs. Patriots Game Featuring Travis Kelce
 
@@ -652,11 +653,3 @@ Stories: 77
 - summary: An article explores Taylor Swift's living room design, highlighting its vintage prints, marble elements, and warm red accents. The space reflects a nostalgic aesthetic through careful layering of decor.
 - sources:
   - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-layered-red-living-room
-
-## Taylor Swift and Travis Kelce Gift Chiefs Workers Generous Christmas Presents
-
-- first seen: 2026-12-19 07:10 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce surprised workers of the Kansas City Chiefs by giving them generous Christmas gifts. The act of kindness highlights their relationship and goodwill towards others.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-gave-cash-chiefs-workers-christmas-gifts-12356831
