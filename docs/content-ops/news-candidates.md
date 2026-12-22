@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 75
+
+## Taylor Swift Supports Travis Kelce in Chiefs Red at NFL Game
+
+- first seen: 2026-12-22 03:39 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted at an NFL game supporting Travis Kelce, showcasing her fashionable choice of Chiefs red. Her appearance highlights her continued support for the athlete.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438993/taylor-swift-supports-travis-kelce-at-chiefs-vs-patriots-game
 
 ## Taylor Swift Seen at Chiefs vs Patriots Game
 
@@ -70,13 +78,15 @@ Stories: 74
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 6
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
   - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-stuns-chiefs-red-021155917.html
 
 ## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
 
