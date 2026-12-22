@@ -47,7 +47,7 @@ export default {
             accessed_at: '2026-12-22',
             reliability_score: 4,
             notes:
-              'By Arushi Jacob, Dec. 22, 2026; page text read directly. Primary for the cherry-red Dior peacoat with black buttons, the black turtleneck, the matte red lip, eyeliner and hair, the private box, every home game this season, and first appearance since her Dec. 13 birthday.',
+              'By Arushi Jacob, Dec. 22, 2026; page text read directly. Primary for the cherry-red Dior peacoat with black buttons, the black turtleneck, the matte red lip, eyeliner and hair, the private box, every home game this season, and first appearance at one of his games since her Dec. 13 birthday.',
           },
           {
             outlet: 'Elle',
