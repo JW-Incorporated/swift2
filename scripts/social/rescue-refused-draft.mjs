@@ -24,6 +24,7 @@ import { TREE_PR_AUTHORS } from './tree-approve-gate.mjs';
 import { toDraftPr, readPrQueueItems, DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './lib/judge-rubric.mjs';
 import { RESCUE_WORKFLOW, isDailyDraftRef, rescueMarker, rescuedOn, sanitize } from './lib/rescue-marker.mjs';
+import { peerHoldName, peerHolds } from './lib/rewrite-reasons.mjs';
 
 export const CUTOFF_HOUR_UTC = 21;
 const DAY_MS = 86_400_000;
@@ -34,7 +35,11 @@ const firstLine = (err) => String(err.message).split('\n')[0];
 /** vars.SOCIAL_FREEZE the way social-tree-approve.yml reads it: any non-empty value but "false"/"0". */
 export const freezeActive = (value) => Boolean(value) && value !== 'false' && value !== '0';
 
-/** Queue items whose judge record (this model, bound to the current body) holds a score below the bar. */
+/**
+ * Queue items whose judge record (this model, bound to the current body) holds a score below the bar, or whose peer
+ * review held them back as not engaging or not in a fan's voice (lib/rewrite-reasons.mjs): #7897 passed every score
+ * after its rewrite, was held on engaging, and nothing redrafted it. A duplicate is not a reason to draft the beat again.
+ */
 export function refusedItems(items) {
   const out = [];
   for (const { path: file, data } of items) {
@@ -42,22 +47,30 @@ export function refusedItems(items) {
     // The rescue job holds no SOCIAL_JUDGE_KEY and cannot verify the HMAC: a non-empty `sig` (the sign step ran with the key) is the check, an unsigned record is never a refusal.
     if (!judge || typeof judge.sig !== 'string' || judge.sig === '' || judge.model !== JUDGE_MODEL || judge.bodyHash !== bodyHash(data.body)) continue;
     const below = JUDGE_DIMENSIONS.filter((d) => Number.isInteger(judge.scores?.[d]) && judge.scores[d] < JUDGE_MIN_SCORE);
-    if (below.length === 0) continue;
-    out.push({ file: path.basename(file), campaign: data.campaign, platform: data.platform, scheduledAt: data.scheduledAt, below: below.map((d) => `${d} ${judge.scores[d]}`) });
+    const held = peerHolds(data);
+    if (below.length === 0 && held.length === 0) continue;
+    out.push({ file: path.basename(file), campaign: data.campaign, platform: data.platform, scheduledAt: data.scheduledAt, below: [...below.map((d) => `${d} ${judge.scores[d]}`), ...held.map(peerHoldName)] });
   }
   return out;
 }
 
-/** The judge's `below 4 — dim: reason | …` line per draft file, read from its summaries (later passes win). */
+/** The judge's `below 4 — dim: reason | …` line per draft file, and the peer review's `held back: …` line after it, read from its summaries (later passes win). */
 export function reasonsByFile(texts) {
   const map = new Map();
   for (const text of texts) {
     let file = null;
+    const seen = new Set(); // files with a reason from THIS summary, so a later pass replaces an earlier one whole
     for (const line of text.split('\n')) {
       const f = /^- `([^`]+)`/.exec(line);
-      if (f) file = f[1];
-      const b = /^\s+- below 4 — (.*)$/.exec(line);
-      if (b && file) map.set(file, b[1]);
+      if (f) {
+        file = f[1];
+        seen.delete(file);
+      }
+      const b = /^\s+- below 4 — (.*)$/.exec(line) ?? /^\s+- peer review: (held back: .*)$/.exec(line);
+      if (b && file) {
+        map.set(file, seen.has(file) ? `${map.get(file)} | ${b[1]}` : b[1]);
+        seen.add(file);
+      }
     }
   }
   return map;
@@ -70,7 +83,7 @@ export function closeComment(day, refused, reasons) {
   });
   return [
     rescueMarker(day),
-    "The independent judge still scored the caption below 4 after its one rewrite, so this draft is closed unmerged and today's draft run is started once more (one rescue per UTC day). Housekeeping, not a rejection: nothing was approved, merged or posted.",
+    "The independent judge still refused the caption after its one rewrite (a score below 4, or the peer review held it back as not engaging or not in a fan's voice), so this draft is closed unmerged and today's draft run is started once more (one rescue per UTC day). Housekeeping, not a rejection: nothing was approved, merged or posted.",
     ...lines,
   ].join('\n');
 }
@@ -108,7 +121,7 @@ export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summ
   const why = eligibility(first);
   if (why) return refuse(why);
   const refused = refusedItems(readPrQueueItems(runGh, repo, first.draft));
-  if (refused.length === 0) return refuse('no judge record on the PR head scores a caption below the bar (a judge that did not finish is not a refusal)');
+  if (refused.length === 0) return refuse('no judge record on the PR head scores a caption below the bar or holds it back on engaging or voice (a judge that did not finish is not a refusal)');
   const days = [day, utcDay(nowMs + DAY_MS)];
   const stray = refused.find((r) => !Number.isFinite(Date.parse(r.scheduledAt)) || !days.includes(utcDay(Date.parse(r.scheduledAt))));
   if (stray) return refuse(`scheduledAt ${JSON.stringify(stray.scheduledAt)} is not today or tomorrow`);

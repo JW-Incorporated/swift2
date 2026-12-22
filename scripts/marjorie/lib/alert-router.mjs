@@ -133,6 +133,9 @@ const EXACT_TITLES = new Map([
   ['Watchdog: nothing posted to Instagram, X or Facebook in over 40h', 'social-silence'],
   ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
   ['Watchdog: the social silence check itself fails', 'social-silence'],
+  // scripts/watchdog/check-judge-pass-rate.mjs TITLES; its test fails when one has no row here.
+  ['Watchdog: the social judge passes fewer than 60% of drafts', 'judge-pass-rate'],
+  ['Watchdog: the judge pass-rate check itself fails', 'judge-pass-rate'],
   // scripts/watchdog/check-format-output.mjs TITLES, one per format; its test fails when one has no row here.
   ['Watchdog: photo posts stopped coming out', 'social-silence'],
   ['Watchdog: news posts stopped coming out', 'social-silence'],
