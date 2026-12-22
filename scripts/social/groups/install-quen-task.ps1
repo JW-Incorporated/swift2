@@ -1,6 +1,9 @@
 # Sets up the hidden daily task that hands the comments of the day to Quen, the owner's local agent
 # session, which posts them from the owner's own Facebook (docs/social/group-comments.md, "Quen posts
 # them"). Run install-task.ps1 first: this task runs comments\quen.mjs from the clone that one makes.
+# The program stays in charge for the whole run (one card at a time, 4 to 8 minutes apart), so one
+# start can last two hours and more; a start while one runs is ignored. Before the first run the
+# owner signs in once in the Chrome profile kept for this (docs, "Signing in the Quen profile").
 # Safe to run again.
 #   -Remove   takes the task away
 param(
@@ -28,10 +31,10 @@ if (-not $WithoutTask) {
   if ($LASTEXITCODE -ne 0) { throw 'gh is not signed in on this PC, so the switches (SOCIAL_FREEZE) could not be read.' }
   . (Join-Path $hidden 'HiddenTask.ps1')
   $action = New-HiddenTaskAction -Execute $node -Argument @($tool) -WorkingDirectory $Root
-  # After the page is made (7:00, with up to three hours of waiting, and 12:00). Once a day is sent; the other starts read the results.
+  # After the page is made (7:00, with up to three hours of waiting, and 12:00). One run a day posts; the other starts find the day done, or try again when it was refused.
   $triggers = @((New-ScheduledTaskTrigger -Daily -At '7:50 AM'), (New-ScheduledTaskTrigger -Daily -At '10:40 AM'), (New-ScheduledTaskTrigger -Daily -At '12:10 PM'))
-  $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+  $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 4)
   $principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
-  Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $triggers -Settings $settings -Principal $principal -Description 'Hands the group comments of the day to Quen, which posts them. Reads its results the next day.' -Force | Out-Null
+  Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $triggers -Settings $settings -Principal $principal -Description 'Hands the group comments of the day to Quen, one at a time, and checks every answer.' -Force | Out-Null
   Write-Output "Registered '$taskName', every day at 7:50, 10:40 and 12:10."
 }
