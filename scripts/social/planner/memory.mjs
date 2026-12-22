@@ -42,6 +42,8 @@ export const REST_DAYS = Object.freeze({ story: 45, clueStory: 27, anniversary: 
 export const REST_PIECES = Object.freeze({ opening: 2, mood: 2, structure: 1 });
 
 const hashOf = (body) => createHash('sha256').update(body.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
+/** A clue or a dot of the Clue Web among a piece's sources (lib/clue-source.mjs): on screen, and no story of the vault. */
+const isWebId = (id) => /^(?:clue|egg)-/.test(id);
 const kindOf = (id) => (/^(week|clue|on-this-day)-/.exec(id)?.[1] ?? (/^site-/.test(id) ? 'site-cut' : 'other'));
 
 /** What a queue item carries for the memory, next to what it says anyway. */
@@ -66,7 +68,7 @@ export const entryFromId = (id, date, counts = true) => ({ id, date: /\d{4}-\d\d
 /** The entry of a queue item or a record of one. */
 export const entryFromItem = (item, counts = true) => ({
   ...(seriesTrack(item.reelId) && { track: seriesTrack(item.reelId) }), ...item.madeWith, id: item.reelId, date: item.scheduledAt.slice(0, 10), kind: kindOf(item.reelId), counts,
-  stories: (item.sources ?? []).filter((id) => !id.startsWith('clue-')), caption: hashOf(item.body ?? ''),
+  stories: (item.sources ?? []).filter((id) => !isWebId(id)), caption: hashOf(item.body ?? ''),
 });
 
 /** Every reel there was, oldest first. A refused draft is kept with `counts: false`: it never returns, and takes no place in its week. */
