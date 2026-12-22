@@ -11,7 +11,8 @@ import { approvalSigPayload, contentHash, signApproval } from './lib/queue.mjs';
 import { treeReelRefusal } from './lib/reel-approval.mjs';
 import { judgedContent, shownStamp } from './lib/reel-item.mjs';
 import { filterAlreadyStamped } from './lib/stamp-health.mjs';
-import { lateStory } from './lib/story-lead.mjs';
+import { PEER_REVIEW_HOLD_MINUTES } from './lib/peer-veto.mjs';
+import { JUDGE_HOURS, MERGE_AND_SEND_MINUTES, SEND_LEAD_HOURS, lateStory } from './lib/story-lead.mjs';
 import { archive, STILL, story, type Story } from './lib/story-test-item.ts';
 import { mergeParams } from './lib/strategy-params.mjs';
 import { withheldReason } from './withheld-notice.mjs';
@@ -29,7 +30,9 @@ const SHA = 'c'.repeat(40);
 const FILE = 'social/queue/story-2027-03-13.json';
 /** The day story ends on March 13 at 16:00 UTC, the pick at the midnight after it. */
 const ON_TIME = '2027-03-12T16:00:00.000Z';
-const LATE = '2027-03-12T16:00:01.000Z';
+/** Three hours before the end is the last moment the judge's score still leaves room for the veto hour and the poster. */
+const LAST = '2027-03-13T13:00:00.000Z';
+const LATE = '2027-03-13T13:00:01.000Z';
 const judged = (item: Story, at = ON_TIME, score = 5) => ({ ...item, critique: { ...(item.critique as object), judge: buildJudgeRecord({ model: 'm', scores: { onVoice: score, specific: 5, formula: 5, notEmbarrassed: 5 }, body: judgedContent(item), at } as never) } }) as Story;
 type Message = { content: string; embeds: { description: string }[] };
 const build = (item: object, now = ON_TIME) => buildApprovalPrompt({ number: 9, url: 'u' } as never, [{ file: FILE, ...item }] as never, { headSha: SHA, now: new Date(now) } as never) as unknown as Message[];
@@ -78,19 +81,34 @@ describe('the message of a story', () => {
   });
 });
 
-describe('a day to approve it', () => {
+describe('in time for the veto hour and the poster', () => {
   const check = async (item: Story, now: string) => (await checkStoryDraft({ file: FILE, data: item }, { allQueue: [], allFailed: [], now: Date.parse(now), params: mergeParams({ media: { allowedKinds: ['photo', 'story'] } }), archive: archive() } as never)).filter((f: string) => f.includes('too late'));
-  it('the draft check refuses a story that leaves the judge and the owner no time', async () => {
-    const item = await story();
-    expect(await check(item, '2027-03-12T14:00:00Z')).toEqual([]);
-    expect((await check(item, '2027-03-12T14:00:01Z'))[0]).toContain('drafted by 2027-03-12T14:00:00.000Z');
-    const pick = await story('pick');
-    expect(await check(pick, '2027-03-12T22:00:00Z')).toEqual([]);
-    expect(await check(pick, '2027-03-12T22:00:01Z')).toHaveLength(1);
+  it('keeps what the poster and the peer review need, and no day for a tick nobody gives any more', () => {
+    // The veto window is the poster's own number; were it made longer, this lead grows with it.
+    expect(SEND_LEAD_HOURS * 60).toBeGreaterThanOrEqual(PEER_REVIEW_HOLD_MINUTES + MERGE_AND_SEND_MINUTES);
+    expect(MERGE_AND_SEND_MINUTES).toBeGreaterThanOrEqual(30 + 2 * 40); // the build wait of the approval run, and two rounds of the poster
+    expect([SEND_LEAD_HOURS, JUDGE_HOURS]).toEqual([3, 2]);
   });
-  it('once judged in time it stays in time, so his ✅ in the last hour still passes the same check', async () => {
+  it('the draft check refuses a story that leaves the judge, the veto and the poster no time', async () => {
+    const item = await story();
+    // The day before, also late in the evening, is in time: until 2026-12-21 it had to be drafted by 14:00 of that day.
+    expect(await check(item, '2027-03-12T23:59:00Z')).toEqual([]);
+    expect(await check(item, '2027-03-13T11:00:00Z')).toEqual([]);
+    const [late] = await check(item, '2027-03-13T11:00:01Z');
+    expect(late).toContain('drafted by 2027-03-13T11:00:00.000Z, 5 hours before its end');
+    expect(late).not.toMatch(/owner|approve/);
+    const pick = await story('pick');
+    expect(await check(pick, '2027-03-13T19:00:00Z')).toEqual([]);
+    expect(await check(pick, '2027-03-13T19:00:01Z')).toHaveLength(1);
+  });
+  it('a story the judge scored on its own day is still sent (it was thrown away while a day was kept for the owner)', async () => {
+    expect(await check(judged(await story(), '2027-03-12T16:00:01.000Z'), '2027-03-12T16:00:01Z')).toEqual([]);
+    expect(await check(judged(await story(), LAST), LAST)).toEqual([]);
+    expect(build(judged(await story(), LAST), LAST)).toHaveLength(1);
+  });
+  it('once judged in time it stays in time, so the merge in the last hour still passes the same check', async () => {
     expect(await check(judged(await story()), '2027-03-13T15:00:00Z')).toEqual([]);
-    expect((await check(judged(await story(), LATE), LATE))[0]).toContain('judged by 2027-03-12T16:00:00.000Z');
+    expect((await check(judged(await story(), LATE), LATE))[0]).toContain('judged by 2027-03-13T13:00:00.000Z, 3 hours before its end');
   });
   it('a change after the scores starts the clock again', async () => {
     expect(await check({ ...judged(await story()), body: 'other' }, '2027-03-13T15:00:00Z')).toEqual([]); // refused for its words already

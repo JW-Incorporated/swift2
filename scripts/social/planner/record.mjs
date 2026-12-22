@@ -43,7 +43,8 @@ export function queueItem({ candidate, choice, reel, facts, caption, opening }, 
     onScreenText: wordsShown(reel),
     // Shot by shot what the viewer sees, for the caption writer (captions/brief.mjs). The judge does not read it.
     film: filmBeats(reel, facts.stories),
-    sources: [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
+    // What is on screen and nothing else. `facts.shown` is a film that shows no story at all (a run through the Clue Web).
+    sources: facts.shown ?? [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
     campaign: `reel:${candidate.kind}`,
     why: `Made by the reel planner: ${candidate.kind}, told as "${choice.structure}${choice.order ? `: ${choice.order}` : ''}".`,
     // What memory.mjs reads back, so the next pieces sound, look and begin another way.

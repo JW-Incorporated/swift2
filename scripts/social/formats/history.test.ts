@@ -7,7 +7,10 @@ import { RETIRED_PREFIX, retiredComment } from '../retire-stale-drafts.mjs';
 import { dayStories } from './choose.mjs';
 import { branchOf, historyOf, readHistory, tidiedAway } from './history.mjs';
 import { judgedOnScores, mayTryAgain } from './place.mjs';
-import { roomFor, roomForPick } from './week.mjs';
+import { WEEK, roomFor, roomForPick } from './week.mjs';
+import { PARAM_BOUNDS } from '../learning/bounds.mjs';
+import { REEL_FORMAT, REEL_HARD_WEEKLY_MAX } from '../lib/reel-lane.mjs';
+import { loadStrategyParams } from '../lib/strategy-params.mjs';
 
 type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; theme?: string; body?: string; judgedDown?: boolean };
 const items = { queue: [], posted: [], failed: [] };
@@ -48,7 +51,14 @@ describe('the history', () => {
   });
   it('the lower number of strategy-params counts for reels too', () => {
     const room = (reels: object) => roomFor('reel', DAY, { pieces: [] } as never, { reels } as never);
-    expect([room({ maxPerPlatformPerWeek: 2 }), room({ maxPerPlatformPerWeek: 7 }), room({})]).toEqual([2, 4, 4]);
+    expect([room({ maxPerPlatformPerWeek: 2 }), room({ maxPerPlatformPerWeek: 7 }), room({ maxPerPlatformPerWeek: 9 }), room({})]).toEqual([2, 7, 7, 7]);
+  });
+  it('has no reel number of its own below the poster\'s: strategy-params is the one that counts (2026-12-21: a second 4 here)', () => {
+    expect(WEEK.reel).toBe(REEL_HARD_WEEKLY_MAX);
+    expect(PARAM_BOUNDS['reels.maxPerPlatformPerWeek'].max).toBe(REEL_HARD_WEEKLY_MAX);
+    const real = loadStrategyParams();
+    expect(roomFor('reel', DAY, { pieces: [] } as never, real)).toBe(real.reels.maxPerPlatformPerWeek);
+    expect(REEL_FORMAT.perWeek(real)).toBe(real.reels.maxPerPlatformPerWeek);
   });
   it('tells the judge\'s refusal from the owner\'s', () => {
     const [first] = JUDGE_DIMENSIONS;

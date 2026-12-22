@@ -151,6 +151,6 @@ stay among the channel's last 100. So the owner has a day before the slot, and 1
 after it, to tick.
 
 The reel planner counts the waiting reels in `social/scheduled/` as taken days in its
-memory (`readScheduledItems`), so with three series reels a week it plans at most one
-reel of its own there, on another day. Delete `social/scheduled/` when the series is over,
+memory (`readScheduledItems`), so with three series reels a week it plans at most four
+reels of its own there (seven a week since 2026-12-21, one a day), on the other days. Delete `social/scheduled/` when the series is over,
 so that `store-reel.mjs prune` can remove the films.

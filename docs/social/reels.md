@@ -35,7 +35,7 @@ Limits are the library's (`VIDEO_BOUNDS`): 1080x1920 or 720x1280, 30 fps, at mos
 
 ## Slots and order
 
-- At most `reels.maxPerPlatformPerDay` (`social/strategy-params.json`, now 1) per platform per UTC day. The code never goes over 2. And at most `reels.maxPerPlatformPerWeek` (now 4, never over 7) from Monday to Sunday, UTC; the poster counts it itself, whatever the planner made. A reel over the number waits for Monday, or ends at its own deadline. An unclear reel counts for both, because it may be live.
+- At most `reels.maxPerPlatformPerDay` (`social/strategy-params.json`, now 1) per platform per UTC day. The code never goes over 2. And at most `reels.maxPerPlatformPerWeek` (now 7, never over 7) from Monday to Sunday, UTC; the poster counts it itself, whatever the planner made. A reel over the number waits for Monday, or ends at its own deadline. An unclear reel counts for both, because it may be live.
 - Reels and photos do not use each other's slot. One run sends at most one piece, and none when it already posted a photo.
 - **TikTok gets a run of its own**, after Instagram and Facebook, whose records are saved by then. It may take 9 minutes: 4 up to the post, 5 to wait for its address. An address that is not there by then is no error; a later run looks it up. Runs start every 30 minutes, so this does not make a news post miss one. A separate job was considered and not chosen: two jobs would both write the ledger, and one could push over the other's records.
 - No platform is started later than 15 minutes into a run. The post step stops after 45 minutes, the job after 75, so there is always time to save the records.

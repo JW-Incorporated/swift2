@@ -1350,6 +1350,43 @@ jobs:
           echo "The format planner check ran." > /tmp/format-planner-check.md
           scripts/watchdog/upsert-alert.sh close "$SELF_TITLE" /tmp/format-planner-check.md
 
+      # Outcome per format (photo, news, reel, swipe post, story): 0 drafted or 0
+      # published for the window it owes (docs/social/results.md, "Does every format
+      # still come out"). The planner alarms above go to Marjorie and say why a
+      # stage fails; this one counts what came out and reaches the owner. It opens
+      # and closes its own titles, and one about itself, through upsert-alert.sh
+      # with ALERT_IF_OPEN=skip, so a standing alert is not commented every day.
+      # Exit 3 = it could not read what it needs and has opened the alert about
+      # itself already: the step fails without opening that title a second time.
+      # Any other failure (a crash, an alert that could not be written) opens it here.
+      # Reads the ledger overlay the silence step left in RUNNER_TEMP.
+      - name: Format output alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
+          SOCIAL_FORMAT_PLANNER_ENABLED: ${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
+          SOCIAL_REEL_PLANNER_ENABLED: ${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
+        run: |
+          set -uo pipefail
+          SELF_TITLE="Watchdog: the format output check itself fails"
+          CODE=0
+          SILENCE_EXTRA_POSTED="$RUNNER_TEMP/social-silence-ledger/social/posted" node scripts/watchdog/check-format-output.mjs --alerts || CODE=$?
+          if [ "$CODE" -eq 0 ]; then exit 0; fi
+          if [ "$CODE" -eq 3 ]; then exit 1; fi
+          echo "check-format-output.mjs failed in $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID. Until it runs again nobody notices when one format stops coming out." > /tmp/format-output-check.md
+          ALERT_IF_OPEN=skip scripts/watchdog/upsert-alert.sh open "$SELF_TITLE" /tmp/format-output-check.md
+          exit 1
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it
