@@ -7,8 +7,9 @@
 # away and that never had a draft PR. For each, `put` copies it to social/queue/ and the library, refusing a film
 # the series does not list or has retired; check-drafts and rehearse-reel (download, hash, ffprobe, no outlet is
 # contacted) must pass; then ONE tree/draft/reel-<id> PR is opened with the label social-draft, exactly like one
-# opened by hand. From there the judge, the Discord message and the owner's own tick take over: a series reel is
-# owner-only (lib/owner-only-reels.mjs), so no stamp of Tree's counts for it.
+# opened by hand. From there the judge and the peer review take over: a series reel is hand-made
+# (lib/owner-only-reels.mjs), so only a peer-review stamp at the strict bar counts for it, with the Discord heads-up
+# and its veto (docs/decisions.md 2026-12-21).
 #
 # SAFE TO REPEAT. Runs wait for each other (one concurrency group, for the cron and the home clock alike), and a
 # reel that had a draft PR, open, merged or closed, is never opened again. A run that pushed the branch and died

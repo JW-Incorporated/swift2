@@ -9,6 +9,7 @@ import { neutralizeMentions } from '../../community/discord-delivery.mjs';
 import { mediaUrlsFor, MEDIA_BASE_URL } from './queue.mjs';
 import { isVideoItem } from './video-item.mjs';
 import { peerReviewPassed } from './peer-review.mjs';
+import { strictReview } from './reel-item.mjs';
 import {
   DISCORD_MESSAGE_HARD_CAP,
   asArray,
@@ -62,7 +63,7 @@ export function groupPosts(drafts) {
  * a piece that goes out in the first free slot.
  */
 export function headsUpLine(drafts, { from = false } = {}) {
-  if (!drafts.length || !drafts.every((d) => d?.critique?.judge && peerReviewPassed(d.critique.judge))) return null;
+  if (!drafts.length || !drafts.every((d) => d?.critique?.judge && peerReviewPassed(d.critique.judge, { strict: strictReview(d) }))) return null;
   const times = drafts.map((d) => Date.parse(d.scheduledAt)).filter(Number.isFinite);
   if (times.length === 0) return null;
   return `passed peer review, posts ${from ? 'from' : 'at'} <t:${Math.floor(Math.min(...times) / 1000)}:f>; reply or ❌ to stop it`;

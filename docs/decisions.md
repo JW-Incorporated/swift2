@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — No piece waits for the owner's ✅: a claim and a hand-made reel are cleared by the peer review at a stricter bar (supersedes part of 2026-12-17)
+
+**Decision (the owner, in chat, 2026-12-21: "I don't want to ever have to check anything off in discord. You check it off or make it so that the check mark is not required. Use intelligence to check things to make sure they're good."; reversible).** The 2026-12-17 sentence "a claim and a hand-made exception still wait for him" no longer holds. Every IG/X/Facebook-Page piece, those two kinds included, is cleared by the independent judge's peer review, and the Discord message is the heads-up with a veto ("reply or ❌ to stop it"). The owner's ✅ still works as an optional manual override and is never required.
+
+- **Stricter bar for those two kinds** (`strictReview`, `lib/reel-item.mjs`; rules in `lib/peer-review.mjs`). The visual judge answers one more check in the same call, `everyFactSupported`: every date, name, number, duration and quote must be found in the sources it was given (stories; for a hand-made reel also the Blank Spaces chapters of `lib/owner-only-proof.mjs`). It is stored as `critique.judge.review.facts`, signed with the scores. The piece passes only with every fact supported, nothing listed as unsupported, `specific` at 5 (an ordinary post needs 4; 4 is still the floor for every other score, for all pieces). The facts check and `specific` 5 are the only stricter parts. The judge sees the piece's own words (on-screen text, slide words, the writer's quotes) in a `<piece>` block and only the sources in `<reference>`, so the piece cannot vouch for itself. A judge error, an empty source text, a missing source story or a missing facts record is a hold; a held piece is named in the channel with the reason.
+- A claim or hand-made reel is stamped only with kind `peer-review`; a `tree-auto` stamp is still refused for it. The poster re-checks the strict bar from the signed record.
+- Unchanged: `SOCIAL_FREEZE`, the 48h staleness rule, the caps, signed stamps, the content rules (no lyrics, fan-made label, confirmed-only, no AI picture of Taylor, never speak as Taylor), and the owner-only `retired` hashes.
+
+**Alternatives considered:** keep waiting for his ✅ (what stranded a Blank Spaces reel on 2026-12-21, whose slot passed); lower the bar to the ordinary one (rejected: nobody else reads the facts of these pieces, so they get the stricter check instead).
+
+**Risk, accepted by the owner's call.** A model check of facts can miss a wrong one; the sources shown to the judge, the veto on the heads-up and the stricter threshold are the guard.
+
+---
+
 ## 2026-12-21 — Fan-group comments are posted by Quen, not by a person
 
 **Decision (the owner, in chat, 2026-12-21: "No, I want them all posted by quen. We have to get this whole thing fully automated."; reversible).** The daily group comments are no longer pressed by the owner. Each day, the first comment of every card goes to Quen, the owner's local agent session, in a task file; Quen opens each post in the owner's own personal-Facebook Chrome, checks the profile next to the comment box (it stops on 4T Watches or any Page), types the comment exactly, and waits 4 to 8 minutes between posts. This replaces the 2026-12-14 rule that a person presses Post, for group comments only. `docs/social/guardrails.md` is not edited: its row 6 is about replies and DMs.

@@ -87,7 +87,7 @@ included) is cleared by the independent judge's peer review — not a duplicate,
 Swiftie voice (`scripts/social/lib/peer-review.mjs`) — and the stamp is kind `peer-review`,
 signing the judge record's verdict hash; a judge error is a hold, never a pass. The Discord
 message is a heads-up with a veto ("reply or ❌ to stop it"); the owner's ✅ still works as a
-manual override. Facebook GROUP comments are posted by Quen, the owner's local agent session, not by a person (owner, 2026-12-21; `docs/decisions.md`, `docs/social/group-comments.md`).
+manual override, never a requirement: a claim backed by quotes and a hand-made exception reel are cleared by the same peer review at a stricter bar (every fact backed by its sources, `specific` 5; `docs/decisions.md` 2026-12-21). Facebook GROUP comments are posted by Quen, the owner's local agent session, not by a person (owner, 2026-12-21; `docs/decisions.md`, `docs/social/group-comments.md`).
 `social-poster.yml` stays clock-dispatched, never by agents. Every OTHER agent
 still never merges a `social-draft` PR, never dispatches `social-poster.yml`,
 and never writes an `approval` key. Poster caps: 1 item or one pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness. The paragraph below describes the older

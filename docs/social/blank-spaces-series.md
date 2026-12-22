@@ -134,7 +134,7 @@ uploads the film, and writes the two files, which go to main through an ordinary
 `true`, never under `SOCIAL_FREEZE`) opens each one **30 hours before its `scheduledAt`**,
 through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`, as one
 `tree/draft/reel-<id>` PR created with the label `social-draft`. From there it is a
-hand-opened draft: the judge, the message, and only the owner's own tick.
+hand-opened draft: the judge, the peer review at the strict bar (decisions 2026-12-21), and the heads-up with its veto.
 
 It never opens one that had a draft before, open, merged or closed, or that is queued,
 posted or failed, so nothing goes red after the series. A run that pushed the branch and

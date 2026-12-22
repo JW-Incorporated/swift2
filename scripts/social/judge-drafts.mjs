@@ -62,7 +62,7 @@ import {
   verifyJudgeSig,
 } from './lib/judge-rubric.mjs';
 import { siteItemTextForBody } from './lib/site-item-reference.mjs';
-import { isReelItem, judgedContent } from './lib/reel-item.mjs';
+import { isReelItem, judgedContent, strictReview } from './lib/reel-item.mjs';
 import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
@@ -98,10 +98,10 @@ export async function judgeCaption({ platform, body, why }, { claude = callClaud
   return parsed ? { status: 'ok', ...parsed } : { status: 'invalid', reason: 'invalid_scores' };
 }
 
-/** True only for a judge record whose signature verifies for this file, body and model and that carries a peer review; any other record (including one the drafter wrote, or one from before the peer review) is ignored and re-judged. */
+/** True only for a judge record whose signature verifies for this file, body and model and that carries a peer review (and, for a claim or hand-made piece, its facts check); any other record (including one the drafter wrote, or one from before the peer review) is ignored and re-judged. */
 export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' } = {}) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && Boolean(judge.review) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
+  return Boolean(judge) && Boolean(judge.review) && (!strictReview(item) || Boolean(judge.review.facts)) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
 }
 
 /**
@@ -128,9 +128,9 @@ export function signItem(item, file, key) {
  * model call for duplicate-in-other-words, engaging and voice. Returns `{ status: 'ok', record }` or an error
  * outcome; an error is never a pass (the run fails and nothing is approved).
  */
-export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), peer }) {
+export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), peer, facts = null }) {
   const { hit, nearest } = findDuplicate(item, { posted: peer.posted, queued: peer.queued, now: now().getTime(), name: peer.name });
-  if (hit) return { status: 'ok', record: buildReviewRecord({ hit }) };
+  if (hit) return { status: 'ok', record: buildReviewRecord({ hit, facts }) };
   const response = await claude({
     caller: 'social-peer-review',
     priority: 'P1',
@@ -141,7 +141,7 @@ export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_
   });
   if (response.status !== 'ok') return { status: response.status, reason: `peer review: ${response.reason ?? 'unknown'}` };
   const parsed = parsePeerReview(response.data);
-  return parsed ? { status: 'ok', record: buildReviewRecord({ model: parsed }) } : { status: 'invalid', reason: 'peer review: invalid answer' };
+  return parsed ? { status: 'ok', record: buildReviewRecord({ model: parsed, facts }) } : { status: 'invalid', reason: 'peer review: invalid answer' };
 }
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
@@ -159,7 +159,7 @@ export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () =>
   if (result.status !== 'ok') return { item, outcome: result };
   const judge = buildJudgeRecord({ model, scores: result.scores, body: judgedContent(item), at: now().toISOString() });
   if (peer) {
-    const review = await peerReviewItem(item, { claude, model, now, peer });
+    const review = await peerReviewItem(item, { claude, model, now, peer, facts: result.facts });
     if (review.status !== 'ok') return { item, outcome: review };
     judge.review = review.record;
   }
@@ -171,7 +171,7 @@ function summaryLine(file, outcome, judged) {
   if (outcome.status !== 'ok') return `- \`${file}\`: NOT judged (${outcome.reason})`;
   const scores = JUDGE_DIMENSIONS.map((d) => `${d} ${outcome.scores[d]}`).join(', ');
   const low = JUDGE_DIMENSIONS.filter((d) => outcome.scores[d] < 4).map((d) => `${d}: ${outcome.reasons[d]}`);
-  const held = judged?.critique?.judge?.review ? heldBackLine(judged.critique.judge) : null;
+  const held = judged?.critique?.judge?.review ? heldBackLine(judged.critique.judge, { strict: strictReview(judged) }) : null;
   const review = judged?.critique?.judge?.review ? `\n  - peer review: ${held ?? 'passed (duplicate, engaging, voice)'}` : '';
   return `- \`${file}\`: ${scores}${low.length ? `\n  - below 4 — ${low.join(' | ')}` : ''}${review}`;
 }
