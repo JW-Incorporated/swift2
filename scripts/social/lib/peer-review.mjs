@@ -171,6 +171,8 @@ export function parsePeerReview(data) {
     voice: v.swiftieVoice,
     speaksAsTaylor: v.speaksAsTaylor,
     notes: { duplicate: oneLine(v.sameAsPast_reason), engaging: oneLine(v.engaging_reason), voice: oneLine(v.swiftieVoice_reason) },
+    // In full, for this run's rewrite pass only (lib/rewrite-reasons.mjs); buildReviewRecord keeps the short notes.
+    reasons: { duplicate: String(v.sameAsPast_reason ?? ''), engaging: String(v.engaging_reason ?? ''), voice: String(v.swiftieVoice_reason ?? '') },
   };
 }
 

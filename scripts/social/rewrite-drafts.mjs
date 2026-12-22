@@ -50,6 +50,7 @@ import { PLATFORM_RULES } from './lib/queue-schema.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { mayRewrite, rewriteAfterJudge } from './captions/after-judge.mjs';
+import { PEER_RUBRIC, peerHoldLines, peerHoldName, peerHolds } from './lib/rewrite-reasons.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 const URL_RE = /https?:\/\/[^\s)]+/g;
@@ -62,6 +63,9 @@ export const REWRITE_SYSTEM_PROMPT = [
   'Rewrite the caption so the failed dimensions would score 4 or 5, and do not break the dimensions that already passed. The rubric the judge scores against is below, verbatim — treat it as the specification.',
   '',
   JUDGE_SYSTEM_PROMPT,
+  '',
+  'A second, independent peer reviewer scores the caption as well. When the <judge> block has a line that starts "peer review", your rewrite must clear that check too: 4 or 5 on its scale, and never speaking as Taylor. Its rubric, verbatim:',
+  PEER_RUBRIC,
   '',
   'Hard constraints on your rewrite:',
   '- Keep the same subject, the same factual claims and the same links. Add no new facts, numbers, quotes or links, and drop none of the links that are there.',
@@ -92,7 +96,7 @@ export function failingDimensions(judge) {
   return JUDGE_DIMENSIONS.filter((d) => Number.isInteger(scores[d]) && scores[d] < JUDGE_MIN_SCORE);
 }
 
-export function buildRewriteUserMessage({ platform, body, judge, reasons = {}, siblingBody }) {
+export function buildRewriteUserMessage({ platform, body, judge, reasons = {}, siblingBody, peer = [] }) {
   const rules = PLATFORM_RULES[platform];
   const failing = failingDimensions(judge);
   const verdict = failing.map((d) => `${d}: scored ${judge.scores[d]} of 5 — ${strip(reasons[d]) || '(no reason recorded)'}`);
@@ -105,6 +109,7 @@ export function buildRewriteUserMessage({ platform, body, judge, reasons = {}, s
     '</caption>',
     '<judge>',
     ...verdict,
+    ...peerHoldLines(peer),
     ...kept,
     '</judge>',
     ...(typeof siblingBody === 'string' && siblingBody.trim() !== '' ? ['<sibling>', strip(siblingBody), '</sibling>'] : []),
@@ -163,26 +168,28 @@ export async function validateRewrite(item, candidate, { posted = [], now = Date
  * carries the new `body` and `critique.rewrite`, with the stale
  * `critique.judge` removed, only when the outcome is `ok`.
  */
-export async function rewriteItem(item, { reasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [] } = {}) {
+export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [] } = {}) {
   const judge = item?.critique?.judge;
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
   }
   // A planner's piece whose caption a model wrote gets a new one by the same writer; its pictures stay (docs/social/captions.md).
-  if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, claude, now });
+  // What the peer review held back and new words can mend (engaging, voice): the same one rewrite answers it.
+  const peer = peerHolds(item, peerReasons);
+  if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, peer, claude, now });
   if (item.mediaKind === 'reel') {
     return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
   }
   if (item.mediaKind === 'carousel' || item.mediaKind === 'story') {
     return { item, outcome: { status: 'skipped', reason: `a ${item.mediaKind} is not rewritten here; its words are drawn on the picture, so it needs a new draft` } };
   }
-  if (!judge || failingDimensions(judge).length === 0) {
+  if (!judge || (failingDimensions(judge).length === 0 && peer.length === 0)) {
     return { item, outcome: { status: 'skipped', reason: 'no failing judge record to rewrite from' } };
   }
   if (item.critique.rewrite) {
     return { item, outcome: { status: 'skipped', reason: 'already rewritten once — the one-rewrite cap is spent' } };
   }
-  const baseUser = buildRewriteUserMessage({ platform: item.platform, body: item.body, judge, reasons, siblingBody });
+  const baseUser = buildRewriteUserMessage({ platform: item.platform, body: item.body, judge, reasons, siblingBody, peer });
   const attempt = (user) => claude({
     caller: 'social-draft-rewrite',
     priority: 'P1',
@@ -205,7 +212,7 @@ export async function rewriteItem(item, { reasons = {}, claude = callClaude, mod
   }
   const critique = { ...item.critique, rewrite: { model, at: now().toISOString(), fromBodyHash: bodyHash(item.body), changes: parsed.changes } };
   delete critique.judge;
-  return { item: { ...item, body: parsed.body, critique }, outcome: { status: 'ok', changes: parsed.changes, failed: failingDimensions(judge) } };
+  return { item: { ...item, body: parsed.body, critique }, outcome: { status: 'ok', changes: parsed.changes, failed: [...failingDimensions(judge), ...peer.map(peerHoldName)] } };
 }
 
 function flag(args, name) {
@@ -305,6 +312,7 @@ async function main() {
     const siblingBody = findSibling(file, items)?.body;
     const { item: next, outcome } = await rewriteItem(item, {
       reasons: reasonsByFile[base]?.reasons ?? {},
+      peerReasons: reasonsByFile[base]?.peer ?? {},
       model,
       posted,
       siblingBody,

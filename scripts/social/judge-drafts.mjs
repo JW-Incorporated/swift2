@@ -17,7 +17,7 @@
 //   node scripts/social/judge-drafts.mjs --dir <queue-dir> [--summary <out.md>] [--model <id>]
 //   node scripts/social/judge-drafts.mjs <file.json> [file.json …]
 //   node scripts/social/judge-drafts.mjs --sign <judged-files.json>
-// `--reasons-out <file>` writes { "<basename>": { scores, reasons } } for the drafts judged
+// `--reasons-out <file>` writes { "<basename>": { scores, reasons, peer } } for the drafts judged
 // this run. The reasons are deliberately NOT committed into the queue file (see
 // buildJudgeRecord); this hands them to the same run's rewrite pass
 // (scripts/social/rewrite-drafts.mjs, issue #6890) so a below-4 caption gets one rewrite that
@@ -142,7 +142,7 @@ export async function peerReviewItem(item, { claude = callClaude, model = JUDGE_
   });
   if (response.status !== 'ok') return { status: response.status, reason: `peer review: ${response.reason ?? 'unknown'}` };
   const parsed = parsePeerReview(response.data);
-  return parsed ? { status: 'ok', record: buildReviewRecord({ model: parsed, facts }) } : { status: 'invalid', reason: 'peer review: invalid answer' };
+  return parsed ? { status: 'ok', record: buildReviewRecord({ model: parsed, facts }), reasons: parsed.reasons } : { status: 'invalid', reason: 'peer review: invalid answer' };
 }
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
@@ -159,12 +159,15 @@ export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () =>
   else result = await judgeCaption(item, { claude, model, now, siteItemLookup });
   if (result.status !== 'ok') return { item, outcome: result };
   const judge = buildJudgeRecord({ model, scores: result.scores, body: judgedContent(item), at: now().toISOString() });
+  let outcome = result;
   if (peer) {
     const review = await peerReviewItem(item, { claude, model, now, peer, facts: result.facts });
     if (review.status !== 'ok') return { item, outcome: review };
     judge.review = review.record;
+    // The reviewer's reasons in full, for the rewrite pass of this run (--reasons-out); never committed.
+    outcome = { ...result, peer: review.reasons ?? {} };
   }
-  return { item: { ...item, critique: { ...item.critique, judge } }, outcome: result };
+  return { item: { ...item, critique: { ...item.critique, judge } }, outcome };
 }
 
 function summaryLine(file, outcome, judged) {
@@ -265,7 +268,7 @@ async function main() {
     if (outcome.status === 'ok') {
       writeFileSync(file, `${JSON.stringify(judged, null, 2)}\n`);
       judgedFiles.push(file);
-      reasons[path.basename(file)] = { scores: outcome.scores, reasons: outcome.reasons };
+      reasons[path.basename(file)] = { scores: outcome.scores, reasons: outcome.reasons, peer: outcome.peer ?? {} };
     } else if (outcome.status !== 'skipped') failed = true;
     if (checkJudge(judged, { required: true, requireReview: true }).length > 0) allPass = false;
     lines.push(summaryLine(path.basename(file), outcome, judged));

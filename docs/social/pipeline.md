@@ -401,6 +401,16 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    can post. An unreadable feedback ledger or a torn line is a warning.
 6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
    (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
+   **A peer-review hold gets the same one rewrite as a low score** (2026-12-22, `lib/rewrite-reasons.mjs`). A
+   caption held as not engaging or not in a fan's voice (`REWRITABLE_PEER_CHECKS`) used to get no rewrite, or one
+   that was never told about the peer check (#7897 passed 4/4/4/4 after its rewrite and was held on engaging 3).
+   Now the rewriter's `<judge>` block carries the reviewer's own reason in full (handed on through
+   `--reasons-out`, never committed) and its rubric lines; the result goes through the same judge and the same
+   peer review, and `critique.rewrite` still caps it at one. A planner's reel or carousel caption
+   (`captions/after-judge.mjs`) gets the same. If it is still refused, the same-day rescue
+   (`rescue-refused-draft.mjs`) and the planner's second try (`formats/place.mjs`) now count a hold on engaging
+   or voice as a refusal, and Tree's `refusedToday` carries the held-back line. A duplicate gets none of this:
+   new words do not make it another post.
 7. **One refused pair never strands the others** (2026-12-21, #7897). A draft PR clears as a whole, so one pair the
    judge finally refused used to hold back every pair that had passed. When the final verdict refuses something and
    at least one pair (grouped by `campaign`; a file with no campaign is its own group) cleared every judge score and
