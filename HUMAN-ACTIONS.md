@@ -2,9 +2,31 @@
 
 <!-- ha-format: 2 -->
 
-> **11 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **13 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #198 🔴 [BLOCKING] Sign Quen's own Chrome in to your personal Facebook (~4 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** Quen now posts the group comments only from its own Chrome, kept apart from the one that holds 4T Watches. That Chrome needs your personal Facebook sign-in and Quen's helper, once. Until then no comment is posted.
+**Steps:**
+1. Find the Chrome window Claude opened on Facebook (its own profile, no other tabs).
+2. Sign in with your personal Facebook account. Stay on your personal profile, not a Page.
+3. Sign in to nothing else there. If Chrome offers "Turn on sync", click No thanks.
+4. In that window open `chrome://extensions`, switch on Developer mode, click Load unpacked.
+5. Paste `%USERPROFILE%\.qwen\browser-use\chrome-extension\packages\chrome-extension\dist\extension` and click Select Folder.
+6. Close that Chrome window.
+**Worked if:** Claude's first Quen check run reports your profile name instead of `not-signed-in` or `extension-not-connected`.
+
+## #197 🔴 [BLOCKING] Confirm Tree's Claude subscription token is actually set (~3 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** Tree's daily draft (routine-tree-daily-draft.yml) ran green on 2026-12-20 and 2026-12-21 but drafted nothing both days — its own log shows routine-template.yml's guard logging "CLAUDE_CODE_OAUTH_TOKEN is not set", so the run skips cleanly instead of failing, which hides the outage from every other alarm. The two open tree/draft PRs (#7975, #7964) are healthy, so stale drafts aren't the cause.
+**Steps:**
+1. Open https://github.com/JW-Incorporated/swift2/actions/workflows/routine-tree-daily-draft.yml and run it now via "Run workflow" (main branch).
+2. If its log still shows "CLAUDE_CODE_OAUTH_TOKEN is not set", run `claude setup-token` and paste the new value into Settings → Secrets and variables → Actions → `CLAUDE_CODE_OAUTH_TOKEN`, then re-run.
+**Worked if:** the manually run routine-tree-daily-draft.yml opens a `tree/draft/*` PR instead of logging the OAUTH_TOKEN warning.
 
 ## #196 🔴 [BLOCKING] Renew the Meta key before Dec 28 (~10 min)
 <!-- ha filed=2026-12-21 -->

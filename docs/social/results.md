@@ -64,6 +64,17 @@ The site counts visits by kind of campaign and by channel, not by piece (`apps/w
 - "Won" and "Flopped" need as many pieces as the mix does: five that settled that week, with 50 views and a watch time. The winner also needs a lead of 25% over the usual result on the same platform. Otherwise it says "too early to say" and how many there were.
 - The first targets are those of the growth plan, section 8. Below five pieces: "not enough data yet". A piece counts once, however many platforms it is on. Pieces that are left out are counted in the text, and a missed goal is never rounded up to a met one.
 
+## What the writers are given
+
+Since 2026-12-21 the numbers go back to the two writers, every day, with no person and no model in between (`scripts/social/lib/piece-results.mjs`, tests beside it):
+
+- **What:** the pieces of the seven whole UTC days before today, ranked by views (reach where a platform gives no views): at most three that did best and three that did worst. Each has its kind, platform, day, first line, views, reach, for a video the average watch time of its length and the share that stayed past 3 seconds, and likes, comments, saves and shares when there were any.
+- **From:** the per-piece files `growth-snapshot.yml` commits daily (`social/metrics/posts/`), `social/posted/`, and for site visits the newest `social/metrics/weekly/<week>.json` of Thursday's `collect.mjs`. Site visits are the count of the piece's campaign family for that week, said to be shared by all its pieces; per piece they are not measured (above). Without a weekly file it says so.
+- **Honest lists:** a number that was not measured is left out, never shown as 0. A piece on several platforms is one row. A piece is never on both lists. A piece at the lowest score is never called best, and when many tie at the bottom the newest are listed and the tie is said. Fewer than two measured pieces, or all the same score: no list, and a sentence why.
+- **Tree** gets it as `results` in `.scratch/tree-inputs.json` (daily draft, event draft and weekly plan share that file); his daily and weekly prompts tell him to take subject, detail and opening from the best and not to open like the worst.
+- **The caption writer** gets it as a `<results>` block in its message (`captions/write.mjs`), marked as data, with the order that no number and no word of it may reach a caption.
+- Thursday's Discord list of best and worst uses the same ranking function.
+
 ## The mix
 
 `social/metrics/reels/mix.json` divides the open reel slots over the formats. It is decided once a week, on Sunday, for the Monday plan. The planner reads it with `loadMix(root)` from `scripts/social/lib/reel-mix.mjs` and gets `shares`, `dropped` and `reasons`. It starts with the Start column of the growth plan, section 3: 3 site cuts, 2 On this day, 1 of each other.
@@ -122,3 +133,20 @@ One title per problem. It opens once and closes itself, by the same route as the
 - TikTok's key has no end date that we can read.
 - When a part of the daily snapshot fails, the rest is still committed and the run ends red. Two red runs in a row raise the general "failed its last 2 scheduled runs" alert.
 - Without `--alerts` the script only prints.
+
+### Does every format still come out
+
+The alerts above look at one stage each, and the planners' own alerts go to Marjorie, who restarts a planner without telling anyone. So between 2026-12-14 and 12-21 eleven reels, swipe posts and stories were drafted, one was published, no story ever went out, and the owner heard nothing. `scripts/watchdog/check-format-output.mjs` (daily, `watchdog.yml` step "Format output alarm") counts what came out, per format, and reaches the owner's channel by the route of the silence alarms (Marjorie row `social-silence`, class `escalate`).
+
+| Format | Drafts are | 0 drafted for | 0 published for |
+|---|---|---|---|
+| Photo posts | `tree/draft/<date>` | 3 days | 3 days |
+| News posts | `tree/draft/<date>-event-<n>` | 7 days in which Tree was handed a story at least a day ago and did not decline it (his `tree: declined for social` comment on the intake issue, read as the dispatcher reads it) | 7 days in which a news draft was opened at least two days ago |
+| Reels | `tree/draft/reel-*` | 4 days (the reel planner's number) | 7 days |
+| Swipe posts | `tree/draft/carousel-*` | 9 days (the format planner's number) | 14 days |
+| Stories | `tree/draft/story-*` | 5 days (the format planner's number) | 7 days |
+
+- One title per format, `Watchdog: <format> stopped coming out`, plus one for the check itself. Each opens once, stays quiet while it holds (`ALERT_IF_OPEN=skip`, like the silence alarms), and closes itself. The body names the leg and the funnel of the last 15 days (drafted, merged, closed unmerged, open, published).
+- Published means a record in `social/posted/` for Instagram, X or Facebook, on main or on the poster's ledger branch. A piece on several platforms counts once.
+- A format owes nothing while `SOCIAL_FREEZE` is set, while one of its switches is off (reels: `SOCIAL_REEL_PLANNER_ENABLED` and `SOCIAL_VIDEO_ENABLED`; swipe posts and stories: `SOCIAL_FORMAT_PLANNER_ENABLED` and their own), or before it has been on for a whole window (the switch ledger says since when). A freeze that changed inside a window leaves the alert as it is.
+- It does not replace the stage alerts: those say why, this says that.

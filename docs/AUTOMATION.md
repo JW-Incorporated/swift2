@@ -68,8 +68,10 @@ poster still as a photo instead of the video
 exactly `true`, no card is made ([`social/group-posts.md`](social/group-posts.md)).
 The daily Windows task `Long Live Facebook Comments Page` makes a page with comments
 for posts by others. The task `Long Live Facebook Comments Quen` hands them to Quen, the
-owner's local agent session, which posts them (7:50, 10:40, 12:10); `SOCIAL_FREEZE` and a
-Facebook warning stop it ([`social/group-comments.md`](social/group-comments.md)).
+owner's local agent session, one at a time (7:50, 10:40, 12:10; one run a day posts), in a
+Chrome profile kept for it. `SOCIAL_FREEZE`, a Facebook warning and the local stop file
+`~/.longlive/groups/quen.stop` stop it, also between two comments
+([`social/group-comments.md`](social/group-comments.md)).
 
 ### Paused lanes
 
@@ -190,7 +192,7 @@ check** → Vercel production deploy → latest `db-migrate.yml` run on `main`
 checks → Karen CIE ticket-filing freshness (`STALE_DAYS=9`) → `scripts/ops/normalize-desk-labels.mjs --apply` (keeps only the newest `desk:*` label on any open issue carrying 2+, so re-routes never read as `ambiguous`) → work-ownership →
 Karen post-repair confirmation → news-worker rotation confirmation →
 content-lane liveness (`vault/`, 36h) → Facebook export freshness →
-knowledge-engine freshness. The social silence alarms (`check-social-silence.mjs`, every trigger incl. the hourly one: nothing posted to Instagram, X or Facebook for 40h, or Tree green two days with no draft) replaced the daily 48h posting-gap step on 2026-12-21, which was too slow and would have paged twice for one outage. The reel engine alarm (`check-social-engine.mjs`, `docs/social/results.md`) runs after the Facebook cross-post alarm; it also says so when nobody has read the Meta key's end date for three days. Two more alarms sit in `social-poster.yml` itself: failed posts (`post-failure-alert.mjs`) and an emergency stop that cannot be read (`freeze-read-alert.mjs`). Those two confirmations are expired scaffolding
+knowledge-engine freshness. The format output alarm (`check-format-output.mjs`, daily: a format, photo, news, reel, swipe post or story, drafted 0 or published 0 in its window; one alert per format, to the owner) counts outcomes per lane. The social silence alarms (`check-social-silence.mjs`, every trigger incl. the hourly one: nothing posted to Instagram, X or Facebook for 40h, or Tree green two days with no draft) replaced the daily 48h posting-gap step on 2026-12-21, which was too slow and would have paged twice for one outage. The reel engine alarm (`check-social-engine.mjs`, `docs/social/results.md`) runs after the Facebook cross-post alarm; it also says so when nobody has read the Meta key's end date for three days. Two more alarms sit in `social-poster.yml` itself: failed posts (`post-failure-alert.mjs`) and an emergency stop that cannot be read (`freeze-read-alert.mjs`). Those two confirmations are expired scaffolding
 still firing daily — see [the review](automation/review-2026-08-31.md#rec-5).
 
 ### Founder communications (1)
