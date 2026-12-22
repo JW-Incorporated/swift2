@@ -215,11 +215,11 @@ describe('the draft gates', () => {
     const judged = await judgeItem(carouselItem({ critique }), { carouselJudge: () => ask(ok) } as never);
     expect(judged.outcome.status).toBe('ok');
   });
-  it('Tree may never approve bound claims, whatever kind the piece is', () => {
+  it('a claim belongs only on a reel or a carousel, whatever kind the piece is', () => {
     const q = 'social/queue/x.json';
     const gate = (item: object) => evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: item } } as never).problems.join('\n');
-    expect(gate({ mediaKind: 'photo', claims: [] })).toContain('only the owner may approve that');
-    expect(gate({ mediaKind: 'photo' })).not.toContain('only the owner may approve that');
+    expect(gate({ mediaKind: 'photo', claims: [] })).toContain('belongs only on a reel or a carousel');
+    expect(gate({ mediaKind: 'photo' })).not.toContain('belongs only on a reel or a carousel');
   });
   it('the first carousels are the owner\'s, and its slides come from the LFS host', () => {
     const q = 'social/queue/carousel-first-nights.json';

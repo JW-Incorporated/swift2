@@ -14,6 +14,7 @@ import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-led
 import { refusedToday } from './rescue-marker.mjs';
 import { isStoryItem } from './story-item.mjs';
 import { scheduledFromPlan } from './event-plan.mjs';
+import { liveItems } from './live-drafts.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -283,7 +284,8 @@ export function buildDraftInputs(d) {
   const today = utcDay(nowMs);
   const days = [today, utcDay(nowMs + DAY_MS)];
   const ledger = buildPhotoLedger(d.library, { posted: d.posted, queue: d.queue, openDrafts: d.openDrafts }, { igUsable: d.igUsable ?? null, samePictureAsPosted: d.samePictureAsPosted ?? null });
-  const held = [...d.queue, ...d.openDrafts];
+  // Only what can still post counts as held: expired, failed, unmergeable and judge-refused drafts do not (live-drafts.mjs).
+  const held = liveItems([...d.queue, ...d.openDrafts], nowMs);
   const hints = parsePhotoHints(d.calendarMd);
   const beats = parseCalendarBeats(d.calendarMd, days).map((b) => {
     const filled = filledBeats(held, b.date);

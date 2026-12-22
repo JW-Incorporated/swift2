@@ -17,3 +17,4 @@ these to `true`; only the owner may lift them.
 | 2026-12-14T15:45:15.658Z | SOCIAL_STORIES_ENABLED | (unset) -> true | owner 2026-12-14: reels, carousels and stories post automatically on their schedule; he approves the first 5/3/5 (decisions.md, #7769) |
 | 2026-12-14T15:45:16.834Z | SOCIAL_FORMAT_PLANNER_ENABLED | (unset) -> true | owner 2026-12-14: reels, carousels and stories post automatically on their schedule; he approves the first 5/3/5 (decisions.md, #7769) |
 | 2026-12-14T15:45:17.946Z | SOCIAL_REEL_PLANNER_ENABLED | (unset) -> true | owner 2026-12-14: reels, carousels and stories post automatically on their schedule; he approves the first 5/3/5 (decisions.md, #7769) |
+| 2026-12-20T23:33:51.522Z | YOUTUBE_ENABLED | (unset) -> true | owner chose direct YouTube upload 2026-12-20; channel Long Live Fan Timeline signed in, secrets set |

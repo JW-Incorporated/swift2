@@ -6920,12 +6920,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/back-to-december-crewneck",
     "price": "$65.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/01_HOLIDAY26_SpeakNow_8385312573_LAYFLAT_001_R2.webp?v=1794583994",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-12-13T23:53:02.694Z"
+    "verifiedAt": "2026-12-21T00:00:00.000Z"
   },
   {
     "sourceId": "8319972638920",

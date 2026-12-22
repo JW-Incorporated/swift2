@@ -97,7 +97,7 @@ it('gets no message before the judge, and none while the plan is off', () => {
 });
 
 it('Tree may approve one only after three posted carousels of his, and reels do not count for it', () => {
-  const ask = (kind: string, posted: object[], claims = false) => treeReelRefusal({ kind, claims, posted, key: KEY, judgeKey: 'j' } as never);
+  const ask = (kind: string, posted: object[]) => treeReelRefusal({ kind, posted, key: KEY, judgeKey: 'j' } as never);
   const posted = (item: Record<string, unknown>) => ({ ...signed(item), targets: undefined, platform: 'instagram', postedAt: 'x', platformPostId: '1', url: 'u' });
   const reels = ['a', 'b', 'c', 'd', 'e'].map((reelId) => posted(reelItem({ reelId, media: [`/social/library/reels/${reelId}.jpg`] })));
   const carousels = ['carousel-a', 'carousel-b', 'carousel-c'].map((pieceId) => posted(carouselItem({ pieceId })));
@@ -106,15 +106,16 @@ it('Tree may approve one only after three posted carousels of his, and reels do 
   expect(ask('carousel', [...reels, ...carousels.slice(1)])).toMatchObject({ wait: true });
   expect(ask('carousel', carousels)).toBeNull();
   expect(ask('reel', carousels)).toMatchObject({ wait: true });
-  expect(ask('carousel', carousels, true)).toMatchObject({ wait: true, reason: expect.stringContaining('only he may approve that') });
+  // A claim no longer waits for the owner either: the peer review holds it to the strict bar (docs/decisions.md 2026-12-21).
+  expect(treeReelRefusal({ kind: 'carousel', posted: [], key: KEY, judgeKey: 'j', peerReviewed: true } as never)).toBeNull();
 });
 
-it('a stamp signs its pictures, and one by Tree never counts on a bound claim', () => {
+it('a stamp signs its pictures, and one by Tree alone never counts on a bound claim, only a strict peer review does', () => {
   const { approval } = signed(carouselItem()) as unknown as { approval: { pictures: string } };
   expect(approvalSigPayload(approval)).toContain(`|${approval.pictures}|`);
   const byTree = (item: Record<string, unknown>) => approvalStatus({ ...item, approval: { v: 4, kind: 'tree-auto', by: 'tree:auto', at: new Date().toISOString(), pr: 1, message: 'm', contentHash: contentHash(item), mediaDigest: 'sha256:x', sig: 'hmac-sha256:x' } }, { approvers: SOCIAL_APPROVERS });
   expect(byTree(carouselItem()).ok).toBe(true);
-  expect(byTree(carouselItem({ claims: CLAIMS }))).toMatchObject({ ok: false, reason: expect.stringContaining('only the owner') });
+  expect(byTree(carouselItem({ claims: CLAIMS }))).toMatchObject({ ok: false, reason: expect.stringContaining('only a peer review at the strict bar') });
 });
 
 it('the first gate lets a carousel through only with the plan on, and a claim on a photo never', () => {

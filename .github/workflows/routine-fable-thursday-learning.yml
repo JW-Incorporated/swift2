@@ -72,8 +72,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Home-clock guard (docs/AUTOMATION.md "Home clock"): the PC's clock starts this once a week
+  # and GitHub's cron stays as the backup, so a late cron start must not run it twice.
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.guard.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Already started this week?
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW: routine-fable-thursday-learning.yml
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+        run: node scripts/ops/ran-this-week.mjs
+
   when:
-    if: github.ref == 'refs/heads/main'
+    needs: once
+    if: github.ref == 'refs/heads/main' && needs.once.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -180,6 +204,7 @@ jobs:
       max_budget_usd: 12
       pre_run_artifact: thursday-evidence
       post_run_artifact: thursday-decisions
+      allowed_bots: github-actions # the home clock dispatches on GITHUB_TOKEN; claude-code-action refuses bot-started runs otherwise
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 

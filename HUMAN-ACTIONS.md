@@ -2,20 +2,37 @@
 
 <!-- ha-format: 2 -->
 
-> **9 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **11 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
-## #192 🔴 [BLOCKING] Take down or correct two posts about a withdrawn story (~5 min)
-<!-- ha filed=2026-12-19 -->
+## #196 🔴 [BLOCKING] Renew the Meta key before Dec 28 (~10 min)
+<!-- ha filed=2026-12-21 -->
 
-**Why:** `clue-1989-elevator-eighteen` is no longer on the site, but a Facebook reel and an Instagram reel about it are still public and now inaccurate. Only the apps can delete or caption-correct them.
+**Why:** Meta's data access for our key ends 2026-12-30 19:33 UTC (social/metrics/reels/health.json). After that Instagram and Facebook posting and all their numbers stop. Only you can sign in to Meta to renew it.
 **Steps:**
-1. Facebook app: open https://www.facebook.com/reel/1970679524342797 and delete it, or edit the caption to say the story was corrected/removed.
-2. Instagram app: open https://www.instagram.com/reel/DhGl2KUns6m/ and delete it, or edit the caption to say the story was corrected/removed.
-3. Reply here saying which you did (deleted or corrected) for each, so it can be logged.
+1. Follow docs/social/results.md → "Letting us read Facebook reels", steps 1–3: Graph API Explorer, Long Live app, tick every listed permission plus `read_insights` and `pages_manage_engagement`, make it long-lived, test.
+2. Copy the new key, then tell Claude in chat "key copied". Claude stores it as `IG_ACCESS_TOKEN` without reading it and runs the check.
+**Worked if:** social/metrics/reels/health.json shows a `dataEndsAt` after 2027-03-01.
 
-**Worked if:** both posts are deleted or their captions say the story was corrected, and we know which so it can be logged in `social/withdrawn-handled.json`.
+## #195 🔴 [BLOCKING] Let Claude reach the new Quen window (~1 min)
+<!-- ha filed=2026-12-21 -->
+
+**Why:** You want Quen to post the Facebook group comments. The old Quen (4T Watches window) stopped taking messages, so Claude opened a new Quen window in the Swift2 folder. Claude can only send it work after you allow that once, by design.
+**Steps:**
+1. Click the new Quen window (opened 08:25, folder Swift2).
+2. Type `/remote on` and press Enter, then choose Allow/Yes in the box that asks.
+3. Leave the window open.
+**Worked if:** Claude's `agent-bridge list` shows a quen row whose folder ends in Swift2.
+
+## #194 🟢 [UPGRADE] Type a postal address into the newsletter footer (~1 min)
+<!-- ha filed=2026-12-20 -->
+
+**Why:** The Buttondown account, its name and the `BUTTONDOWN_API_KEY` secret are done (Claude, 12-20). The anti-spam law needs a postal address in every email, and only you know which one to use. A PO box is fine.
+**Steps:**
+1. Open https://buttondown.com/settings/email (Chrome tab is open), click the Mailing address box under Sender, type the address. It saves itself.
+2. Reply `done` here.
+**Worked if:** the Mailing address box is filled when the page is reloaded.
 
 ## #191 🟢 [UPGRADE] Tell us what Instagram's Account Status screen says (~2 min)
 <!-- ha filed=2026-12-17 -->
@@ -36,8 +53,8 @@
 **Steps:**
 1. Instagram app, Long Live account: Edit profile → Links → set the link to `https://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
 2. TikTok app, @long.live.taylor2: Edit profile → Website → `https://www.longlivets.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
-3. If TikTok shows no Website field: Settings and privacy → Account → Switch to Business account, then repeat step 2.
-4. The Facebook Page link is already set (Claude did it in Chrome on 12-18). Both of these are phone-only.
+3. TikTok shows no Website field below 1,000 followers (we have 0): Settings and privacy → Account → Switch to Business account, then repeat step 2.
+4. Claude checked on 12-20: Instagram web says links are app-only, TikTok web has no Website field, and Chrome's Instagram is another account. Claude set the TikTok bio text.
 
 **Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
 

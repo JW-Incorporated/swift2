@@ -1,7 +1,7 @@
 {
   "_readme": "Written by scripts/social/growth-snapshot.mjs, read by the reel planner through loadMix (scripts/social/lib/reel-mix.mjs). It divides the open reel slots and nothing else. See docs/social/results.md.",
-  "forWeek": "2026-W51",
-  "decidedAt": "2026-12-19T15:44:58.333Z",
+  "forWeek": "2026-W52",
+  "decidedAt": "2026-12-20T16:00:54.007Z",
   "outcome": "not enough data",
   "shares": {
     "site-cut": 0.375,

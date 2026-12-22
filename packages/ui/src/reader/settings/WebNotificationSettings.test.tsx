@@ -8,6 +8,7 @@ import { WebNotificationSettings } from './WebNotificationSettings';
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
+  delete (window as { Notification?: unknown }).Notification;
 });
 
 const webPush = {
@@ -49,6 +50,52 @@ describe('WebNotificationSettings accessible names and targets', () => {
     const first = groups[0]!;
     expect(screen.getByRole('radiogroup', { name: document.getElementById(first.getAttribute('aria-labelledby')!)!.textContent! })).toBe(first);
     for (const r of screen.getAllByRole('radio')) expect(r.className).toContain('before:h-11');
+  });
+});
+
+describe('granted permission but no device on the server (prod "HTTP 404" dead end)', () => {
+  const http404 = () => Object.assign(new Error('HTTP 404'), { status: 404 });
+  const mountWith = (over: Record<string, unknown>) =>
+    render(
+      <HostProvider adapter={{ webPush: { ...webPush, ...over } } as unknown as HostAdapter}>
+        <WebNotificationSettings vapidPublicKey="k" />
+      </HostProvider>,
+    );
+
+  it('granted, never subscribed: shows the enable button and never asks the server for prefs', async () => {
+    Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } });
+    const loadPrefs = vi.fn().mockRejectedValue(http404());
+    mountWith({ hasSubscription: async () => false, loadPrefs });
+    await screen.findByRole('button', { name: 'Enable notifications' });
+    expect(loadPrefs).not.toHaveBeenCalled();
+    expect(screen.queryByText('HTTP 404')).toBeNull();
+  });
+
+  it('granted and subscribed but the device row is gone: re-registers silently and shows the settings', async () => {
+    Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } });
+    const loadPrefs = vi.fn().mockRejectedValueOnce(http404()).mockImplementation(webPush.loadPrefs);
+    const subscribe = vi.fn().mockResolvedValue({ status: 'subscribed', deviceId: 'dev-2' });
+    mountWith({ hasSubscription: async () => true, loadPrefs, subscribe });
+    await screen.findByRole('switch', { name: 'Notifications' });
+    expect(subscribe).toHaveBeenCalledTimes(1);
+    expect(loadPrefs).toHaveBeenLastCalledWith('dev-2');
+  });
+
+  it('a 404 that re-registering cannot fix falls back to the enable button, not the error text', async () => {
+    Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } });
+    const subscribe = vi.fn().mockResolvedValue({ status: 'error', error: 'devices/register: HTTP 500' });
+    mountWith({ hasSubscription: async () => true, loadPrefs: vi.fn().mockRejectedValue(http404()), subscribe });
+    await screen.findByRole('button', { name: 'Enable notifications' });
+    expect(screen.queryByText('HTTP 404')).toBeNull();
+  });
+
+  it('a save that 404s and cannot re-register keeps the settings page and says so inline', async () => {
+    Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } });
+    const subscribe = vi.fn().mockResolvedValue({ status: 'error', error: 'x' });
+    mountWith({ hasSubscription: async () => true, savePrefs: vi.fn().mockRejectedValue(http404()), subscribe });
+    (await screen.findByRole('switch', { name: 'Notifications' })).click();
+    await screen.findByText('Notifications are not set up on this browser yet.');
+    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeTruthy();
   });
 });
 
