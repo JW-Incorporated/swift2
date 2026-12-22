@@ -27,6 +27,37 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — A story needs three hours after the judge, not a day for the owner's tick
+
+**Decision (Claude, reversible; follows the owner's call of 2026-12-21 that no piece waits for his ✅).** `lib/story-lead.mjs` kept 24 hours between the judge's score and a story's end, "so that the owner has a day to approve it". Nobody approves a story by hand any more, so that day protected nothing and cost stories: one the judge scored later than 16:00 UTC of the day before was refused by the draft check and never sent (#7788: the judge failed on its picture, and when that was fixed the story was past the limit). The lead is now what the poster and the peer review need.
+
+- **Three hours after the judge's score** (`SEND_LEAD_HOURS`): the 60-minute veto window (`PEER_REVIEW_HOLD_MINUTES`, imported, so a longer veto lengthens this lead by itself), up to 30 minutes for the build in the approval run, and two rounds of the poster (30 minutes, 40 at the longest), rounded up to whole hours.
+- **Two more hours before it has been judged** (`JUDGE_HOURS`), unchanged. So the draft check (`check-drafts.mjs`) refuses a story drafted later than 5 hours before its end, or scored later than 3 hours before; it was 26 and 24.
+- The format planner uses the same rule (`formats/week.mjs`), for a swipe post as well. It still drafts tomorrow's story today, so the gain is a day of room for the judge, a rewrite or a second run, not a new slot.
+- **Unchanged:** the peer review and its bar, the veto, the hours a story may go out, its end, one story a day and five a week, and that a story scored in time stays in time.
+
+**Alternatives considered:** keep 24 hours (rejected: it guards a step that no longer exists); count the minutes exactly with no margin (rejected: one missed poster run would lose the story).
+
+**To undo:** set `SEND_LEAD_HOURS` in `scripts/social/lib/story-lead.mjs` back to 24.
+
+---
+
+## 2026-12-21 — Seven reels a week, still one a day (replaces "four a week" of 2026-12-17)
+
+**Decision (Claude, reversible; carries out priority 1 of the owner's growth check-in of 2026-12-21, "get volume out", and his instruction of the same day to fix everything it found).** `reels.maxPerPlatformPerWeek` in `social/strategy-params.json` goes from 4 to 7. `reels.maxPerPlatformPerDay` stays 1. `WEEK.reel` in `scripts/social/formats/week.mjs`, a second copy of the 4, becomes the poster's own ceiling (7), so the params file is the one number.
+
+- **Why four was too few.** The Blank Spaces series takes three of the four places (Monday, Wednesday, Friday, through 2027-01-22), which left the reel planner one reel of its own a week. The measured mix needs five pieces of a format with 50 views each before it moves anything, for four formats: at one a week that is about five months. In the first two weeks one reel was posted, and it is the only piece that reached people who did not follow us (79 accounts). The growth plan's Start column asks for about eight short videos a week (`docs/specs/2026-12-13-social-growth-engine.md` section 3).
+- **Why seven and not more.** Seven is the ceiling the poster, the params check and the Thursday loop already hold (`REEL_HARD_WEEKLY_MAX`, `learning/bounds.mjs`), and one a day keeps every other rule as it is. With the series that is four planner reels a week, on the days the series leaves free.
+- **The hidden second number.** `WEEK.reel` was 4 in code, and the lower of it and the params file counted. A Thursday change to 5 would have moved the poster and the reel planner and not the planner that opens the drafts. A test now holds `WEEK.reel` to the poster's ceiling.
+- **Unchanged:** the peer review and its bar, the 60-minute veto, `SOCIAL_FREEZE`, the 48h rule, one reel a day, the TikTok dates, and that an empty day is better than a weak piece. The Thursday loop may lower the number again, one step a week, from 2027-01-07.
+- **Cost:** at most three more caption and judge calls a week, and about 35 minutes of Actions time for each film. The repo is public, so Actions minutes are not billed.
+
+**Alternatives considered:** leave it to the Thursday loop (rejected: its first change is 2027-01-07 and one step a week, and it reads results that do not exist while nothing posts); two a day (rejected: a bigger change than the data supports, and the poster's other limits were set for one); take the places from the series (rejected: it is the owner's own series).
+
+**To undo:** set `reels.maxPerPlatformPerWeek` back to 4 in `social/strategy-params.json`. Nothing else has to change.
+
+---
+
 ## 2026-12-21 — No piece waits for the owner's ✅: a claim and a hand-made reel are cleared by the peer review at a stricter bar (supersedes part of 2026-12-17)
 
 **Decision (the owner, in chat, 2026-12-21: "I don't want to ever have to check anything off in discord. You check it off or make it so that the check mark is not required. Use intelligence to check things to make sure they're good."; reversible).** The 2026-12-17 sentence "a claim and a hand-made exception still wait for him" no longer holds. Every IG/X/Facebook-Page piece, those two kinds included, is cleared by the independent judge's peer review, and the Discord message is the heads-up with a veto ("reply or ❌ to stop it"). The owner's ✅ still works as an optional manual override and is never required.
@@ -170,7 +201,7 @@ Going back: delete the workflow; the files it wrote are ordinary repo files that
 - **From 2026-12-28:** every reel.
 
 - **Claude picks the first video, not the owner.** This replaces "The owner picks the first video" in the 2026-12-13 TikTok entry, because the owner's all-automatic call settles it. The first video is the lane's own pick: the first approved reel, in posting order, on or after 12-22.
-- **Our own daily number** (left open on 2026-12-13) is the reel slot: one a day and four a week per platform (`social/strategy-params.json`, `reels`).
+- **Our own daily number** (left open on 2026-12-13) is the reel slot: one a day and four a week per platform (`social/strategy-params.json`, `reels`). Seven a week since 2026-12-21, see that entry.
 - **The rest of the 2026-12-13 channel policy stands.** It is labelled "Promotional content" (`brand_organic`). The caption names the piece as fan-made. TikTok gets a run of its own, so it never holds back Instagram or Facebook. `SOCIAL_FREEZE` stops it. A piece that is unclear is never sent again.
 - **No new switch.** `SOCIAL_VIDEO_ENABLED` and `SOCIAL_FREEZE` already stop it. A TikTok-only variable is not on the `set-switch.mjs` allowlist, and the dates are in code.
 - **Rehearsal:** `social-tiktok-rehearsal.yml` also runs by itself on 12-21 at 14:41 UTC (dry run only, cannot post). A broken key or connection therefore shows a day early.

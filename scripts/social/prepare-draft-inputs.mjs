@@ -30,6 +30,7 @@ import { fromRestIssue, isTrustedAuthor } from './lib/event-dispatch.mjs';
 import { readIntents } from './lib/inbox.mjs';
 import { fetchPublicLiveItems } from './lib/live-news-public.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
+import { readResults } from './lib/piece-results.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
 import { isMain } from '../lib/is-main.mjs';
 
@@ -202,8 +203,16 @@ async function main() {
 
   const cluePairs = await readCluePairs(ROOT, warnings);
 
+  // Last week's best and worst pieces with their numbers, from the files growth-snapshot.yml commits.
+  let results = null;
+  try {
+    results = readResults(ROOT, Date.parse(now));
+  } catch (err) {
+    warnings.push(`last week's results could not be read (${String(err.message).split('\n')[0].slice(0, 120)})`);
+  }
+
   const data = {
-    now, library, calendarMd: await readText('calendar.md'), lessonsMd: await readText('lessons.md'),
+    now, results, library, calendarMd: await readText('calendar.md'), lessonsMd: await readText('lessons.md'),
     posted, queue, intents, eventStatus, liveNews, warnings, igUsable, cluePairs, ...github,
   };
   const { inputs } = await withoutPostedRepeats(data, { skip: flag('--no-image-check') });
