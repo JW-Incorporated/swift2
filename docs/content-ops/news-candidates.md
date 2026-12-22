@@ -272,12 +272,13 @@ Stories: 82
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 12
+- verification_status: corroborated | source_count: 13
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-cheers-travis-kelce-chiefs-game-holiday-video-1236411889/
   - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
+  - [established] Entertainment Weekly — https://ew.com/taylor-swift-holiday-cheer-rooting-travis-kelce-despite-chiefs-loss-12406379
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
   - [unverified] Heavy.com — https://news.google.com/rss/articles/CBMikwFBVV95cUxNM09JOTJ5NGhZSWJTUC0xaU9Jajl6aDljLTRITl83UVBRQk9wMnBmSkVfREtFS0VuV1JHRlVCOUM0QjcxRVFNbzlGLVl4TGc4Ni03UmVoSUE2YzA1Z3BhQm00VTByOHBVYnFmdVdRVjJXQzdVOTd2U1pMNEVvdVJ4M20weWFjenFTcUJ6QmZyamVEY00?oc=5
   - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
