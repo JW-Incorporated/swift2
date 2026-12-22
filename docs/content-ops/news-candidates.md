@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 75
+
+## Taylor Swift Faces Ongoing Pregnancy Rumors
+
+- first seen: 2026-12-22 08:26 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift continues to be the subject of pregnancy speculation, as discussed in a recent NPR article. The reasons behind these persistent rumors are explored in depth.
+- sources:
+  - [unverified] NPR — https://www.npr.org/2026/12/22/nx-s1-6078498/mother-era-why-taylor-swift-cant-escape-pregnancy-rumors
 
 ## Taylor Swift and Travis Kelce React to Viral Moment During Game
 
@@ -637,19 +645,3 @@ Stories: 76
 - summary: Taylor Swift and Meghan Markle reportedly favor a Canadian coat brand that is said to rival high-end French and Italian labels. The brand is gaining attention for its stylish designs and quality craftsmanship.
 - sources:
   - [unverified] Yahoo — https://shopping.yahoo.com/style/clothing/articles/taylor-swift-meghan-markle-know-094500081.html
-
-## Randy Newman Explains Warning to Taylor Swift Regarding New Song
-
-- first seen: 2026-12-19 08:06 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Randy Newman discusses his reasons for cautioning Taylor Swift about her new song in a recent interview. The details of his advice and the context surrounding it were explored in the conversation.
-- sources:
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/randy-newman-reveals-why-warned-070000045.html
-
-## Taylor Swift's Living Room Features Vintage Style and Warm Accents
-
-- first seen: 2026-12-19 08:06 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article explores Taylor Swift's living room design, highlighting its vintage prints, marble elements, and warm red accents. The space reflects a nostalgic aesthetic through careful layering of decor.
-- sources:
-  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-layered-red-living-room
