@@ -5071,7 +5071,10 @@ export default {
             // Rumor Desk re-check 2026-11-22 (Vault Run): still no album 13
             // announced, titled or dated; the Nov. 18 CMA performance and the
             // Nov. 16 Grammy nominations came and went without one. Banner stays.
-            accessed_at: '2026-11-22',
+            // Answerer re-check 2026-12-22 (#8020): WebSearch again finds no
+            // album 13 title, date or announcement; only The Encore (12th
+            // album). Banner stays.
+            accessed_at: '2026-12-22',
             reliability_score: 4,
           },
         ],
