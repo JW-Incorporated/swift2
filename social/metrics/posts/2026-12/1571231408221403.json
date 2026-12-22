@@ -1,0 +1,38 @@
+{
+  "postId": "1571231408221403",
+  "platform": "facebook",
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-gyllenhaal-2026-12-21",
+  "format": null,
+  "campaign": "reel:blank-spaces-rel-gyllenhaal",
+  "postedAt": "2026-12-22T06:01:49.638Z",
+  "url": "https://www.facebook.com/reel/1571231408221403",
+  "durationSec": 16,
+  "like_count": 0,
+  "comments_count": 0,
+  "reach": null,
+  "views": null,
+  "avg_watch_sec": null,
+  "held_3s_pct": null,
+  "follows": null,
+  "shares": null,
+  "saved": null,
+  "profile_visits": null,
+  "status": {
+    "like_count": "ok",
+    "comments_count": "ok",
+    "reach": "not_offered",
+    "views": "not_offered",
+    "avg_watch_sec": "not_offered",
+    "held_3s_pct": "not_offered",
+    "follows": "not_offered",
+    "shares": "not_offered",
+    "saved": "not_offered",
+    "profile_visits": "not_offered"
+  },
+  "readAt": {
+    "like_count": "2026-12-22T16:12:13.274Z",
+    "comments_count": "2026-12-22T16:12:13.274Z"
+  },
+  "fetchedAt": "2026-12-22T16:12:13.274Z"
+}
