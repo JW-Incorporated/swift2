@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 76
 
 ## Eras Tour choreographer comments on Taylor Swift pregnancy speculation
 
@@ -654,11 +654,3 @@ Stories: 77
 - summary: Taylor Swift and Glenn Close are featured for their endorsement of comfortable platform shoes that maintain a polished look, as reported by People.com.
 - sources:
   - [established] People.com — https://people.com/glenn-close-taylor-swift-chunky-loafers-amazon-december-2026-12393088
-
-## Swift and Rodrigo Featured in Best Songs of 2026
-
-- first seen: 2026-12-19 13:01 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Olivia Rodrigo are recognized for leading the list of best songs of 2026 according to Yahoo. The announcement highlights their continued impact on the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/olivia-rodrigo-taylor-swift-lead-120314379.html
