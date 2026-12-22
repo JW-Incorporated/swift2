@@ -29,6 +29,7 @@ docs `CLAUDE.md` points at:
 | `docs/AUTOMATION.md` | **What runs automatically and why** — index of all 54 self-firing routines (27 GitHub Actions workflows, 24 Claude desk routines, the product's Vercel cron, 2 Dependabot schedules) plus the 11 manual-dispatch workflows. Read before touching anything scheduled. Its 2026-08-31 audit is split into `docs/automation/doc-quality-2026-08-31.md` (per-routine doc quality + stale references) and `docs/automation/review-2026-08-31.md` (efficiency review + recommendations) |
 | `docs/agents/runners.md` | Scheduled runners — cadences + live trigger IDs; account policy resolved 2026-08-31 (D1=B) to Joey's account, matching the live fleet |
 | `docs/agents/reviews.md` | How a session runs an independent review (fresh Claude agent, different model; replaced Codex 2026-12-12) |
+| `docs/research/reddit-read.md` | When a local session may read Reddit with the shared `reddit-read` tool (interactive research only, threads are leads not sources), and where it must never go: CI, routines, the paused community lanes, the social queue |
 
 ## Conventions
 
