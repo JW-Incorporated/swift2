@@ -2,9 +2,22 @@
 
 <!-- ha-format: 2 -->
 
-> **13 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **14 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #199 🟢 [UPGRADE] Make a YouTube channel on Marjorie's Google account (~5 min)
+<!-- ha filed=2026-12-22 -->
+<!-- ha verify: variable-equals YOUTUBE_ENABLED true -->
+
+**Why:** You want our YouTube Shorts posted from Marjorie's account, not yours. YouTube is switched off until her channel exists and is signed in; nothing was ever uploaded to the old one.
+**Steps:**
+1. In a browser signed in as `marjorieswift00@gmail.com`, open https://www.youtube.com/create_channel
+2. Name the channel `Long Live Fan Timeline` and create it.
+3. Open https://www.youtube.com/verify and verify it by phone.
+4. Tell Claude "Marjorie's channel is ready". Claude starts the sign-in; when Google asks, pick Marjorie's account and allow.
+5. Optional: delete the old empty channel on your own account in YouTube Studio → Settings → Channel → Advanced settings.
+**Worked if:** Claude reports the sign-in found Marjorie's channel and YouTube is switched back on.
 
 ## #198 🔴 [BLOCKING] Sign Quen's own Chrome in to your personal Facebook (~4 min)
 <!-- ha filed=2026-12-21 -->

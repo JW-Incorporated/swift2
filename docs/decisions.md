@@ -68,6 +68,8 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Alternatives considered:** keep waiting for his ✅ (what stranded a Blank Spaces reel on 2026-12-21, whose slot passed); lower the bar to the ordinary one (rejected: nobody else reads the facts of these pieces, so they get the stricter check instead).
 
+**Addendum 2026-12-22 (Claude, reversible).** The strict bar's `specific` of 5 stranded a piece whose every fact was supported (#8017: judge 4/4/4/4, held on "specific 4/5, needs 5"), because the rewrite step only took engaging and voice holds. That one hold, facts supported but `specific` under 5, now gets the one rewrite, told to add detail only from the piece's own sources and no new claim. An unsupported or unchecked fact stays final, the bar is unchanged, and the result is judged and peer-reviewed again like any rewrite.
+
 **Risk, accepted by the owner's call.** A model check of facts can miss a wrong one; the sources shown to the judge, the veto on the heads-up and the stricter threshold are the guard.
 
 ---
