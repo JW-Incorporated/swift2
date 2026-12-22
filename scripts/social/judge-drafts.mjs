@@ -67,6 +67,7 @@ import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
 import { plannerMade } from './lib/made-by.mjs';
+import { cannotPostAsItStands } from './lib/live-drafts.mjs';
 import { PEER_REVIEW_SCHEMA, PEER_REVIEW_SYSTEM_PROMPT, buildPeerReviewUserMessage, buildReviewRecord, findDuplicate, heldBackLine, parsePeerReview } from './lib/peer-review.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
@@ -189,15 +190,18 @@ const readJsonDir = (dir) => {
  * What the duplicate check compares against: main's social/posted (the workflow lays the poster\'s rolling
  * records over it first) and social/queue, the drafts of every other open draft PR (\`others\`, written by
  * judge-target.mjs others), and the other files of this PR. An unreadable posted history throws: the
- * check must never pass on a guess.
+ * check must never pass on a guess. A draft of another PR that cannot post as it stands (refused by the judge, or past
+ * its deadline: lib/live-drafts.mjs) is left out and named in `dead`: a draft held as "the same post again" as one that
+ * will never go out was held for nothing (#7850, #7916).
  */
-export function peerContext({ root, others = [], files = [] }) {
+export function peerContext({ root, others = [], files = [], now = Date.now() }) {
   const posted = readJsonDir(path.join(root, 'social', 'posted')).map((e) => e.item);
   if (posted.length === 0) throw new Error('peer review: social/posted is empty or unreadable; refusing to check duplicates without history');
   const own = files.map((f) => ({ name: path.basename(f, '.json'), item: JSON.parse(readFileSync(f, 'utf8')) }));
   const ownNames = new Set(own.map((e) => e.name));
-  const queued = [...readJsonDir(path.join(root, 'social', 'queue')).filter((e) => !ownNames.has(e.name)), ...others, ...own];
-  return { posted, queued };
+  const dead = others.filter((e) => cannotPostAsItStands(e?.item, now)).map((e) => e.name);
+  const queued = [...readJsonDir(path.join(root, 'social', 'queue')).filter((e) => !ownNames.has(e.name)), ...others.filter((e) => !dead.includes(e.name)), ...own];
+  return { posted, queued, dead };
 }
 
 function targetsFrom(args) {
@@ -243,6 +247,7 @@ async function main() {
   }
   const othersFlag = flag(args, '--others');
   const peer = peerContext({ root: path.resolve(flag(args, '--history-root') ?? process.cwd()), others: othersFlag ? JSON.parse(readFileSync(othersFlag, 'utf8')) : [], files });
+  if (peer.dead.length) console.log(`judge-drafts: left out of the duplicate check, they cannot post as they stand: ${peer.dead.join(', ')}`);
   const alreadyFlag = flag(args, '--already');
   const already = new Set(
     alreadyFlag ? JSON.parse(readFileSync(alreadyFlag, 'utf8')).map((f) => path.resolve(f)) : [],

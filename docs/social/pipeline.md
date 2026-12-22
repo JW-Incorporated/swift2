@@ -354,6 +354,12 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      caption with word-bigram Jaccard ≥ `CAPTION_NEAR_IDENTICAL` (0.8), against posted records of the last
      `DUPLICATE_LOOKBACK_DAYS` (60), main's queue, other open draft PRs and the PR's own other files. The other
      half of the same post (same campaign, other platform) never counts. A hit fails with no model call.
+     A draft of another open PR that cannot post as it stands is left out (`cannotPostAsItStands` in
+     `lib/live-drafts.mjs`, 2026-12-22): the judge finally refused it, or its own deadline is over. Getting such a
+     draft out takes a new push, and every push is judged and duplicate-checked again, so the same post still
+     cannot go out twice; the run log names what was left out. Before this a refused draft blocked every other
+     draft on the same story for as long as its PR stayed open (#7850 sat refused for 71 hours; #7916 was held
+     against a carousel draft that could no longer post). Posted records and main's queue are compared as before.
      Otherwise Opus sees the `NEAREST_FOR_MODEL` (5) closest posts and answers `sameAsPast`.
    - **engaging** — Opus `engaging` ≥ `ENGAGING_MIN` (4) and the judge's `specific` ≥ 4.
    - **voice** — Opus `swiftieVoice` ≥ `VOICE_MIN` (4), `speaksAsTaylor` false, and the judge's `onVoice` ≥ 4.
