@@ -55,6 +55,16 @@ describe('stuckContentPrs', () => {
     const [found] = stuckContentPrs([pr({ number: 7905, mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY' })], NOW);
     expect(found).toMatchObject({ number: 7905, why: ['conflicts with main'], hours: 13, armed: true });
   });
+  it('finds a PR that is ready, green and mergeable but parked, which is what a failed adoption leaves', () => {
+    const parked = pr({ labels: ['automerge:content', 'founder-decision'], autoMergeRequest: null });
+    expect(stuckContentPrs([parked], NOW)[0]).toMatchObject({ why: ['parked with `founder-decision`, so auto-merge is off'], armed: false });
+    expect(blockers(pr({ labels: [{ name: 'hold' }] }), NOW)).toEqual(['parked with `hold`, so auto-merge is off']);
+  });
+  it('finds a PR whose auto-merge was turned off and never back on', () => {
+    expect(stuckContentPrs([pr({ autoMergeRequest: null })], NOW)[0].why).toEqual(['auto-merge is off']);
+    // A draft is already named as one; it has no auto-merge to speak of.
+    expect(blockers(pr({ isDraft: true, autoMergeRequest: null }), NOW)).toEqual(['still a draft, so nothing will merge it']);
+  });
   it('finds a red build, and a build that never ran', () => {
     expect(stuckContentPrs([pr({ statusCheckRollup: [build('FAILURE')] })], NOW)[0].why).toEqual(['`build` is red']);
     expect(stuckContentPrs([pr({ statusCheckRollup: [] })], NOW)[0].why).toEqual(['no `build` check ran on its last commit']);
@@ -89,8 +99,8 @@ describe('stuckContentPrs', () => {
 
 describe('alertBody', () => {
   it('names each PR, why it is stuck and where the repair is written down', () => {
-    const body = alertBody(stuckContentPrs([pr({ number: 7857, createdAt: hoursAgo(100), mergeable: 'CONFLICTING', statusCheckRollup: [build('FAILURE')], labels: ['automerge:content', 'founder-decision'] })], NOW));
-    expect(body).toContain('#7857 (`vault/2026-12-17`, open 4 days): conflicts with main, `build` is red. Auto-merge on, labels: founder-decision.');
+    const body = alertBody(stuckContentPrs([pr({ number: 7857, createdAt: hoursAgo(100), mergeable: 'CONFLICTING', statusCheckRollup: [build('FAILURE')], labels: ['automerge:content', 'founder-decision'], autoMergeRequest: null })], NOW));
+    expect(body).toContain('#7857 (`vault/2026-12-17`, open 4 days): parked with `founder-decision`, so auto-merge is off, conflicts with main, `build` is red. Auto-merge off, labels: founder-decision.');
     expect(body).toContain('docs/agents/content-stuck-prs.md');
     expect(body).toContain('open the Swift2 project in Claude Code and paste');
   });

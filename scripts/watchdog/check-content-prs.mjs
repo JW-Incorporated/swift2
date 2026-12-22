@@ -51,10 +51,18 @@ export function buildState(pr) {
   return result === 'SUCCESS' ? 'green' : 'running';
 }
 
+/** Labels that keep auto-merge-content.yml from arming a PR (its own `blocker` list, and automerge-keepup's PARKED_LABELS). */
+export const PARKING_LABELS = ['hold', 'cie:escalate', 'founder-decision'];
+
 /** Why this PR cannot land, as short phrases; `[]` when nothing stops it. */
 export function blockers(pr, nowMs) {
   const why = [];
   if (pr.isDraft) why.push('still a draft, so nothing will merge it');
+  // A content PR lands only through auto-merge. Parked or unarmed, it stays open however green it is: the Vault Run
+  // parks a PR it could not repair and then never looks at a parked PR again (vault-run.md STEP 0).
+  const parked = labelsOf(pr).filter((label) => PARKING_LABELS.includes(label));
+  if (parked.length) why.push(`parked with ${parked.map((label) => `\`${label}\``).join(', ')}, so auto-merge is off`);
+  else if (!pr.isDraft && !pr.autoMergeRequest) why.push('auto-merge is off');
   const conflict = pr.mergeable === 'CONFLICTING' || pr.mergeStateStatus === 'DIRTY';
   if (conflict) why.push('conflicts with main');
   const build = buildState(pr);
