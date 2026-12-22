@@ -1,0 +1,60 @@
+{
+  "_readme": "Written by scripts/social/growth-snapshot.mjs, read by the reel planner through loadMix (scripts/social/lib/reel-mix.mjs). It divides the open reel slots and nothing else. See docs/social/results.md.",
+  "forWeek": "2026-W52",
+  "decidedAt": "2026-12-20T16:00:54.007Z",
+  "outcome": "not enough data",
+  "shares": {
+    "site-cut": 0.375,
+    "on-this-day": 0.25,
+    "clue-file": 0.125,
+    "this-week": 0.125,
+    "then-now": 0.125
+  },
+  "previousShares": {
+    "site-cut": 0.375,
+    "on-this-day": 0.25,
+    "clue-file": 0.125,
+    "this-week": 0.125,
+    "then-now": 0.125
+  },
+  "dropped": [],
+  "droppedAt": {},
+  "trialFrom": {},
+  "evidenceFrom": null,
+  "reasons": [
+    "Not enough data yet. A format is judged from 5 pieces with 50 views each; so far: Site cut 0, On this day 0, Clue file 0, This week in Taylor 0, Then / Now 0.",
+    "So the mix stays."
+  ],
+  "evidence": {
+    "site-cut": {
+      "pieces": 0,
+      "score": null,
+      "z": null,
+      "lowWeeks": 0
+    },
+    "on-this-day": {
+      "pieces": 0,
+      "score": null,
+      "z": null,
+      "lowWeeks": 0
+    },
+    "clue-file": {
+      "pieces": 0,
+      "score": null,
+      "z": null,
+      "lowWeeks": 0
+    },
+    "this-week": {
+      "pieces": 0,
+      "score": null,
+      "z": null,
+      "lowWeeks": 0
+    },
+    "then-now": {
+      "pieces": 0,
+      "score": null,
+      "z": null,
+      "lowWeeks": 0
+    }
+  }
+}

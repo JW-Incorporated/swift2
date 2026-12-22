@@ -14,7 +14,7 @@ import { VIDEO_BOUNDS } from './video-library.mjs';
 export const REEL_KIND = 'reel';
 export const CAROUSEL_KIND = 'carousel';
 export const STORY_KIND = 'story';
-export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok'];
+export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok', 'youtube'];
 /** Posting order: news first, then pieces tied to a date, then the rest. */
 export const REEL_TIMINGS = ['news', 'dated', 'evergreen'];
 export const REEL_POSTER_PREFIX = '/social/library/reels/';
@@ -32,6 +32,8 @@ const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
 export const isReelItem = (item) => item?.mediaKind === REEL_KIND;
 /** Reels, carousels (lib/carousel-item.mjs) and daily stories (lib/story-item.mjs) have slots and records of their own: no photo rule may count or pair them. */
 export const hasOwnLane = (item) => isReelItem(item) || item?.mediaKind === CAROUSEL_KIND || item?.mediaKind === STORY_KIND;
+/** A piece that backs a big claim with quotes or was made by hand under an exception: the peer review holds it to the strict bar (lib/peer-review.mjs), since no person ticks it (docs/decisions.md 2026-12-21). */
+export const strictReview = (item) => hasOwnLane(item) && (item.claims !== undefined || Boolean(ownerOnlyReel(item)));
 export const reelPosterPath = (reelId) => `${REEL_POSTER_PREFIX}${reelId}.jpg`;
 export const reelAssetName = (item) => `${item.reelId}-${item.video.sha256.slice(0, 12)}.mp4`;
 /** Same caption, whatever a platform did to the spaces. */
@@ -86,8 +88,8 @@ export function reelApprovalProblem(item, { v, by, at, ...approval }) {
   const { mediaKind: noun } = item;
   const { field, hash } = SHOWN[noun];
   if (!REEL_PLAN_ACCEPTED) return `no ${noun} can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)`;
-  if (v === 4 && item.claims !== undefined) return 'it backs a big claim with quotes (`claims`); only the owner may approve that';
-  if (v === 4 && ownerOnlyReel(item)) return 'it was made by hand under an exception (lib/owner-only-reels.mjs); only the owner may approve that';
+  // Only the peer review (kind 'peer-review', lib/queue.mjs PEER_REVIEW_KIND), which holds such a piece to the strict bar, may clear it without the owner.
+  if (v === 4 && strictReview(item) && approval.kind !== 'peer-review') return 'it backs a big claim with quotes or was made by hand (lib/owner-only-reels.mjs); only a peer review at the strict bar may approve that without the owner';
   const unfit = ownerOnlyFault(item);
   if (unfit) return unfit;
   if (v !== 4) {

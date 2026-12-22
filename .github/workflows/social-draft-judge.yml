@@ -58,8 +58,9 @@
 # file, so a re-triggered run cannot spend a second rewrite.
 #
 # This job SKIPS when the PR's head commit is one of this machinery's own
-# commits (#6890): a judge commit, a rewrite commit, or social-tree-approve's
-# `tree-auto` stamp. Judging again on top of a stamp is what darkened the
+# commits (#6890): a judge commit, a rewrite commit, social-tree-approve's
+# `tree-auto`/peer-review stamp, or social-approval-poll's ✅ stamp
+# ("social-approval: stamp", PR #7853). Judging again on top of a stamp is what darkened the
 # account from 2026-11-10 (PRs #6766, #6804, #6839, and runs 42877756902 /
 # 43080112682 / 43483894115) — the judge pushed a fresh record on the
 # `synchronize` the stamp commit fired, the PR head moved out from under the
@@ -142,6 +143,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       refused: ${{ steps.verdict.outputs.refused }}
+      dropped: ${{ steps.dropcommit.outputs.pushed }}
       pr: ${{ needs.resolve.outputs.pr }}
     # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
@@ -199,11 +201,31 @@ jobs:
           # out from under its build wait and kills the draft.
           HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")
           HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")
-          if [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
-            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; then
-            echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
-            echo "count=0" >> "$GITHUB_OUTPUT"
-            exit 0
+          # The poll's ✅ stamp commits as the plainer bot address; judging on it voids the stamp (PR #7853).
+          if { [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
+            || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
+            && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
+            # The one exception (docs/decisions.md 2026-12-21): a claim or hand-made piece judged before the strict facts check
+            # existed has no `review.facts`, so it is judged again even on top of our own judge commit. Once the judge has
+            # written its facts record this is false, so it cannot loop. The files are read as data only.
+            # Only on our own judge commit, never on a stamp: judging on top of a stamp voids it (PR #7853).
+            [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite)\  ]] || { echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."; echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; }
+            STALE="$RUNNER_TEMP/stale-check"
+            mkdir -p "$STALE"
+            gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status != "removed") | .filename' | while IFS= read -r f; do
+              [[ "$f" =~ ^social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json$ ]] || continue
+              git show "$HEAD_SHA:$f" > "$STALE/$(basename "$f")" || true
+            done
+            shopt -s nullglob
+            STALE_FILES=("$STALE"/*.json)
+            NEEDS="$(node scripts/social/judge-target.mjs needs-facts --repo "$REPO" "${STALE_FILES[@]}")"
+            if ! grep -q '^needs-facts=true$' <<<"$NEEDS"; then
+              echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
+              echo "count=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "head commit $HEAD_SHA is ours, but a strict piece has no facts check yet; judging it again."
           fi
           # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
           if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
@@ -340,22 +362,8 @@ jobs:
             gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
           fi
 
-      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Only a
-      # piece that still waits for the owner himself (a claim, a hand-made exception reel) gets his approval
-      # message here, for this commit, because the approval run stamps nothing for it.
-      - name: Send the owner the message of a piece only he may approve
-        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
-        env:
-          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: |
-          set -euo pipefail
-          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          # Capture first: a crash must fail this step, never read as "nothing waits for the owner".
-          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
-          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
-            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
-          fi
-
+      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Nothing waits
+      # for the owner's tick any more, not even a claim or a hand-made reel (docs/decisions.md 2026-12-21).
       - name: Dispatch social-tree-approve once every score and the peer review clear
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
         env:
@@ -385,6 +393,45 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" --held "${FILES[@]}"
+      # One refused pair must not strand the pairs that cleared (2026-12-21, #7897). Only after the final
+      # verdict refused something AND at least one pair cleared every judge and peer-review check: the refused
+      # pairs' files leave this PR (scripts/social/drop-refused-pairs.mjs; kept files are untouched, still carrying
+      # their own signed judge records) and the remainder goes to approval exactly like a clean sweep. Nothing is
+      # merged, stamped or approved here, and a draft with no cleared pair is left to the rescue as before.
+      - name: Drop the refused pairs so the cleared ones can still post
+        id: drop
+        if: steps.verdict.outputs.refused == 'true'
+        # A crash here must never cost the same-day rescue: the job's `dropped` output (what skips the rescue) is the push.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          node scripts/social/drop-refused-pairs.mjs --summary "$RUNNER_TEMP/drop-summary.md" "${FILES[@]}"
+      - name: Commit the removal of the refused pairs to the PR branch
+        id: dropcommit
+        if: steps.drop.outputs.dropped == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pr"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- social/queue apps/web/public/social
+          git diff --cached --name-status | grep -Ev '^D\s+(social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json|apps/web/public/social/[A-Za-z0-9._/-]+\.(png|jpg|jpeg|json))$' && { echo "::error::the drop commit holds something other than removed queue files and their pictures" >&2; exit 1; } || true
+          git diff --cached --quiet && { echo "::error::nothing staged after the drop" >&2; exit 1; } || true
+          git commit -m "social: independent judge scores (refused pairs dropped, PR #$PR)"
+          git push origin "HEAD:refs/heads/$HEAD_REF"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Comment which pairs were dropped
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/drop-summary.md" || true
+      - name: Dispatch social-tree-approve for the pairs that cleared
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
       - name: Upload the judge summaries for the rescue job
         if: steps.verdict.outputs.refused == 'true'
         uses: actions/upload-artifact@v7
@@ -400,7 +447,7 @@ jobs:
   # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
   rescue:
     needs: judge
-    if: needs.judge.outputs.refused == 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
+    if: needs.judge.outputs.refused == 'true' && needs.judge.outputs.dropped != 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

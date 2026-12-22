@@ -14,6 +14,7 @@ import { CANONICAL_ORIGIN } from './canonical-origin';
 import { webApiStream } from './host-api-stream';
 import {
   getOrCreateWebDeviceId,
+  hasWebPushSubscription,
   isWebPushSupported,
   subscribeToWebPush,
   unsubscribeFromWebPush,
@@ -84,9 +85,10 @@ export const webPushHost: HostWebPush = {
   getDeviceId: getOrCreateWebDeviceId,
   subscribe: subscribeToWebPush,
   unsubscribe: unsubscribeFromWebPush,
+  hasSubscription: hasWebPushSubscription,
   async loadPrefs(deviceId) {
     const res = await fetch(`/api/devices/${deviceId}/prefs`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw httpError(res.status);
     return res.json();
   },
   async savePrefs(deviceId, body) {
@@ -95,10 +97,15 @@ export const webPushHost: HostWebPush = {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw httpError(res.status);
     return res.json();
   },
 };
+
+/** The settings driver reads `status` (a 404 means this browser's device row is gone, so it re-registers). */
+function httpError(status: number): Error & { status: number } {
+  return Object.assign(new Error(`HTTP ${status}`), { status });
+}
 
 export type WebRouter = {
   push(path: string): void;

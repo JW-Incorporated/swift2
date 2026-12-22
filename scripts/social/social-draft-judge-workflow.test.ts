@@ -8,6 +8,7 @@
 //     social-tree-approve run and darkened the account from 2026-11-10;
 //   - the bar is unchanged: approval is dispatched only when a judge pass
 //     reports every score at or above 4.
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -24,6 +25,12 @@ const at = (needle: string) => {
 };
 
 describe('social-draft-judge.yml', () => {
+  it('judges again on our own judge commit only for a strict piece without facts, never on a stamp (docs/decisions.md 2026-12-21)', () => {
+    expect(wf).toContain('judge-target.mjs needs-facts --repo "$REPO"');
+    expect(wf).toContain('^social:\\ (independent\\ judge\\ scores|judge\\ rewrite)\\ ');
+    expect(at('judge-target.mjs needs-facts')).toBeLessThan(at('git worktree add --detach "$RUNNER_TEMP/pr"'));
+  });
+
   it("skips the run when the PR head is this machinery's own commit (judge, rewrite or approval stamp)", () => {
     expect(wf).toContain('HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")');
     expect(wf).toContain('HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")');
@@ -36,7 +43,31 @@ describe('social-draft-judge.yml', () => {
     expect(approve).toContain('git commit -m "social: tree-auto approval stamp (PR #$PR)"');
     expect(wf).toContain('git commit -m "social: independent judge scores (PR #$PR)"');
     expect(wf).toContain('git commit -m "social: judge rewrite and scores (PR #$PR)"');
+    const poll = readFileSync(join(ROOT, 'scripts', 'social', 'social-approval-poll.mjs'), 'utf8');
+    expect(poll).toContain("execGit(['config', 'user.email', 'github-actions[bot]@users.noreply.github.com']);");
+    expect(poll).toContain('`social-approval: stamp ${allStamped.join(\', \')} (discord ✅ by founder, PR #${pr})`');
   });
+
+  // The skip condition itself, run in bash: the poll's ✅ stamp is skipped (PR #7853), a draft is still judged.
+  const skipIf = wf.slice(at('if { [ "$HEAD_AUTHOR"'), wf.indexOf('; then', at('if { [ "$HEAD_AUTHOR"')) + '; then'.length);
+  const BOT = 'github-actions[bot]@users.noreply.github.com';
+  const ACTIONS = `41898282+${BOT}`;
+  const cases: Array<[string, string, string]> = [
+    [BOT, 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #7853)', 'skip'],
+    [ACTIONS, 'social: independent judge scores (PR #7853)', 'skip'],
+    [ACTIONS, 'social: tree-auto approval stamp (PR #7853)', 'skip'],
+    [BOT, 'social: reel draft for 2026-12-17 (a)', 'judge'],
+    [BOT, 'social-approval: edit social/queue/a.json (discord ✏️ by founder, PR #7853)', 'judge'],
+    [ACTIONS, 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #7853)', 'judge'],
+    [BOT, 'social: independent judge scores (PR #7853)', 'judge'],
+  ];
+  for (const [author, subject, want] of cases) {
+    it(`the workflow's skip rule says ${want} for "${subject}" by ${author}`, () => {
+      const r = spawnSync('bash', ['-c', `${skipIf} echo skip; else echo judge; fi`], { env: { PATH: process.env.PATH ?? '', HEAD_AUTHOR: author, HEAD_SUBJECT: subject }, encoding: 'utf8' });
+      expect(r.stderr).toBe('');
+      expect(r.stdout.trim()).toBe(want);
+    });
+  }
 
   it('judges, then rewrites once, then judges again — in that order, each on the pinned PR files', () => {
     const pass1 = at('--pass 1');
@@ -61,13 +92,11 @@ describe('social-draft-judge.yml', () => {
     expect(wf).not.toMatch(/Dispatch social-tree-approve[\s\S]{0,200}steps\.rewrite/);
   });
 
-  it('sends no heads-up itself (the approval run does, before its merge); only a piece the owner alone may approve gets his message, after the commit with the scores', () => {
+  it('sends no heads-up itself (the approval run does, before its merge) and asks the owner for nothing: no piece waits for his tick (docs/decisions.md 2026-12-21)', () => {
     expect(wf).not.toContain('Send the owner the heads-up');
-    const step = wf.slice(wf.indexOf('- name: Send the owner the message of a piece only he may approve'));
-    expect(wf.indexOf('- name: Send the owner the message of a piece only he may approve')).toBeGreaterThan(wf.indexOf('id: push'));
-    expect(step).toContain('peer-heads-up.mjs --owner-waits');
-    expect(step).toMatch(/^[^\n]+\n\s+if: steps\.push\.outputs\.pushed == 'true' && \(steps\.judge\.outputs\.all_pass == 'true'/);
-    expect(step).toContain('gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"');
+    expect(wf).not.toContain('Send the owner the message');
+    expect(wf).not.toContain('--owner-waits');
+    expect(wf).not.toContain('social-approval-notify.yml');
   });
 
   it('comments both judge passes and the rewrite on the PR as one comment', () => {
@@ -96,9 +125,9 @@ describe('social-draft-judge.yml', () => {
     const scripts = [...new Set((wf.match(/scripts\/social\/[A-Za-z0-9-]+\.mjs/g) ?? []))];
     expect(scripts.sort()).toEqual([
       'scripts/social/calibrate-judge.mjs',
+      'scripts/social/drop-refused-pairs.mjs',
       'scripts/social/judge-drafts.mjs',
       'scripts/social/judge-target.mjs',
-      'scripts/social/peer-heads-up.mjs',
       'scripts/social/rescue-refused-draft.mjs',
       'scripts/social/rewrite-drafts.mjs',
       'scripts/social/rolling-view.mjs',

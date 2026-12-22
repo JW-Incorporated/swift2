@@ -252,8 +252,8 @@ describe('stampTreeAuto — a real passing draft through the real check-drafts',
       ? { photoId: photoOverride.id, media: [photoOverride.mediaPath], mediaCredit: photoOverride.credit, mediaSource: photoOverride.source, altText: [photoOverride.alt] }
       : { photoId: next.photoId, media: next.media, mediaCredit: next.mediaCredit, mediaSource: next.mediaSource, altText: next.altText };
     const base = { lane: 'calendar', campaign: 'heartbeat:era-deep-cut:debut-2007-2026-10-01', scheduledAt: '2026-10-01T23:00:00Z', mediaKind: 'photo', photoEra: 'debut', ...pick, why: 'Calendar 10-01 beat; one never-used debut photo from the pre-compute on both halves of the pair.', critique };
-    writeJson(social('queue', NAMES[0]), { ...base, platform: 'instagram', body: 'the very first album was written by a sixteen year old in her bedroom and it still holds up. a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/era/debut?utm_source=instagram&utm_medium=social&utm_campaign=debut-2007' });
-    writeJson(social('queue', NAMES[1]), { ...base, platform: 'x', body: 'Sixteen, a guitar, and a self-titled debut that went platinum. Every song still on the record is hers. https://longlivets.com/era/debut?utm_source=x&utm_medium=social&utm_campaign=debut-2007' });
+    writeJson(social('queue', NAMES[0]), { ...base, platform: 'instagram', body: 'the very first album was written by a sixteen year old in her bedroom and it still holds up. a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/era/debut?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat' });
+    writeJson(social('queue', NAMES[1]), { ...base, platform: 'x', body: 'Sixteen, a guitar, and a self-titled debut that went platinum. Every song still on the record is hers. https://longlivets.com/era/debut?utm_source=x&utm_medium=social&utm_campaign=heartbeat' });
     return pick.photoId;
   }
 

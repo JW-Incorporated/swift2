@@ -10,7 +10,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
-import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem, reelSignedFields } from './reel-item.mjs';
+import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem, reelSignedFields, strictReview } from './reel-item.mjs';
 import { CAROUSEL_PREFIX, carouselSignedFields, isCarouselItem } from './carousel-item.mjs';
 import { isStoryItem, STORY_PREFIX } from './story-item.mjs';
 import { madeBySignedFields, plannerMade } from './made-by.mjs';
@@ -763,7 +763,7 @@ export function approvalStatus(item, options = {}) {
     if (!judge || verdictHash(judge) !== approval.verdict) {
       return { ok: false, reason: 'the judge record on file is not the one the peer-review approval signed' };
     }
-    if (!peerReviewPassed(judge)) return { ok: false, reason: 'the peer review on file did not pass' };
+    if (!peerReviewPassed(judge, { strict: strictReview(item) })) return { ok: false, reason: 'the peer review on file did not pass' };
   }
   if (approval.contentHash !== contentHash(item)) {
     return {

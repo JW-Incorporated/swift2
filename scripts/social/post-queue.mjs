@@ -140,7 +140,7 @@ import { runMain } from '../lib/cli.mjs';
 const MAX_ATTEMPTS = 3;
 
 /** Every secret the post step holds (social-poster.yml). */
-const SECRET_NAMES = ['X_API_KEY', 'X_API_KEY_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET', 'IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID', 'FB_PAGE_ID', 'ZERNIO_API_KEY', 'SOCIAL_APPROVAL_KEY'];
+const SECRET_NAMES = ['X_API_KEY', 'X_API_KEY_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET', 'IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID', 'FB_PAGE_ID', 'ZERNIO_API_KEY', 'YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN', 'SOCIAL_APPROVAL_KEY'];
 
 /** What a posted record says about the Page while the cross-post is still running. */
 const FACEBOOK_INTERRUPTED = 'the run stopped before the Page answered; the photo may or may not be there';

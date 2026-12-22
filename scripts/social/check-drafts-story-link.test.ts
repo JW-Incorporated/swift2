@@ -67,6 +67,17 @@ describe('checkSeriesLink (Blank Spaces reels)', () => {
     expect(checkSeriesLink(series('blank-spaces-rel-lautner-2027-02-01', 'longlivets.com/?lens=love-story-two'))).toHaveLength(1);
   });
 
+  it('names the indexable /blank-spaces page as the one to use, and passes it with or without a utm tag', () => {
+    expect(SERIES_PAGE).toBe('https://www.longlivets.com/blank-spaces');
+    const bare = checkSeriesLink(series('blank-spaces-rel-lautner-2027-02-01', 'longlivets.com'));
+    expect(bare[0]).toContain('https://www.longlivets.com/blank-spaces');
+    expect(bare[0]).not.toContain('?lens=');
+    for (const body of ['https://www.longlivets.com/blank-spaces', 'longlivets.com/blank-spaces?utm_source=facebook', 'see longlivets.com/blank-spaces.']) {
+      expect(checkSeriesLink(series('blank-spaces-rel-lautner-2027-02-01', body)), body).toEqual([]);
+    }
+    expect(checkSeriesLink(series('blank-spaces-rel-lautner-2027-02-01', 'longlivets.com/blank-spaces-two'))).toHaveLength(1);
+  });
+
   it('leaves other reels alone, and every caption staged before the rule as it was signed', () => {
     expect(checkSeriesLink(series('twelve-worlds', 'longlivets.com'))).toEqual([]);
     const staged = readdirSync('social/scheduled').filter((f) => f.startsWith('blank-spaces') && f.endsWith('.json'));

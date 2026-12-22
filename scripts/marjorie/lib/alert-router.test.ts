@@ -47,6 +47,7 @@ describe('matchAlertTitle', () => {
     ['Watchdog: the reel planner needs a look', 'reel-planner'],
     ['Watchdog: the format planner check itself fails', 'format-planner'],
     ['Watchdog: the reel planner check itself fails', 'reel-planner'],
+    ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {
@@ -79,8 +80,6 @@ describe('matchAlertTitle', () => {
       'Watchdog: live feed item fails publish gate',
       'Watchdog: push dispatch stopped ticking',
       'Watchdog: push dispatch heartbeat unknown',
-      'Watchdog: nothing posted to social in over 48h',
-      'Watchdog: social posting-gap check could not run',
       'Watchdog: who may approve a social post was changed',
     ]);
 

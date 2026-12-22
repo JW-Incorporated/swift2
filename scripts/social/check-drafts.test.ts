@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bodySimilarity, checkSchema, checkVoice, checkOpeners, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkFastLaneDisplacement, checkNewsExtra, checkLength, weightedTweetLength, checkMedia, checkCritique, checkDraft } from './check-drafts.mjs';
+import { bodySimilarity, checkSchema, checkVoice, checkOpeners, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkFastLaneDisplacement, checkNewsExtra, checkLength, weightedTweetLength, checkMedia, checkCritique, checkUtmCampaign, checkDraft } from './check-drafts.mjs';
 import { contentHash } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 
@@ -1305,5 +1305,58 @@ describe('checkCritique (Tree Overhaul T2 — spec AC#4)', () => {
     expect(withLessons.some((f) => f.includes('critique.rulesChecked: must be non-empty'))).toBe(true);
     const withoutLessons = await checkDraft(target, { allQueue: [], openerContext: [], recentIg: [] });
     expect(withoutLessons.some((f) => f.includes('critique.rulesChecked'))).toBe(false);
+  });
+});
+
+// Rule 6a (social-strategy.md, 2026-11-01) was prose only until #7534: two of
+// the ten pairs in the week to 2026-12-07 shipped `heartbeat:event-news:…`
+// campaigns tagged `utm_campaign=news`, so their site visits were bucketed
+// under news while the scorecard counted the posts under heartbeat.
+describe('checkUtmCampaign (Rule 6a — utm_campaign is the campaign family)', () => {
+  const link = (utm: string) => `https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=${utm}`;
+
+  it('fails the real 2026-12-07 shape: heartbeat:event-news campaign tagged utm_campaign=news', () => {
+    const findings = checkUtmCampaign({ campaign: 'heartbeat:event-news:golden-globes-best-song-2026-12-07', body: `two Best Song nominations in four days!! ${link('news')}` });
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toContain('utm_campaign=news is not this item\'s campaign family');
+    expect(findings[0]).toContain('must carry utm_campaign=heartbeat');
+  });
+
+  it('passes a link whose utm_campaign is the family prefix', () => {
+    expect(checkUtmCampaign({ campaign: 'heartbeat:era-deep-cut:richard-marx-2026-11-01', body: `a deep cut ${link('heartbeat')}` })).toEqual([]);
+    expect(checkUtmCampaign({ campaign: 'timeline:love-story:fearless-solo-2008:2026-10-22', body: `the whole chapter ${link('timeline')}` })).toEqual([]);
+  });
+
+  it('rejects the sub-format and the subject, the two shapes the rule names explicitly', () => {
+    expect(checkUtmCampaign({ campaign: 'heartbeat:era-deep-cut:folklore', body: link('era-deep-cut') })).toHaveLength(1);
+    expect(checkUtmCampaign({ campaign: 'thread:the-proposal:ring', body: link('the-proposal') })).toHaveLength(1);
+  });
+
+  it('reads the tag as it appears at the end of a caption, trailing sentence punctuation and all', () => {
+    expect(checkUtmCampaign({ campaign: 'thread:decode:origin', body: `the long version: ${link('thread')}.` })).toEqual([]);
+    expect(checkUtmCampaign({ campaign: 'thread:decode:origin', body: `the long version: ${link('thread')}!` })).toEqual([]);
+    expect(checkUtmCampaign({ campaign: 'thread:decode:origin', body: `the long version: ${link('news')}.` })).toHaveLength(1);
+  });
+
+  it('is inert where there is nothing to compare: no utm tag, no campaign, or a flat legacy campaign', () => {
+    expect(checkUtmCampaign({ campaign: 'heartbeat:event-news:x', body: 'no link at all in this caption.' })).toEqual([]);
+    expect(checkUtmCampaign({ body: link('news') })).toEqual([]);
+    expect(checkUtmCampaign({ campaign: 'electric-lady-sighting', body: link('news') })).toEqual([]);
+    expect(checkUtmCampaign({ campaign: ':leading-colon', body: link('news') })).toEqual([]);
+  });
+
+  it('reports each wrong family once, however many links repeat it', () => {
+    const body = `${link('news')} and again ${link('news')} and ${link('mood')}`;
+    const findings = checkUtmCampaign({ campaign: 'heartbeat:event-news:x', body });
+    expect(findings).toHaveLength(2);
+  });
+
+  it('is wired into checkDraft alongside the other rule families', async () => {
+    const target = {
+      file: 'heartbeat-event-news-x.json',
+      data: { platform: 'x', body: `two Best Song nominations in four days!! ${link('news')}`, scheduledAt: '2026-12-07T23:00:00Z', campaign: 'heartbeat:event-news:golden-globes-best-song-2026-12-07' },
+    };
+    const findings = await checkDraft(target, { allQueue: [], openerContext: [], recentIg: [] });
+    expect(findings.some((f) => f.includes('must carry utm_campaign=heartbeat'))).toBe(true);
   });
 });
