@@ -171,7 +171,7 @@ describe('clock-table.json', () => {
     expect(TABLE.map((e: { workflow: string }) => e.workflow)).toEqual([
       'bot-failure-triage.yml', 'watchdog.yml', 'routine-marjorie-ops.yml', 'news-worker.yml',
       'routine-news-triage.yml', 'routine-tree-daily-draft.yml', 'routine-vault-run.yml', 'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
-      'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'concert-photo-sourcing.yml',
+      'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'social-event-dispatch.yml', 'social-reply-notifier.yml', 'concert-photo-sourcing.yml',
       'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml', 'social-reel-planner.yml', 'social-format-planner.yml', 'social-format-planner.yml', 'social-series-drafts.yml',
       'routine-tree-weekly-plan.yml', 'growth-snapshot.yml', 'social-new-on-site.yml', 'routine-fable-thursday-learning.yml', 'social-tiktok-rehearsal.yml',
     ]);

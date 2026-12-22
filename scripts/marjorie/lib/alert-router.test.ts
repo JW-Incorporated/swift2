@@ -48,7 +48,11 @@ describe('matchAlertTitle', () => {
     ['Watchdog: the format planner check itself fails', 'format-planner'],
     ['Watchdog: the reel planner check itself fails', 'reel-planner'],
     ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
+    ['Watchdog: content update(s) stuck for 12 hours', 'content-prs-stuck'],
+    ['Watchdog: the stuck content PR check itself fails', 'content-prs-stuck'],
     ['Watchdog: the social judge passes fewer than 60% of drafts', 'judge-pass-rate'],
+    ['Watchdog: main is red', 'main-red'],
+    ['Watchdog: the watchdog itself is not running', 'watchdog-down'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {

@@ -70,7 +70,8 @@ const DELIBERATE_ERA_CONTENT_EXCEPTIONS = [
 describe('era-by-date seed audit (#3314)', () => {
   it('checks all dated content rows against the canonical era ranges', async () => {
     const { files, rows } = await loadSeedDir('content', 'items');
-    expect(files).toHaveLength(12);
+    // Twelve eras. An era's newer stories lie in story files beside its era file (`<era>.<date>-<name>.mjs`).
+    expect(new Set(files.map((file) => file.split('.')[0])).size).toBe(12);
 
     const mismatches: string[] = [];
     const outsideAllRanges: Array<{ era: string; year: number }> = [];

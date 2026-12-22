@@ -181,7 +181,7 @@ export function fetchDraftState({ run = gh, now = new Date() } = {}) {
   return { runs, prs };
 }
 
-function runUpsert(action, title, file, env) {
+export function runUpsert(action, title, file, env) {
   return spawnSync('bash', [path.join(ROOT, 'scripts', 'watchdog', 'upsert-alert.sh'), action, title, file], { cwd: ROOT, env, stdio: 'inherit' }).status ?? 1;
 }
 

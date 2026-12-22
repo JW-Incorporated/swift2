@@ -1,9 +1,12 @@
 // Loads the inputs context-pack.ts needs for pass B. The news-worker job
 // checks out the repo, so the era's Vault moments are read straight from the
-// same seed files the site is built from (supabase/seed/content/<slug>.mjs,
-// supabase/seed/eras-data.mjs); prior related current items come from the DB.
+// same seed files the site is built from (supabase/seed/content/<slug>.mjs and
+// the story files beside it, supabase/seed/eras-data.mjs); prior related
+// current items come from the DB.
 // Every loader is best-effort: missing context only means a thinner pack.
 
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { VaultMomentRef, VideoRef } from './dedupe-crosslane';
 import { MAX_PRIOR_ITEMS, type ContextMoment, type PriorItemContext } from './context-pack';
@@ -28,6 +31,17 @@ async function importSeed(relative: string): Promise<Record<string, unknown>> {
   return (await import(new URL(relative, SEED_DIR).href)) as Record<string, unknown>;
 }
 
+/**
+ * The content seed files of one era: the era file, then its story files
+ * (`<slug>.<date>-<name>.mjs`, one per newer story; scripts/lib/story-files.mjs).
+ * Reading the era file alone would leave every newer story out of the pack
+ * and out of the same-event gate.
+ */
+export function contentFilesOf(slug: string, names: string[] = readdirSync(fileURLToPath(new URL('content/', SEED_DIR)))): string[] {
+  const mine = names.filter((name) => name.endsWith('.mjs') && name.split('.')[0] === slug);
+  return [...mine.filter((name) => name === `${slug}.mjs`), ...mine.filter((name) => name !== `${slug}.mjs`).sort()];
+}
+
 async function readEraContext(eraId: string): Promise<EraContext> {
   const slug = ERA_SLUG_BY_ID[eraId];
   if (!slug) return { eraName: '', eraSummary: '', moments: [], crossLane: { moments: [], videos: [] } };
@@ -50,8 +64,14 @@ async function readEraContext(eraId: string): Promise<EraContext> {
   const moments: ContextMoment[] = [];
   const crossMoments: VaultMomentRef[] = [];
   const videos: VideoRef[] = [];
+  let contentFiles: string[] = [];
   try {
-    const seed = (await importSeed(`content/${slug}.mjs`)) as {
+    contentFiles = contentFilesOf(slug);
+  } catch {
+    // thinner pack
+  }
+  for (const file of contentFiles) try {
+    const seed = (await importSeed(`content/${file}`)) as {
       default: { items: { slug?: string; year?: number; month?: number; day?: number; title?: string; snippet?: string; category?: string }[] };
     };
     for (const item of seed.default.items ?? []) {

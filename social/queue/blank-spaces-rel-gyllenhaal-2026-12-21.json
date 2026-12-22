@@ -1,0 +1,98 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-gyllenhaal-2026-12-21",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-21T20:00:00Z",
+  "title": "Three months, ten minutes",
+  "body": "three months with jake gyllenhaal, and the song filed there is ten minutes and thirteen seconds long 🧣\n\nand she took it to no. 1!! a TEN minute song!! i still sing the whole thing start to finish every single time. the moment i knew is filed in there too, and that one always deserved more love.\n\nhis slice of the bar is so thin you could miss it. it's all to scale on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #alltoowell #redtaylorsversion",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-gyllenhaal-2026-12-21.jpg"
+  ],
+  "video": {
+    "sha256": "34916d053a53fca3f40824f078442806b9714ca0ba0634069e4c846e18b6d2de",
+    "bytes": 4255207,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "3 months on the timeline.",
+    "10 minutes in the song.",
+    "Jake Gyllenhaal, to scale.",
+    "Three songs, though.",
+    "10:13. And it went to No. 1.",
+    "Next on the bar: 18 months single.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-evermore-all-too-well-10-minute-version-becomes-the-longest-song-ever",
+    "vault-speak-now-the-speak-now-world-tour-opens-in-singapore",
+    "vault-evermore-spotted-leaving-the-vmas-in-a-midnights-teasing-star-romper",
+    "vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week"
+  ],
+  "campaign": "reel:blank-spaces-rel-gyllenhaal",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, when, how long to scale, and the three songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then who and how long to scale on the real page. Who, when, how long to scale, and the three songs the site files there. Weak spot: a past partner is named, so it gives dates and songs only and says nothing of why it ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T03:11:42.094Z",
+      "bodyHash": "sha256:7d983cd324db82f85432f0cdfbc1d95fd8bcdf84e194b9a390b21900e1ac9928",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "The past Blank Spaces posts covered the John Mayer chapter and the 1989 solo chapter. This one covers the Jake Gyllenha…",
+          "engaging": "All Too Well (10 Minute Version) is one of the most-loved Swiftie topics. The no. 1 fact, the nod to The Moment I Knew …",
+          "voice": "It's lowercase and warm, with the scarf emoji in-joke and a personal line about singing the whole song start to finish …"
+        },
+        "facts": {
+          "supported": true,
+          "unsupported": ""
+        }
+      },
+      "sig": "bffe0b4bd27500bfaefd46e8ed9ef2cdf2c12d8a4ebc15d04aac72986ef72a98"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-22T04:48:45.576Z",
+    "pr": 7964,
+    "message": "social-tree-approve run 50975172858",
+    "contentHash": "sha256:989c26a614fbf3c394dded6e6f7570024bd506171fa260351b568e76b3e566b8",
+    "mediaDigest": "sha256:ccf37f0e479b46b09b43059033886e7de514e90802d2f1bb1b308cb028b3c93e",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:1dd85299ecd915e5c2f1d24a1f715c2e7728bbaeaa203f8322e3ebaa52ec5484",
+    "sig": "hmac-sha256:51f480971bd737866bab95c85c2619ed007a07c4344dea7df7d5b25e6ecaa118"
+  }
+}

@@ -102,6 +102,9 @@ const EXACT_TITLES = new Map([
   // Same handling: read the failed run, re-dispatch the workflow once.
   ['Watchdog: Tidewatch collector not running or failing', 'scheduled-workflows-not-succeeding'],
   ['Watchdog: PR(s) stuck on a failing or missing check', 'prs-stuck'],
+  // scripts/watchdog/check-content-prs.mjs (watchdog.yml "Content PRs stuck for 12 hours").
+  ['Watchdog: content update(s) stuck for 12 hours', 'content-prs-stuck'],
+  ['Watchdog: the stuck content PR check itself fails', 'content-prs-stuck'],
   ['Watchdog: Karen scanned but filed no tickets', 'karen-no-tickets'],
   ['Watchdog: routine-vault-run scheduled cadence', 'vault-run-cadence'],
   ['Watchdog: an OPEN [BLOCKING] human action is aging silently', 'blocking-human-action-aging'],
@@ -143,6 +146,10 @@ const EXACT_TITLES = new Map([
   ['Watchdog: swipe posts stopped coming out', 'social-silence'],
   ['Watchdog: stories stopped coming out', 'social-silence'],
   ['Watchdog: the format output check itself fails', 'social-silence'],
+  // scripts/watchdog/check-main-red.mjs TITLE and check-cadence.mjs SELF_TITLE; their tests fail
+  // when either has no row here. Both page the owner at once (class `escalate`).
+  ['Watchdog: main is red', 'main-red'],
+  ['Watchdog: the watchdog itself is not running', 'watchdog-down'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

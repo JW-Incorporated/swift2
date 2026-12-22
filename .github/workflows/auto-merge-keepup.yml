@@ -32,6 +32,16 @@
 # `social-draft` PRs. The ancestry check below keeps an already-current,
 # genuinely-red PR from being "refreshed" on every tick.
 #
+# SAME-FILE HOLD (2026-12-22). Refreshing two PRs that change one file in the same
+# tick lets each go green against a main that lacks the other, and both auto-merge
+# (#7981 + #7982: one `with:` key twice, main red). A candidate that shares a changed
+# file with an older candidate refreshed this tick, or whose head commit is younger than
+# 45 minutes, waits one pass; it is refreshed after the older one merged, so its CI sees
+# both changes. Nothing waits forever: an older PR whose last `build` failed holds nobody
+# (it is red on its own account, and it is refreshed every time main moves), and a PR is
+# held at most once in 45 minutes (remembered between passes in the Actions cache; a PR
+# that has been behind main for 45 minutes is never held, memory or not).
+#
 # A genuine merge conflict is left completely alone (git merge --no-commit
 # --no-ff dry-run first; abort and skip on any conflict) — that PR needs a
 # human or the next scheduled run of its own agent, unchanged from today.
@@ -107,11 +117,24 @@ jobs:
           node scripts/automerge-keepup.mjs --prs-json /tmp/open-prs.json --max 100 > /tmp/candidates.json
           echo "count=$(jq 'length' /tmp/candidates.json)" >> "$GITHUB_OUTPUT"
 
+      # Who was held, and when: a PR waits for a same-file PR at most once in 45 minutes
+      # (holdDecision in scripts/automerge-keepup.mjs). The newest file wins; a missing one only
+      # means the 45-minutes-behind rule in the same function is the bound.
+      - name: Read who was held on earlier passes
+        if: steps.select.outputs.count != '' && steps.select.outputs.count != '0'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/keepup-held.tsv
+          key: keepup-held-${{ github.run_id }}
+          restore-keys: keepup-held-
+
       - name: Refresh each candidate branch against main
+        id: refresh
         if: steps.select.outputs.count != '' && steps.select.outputs.count != '0'
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           REPO: ${{ github.repository }}
+          HELD_FILE: ${{ runner.temp }}/keepup-held.tsv
         run: |
           set -uo pipefail
           git config user.name "swift2-automerge-keepup"
@@ -121,6 +144,37 @@ jobs:
           REFRESHED=0
           CONFLICTED=0
           NOOP=0
+          HELD=0
+          # Same-file hold (2026-12-22, scripts/automerge-keepup.mjs holdDecision): candidates come
+          # oldest first; one that changes a file an older, about-to-land candidate also changes
+          # waits ONE pass, so the two are never checked against the same main at once.
+          # Two bounds, so nothing waits forever: an older PR whose build FAILED is not "about to
+          # land" and holds nobody, and no PR is held twice within HOLD_MINUTES.
+          LIVE=/tmp/keepup-live.tsv
+          : > "$LIVE"
+          touch "$HELD_FILE"
+          # The decisions run from a copy made NOW, while the tree is main: further down the working
+          # tree is a PR's branch, and this step holds a token. The three files are the script and
+          # all it loads (pinned by scripts/automerge-keepup.test.ts).
+          TOOLS="$RUNNER_TEMP/keepup-tools/scripts"
+          mkdir -p "$TOOLS/lib"
+          cp scripts/automerge-keepup.mjs scripts/automerge-branch-author-gate.mjs "$TOOLS/"
+          cp scripts/lib/cli.mjs "$TOOLS/lib/"
+          KEEPUP="$TOOLS/automerge-keepup.mjs"
+          # 0 when the newest `build` check of commit $1 failed. A lookup that fails says "not failed".
+          build_failed() {
+            gh api "repos/$REPO/commits/$1/check-runs?check_name=build&per_page=50" > /tmp/keepup-build.json 2>/dev/null || return 1
+            [ "$(node "$KEEPUP" --build-failed --checks /tmp/keepup-build.json 2>/dev/null)" = "failed" ]
+          }
+          # An older PR that may land soon: later candidates that share a file with it wait.
+          mark_live() {
+            if build_failed "$2"; then
+              echo "#$1 does not hold others: its last build failed"
+            else
+              sed "s/^/$1\t/" /tmp/keepup-files.txt >> "$LIVE"
+            fi
+          }
+          HOLD_MINUTES=$(node "$KEEPUP" --hold-minutes)
 
           while IFS=$'\t' read -r NUM BRANCH; do
             [ -z "$NUM" ] && continue
@@ -130,6 +184,11 @@ jobs:
             fi
             echo "── PR #$NUM ($BRANCH) ──"
             git fetch origin "$BRANCH" main --quiet
+
+            git diff --name-only "origin/main...origin/$BRANCH" > /tmp/keepup-files.txt 2>/dev/null || : > /tmp/keepup-files.txt
+            NOW=$(date -u +%s)
+            OLD_HEAD=$(git rev-parse "origin/$BRANCH")
+            HEAD_AGE_MIN=$(( ( NOW - $(git log -1 --format=%ct "$OLD_HEAD") ) / 60 ))
 
             # Ancestry check BEFORE attempting a merge: a BLOCKED PR (new
             # eligibility, see automerge-keepup.mjs) can already contain
@@ -144,6 +203,21 @@ jobs:
             if git merge-base --is-ancestor origin/main "origin/$BRANCH"; then
               echo "no-op for #$NUM ($BRANCH) — already contains all of main, blocked for another reason"
               NOOP=$((NOOP + 1))
+              # Its head commit is young: its checks may be running, it can land any minute.
+              if [ "$HEAD_AGE_MIN" -lt "$HOLD_MINUTES" ]; then mark_live "$NUM" "$OLD_HEAD"; fi
+              continue
+            fi
+
+            # Only a PR that is about to be refreshed can wait: one that needs nothing is not held,
+            # so it does not use up its one hold. BEHIND_MIN is how long it has been behind: the
+            # age of the oldest commit on main it lacks.
+            OLDEST_MISSING=$(git log --reverse --format=%ct "$OLD_HEAD..origin/main" | sed -n 1p)
+            BEHIND_MIN=$(( ( NOW - ${OLDEST_MISSING:-$NOW} ) / 60 ))
+            SHARED=$(node "$KEEPUP" --overlap --pr "$NUM" --files /tmp/keepup-files.txt --live "$LIVE" \
+              --held "$HELD_FILE" --now "$NOW" --behind-minutes "$BEHIND_MIN") || SHARED=""
+            if [ -n "$SHARED" ]; then
+              echo "::notice::#$NUM ($BRANCH) waits one pass: it changes a file that older PR $SHARED also changes. It is not held again for ${HOLD_MINUTES} minutes"
+              HELD=$((HELD + 1))
               continue
             fi
 
@@ -156,6 +230,8 @@ jobs:
               if git push origin "HEAD:${BRANCH}" --quiet; then
                 echo "refreshed #$NUM"
                 REFRESHED=$((REFRESHED + 1))
+                # The build that counts is the one on the head it had: the new head has none yet.
+                mark_live "$NUM" "$OLD_HEAD"
               else
                 echo "::warning::push failed for #$NUM ($BRANCH) — leaving as-is, will retry next tick"
               fi
@@ -168,4 +244,12 @@ jobs:
             git branch -D "keepup/$BRANCH" --quiet 2>/dev/null || true
           done < <(jq -r '.[] | [.number, .headRefName] | @tsv' /tmp/candidates.json)
 
-          echo "auto-merge-keepup: refreshed ${REFRESHED}, conflicted ${CONFLICTED}, no-op ${NOOP} (left for a human)."
+          echo "held=${HELD}" >> "$GITHUB_OUTPUT"
+          echo "auto-merge-keepup: refreshed ${REFRESHED}, conflicted ${CONFLICTED} (left for a human), no-op ${NOOP}, held for a same-file PR ${HELD}."
+
+      - name: Remember who was held
+        if: always() && steps.refresh.outputs.held != '' && steps.refresh.outputs.held != '0'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/keepup-held.tsv
+          key: keepup-held-${{ github.run_id }}

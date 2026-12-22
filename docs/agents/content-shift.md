@@ -27,8 +27,40 @@ was filed under `folklore.mjs` because the medley performed included
 `the-life-of-a-showgirl.mjs` regardless of which eras the songs performed
 come from (fixed; see `docs/decisions.md` 2026-08-25). Compare the real
 date against the ranges in `supabase/seed/eras-data.mjs` and author into
-that era's file — always, even when every song/subject in the piece is
+that era — always, even when every song/subject in the piece is
 from a different era's catalog.
+
+## Where a new story goes
+
+**A new story is a new file. Never add a row to an era file (`<era>.mjs`).**
+Write it as `supabase/seed/content/<era>.<YYYY-MM-DD>-<name>.mjs`: the era's
+slug, today's UTC date, and a short lower-case name with hyphens, for example
+`the-life-of-a-showgirl.2026-12-22-oscar-shortlist.mjs`. The file has the same
+shape as an era file, with one story in `items`:
+
+```js
+export default {
+  eraSlug: 'the-life-of-a-showgirl',
+  items: [
+    { /* the story, exactly as it would have been written in the era file */ },
+  ],
+};
+```
+
+Two stories are two files. Changing a story that exists (a new source, a
+`relatedIds` link, a rumor recheck) is still an edit where that story lies,
+in the era file or in its story file.
+
+Why: every run used to append at the same last line of the same era file, so
+any two open content PRs conflicted, and in December 2026 that kept a week of
+stories off the site (`docs/decisions.md` 2026-12-21). CI holds the rule:
+`check:story-urls` fails a PR whose era file has more rows than `main`, and
+`validate:content` checks the file name, that `eraSlug` matches it, and that
+the story's id is not already taken in the era (same title: is it the same
+story? then add to that one).
+
+To see whether the vault already has a story, search all of the era's files,
+`supabase/seed/content/<era>*.mjs`, not the era file alone.
 
 ## Queue priority (deterministic, checked in order)
 
@@ -38,7 +70,7 @@ from a different era's catalog.
    public live feed and keeps `status` in (`reported`, `confirmed`),
    `sourceTier` in (`official`, `established`) and `heat >= 0.5`, hottest
    first, minus items already on the review list
-   (`supabase/seed/live-items-reviewed.txt`). Checked FIRST, ahead of Intake — the row already
+   (`supabase/seed/live-items-reviewed/` and `live-items-reviewed.txt`). Checked FIRST, ahead of Intake — the row already
    carries our-words copy, publisher sources, tags, a `social_post`/
    `image_url`, and a redline pass from the extract stage, so it is the
    fastest, cheapest-to-verify path from ingestion to the Vault. See
@@ -174,14 +206,14 @@ a lead can be wrong about what the video even is.
    detection and triage.
 2. **Place it by published date, not by vibe.** Compare the published date
    against the era ranges in `supabase/seed/eras-data.mjs` and author into that
-   era's file. This is the one case where the "new content lands in the current
+   era (a new story file, "Where a new story goes"). This is the one case where the "new content lands in the current
    era" default does NOT automatically apply: the feed can surface an upload
    about an older era (an anniversary cut, a re-release, a vault clip), and the
    *event's* date governs, not the upload date.
 3. **ENRICH before you create — this is the important one.** Most detected
    videos are coverage of a moment the Vault already has (an awards
-   performance, an album announcement). Search the target era file for the
-   moment first. If it exists, add the video to that moment's `sources` and,
+   performance, an album announcement). Search the target era's files (the era
+   file and its story files, `<era>*.mjs`) for the moment first. If it exists, add the video to that moment's `sources` and,
    when the upload shows the moment's primary subject and the moment has no
    `video` yet, author it as the moment's `video` per step 3b, then ship that
    as the change. Do NOT author a second moment for an event
@@ -250,8 +282,11 @@ than steps 2-3 above, not the same research-then-write loop:**
    its headline. The publish job's stamper (`scripts/stamp-moments.mjs`)
    writes one for a row that lacks it, dates a new row that has no
    `publishedOn`, and records the old link when a headline changes.
-5. **Add the item to the review list**, in the same commit: one line at the end
-   of `supabase/seed/live-items-reviewed.txt`, `<id> promoted <UTC date> <title>`.
+5. **Add the item to the review list**, in the same commit: a new file
+   `supabase/seed/live-items-reviewed/<UTC date>-<first 8 characters of the item id>.txt`
+   (`2026-12-22-5278aa05.txt`) holding one line, `<id> promoted <UTC date> <title>`. One file
+   per item, so two open PRs never write the same file, not even on the same day.
+   Never add to `live-items-reviewed.txt`; it is the record up to 2026-12-21.
    That line is the only thing that stops the script offering it again. Do not try to set `promoted_to`; it needs a database write
    this run does not have, so the live card stays beside the vault entry until
    it expires.

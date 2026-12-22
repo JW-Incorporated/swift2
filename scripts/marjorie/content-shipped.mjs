@@ -36,7 +36,8 @@ export function isContentPR(pr) {
   return (pr.labels || []).some((l) => CONTENT_LABELS.has(typeof l === 'string' ? l : l.name));
 }
 
-const SEED_PATH = /^supabase\/seed\/content\/([a-z0-9-]+)\.mjs$/;
+// An era file, or one of its story files (`<era>.<date>-<name>.mjs`, scripts/lib/story-files.mjs).
+const SEED_PATH = /^supabase\/seed\/content\/([a-z0-9-]+)(?:\.[a-z0-9-]+)?\.mjs$/;
 
 /**
  * Map one PR's changed file paths to the eras it touched. Unknown/unmapped
