@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 74
+
+## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
+
+- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
+- sources:
+  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
+
+## Taylor Swift Advocates for New Manicure Trend
+
+- first seen: 2026-12-22 01:42 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcases an elegant manicure trend in her latest fashion appearance, encouraging fans to consider alternatives to gel nails. This trend emphasizes a chic and stylish look.
+- sources:
+  - [unverified] Glam — https://www.glam.com/2343950/forget-gel-nails-taylor-swift-loves-burgundy-wine-manicure-trend-instead/
+
+## Taylor Swift Spotted at Chiefs vs Patriots Game
+
+- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen at the Chiefs vs Patriots game, raising questions about her attendance. News outlets have reported on her appearance just hours before the event.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-news-emerges-just-000740248.html
 
 ## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
 
@@ -75,14 +99,6 @@ Stories: 71
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-emerges-just-hours-before-chiefs-patriots-game/
 
-## Taylor Swift and Travis Kelce Seen Together Amid Pregnancy Speculation
-
-- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce were seen together for the first time following rumors about a potential pregnancy. The sighting has attracted attention amidst the ongoing speculation surrounding their relationship.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-spotted-together-first-time-since-pregnancy-rumors
-
 ## Paul McCartney and Taylor Swift Headline Charity Auction
 
 - first seen: 2026-12-21 21:51 UTC | category: business | importance: 7
@@ -90,6 +106,14 @@ Stories: 71
 - summary: Paul McCartney and Taylor Swift are among the stars participating in a charity auction, highlighting their involvement in philanthropic efforts.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/beatles-legend-paul-mccartney-taylor-204822767.html
+
+## Taylor Swift and Travis Kelce Seen Together Amid Pregnancy Speculation
+
+- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce were seen together for the first time following rumors about a potential pregnancy. The sighting has attracted attention amidst the ongoing speculation surrounding their relationship.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-spotted-together-first-time-since-pregnancy-rumors
 
 ## Olivia Rodrigo Breaks Taylor Swift's Record Set for 2026
 
