@@ -1,0 +1,124 @@
+{
+  "mediaKind": "carousel",
+  "pieceId": "carousel-eras-tour-outfits-2026-12-24",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-24T17:00:00.000Z",
+  "body": "bring back the mustard etro cape from evermore, i'm begging\nfolklore purple was lovely but a matching cape settles it 🍂\n\nhttps://www.longlivets.com/era/midnights\njust a fan-made post #swifties #taylorswift",
+  "campaign": "carousel:eras-tour-outfits",
+  "why": "The format planner chose the theme \"eras-tour-outfits\", unused the longest.",
+  "media": [
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/1.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/2.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/3.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/4.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/5.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/6.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/7.jpg",
+    "/social/library/carousels/carousel-eras-tour-outfits-2026-12-24/8.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Midnights era. It reads: What she wore on the Eras Tour",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. A magenta Jessica Jones gown for the surprise-song set. For the acoustic surprise-song portion of the night, Taylor stunned in a magenta Jessica Jones dress.",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. A pink-toned Versace bodysuit opens the Lover set. Taylor's pink-toned Lover era on opening night was a Versace bodysuit paired with knee-high Christian Louboutin boots.",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. Oscar de la Renta closes the night for Midnights",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. A flowing purple Alberta Ferretti dress for folklore. A flowing purple Alberta Ferretti dress captured the woodsy feel of folklore on Eras Tour opening night.",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. A Nicole + Felicia princess gown for Speak Now. A voluminous Nicole + Felicia princess gown for the Speak Now segment of Eras Tour night one.",
+    "Slide in the colors of the Midnights era. It reads: March 17, 2023. A mustard Etro gown and cape for evermore. A mustard orange Etro dress with delicate embroidery, worn with a matching cape and Christian Louboutin boots for the evermore segment.",
+    "Slide in the colors of the Midnights era. It reads: More of these are on the way.. These stories, with their sources, are in our archive."
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "eraId": "midnights",
+      "title": "What she wore on the Eras Tour",
+      "sha256": "79beec349609221ffb4ea84e55544497b91cfbd3bedc0fedf1d9ae32fee016fd",
+      "bytes": 156456
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-magenta-jessica-jones-gown-for-the-surprise-song-set",
+      "kicker": "March 17, 2023",
+      "title": "A magenta Jessica Jones gown for the surprise-song set",
+      "note": "For the acoustic surprise-song portion of the night, Taylor stunned in a magenta Jessica Jones dress.",
+      "sha256": "89ca64ca755c49693cf0d2fdbe060ffe0f920ca1bcc60d6e3d0c54c06d74ab87",
+      "bytes": 174661
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-pink-toned-versace-bodysuit-opens-the-lover-set",
+      "kicker": "March 17, 2023",
+      "title": "A pink-toned Versace bodysuit opens the Lover set",
+      "note": "Taylor's pink-toned Lover era on opening night was a Versace bodysuit paired with knee-high Christian Louboutin boots.",
+      "sha256": "222a470681526747edf84dd81064f6e7b834a33726de3d1605a98c6c4b6868b0",
+      "bytes": 195262
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-oscar-de-la-renta-closes-the-night-for-midnights",
+      "kicker": "March 17, 2023",
+      "title": "Oscar de la Renta closes the night for Midnights",
+      "sha256": "0e94f0a378144c87df4c0e734c8a16e5f50d852cc9f907ec8c099e30b7e347fe",
+      "bytes": 189340
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-flowing-purple-alberta-ferretti-dress-for-folklore",
+      "kicker": "March 17, 2023",
+      "title": "A flowing purple Alberta Ferretti dress for folklore",
+      "note": "A flowing purple Alberta Ferretti dress captured the woodsy feel of folklore on Eras Tour opening night.",
+      "sha256": "38e82c0b96edde2f6ded47658307229e3f3f10142d98b5453cca072057f17274",
+      "bytes": 192054
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-nicole-felicia-princess-gown-for-speak-now",
+      "kicker": "March 17, 2023",
+      "title": "A Nicole + Felicia princess gown for Speak Now",
+      "note": "A voluminous Nicole + Felicia princess gown for the Speak Now segment of Eras Tour night one.",
+      "sha256": "3b7f193ace1cbde73ebf0c543c440890034912cb62c2ce6af5c25c1173d9f219",
+      "bytes": 199202
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-mustard-etro-gown-and-cape-for-evermore",
+      "kicker": "March 17, 2023",
+      "title": "A mustard Etro gown and cape for evermore",
+      "note": "A mustard orange Etro dress with delicate embroidery, worn with a matching cape and Christian Louboutin boots for the evermore segment.",
+      "sha256": "b25b8955e630257684f4c5ae27b09178cc2beed756277a7e2ceaa93cc22329a0",
+      "bytes": 208128
+    },
+    {
+      "kind": "end",
+      "eraId": "midnights",
+      "note": "These stories, with their sources, are in our archive.",
+      "title": "More of these are on the way.",
+      "sha256": "b83272dafc4eb572ac0ceadfd906e479456b4e481ea13b6d14987889c3313fe8",
+      "bytes": 120631
+    }
+  ],
+  "sources": [
+    "vault-midnights-a-magenta-jessica-jones-gown-for-the-surprise-song-set",
+    "vault-midnights-a-pink-toned-versace-bodysuit-opens-the-lover-set",
+    "vault-midnights-oscar-de-la-renta-closes-the-night-for-midnights",
+    "vault-midnights-a-flowing-purple-alberta-ferretti-dress-for-folklore",
+    "vault-midnights-a-nicole-felicia-princess-gown-for-speak-now",
+    "vault-midnights-a-mustard-etro-gown-and-cape-for-evermore"
+  ],
+  "madeBy": "planner",
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-22T16:34:13.775Z",
+    "tries": 1,
+    "bodyHash": "sha256:504f86a02713ef032e0a878a912a497befe9e054c4d01be19cc6403ddc3f6d10"
+  }
+}
