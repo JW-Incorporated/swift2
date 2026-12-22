@@ -44,8 +44,8 @@ export function fromBranch({ ref, date }) {
 }
 
 /**
- * Did the judge refuse it for its words: a score below the bar, or held back by the peer review as not engaging or not
- * in a fan's voice (lib/rewrite-reasons.mjs)? Its record has to be signed, as in rescue-refused-draft.mjs.
+ * Did the judge refuse it for its words: a score below the bar, or held back by the peer review as not engaging, not
+ * in a fan's voice or (strict bar, every fact supported) not specific enough (lib/rewrite-reasons.mjs)? Its record has to be signed, as in rescue-refused-draft.mjs.
  */
 export const scoredTooLow = (item) => {
   const judge = item?.critique?.judge;

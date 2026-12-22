@@ -37,7 +37,7 @@ export const freezeActive = (value) => Boolean(value) && value !== 'false' && va
 
 /**
  * Queue items whose judge record (this model, bound to the current body) holds a score below the bar, or whose peer
- * review held them back as not engaging or not in a fan's voice (lib/rewrite-reasons.mjs): #7897 passed every score
+ * review held them back as not engaging, not in a fan's voice or not specific enough (lib/rewrite-reasons.mjs): #7897 passed every score
  * after its rewrite, was held on engaging, and nothing redrafted it. A duplicate is not a reason to draft the beat again.
  */
 export function refusedItems(items) {
@@ -83,7 +83,7 @@ export function closeComment(day, refused, reasons) {
   });
   return [
     rescueMarker(day),
-    "The independent judge still refused the caption after its one rewrite (a score below 4, or the peer review held it back as not engaging or not in a fan's voice), so this draft is closed unmerged and today's draft run is started once more (one rescue per UTC day). Housekeeping, not a rejection: nothing was approved, merged or posted.",
+    "The independent judge still refused the caption after its one rewrite (a score below 4, or the peer review held it back as not engaging, not in a fan's voice or not specific enough), so this draft is closed unmerged and today's draft run is started once more (one rescue per UTC day). Housekeeping, not a rejection: nothing was approved, merged or posted.",
     ...lines,
   ].join('\n');
 }
@@ -121,7 +121,7 @@ export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summ
   const why = eligibility(first);
   if (why) return refuse(why);
   const refused = refusedItems(readPrQueueItems(runGh, repo, first.draft));
-  if (refused.length === 0) return refuse('no judge record on the PR head scores a caption below the bar or holds it back on engaging or voice (a judge that did not finish is not a refusal)');
+  if (refused.length === 0) return refuse('no judge record on the PR head scores a caption below the bar or holds it back on engaging, voice or specific (a judge that did not finish is not a refusal)');
   const days = [day, utcDay(nowMs + DAY_MS)];
   const stray = refused.find((r) => !Number.isFinite(Date.parse(r.scheduledAt)) || !days.includes(utcDay(Date.parse(r.scheduledAt))));
   if (stray) return refuse(`scheduledAt ${JSON.stringify(stray.scheduledAt)} is not today or tomorrow`);
