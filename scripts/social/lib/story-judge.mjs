@@ -6,9 +6,10 @@ import { assertApproved } from './carousel-lane.mjs';
 import { resolveImageBytes } from './image-ledger.mjs';
 import { askVisualJudge, readSources } from './reel-judge.mjs';
 import { validateStoryItem } from './story-item.mjs';
+import { STORY_INTRO } from './story-rubric.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const PROMPT = drawnPrompt('This post is a STORY: one still, gone after 24 hours. Both attached images show the same still, in full and at phone size. It has no caption: the text given as the caption is the list of words on the still. Most of them are copied or fixed and meant to be plain, so judge by whether a fan would be glad to see this still. It may ask for a reply; it cannot have a link or a poll.', 'still');
+const PROMPT = drawnPrompt(STORY_INTRO, 'still');
 
 export async function storyEvidence(item, { root = ROOT, read = resolveImageBytes, sources = readSources } = {}) {
   const findings = validateStoryItem(item);

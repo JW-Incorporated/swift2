@@ -1,12 +1,18 @@
 // OS-012 tests (docs/specs/2026-09-05-one-source-three-surfaces.md §6):
 // scripts/publish-content-bundle.mjs writes writeBundle()'s output plus the
 // current.json pointer, and prunes stale versions by default.
-import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { RESYNC_SCRIPTS } from './build-content-bundle.mjs';
+import { SYNC_TARGETS } from './lib/generated-content.mjs';
 import { publishBundle } from './publish-content-bundle.mjs';
+
+/** How a script names the published bundle (apps/web/public/content), as a path or as path parts. */
+const READS_PUBLISHED_BUNDLE = /public\/content|['"]public['"],\s*['"]content['"]/;
+const sourceOf = (script: string) => readFileSync(path.join(process.cwd(), script), 'utf-8');
 
 describe('publishBundle', () => {
   let dir;
@@ -51,24 +57,33 @@ describe('publishBundle', () => {
     expect(existsSync(path.join(outRoot, 'current.json'))).toBe(false);
   }, 60_000);
 
-  it('resyncs a clean checkout before writing the first published current.json pointer', async () => {
+  // The first publish on a clean checkout has no published bundle to read yet, so the resync must
+  // run first and must not need one. This used to be proven by renaming the real
+  // apps/web/public/content away for the length of a publish, which took the bundle from every
+  // other test file running at the same time: a week of red content PRs (#7821, #7948). Now the
+  // order is watched through an injected resync, and the list is checked as a list.
+  it('resyncs before it writes the first published current.json pointer', async () => {
     dir = await mkdtemp(path.join(os.tmpdir(), 'publish-content-bundle-resync-'));
-    const publishedRoot = path.join(process.cwd(), 'apps', 'web', 'public', 'content');
-    const backupRoot = `${publishedRoot}.test-backup-${process.pid}`;
-    const hadPublishedRoot = existsSync(publishedRoot);
+    const seen: boolean[] = [];
+    const { manifest, pointerPath } = await publishBundle({
+      outRoot: dir,
+      resync: true,
+      resyncWith: () => seen.push(existsSync(path.join(dir, 'current.json'))),
+    });
 
-    if (hadPublishedRoot) await rename(publishedRoot, backupRoot);
-
-    try {
-      const { manifest, pointerPath } = await publishBundle({ outRoot: dir, resync: true });
-
-      expect(JSON.parse(await readFile(pointerPath, 'utf-8'))).toEqual({
-        bundleVersion: manifest.bundleVersion,
-      });
-    } finally {
-      if (hadPublishedRoot) await rename(backupRoot, publishedRoot);
-    }
+    expect(seen).toEqual([false]);
+    expect(JSON.parse(await readFile(pointerPath, 'utf-8'))).toEqual({ bundleVersion: manifest.bundleVersion });
   }, 60_000);
+
+  it('never resyncs with a generator that reads the published bundle', () => {
+    const needsBundle = SYNC_TARGETS.filter((t) => t.requiresPublishedBundle).map((t) => t.sync);
+    expect(needsBundle.length).toBeGreaterThan(0);
+    expect(RESYNC_SCRIPTS.filter((script) => needsBundle.includes(script))).toEqual([]);
+    expect(RESYNC_SCRIPTS.filter((script) => READS_PUBLISHED_BUNDLE.test(sourceOf(script)))).toEqual([]);
+    // And the flag is not forgotten on a generator that does read it.
+    const unflagged = SYNC_TARGETS.filter((t) => !t.requiresPublishedBundle && READS_PUBLISHED_BUNDLE.test(sourceOf(t.sync)));
+    expect(unflagged.map((t) => t.sync)).toEqual([]);
+  });
 
   it('is deterministic: two publishes of the same content yield the same bundleVersion and pointer', async () => {
     dir = await mkdtemp(path.join(os.tmpdir(), 'publish-content-bundle-det-'));

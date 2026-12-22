@@ -84,6 +84,7 @@ import {
 import { cardMediaRatchetFindings } from './lib/card-media-ratchet.mjs';
 import { coveredByErrors } from './lib/covered-by.mjs';
 import { loadTree } from './lib/seed-moments.mjs';
+import { storyFileErrors } from './lib/story-files.mjs';
 import { storyNameErrors } from './lib/story-ledger-rules.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
 import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/wikimedia-original-gate.mjs';
@@ -241,7 +242,8 @@ for (const finding of cardMediaRatchetFindings(loaded)) {
 // that has its own page.
 {
   const storyTree = await loadTree();
-  for (const { at, message } of [...storyNameErrors(storyTree), ...coveredByErrors(storyTree.moments)]) {
+  // A new story is its own file beside the era file (docs/decisions.md 2026-12-21).
+  for (const { at, message } of [...storyNameErrors(storyTree), ...coveredByErrors(storyTree.moments), ...storyFileErrors(storyTree)]) {
     console.error(`ERROR ${at}: ${message}`);
     errors += 1;
   }

@@ -10,7 +10,11 @@
 // Promoting means authoring the seed row. Setting `promoted_to` needs a database
 // write the run does not have, so the repo keeps the record instead: every item
 // the run has dealt with (promoted, already covered, or rejected) gets a line in
-// supabase/seed/live-items-reviewed.txt, and is never offered again. Nothing else
+// a file of its own, supabase/seed/live-items-reviewed/<UTC date>-<first 8 of
+// the id>.txt, and is never offered again. One file per item, so two open Vault
+// Run PRs never write the same file (docs/decisions.md 2026-12-21);
+// live-items-reviewed.txt beside the folder is the record up to that day and is
+// read too. Nothing else
 // hides an item. A shared link does not, because one article often carries two
 // stories; it is shown as `sameLink`, next to `similar`, the vault moments whose
 // text is closest. Read both before authoring.
@@ -26,7 +30,7 @@
 //
 // Exit 1 when the feed cannot be read or is empty (the route answers 200 with no
 // items when its own read fails), so a failure is never "nothing to promote".
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
@@ -35,6 +39,7 @@ import { fetchPublicLivePayload, visibleLiveItems } from '../social/lib/live-new
 
 const SEED_DIR = fileURLToPath(new URL('../../supabase/seed/content', import.meta.url));
 export const REVIEWED_FILE = fileURLToPath(new URL('../../supabase/seed/live-items-reviewed.txt', import.meta.url));
+export const REVIEWED_DIR = fileURLToPath(new URL('../../supabase/seed/live-items-reviewed', import.meta.url));
 const HOTTEST = 5;
 const ROTATING = 10;
 const MIN_HEAT = 0.5;
@@ -61,7 +66,13 @@ export function urlKey(url) {
 
 const linksIn = (value) => new Set((JSON.stringify(value).match(/https?:\/\/[^\s'"`\\)]+/g) ?? []).map(urlKey).filter(Boolean));
 
-/** Ids already dealt with: the first word of each line of live-items-reviewed.txt. */
+/** Every reviewed line there is: the old single file, then every file of the folder, as one text. */
+export function reviewedText(file = REVIEWED_FILE, dir = REVIEWED_DIR) {
+  const days = existsSync(dir) ? readdirSync(dir).filter((name) => name.endsWith('.txt')).sort().map((name) => join(dir, name)) : [];
+  return [file, ...days].filter((path) => existsSync(path)).map((path) => readFileSync(path, 'utf8')).join('\n');
+}
+
+/** Ids already dealt with: the first word of each line of the reviewed lists. */
 export function reviewedIds(text) {
   return new Set([...text.matchAll(/^([0-9a-f-]{36})\b/gm)].map((m) => m[1]));
 }
@@ -156,7 +167,7 @@ async function main() {
     console.log(cutText(JSON.stringify(capped(row), null, 2), ROW_MAX));
     return 0;
   }
-  const result = selectCandidates(payload.items, reviewedIds(readFileSync(REVIEWED_FILE, 'utf8')), nowMs);
+  const result = selectCandidates(payload.items, reviewedIds(reviewedText()), nowMs);
   if (!result.live) throw new Error('the public live feed returned no items, same as a failed read on the site');
   const shown = pickForDay(result.candidates, nowMs);
   console.log(

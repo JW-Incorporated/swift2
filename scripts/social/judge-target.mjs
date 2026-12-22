@@ -27,6 +27,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
+import { MAX_APPROVE_ATTEMPTS, failedAttempts, isMachineryCommit, isStampRevert } from './lib/machinery-commits.mjs';
 import { judgedContent, strictReview } from './lib/reel-item.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
@@ -34,23 +35,8 @@ export const JUDGE_WORKFLOW = 'social-draft-judge.yml';
 /** Who may start a judge run by dispatch: the owner/Tree login, and this repo's own token (the sweep). */
 export const JUDGE_DISPATCHERS = ['sffan15-sys', 'github-actions[bot]'];
 export const MAX_DISPATCHES = 3;
-
-// The judge's own skip rule (social-draft-judge.yml, "Fetch the PR head as data"): a head commit
-// by github-actions[bot] whose subject is a judge commit, a rewrite commit or the tree-auto stamp.
-// social-draft-judge-workflow.test.ts pins this against the workflow text.
-export const MACHINERY_EMAIL = '41898282+github-actions[bot]@users.noreply.github.com';
-export const MACHINERY_SUBJECT_RE = /^social: (independent judge scores|judge rewrite|tree-auto approval stamp) /;
-// social-approval-poll.mjs's ✅ stamp commit (PR #7853: a judge run on it rewrote the record the stamp had just
-// signed, so the poster refused the item as edited after approval). That script commits as this plainer address.
-export const POLL_STAMP_EMAIL = 'github-actions[bot]@users.noreply.github.com';
-export const POLL_STAMP_SUBJECT_RE = /^social-approval: stamp /;
-// social-tree-approve.yml's `git revert` of its own stamp after a failed run. The judge record under it is still the
-// signed one, so it is never judged again (PR #7964 looped on it); approve-retry.mjs bounds the approval re-sends.
-export const STAMP_REVERT_SUBJECT_RE = /^Revert "social: tree-auto approval stamp /;
-export function isMachineryCommit({ email, subject }) {
-  const s = String(subject ?? '');
-  return (email === MACHINERY_EMAIL && (MACHINERY_SUBJECT_RE.test(s) || STAMP_REVERT_SUBJECT_RE.test(s))) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
-}
+// Which head commits are the machinery's own: one rule, shared with approve-retry.mjs.
+export { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, POLL_STAMP_EMAIL, POLL_STAMP_SUBJECT_RE, STAMP_REVERT_SUBJECT_RE, isMachineryCommit } from './lib/machinery-commits.mjs';
 
 export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
 
@@ -153,6 +139,9 @@ export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
  * changed queue file lacks a current judge record; and of the runs that count for this head
  * (runsForHead): none is still running, and there is none, or exactly one that ended in failure,
  * cancelled or timed_out (one retry; never more than two judge runs per head commit).
+ * A stamp-revert head is the one machinery head that still needs the judge: nothing is judged on it, but that run
+ * alone sends approval again or says the draft is held (approve-retry.mjs). Cancelled, it stranded the draft
+ * (PR #7964, run 50962684620), so the same run cap covers it: none running or succeeded, two in all.
  */
 export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   let draft = false;
@@ -168,17 +157,20 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   const items = files.map((f) => readQueueItem(ghApi, repo, f, r.headSha));
   // The one exception to the machinery-head skip: a strict piece judged before the facts check existed (social-draft-judge.yml allows it too).
   const machinery = isMachineryCommit({ email: head?.commit?.author?.email, subject });
-  if (machinery && !(JUDGE_COMMIT_RE.test(subject) && items.some(needsFactsJudge))) return skip('machinery-head', r.pr);
+  const reverted = isStampRevert(head);
+  if (machinery && !reverted && !(JUDGE_COMMIT_RE.test(subject) && items.some(needsFactsJudge))) return skip('machinery-head', r.pr);
   if (files.length === 0) return skip('no-queue-files', r.pr);
   const unjudged = files.filter((f, i) => !hasCurrentJudgeRecord(items[i]) || needsFactsJudge(items[i]));
-  if (unjudged.length === 0) return skip('already-judged', r.pr);
+  if (!reverted && unjudged.length === 0) return skip('already-judged', r.pr);
   const committedAt = Date.parse(head?.commit?.committer?.date ?? '');
   if (!Number.isFinite(committedAt)) return skip('no-commit-date', r.pr);
   const counted = runsForHead(judgeRuns, { pr: r.pr, headRef: r.headRef, committedAt });
   if (counted.some((run) => run?.status !== 'completed')) return skip('judge-in-flight', r.pr);
   if (counted.length >= 2) return skip('judge-attempts-spent', r.pr);
   if (counted.length === 1 && ['success', 'skipped'].includes(counted[0]?.conclusion)) return skip('judge-ran-after-head', r.pr);
-  return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
+  if (!reverted) return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
+  const attempts = failedAttempts(listPages(ghApi, `repos/${repo}/pulls/${r.pr}/commits`));
+  return { pr: r.pr, decision: 'needs-judge', reason: `${attempts < MAX_APPROVE_ATTEMPTS ? 'approve-retry' : 'approve-held'} attempts=${attempts}/${MAX_APPROVE_ATTEMPTS}`, draft };
 }
 
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

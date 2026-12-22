@@ -14,6 +14,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { eraOfFile, isEraFile } from './story-files.mjs';
 
 export const LINK_CLASSES = ['source', 'shop', 'community', 'app'];
 
@@ -124,9 +125,11 @@ export async function productTargetsFromSeed(root = process.cwd()) {
     const data = await import(pathToFileURL(join(SEED_DIR, 'content', file)).href);
     const payload = data.default ?? data.items ?? Object.values(data)[0];
     const items = Array.isArray(payload) ? payload : payload?.items ?? [];
-    const eraId = payload?.era ?? file.replace('.mjs', '');
+    const eraId = payload?.era ?? eraOfFile(file);
+    // A story file's rows count from 0 again, so its part of the name keeps the id apart from the era file's row.
+    const place = isEraFile(file) ? '' : `${file.replace(/\.mjs$/, '').slice(eraOfFile(file).length + 1)}#`;
     for (const [itemIndex, item] of items.entries()) {
-      const itemId = `${eraId}:${item.id ?? itemIndex}`;
+      const itemId = `${eraId}:${item.id ?? `${place}${itemIndex}`}`;
       for (const [productIndex, product] of (item.moment?.products ?? []).entries()) {
         const productId = `${itemId}:${productIndex}`;
         targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary', inStock: product.inStock });

@@ -3,6 +3,7 @@
 // stories it told, and how it was closed says who turned it down.
 import { hasOwnLane } from '../lib/reel-item.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from '../lib/judge-rubric.mjs';
+import { peerHolds } from '../lib/rewrite-reasons.mjs';
 import { DRAFT_PREFIX, draftBranches, draftItem, readItems, runGh } from '../lib/piece-memory.mjs';
 import { RETIRED_PREFIX } from '../retire-stale-drafts.mjs';
 import { THEME_REST_DAYS } from './themes.mjs';
@@ -42,10 +43,13 @@ export function fromBranch({ ref, date }) {
   return reel ? { kind: 'reel', id: reel[1], date, stories: [], ...(reel[2] ? { retry: true } : {}) } : null;
 }
 
-/** Did the judge score it below the bar? Its record has to be signed, as in rescue-refused-draft.mjs. */
+/**
+ * Did the judge refuse it for its words: a score below the bar, or held back by the peer review as not engaging or not
+ * in a fan's voice (lib/rewrite-reasons.mjs)? Its record has to be signed, as in rescue-refused-draft.mjs.
+ */
 export const scoredTooLow = (item) => {
   const judge = item?.critique?.judge;
-  return Boolean(judge?.sig) && JUDGE_DIMENSIONS.some((d) => Number.isInteger(judge.scores?.[d]) && judge.scores[d] < JUDGE_MIN_SCORE);
+  return Boolean(judge?.sig) && (JUDGE_DIMENSIONS.some((d) => Number.isInteger(judge.scores?.[d]) && judge.scores[d] < JUDGE_MIN_SCORE) || peerHolds(item).length > 0);
 };
 
 /** Was this closed PR only tidied away by the 48-hour clean-up? This repo is public, so only our own comments count. */

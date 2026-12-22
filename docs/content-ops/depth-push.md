@@ -109,7 +109,7 @@ The lock existed because concurrent writers corrupt a shared file: on 2026-07-20
 
 
 For each candidate ledger, resolve the seed file its target item lives in
-(supabase/seed/content/<era>.mjs for a moment, supabase/seed/tracks/<era>.mjs
+(supabase/seed/content/<era>.mjs or one of the era's story files, <era>.<date>-<name>.mjs, for a moment; supabase/seed/tracks/<era>.mjs
 rule is the only thing preventing the failure below.
 
 On 2026-07-20 two concurrent photo runs each wrote a `focalPoint` into the same
@@ -123,7 +123,7 @@ disjoint files and will merge cleanly alongside yours - ignore them.
 
 === READING A LEDGER ===
 The body is JSON carrying `kind` and `key`, so you never guess where content lives:
-  kind "moment"      -> supabase/seed/content/<era>.mjs, item with that slug
+  kind "moment"      -> supabase/seed/content/<era>*.mjs (the era file or a story file beside it), item with that slug
   kind "song"        -> supabase/seed/tracks/<era>.mjs, track with that slug
   kind "release"     -> supabase/seed/releases/
   kind "era-secrets" -> supabase/seed/era-secrets/<era>.mjs

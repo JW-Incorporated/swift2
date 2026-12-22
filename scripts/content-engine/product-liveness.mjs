@@ -29,6 +29,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { eraOfFile } from '../lib/story-files.mjs';
 
 const DIR = join(process.cwd(), 'supabase/seed/content');
 const UA =
@@ -42,7 +43,7 @@ export async function extract() {
     const mod = await import(pathToFileURL(join(DIR, f)).href);
     const data = mod.default || mod.items || Object.values(mod)[0];
     const items = Array.isArray(data) ? data : data.items || [];
-    const era = (data && data.era) || f.replace('.mjs', '');
+    const era = (data && data.era) || eraOfFile(f);
     for (const it of items) {
       const prods = it && it.moment && it.moment.products;
       if (!Array.isArray(prods)) continue;

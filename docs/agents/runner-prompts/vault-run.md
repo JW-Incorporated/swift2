@@ -76,8 +76,12 @@ becoming its own failure mode:
    (`auto-merge-content.yml` fires on `ready_for_review`).
 4. **If you could not fix it** (or you skipped it at 1/2): comment on that PR
    naming the ACTUAL error and the fact that adoption was attempted and failed,
-   add the `founder-decision` label so nothing adopts it again, and then open
-   today's PR separately from `main` so the day is not lost.
+   add the `founder-decision` label so nothing adopts it again, mark it ready
+   again (`gh pr ready <N>`; the label keeps auto-merge off, and a PR left as a
+   draft can never land, not even once its cause is fixed elsewhere: #7886 sat
+   that way in December 2026), and then open today's PR separately from `main`
+   so the day is not lost. The watchdog reports any content PR still open after
+   12 hours (`docs/agents/content-stuck-prs.md`).
 
 **Why the one-attempt bound is not optional.** Adoption without a bound is
 worse than abandonment. If the PR is red for a reason this agent cannot fix — a

@@ -274,10 +274,14 @@ jobs:
       # #6850 merged green and turned main red. Runs only the tests that can
       # see the corpus (scripts/test-corpus.mjs discovers them each run), and
       # only when the PR touches supabase/seed/** — docs/social-only PRs skip.
+      # A failure blocks only when this content causes it: the failed files run
+      # again on their own, then on the base commit (the first parent, fetched
+      # by the story-names step above). A test that fails only beside others, or
+      # on main too, is a warning here and never holds a content PR (#7821).
       - name: Corpus-dependent tests
         if: needs.changes.outputs.corpus == 'true'
-        timeout-minutes: 10
-        run: npm run test:corpus
+        timeout-minutes: 25
+        run: npm run test:corpus -- --base "$GITHUB_SHA^1"
       # sync:content regenerates docs/ops/AFFILIATE-COVERAGE.md in the runner,
       # so the corpus tests cannot see a stale committed report; this gate
       # compares against git HEAD (#6953).

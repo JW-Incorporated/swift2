@@ -788,7 +788,7 @@ the ID. It renders automatically in `MomentDetail`, captioned
 caption never claims "music video").
 
 **Add shoppable products to a fashion or beauty moment:** add `moment.products` to the
-seed item (`supabase/seed/content/<era>.mjs`):
+seed item (in `supabase/seed/content/<era>.mjs`, or in its own story file beside it):
 `[{ brand, item, retailer, url, price?, inStock?, isAlternative?, altNote? }]`
 — `retailer` is a bare lowercase hostname (`'ralphlauren.com'`; it's the
 future affiliate-routing key), `url` is the exact retailer product-detail page
@@ -847,7 +847,7 @@ Beyond the note, a seed track can carry (issue #440):
 for a hot topic where solid sourcing is thin (the MSG wedding was the pilot),
 never let reported claims read as fact and never leave the page quietly thin.
 Two structural tools, both authored on the seed row in
-`supabase/seed/content/<era-slug>.mjs` and piped through
+`supabase/seed/content/<era-slug>.mjs` (or the story's own file beside it) and piped through
 `scripts/sync-longlive-content.mjs`:
 - **Whole item rests on unconfirmed reporting** → set `confidence` to one of
   the 8 shared levels (below `official`/`confirmed_interview`, the
