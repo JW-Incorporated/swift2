@@ -102,6 +102,9 @@ const EXACT_TITLES = new Map([
   // Same handling: read the failed run, re-dispatch the workflow once.
   ['Watchdog: Tidewatch collector not running or failing', 'scheduled-workflows-not-succeeding'],
   ['Watchdog: PR(s) stuck on a failing or missing check', 'prs-stuck'],
+  // scripts/watchdog/check-content-prs.mjs (watchdog.yml "Content PRs stuck for 12 hours").
+  ['Watchdog: content update(s) stuck for 12 hours', 'content-prs-stuck'],
+  ['Watchdog: the stuck content PR check itself fails', 'content-prs-stuck'],
   ['Watchdog: Karen scanned but filed no tickets', 'karen-no-tickets'],
   ['Watchdog: routine-vault-run scheduled cadence', 'vault-run-cadence'],
   ['Watchdog: an OPEN [BLOCKING] human action is aging silently', 'blocking-human-action-aging'],
