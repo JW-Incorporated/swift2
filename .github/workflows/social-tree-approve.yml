@@ -209,6 +209,12 @@ jobs:
 
       # Pushes made with the real-user PAT start CI (a GITHUB_TOKEN push would
       # not); wait for the required `build` check to appear, then to pass.
+      # `build` is CI's last job, so its check run only exists once build-full or build-content has ended. A draft
+      # with a picture under apps/web/public/social/ (every reel, carousel and story) takes the build-full path:
+      # 7.7 to 12.5 minutes over the 47 green runs of 2026-12-21/22 (median 9.8, p90 11.8). The old 40 x 15 s
+      # (10 minutes) was shorter than half of those builds, so the stamp was taken back and the draft judged and
+      # stamped again, round and round (PR #7964). 120 x 15 s = 30 minutes is twice the slowest measured build
+      # plus queue time, and stays inside this job's 60-minute timeout (approve-retry.test.ts pins both).
       - name: Wait for the required build check
         if: steps.stamp.outputs.pending != 'true'
         env:
@@ -216,7 +222,7 @@ jobs:
         run: |
           set -euo pipefail
           N=0
-          for i in $(seq 1 40); do
+          for i in $(seq 1 120); do
             N=$(gh api "repos/$REPO/commits/$STAMP_SHA/check-runs" --jq '[.check_runs[] | select(.name == "build")] | length')
             [ "$N" -gt 0 ] && break
             sleep 15

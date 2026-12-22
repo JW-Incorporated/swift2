@@ -68,6 +68,8 @@
 # checks reported on the branch", and the run reverted the stamp and closed
 # the draft. Skipping writes no judge record, so it can never let an unjudged
 # caption through: it only declines to move a head that approval has pinned.
+# The revert of a failed approval stamp is one of those commits too (PR #7964, 2026-12-22): nothing is judged
+# on it, and scripts/social/approve-retry.mjs sends approval again a bounded number of times.
 #
 # Peer review (docs/decisions.md 2026-12-17): the same judge run also gives every draft the three
 # peer checks of scripts/social/lib/peer-review.mjs (not a duplicate, engaging, Swiftie voice), the
@@ -201,6 +203,15 @@ jobs:
           # out from under its build wait and kills the draft.
           HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")
           HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")
+          # A failed social-tree-approve run takes its stamp back with a revert. The judge record under it is still
+          # the signed one for this body, so it is never judged again: judging it again passed it again and sent
+          # approval again, with no bound (PR #7964, 2026-12-22). The steps below send approval again, bounded.
+          if [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] && [[ "$HEAD_SUBJECT" =~ ^Revert\ \"social:\ tree-auto\ approval\ stamp\  ]]; then
+            echo "head commit $HEAD_SHA takes back a failed approval stamp; not judging again."
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            echo "stamp_reverted=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # The poll's ✅ stamp commits as the plainer bot address; judging on it voids the stamp (PR #7853).
           if { [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
             && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
@@ -241,6 +252,22 @@ jobs:
             echo "$RUNNER_TEMP/pr/$f" >> "$RUNNER_TEMP/files.txt"
           done
           echo "count=$(wc -l < "$RUNNER_TEMP/files.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      # After a stamp revert: approval is sent again without judging again, at most MAX_APPROVE_ATTEMPTS times in a
+      # row (scripts/social/approve-retry.mjs counts the reverts at the tip of the branch). Past that the draft is
+      # held and the approval channel gets one line; a line that cannot be sent fails this step.
+      - name: Decide whether approval is sent again after a failed attempt
+        id: reapprove
+        if: steps.pin.outputs.stamp_reverted == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: node scripts/social/approve-retry.mjs --pr "$PR" --repo "$REPO" --notify
+      - name: Send approval again (bounded)
+        if: steps.reapprove.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
 
       # What the peer review's duplicate check compares against (lib/peer-review.mjs): the poster's newest
       # posted records over main's, and the drafts of every other open draft PR. Data only.
