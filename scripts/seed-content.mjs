@@ -6,6 +6,9 @@
 // A file may cover one era (export { eraSlug, items }) or many (each item
 // carries its own eraSlug). Idempotent: every era a file touches is replaced
 // wholesale on each run (moment rows cascade-delete with their month_item).
+// An era is emptied once per run, not once per file: its stories lie in the
+// era file and in story files beside it (scripts/lib/story-files.mjs), and
+// emptying it again for each of them would leave only the last file's rows.
 //
 // DEPRECATED (OS-016, `docs/specs/2026-09-05-one-source-three-surfaces.md`
 // §6 Phase 1): no code path outside `scripts/` reads `month_item`/`moment`
@@ -40,6 +43,7 @@ async function main() {
   await client.connect();
   let items = 0;
   let moments = 0;
+  const emptied = new Set();
   try {
     for (const file of files) {
       const mod = await import(pathToFileURL(join(contentDir, file)).href);
@@ -54,6 +58,8 @@ async function main() {
       // Replace content for exactly the eras this file touches.
       const touched = [...new Set(rows.map((r) => r.eraSlug ?? fileEra).filter(Boolean))];
       for (const es of touched) {
+        if (emptied.has(es)) continue;
+        emptied.add(es);
         await client.query('delete from public.month_item where era_slug = $1', [es]);
       }
       for (const it of rows) {

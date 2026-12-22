@@ -8,6 +8,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { entriesWithVerify } from '../../human-actions/auto-close.mjs';
 import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
+import { filesOfEra } from '../../lib/story-files.mjs';
 import { HUMAN_ACTIONS_PATH } from '../../marjorie/human-actions.mjs';
 import { isStoryItem } from '../../social/lib/story-item.mjs';
 import { CURRENT_ERA_ID, SITE_ORIGIN } from '../../watchdog/feed-quality-check.mjs';
@@ -178,7 +179,11 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
         seen.add(key);
         return true;
       }).map((v) => ({ slug: v.slug }));
-      const moments = ((await load('content')).items ?? []).map((it) => {
+      // The era's stories lie in its era file and in story files beside it (scripts/lib/story-files.mjs).
+      const contentDir = path.join(root, 'supabase/seed/content');
+      const stories = [];
+      for (const file of filesOfEra(contentDir, slug)) stories.push(...((await import(pathToFileURL(path.join(contentDir, file)).href)).default?.items ?? []));
+      const moments = stories.map((it) => {
         const v = it?.video ?? it?.moment?.video;
         return { id: it.slug, video: v?.youtubeId && v?.title ? { youtubeId: v.youtubeId, title: v.title } : undefined };
       });

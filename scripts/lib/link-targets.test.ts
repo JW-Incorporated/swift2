@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { BASE_PREFIX_URLS, PENDING_LINKS, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, extractUrls, isProbeable, stripComments } from './link-targets.mjs';
+import { BASE_PREFIX_URLS, PENDING_LINKS, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, extractUrls, isProbeable, stripComments, productTargetsFromSeed } from './link-targets.mjs';
 
 describe('extractUrls', () => {
   it('keeps an apostrophe inside a double-quoted URL', () => {
@@ -76,6 +76,17 @@ describe('isProbeable', () => {
 describe('enumerateTargets', () => {
   let root = '';
   afterEach(async () => { if (root) await rm(root, { recursive: true, force: true }); });
+
+  it('gives a story file its era, and its products ids apart from the era file\'s rows', async () => {
+    root = await mkdtemp(join(tmpdir(), 'link-targets-'));
+    const dir = join(root, 'supabase/seed/content');
+    await mkdir(dir, { recursive: true });
+    const row = (url: string) => `export default { eraSlug: 'demo', items: [{ moment: { products: [{ url: '${url}' }] } }] };`;
+    await writeFile(join(dir, 'demo.mjs'), row('https://shop.example.net/p/1'));
+    await writeFile(join(dir, 'demo.2026-12-22-new-look.mjs'), row('https://shop.example.net/p/2'));
+    const ids = (await productTargetsFromSeed(root)).map((t) => t.productId).sort();
+    expect(ids).toEqual(['demo:0:0', 'demo:2026-12-22-new-look#0:0']);
+  });
 
   it('collects every class, deduplicates, and skips staged/test/generated files', async () => {
     root = await mkdtemp(join(tmpdir(), 'link-targets-'));

@@ -800,6 +800,44 @@ jobs:
           } > /tmp/alert-body.md
           scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/alert-body.md
 
+      # A content update that is still open after 12 hours with a merge conflict,
+      # a red or missing `build`, or as a draft (docs/agents/content-stuck-prs.md).
+      # The step above cannot see these: a conflicting PR has no failing check,
+      # and it skips drafts and parked labels, which is how #7857 and #7886 sat
+      # for four days in December 2026. Every hour; a new alert notifies at once,
+      # an open one gets its list refreshed on the daily run only.
+      - name: Content PRs stuck for 12 hours
+        if: "!cancelled()"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          IS_DAILY_RUN: ${{ (github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *' }}
+        run: |
+          set -uo pipefail
+          ALERT_TITLE="Watchdog: content update(s) stuck for 12 hours"
+          SELF_TITLE="Watchdog: the stuck content PR check itself fails"
+          STATUS=0
+          node scripts/watchdog/check-content-prs.mjs --alert-body /tmp/content-prs.md || STATUS=$?
+          if [ "$STATUS" -eq 1 ] && [ -s /tmp/content-prs.md ]; then
+            if [ "$IS_DAILY_RUN" = "true" ]; then
+              scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/content-prs.md
+            else
+              ALERT_IF_OPEN=skip scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/content-prs.md
+            fi
+          elif [ "$STATUS" -eq 0 ]; then
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/content-prs.md
+          else
+            echo "check-content-prs.mjs exited $STATUS in $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID. Until it runs again nobody notices a content update that cannot land." > /tmp/content-prs-check.md
+            scripts/watchdog/upsert-alert.sh open "$SELF_TITLE" /tmp/content-prs-check.md
+            exit 1
+          fi
+          echo "The stuck content PR check ran." > /tmp/content-prs-check.md
+          scripts/watchdog/upsert-alert.sh close "$SELF_TITLE" /tmp/content-prs-check.md
+
       # Karen filed-what-she-found check (2026-08-11; reworked 2026-08-14 after
       # a five-day Karen outage went unnoticed — docs/decisions.md 2026-08-14).
       # The cadence check above sees Actions workflows; the content-lane
