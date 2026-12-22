@@ -27,6 +27,14 @@ so far".
 
 Stories: 76
 
+## Taylor Swift's Christmas Gift Reportedly Stolen at Party
+
+- first seen: 2026-12-22 10:21 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At a holiday party hosted by Brittany Mahomes, it was reported that a Christmas gift intended for Taylor Swift went missing. Details regarding the incident were highlighted in a news piece by The Blast.
+- sources:
+  - [unverified] The Blast — https://theblast.com/903905/taylor-swift-christmas-gift-stolen-brittany-mahomes-party/
+
 ## Taylor Swift Wears Baggy Red Jacket at Husband's Game
 
 - first seen: 2026-12-22 09:22 UTC | category: fashion | importance: 5
@@ -646,11 +654,3 @@ Stories: 76
 - summary: Taylor Swift and Olivia Rodrigo are recognized for leading the list of best songs of 2026 according to Yahoo. The announcement highlights their continued impact on the music industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/olivia-rodrigo-taylor-swift-lead-120314379.html
-
-## Taylor Swift and Meghan Markle Endorse Canadian Coat Brand
-
-- first seen: 2026-12-19 10:07 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Meghan Markle reportedly favor a Canadian coat brand that is said to rival high-end French and Italian labels. The brand is gaining attention for its stylish designs and quality craftsmanship.
-- sources:
-  - [unverified] Yahoo — https://shopping.yahoo.com/style/clothing/articles/taylor-swift-meghan-markle-know-094500081.html
