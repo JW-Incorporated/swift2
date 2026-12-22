@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 77
+
+## Taylor Swift's Game Day Look Draws Comparison to Wedding Attire
+
+- first seen: 2026-12-22 18:31 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent game day outfit has been noted for its resemblance to her wedding attire, highlighting a sweet parallel in style. This observation has garnered attention among fans and fashion enthusiasts alike.
+- sources:
+  - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/sweet-parallel-taylor-swifts-gameday-look-her-wedding-dior
+
+## Choreographer Addresses Taylor Swift Pregnancy Rumor Ahead of Chiefs Game
+
+- first seen: 2026-12-22 18:31 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's choreographer has made comments regarding the recent pregnancy rumors surrounding the singer before the Chiefs game. The statement aims to clarify speculation about her personal life.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-comments-pregnancy-060114595.html
+
+## Husband Leaves Taylor Swift Wedding Invite on Read, Offers Apology
+
+- first seen: 2026-12-22 18:31 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A woman reveals that her husband neglected to respond to a wedding invitation from Taylor Swift, later expressing regret by remarking that attending would have been 'hot'.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-says-her-husband-left-174500013.html
 
 ## Choreographer Addresses Pregnancy Rumors Related to Taylor Swift
 
@@ -207,7 +231,7 @@ Stories: 75
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 11
+- verification_status: corroborated | source_count: 12
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
@@ -218,6 +242,7 @@ Stories: 75
   - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977461/taylor-swift-travis-kelce-christmas-gifts/
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
   - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-red-hot-052703452.html
@@ -639,11 +664,3 @@ Stories: 75
 - summary: The writer of a controversial piece about Taylor Swift has reportedly had to flee her home due to receiving death threats related to the article. This situation highlights the intense reactions that can arise from media coverage of public figures.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/nightmare-writer-taylor-swift-hit-225851107.html
-
-## Mandy Moore Praises Taylor Swift's Eras Tour as Ultimate Experience
-
-- first seen: 2026-12-19 17:56 UTC | category: tour | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Mandy Moore has described her experience at Taylor Swift's Eras Tour as the 'coolest thing' she has ever done, highlighting the impact of the event. Her exclusive comments emphasize the significance of the tour in her perspective.
-- sources:
-  - [established] People — https://people.com/mandy-moore-says-taylor-swifts-eras-tour-was-coolest-thing-i-have-ever-done-exclusive-12391416
