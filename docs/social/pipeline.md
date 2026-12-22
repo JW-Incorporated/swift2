@@ -413,7 +413,7 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    new words do not make it another post.
    **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,
    `<!-- social-judge-verdict v1: {...} -->` (`lib/judge-verdict.mjs`): per draft, passed or held, the checks that
-   held it and the judge's reason. A hold with no reason cannot be written (`verdictOf` throws). The daily
+   held it and the judge's reason. Each pass's line is the last line of its summary and holds every draft of the run (pass 2 carries what it did not judge again, `--carry`), so a reader takes only the last one of a comment. A hold that no score and no peer check explains is written as `unexplained` with what the gate said, never dropped. The daily
    watchdog step "Judge pass-rate alarm" (`scripts/watchdog/check-judge-pass-rate.mjs`) reads these comments on the
    `tree/draft/*` PRs of the last 14 days and opens `Watchdog: the social judge passes fewer than 60% of drafts`
    when under 60% of the newest 12 judged drafts passed; the alert lists which checks held them and why, and

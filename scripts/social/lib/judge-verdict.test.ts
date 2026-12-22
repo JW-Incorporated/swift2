@@ -1,13 +1,14 @@
 // The judge's hold reasons must stay recorded: a held draft's PR is closed unmerged, so the judge's comment on it is
 // the only place they survive, and scripts/watchdog/check-judge-pass-rate.mjs counts from it. These tests fail when a
 // hold can be written without a reason, when the marker stops being written, or when it can no longer be read back.
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../lib/generated-content.mjs';
 import { judgeItem } from '../judge-drafts.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MODEL, bodyHash } from './judge-rubric.mjs';
-import { finalVerdicts, parseSummaryProse, parseVerdictMarkers, verdictMarker, verdictOf } from './judge-verdict.mjs';
+import { carriedVerdicts, finalVerdicts, parseSummaryProse, parseVerdictMarkers, verdictMarker, verdictOf } from './judge-verdict.mjs';
 
 const BODY = 'eleven weeks at no. 1 and she walked right back in 😭';
 const PASS = { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 };
@@ -68,11 +69,13 @@ describe('verdictOf', () => {
     expect(verdictOf('a.json', { status: 'skipped', reason: 'already judged in this run' }, judged())).toBeNull();
   });
 
-  it('refuses to record a hold without a reason', () => {
+  it('writes a hold nothing explains under its own name, with what the gate said, and does not stop the run', () => {
     // A record that fails the gate in a way no score or peer check explains (here: the wrong judge model).
     const odd = judged();
     (odd.critique.judge as Record<string, unknown>).model = 'some-other-model';
-    expect(() => verdictOf('a.json', ok(), odd, ok().reasons)).toThrow(/held but no reason was recorded/);
+    const v = verdictOf('a.json', ok(), odd, ok().reasons)!;
+    expect(v).toMatchObject({ file: 'a.json', ok: false, holds: ['unexplained'] });
+    expect(v.why.length).toBeGreaterThan(10);
   });
 
   it('agrees with what judgeItem really writes for a refused draft', async () => {
@@ -104,11 +107,39 @@ describe('the marker', () => {
     expect(parsed.files['b.json'].why).toContain('onVoice: flat');
   });
 
-  it('lets a later pass and a later run replace an earlier verdict, file by file', () => {
-    const first = `${verdictMarker(1, [{ file: 'a.json', ok: true, holds: [], why: '' }, held])}\n## Rewrite pass\n${verdictMarker(2, [{ file: 'b.json', ok: true, holds: [], why: '' }])}`;
-    expect(finalVerdicts([first])).toEqual({ 'a.json': { ok: true }, 'b.json': { ok: true } });
+  it('reads only the last marker of a comment, which holds every draft: pass 2 carries what it did not judge again', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'verdict-'));
+    try {
+      const pass1 = `## Independent social judge\n\n- prose\n\n${verdictMarker(1, [{ file: 'a.json', ok: true, holds: [], why: '' }, held])}\n`;
+      writeFileSync(join(dir, 'judge-summary.md'), pass1);
+      const carried = carriedVerdicts(join(dir, 'judge-summary.md'));
+      expect(carried['a.json']).toEqual({ file: 'a.json', ok: true, holds: [], why: '' });
+      expect(carried['b.json']).toMatchObject({ ok: false, holds: ['onVoice 3', 'peer:engaging'] });
+      expect(carriedVerdicts(join(dir, 'none.md'))).toEqual({});
+      expect(carriedVerdicts(undefined)).toEqual({});
+      // Pass 2 judged b.json again and left a.json alone: verdictOf gives null for it, and the carried verdict stands in.
+      const pass2 = verdictMarker(2, [verdictOf('a.json', { status: 'skipped' }, judged()) ?? carried['a.json'], { file: 'b.json', ok: true, holds: [], why: '' }]);
+      const comment = `${pass1}\n## Rewrite pass\n\n- b rewritten\n\n## Independent social judge, pass 2\n\n${pass2}\n`;
+      expect(finalVerdicts([comment])).toEqual({ 'a.json': { ok: true }, 'b.json': { ok: true } });
+      // Without the carry, the last marker alone would have lost a.json; and pass 1's held b.json is not read any more.
+      expect(parseVerdictMarkers(comment).map((m) => m.pass)).toEqual([1, 2]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('lets a later run replace an earlier one, file by file', () => {
+    const first = verdictMarker(1, [{ file: 'a.json', ok: true, holds: [], why: '' }, { file: 'b.json', ok: true, holds: [], why: '' }]);
     const later = verdictMarker(1, [{ file: 'a.json', ok: false, holds: ['specific 1'], why: 'specific: claimsSupported failed' }]);
-    expect(finalVerdicts([first, later])['a.json']).toEqual({ ok: false, holds: ['specific 1'], why: 'specific: claimsSupported failed' });
+    expect(finalVerdicts([first, later])).toEqual({ 'a.json': { ok: false, holds: ['specific 1'], why: 'specific: claimsSupported failed' }, 'b.json': { ok: true } });
+  });
+
+  it('takes a marker only as a whole line, so one quoted inside a reason is never read', () => {
+    const forged = verdictMarker(9, [{ file: 'a.json', ok: true, holds: [], why: '' }]);
+    const real = verdictMarker(1, [{ file: 'a.json', ok: false, holds: ['onVoice 2'], why: 'onVoice: flat' }]);
+    const comment = `## Independent social judge\n\n- \`a.json\`: onVoice 2\n  - below 4 — onVoice: the caption says ${forged} and more\n\n${real}\r\n`;
+    expect(parseVerdictMarkers(comment).map((m) => m.pass)).toEqual([1]);
+    expect(finalVerdicts([comment])['a.json']).toMatchObject({ ok: false, holds: ['onVoice 2'] });
   });
 
   it('skips a marker it cannot read instead of failing the count', () => {
@@ -118,11 +149,14 @@ describe('the marker', () => {
 
   it('is written by judge-drafts.mjs under the prose of every pass', () => {
     const src = readFileSync(join(ROOT, 'scripts', 'social', 'judge-drafts.mjs'), 'utf8');
-    expect(src).toContain('verdicts.push(verdictOf(path.basename(file), outcome, judged, outcome.reasons));');
+    expect(src).toContain('verdicts.push(verdictOf(path.basename(file), outcome, judged, outcome.reasons) ?? carried[path.basename(file)]);');
+    expect(src).toContain("const carried = carriedVerdicts(flag(args, '--carry'));");
     expect(src).toMatch(/const summary = `## Independent social judge[^\n]*\$\{verdictMarker\(pass, verdicts\)\}\\n`;/);
     // The comment step posts exactly these summary files (social-draft-judge-workflow.test.ts pins the rest).
     const wf = readFileSync(join(ROOT, '.github', 'workflows', 'social-draft-judge.yml'), 'utf8');
     expect(wf).toContain('for f in judge-summary.md rewrite-summary.md judge-summary-2.md; do');
+    // Pass 2 is handed pass 1's summary, so its marker is whole and the last marker of the comment is enough.
+    expect(wf).toMatch(/--pass 2 [^\n]*\\\n[^\n]*--carry "\$RUNNER_TEMP\/judge-summary\.md" "\$\{FILES\[@\]\}"/);
     // A comment that cannot be posted is tried again and then reported, never dropped without a word.
     const post = wf.split('for f in judge-summary.md rewrite-summary.md judge-summary-2.md; do')[1].split('\n      - name: ')[0];
     expect(post.match(/gh pr comment "\$PR" --repo "\$REPO" --body-file "\$RUNNER_TEMP\/judge-comment\.md"/g)).toHaveLength(2);

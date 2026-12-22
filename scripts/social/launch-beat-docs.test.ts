@@ -22,7 +22,7 @@ describe('social strategy §1(a): the launch arc', () => {
   const strategy = read('docs/marketing/social-strategy.md');
   const arc = strategy.split('### (a) Feature launch')[1]?.split(/^### \(b\)/m)[0] ?? '';
 
-  it('still has its four dated beats, and none of them is instructions for using the site', () => {
+  it('still has every dated beat (day 0 to +8, and the optional +14), and none of them is instructions for using the site', () => {
     expect(arc.length).toBeGreaterThan(500);
     const rows = arc.split('\n').filter((line) => /^\| (?:0|\+\d+) \|/.test(line));
     expect(rows.map((row) => row.split('|')[1].trim())).toEqual(['0', '+2', '+4', '+8', '+14']);
@@ -57,6 +57,13 @@ describe('the runs that write strategy and calendar', () => {
     const doc = read('docs/agents/runner-prompts/marjorie-weekly-review.md');
     expect(doc).toContain('**One thing you never ask for or restore: a launch beat written as instructions.**');
     expect(doc).toContain('the judge\'s bar is not yours or Tree\'s to route around');
+  });
+
+  it('the same-day rewrite after an owner steer is told too', () => {
+    const doc = read('docs/agents/runner-prompts/fable-strategy-update.md');
+    expect(doc).toContain('**One thing the file never carries: a launch beat written as instructions for using the site**');
+    expect(doc).toContain('lesson L005');
+    expect(doc).not.toMatch(INSTRUCTIONS_BEAT);
   });
 
   it('the growth strategy, rewritten whole every Sunday, does not carry it', () => {

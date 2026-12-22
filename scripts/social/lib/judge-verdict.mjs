@@ -6,10 +6,12 @@
 // person reading PRs, not by an alarm. `verdictMarker` writes the verdict as data next to the prose;
 // scripts/watchdog/check-judge-pass-rate.mjs reads it back and alarms when too few drafts pass.
 //
-// A hold always carries its reasons: `verdictOf` throws when a draft is held and no reason can be named, and
-// judge-verdict.test.ts fails when the judge's summary stops carrying them. The comment is public, like the prose
+// A hold always carries its reasons, and judge-verdict.test.ts fails when one of the judge's checks stops giving
+// them. A hold that no score and no peer check explains is still written, as `unexplained` with what the gate said:
+// the judge run must not die on it, and the alarm counts it under its own name. The comment is public, like the prose
 // beside it: codes and the judge's own short reasons only.
-// Pure and dependency-free apart from the rubric, so the judge CLI and the watchdog share it.
+// Node's own modules and the rubric only, so the judge CLI and the watchdog share it.
+import { existsSync, readFileSync } from 'node:fs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, checkJudge } from './judge-rubric.mjs';
 import { failedPeerChecks } from './peer-review.mjs';
 import { strictReview } from './reel-item.mjs';
@@ -26,7 +28,8 @@ const oneLine = (text) => {
 /**
  * `{ file, ok, holds, why }` for one draft of a judge run, or null for a draft this pass did not judge again
  * (its earlier verdict stands). `holds` are codes: `<dimension> <score>` for a score under the bar,
- * `peer:<check>` for a failed peer check, `not-judged` when the judge could not score it at all.
+ * `peer:<check>` for a failed peer check, `not-judged` when the judge could not score it at all, `unexplained`
+ * when the gate refuses the record and none of those says why.
  * `reasons` = the judge's written reason per dimension (never committed, so it has to come from this run).
  */
 export function verdictOf(file, outcome, judged, reasons = {}) {
@@ -37,23 +40,41 @@ export function verdictOf(file, outcome, judged, reasons = {}) {
   // A peer check that fails only because a judge score is low ("judge onVoice 3/5") is that score again, not a second hold.
   const peer = failedPeerChecks(judge, { strict: strictReview(judged) }).filter((p) => !low.includes(/^judge (\w+) /.exec(p.why)?.[1]));
   const holds = [...low.map((d) => `${d} ${judge.scores?.[d]}`), ...peer.map((p) => `peer:${p.check}`)];
-  const ok = checkJudge(judged, { required: true, requireReview: true }).length === 0; // the same test as the run's all_pass
+  const gate = checkJudge(judged, { required: true, requireReview: true }); // the same test as the run's all_pass
+  const ok = gate.length === 0;
   const why = oneLine([...low.map((d) => `${d}: ${reasons[d] || 'no reason given'}`), ...peer.map((p) => `${p.check}: ${p.why}`)].join(' | '));
-  // A hold nobody can explain is the silent death this file exists to end: refuse to write one.
-  if (!ok && (holds.length === 0 || !why)) throw new Error(`judge verdict: ${file} is held but no reason was recorded`);
+  // A hold nobody can explain must not vanish, and must not stop the judge run either: it is written under its own name.
+  if (!ok && holds.length === 0) return { file, ok, holds: ['unexplained'], why: oneLine(gate.join(' | ')) || 'held, and no check says why' };
   return { file, ok, holds, why: ok ? '' : why };
 }
 
-/** The marker line for one judge pass. Drafts the pass did not judge again are left out. */
+/**
+ * The marker line for one judge pass. It is the last line of the pass's summary and holds every draft of the run:
+ * a draft this pass did not judge again comes with its earlier verdict (`carriedVerdicts`), so that a reader needs
+ * only the last marker of a comment.
+ */
 export function verdictMarker(pass, verdicts) {
   const files = Object.fromEntries(verdicts.filter(Boolean).map(({ file, ok, holds, why }) => [file, ok ? { ok } : { ok, holds, why }]));
   return `<!-- ${MARK} v${VERDICT_VERSION}: ${JSON.stringify({ pass: Number(pass) || 1, files })} -->`;
 }
 
-/** Every marker in a comment body, in order: `[{ pass, files }]`. A marker that cannot be read is skipped. */
+/**
+ * The verdicts of an earlier pass of the same run, by file, read from the summary that pass wrote (`--carry`).
+ * `{}` when there is none.
+ */
+export function carriedVerdicts(summaryFile) {
+  if (!summaryFile || !existsSync(summaryFile)) return {};
+  const last = parseVerdictMarkers(readFileSync(summaryFile, 'utf8')).at(-1);
+  return Object.fromEntries(Object.entries(last?.files ?? {}).map(([file, v]) => [file, { file, ok: v.ok === true, holds: v.holds ?? [], why: v.why ?? '' }]));
+}
+
+/**
+ * Every marker in a comment body, in order: `[{ pass, files }]`. A marker is a whole line, so words quoted inside a
+ * reason are never taken for one. A marker that cannot be read is skipped.
+ */
 export function parseVerdictMarkers(text) {
   const out = [];
-  for (const m of String(text ?? '').matchAll(new RegExp(`<!-- ${MARK} v${VERDICT_VERSION}: (\\{.*?\\}) -->`, 'g'))) {
+  for (const m of String(text ?? '').matchAll(new RegExp(`^<!-- ${MARK} v${VERDICT_VERSION}: (\\{.*\\}) -->[ \\t]*\\r?$`, 'gm'))) {
     try {
       const data = JSON.parse(m[1]);
       if (data && typeof data.files === 'object' && data.files !== null) out.push({ pass: Number(data.pass) || 1, files: data.files });
@@ -95,12 +116,15 @@ export function parseSummaryProse(text) {
   return files;
 }
 
-/** The final verdict per file over a PR's judge comments, oldest first: a later pass or run replaces an earlier one. */
+/**
+ * The final verdict per file over a PR's judge comments, oldest first: a later run replaces an earlier one. Of a
+ * comment only the LAST marker is read: it is the newest pass and holds every draft of the run.
+ */
 export function finalVerdicts(comments) {
   const files = {};
   for (const body of comments) {
-    const marked = parseVerdictMarkers(body).sort((a, b) => a.pass - b.pass);
-    if (marked.length) for (const m of marked) Object.assign(files, m.files);
+    const last = parseVerdictMarkers(body).at(-1);
+    if (last) Object.assign(files, last.files);
     else for (const part of String(body ?? '').split(/^## /m)) if (/^Independent social judge/.test(part)) Object.assign(files, parseSummaryProse(part));
   }
   return files;

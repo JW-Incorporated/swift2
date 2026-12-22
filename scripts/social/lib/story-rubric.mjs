@@ -14,7 +14,7 @@
 // that the chosen ones are what is scored. A dull question still fails, and both texts say so.
 //
 // Leaf module: only lib/story-item.mjs, so judge-drafts.mjs can load it without the story judge's picture code.
-import { STORY_LABELS, isStoryItem } from './story-item.mjs';
+import { PICK_NOTE, STORY_LABELS, isStoryItem } from './story-item.mjs';
 
 const LABELS = Object.values(STORY_LABELS).map((l) => `"${l}"`).join(', ');
 
@@ -27,18 +27,21 @@ export const STORY_INTRO = [
 
 /**
  * The peer reviewer's PIECE line for a story, '' for anything else. The reviewer sees only words, so it has to be
- * told that they are drawn on a still and which of them the format fixes.
+ * told that they are drawn on a still and which of them the format fixes. Those come from the format's own constants,
+ * never from the draft: a `day` story's note is copied from its archive story and differs every day.
  */
 export function storyPeerPiece(item) {
   if (!isStoryItem(item)) return '';
-  const slide = item.slides?.[0] ?? {};
-  const fixed = [slide.label, slide.note].filter((w) => typeof w === 'string' && w.trim()).map((w) => `"${w.replace(/["<>]/g, '')}"`);
-  const chosen = slide.kind === 'pick'
+  const kind = item.slides?.[0]?.kind;
+  const pick = kind === 'pick';
+  const fixed = [Object.hasOwn(STORY_LABELS, kind ?? '') ? STORY_LABELS[kind] : null, pick ? PICK_NOTE : null].filter(Boolean).map((w) => `"${w}"`);
+  const copied = pick ? '' : 'The headline, and a note under it when there is one, are copied from the archive.';
+  const chosen = pick
     ? 'the question and the two things it sets against each other: would a Swiftie stop and answer it, and is it a question one fan would ask another?'
     : 'the moment it brings back: would a Swiftie stop for it, and is it one a fan would want to be reminded of?';
   return [
     'a 24-hour story: one still with no caption. The text in the caption block is every word drawn on the still, in order.',
-    fixed.length ? `${fixed.join(' and ')} ${fixed.length > 1 ? 'are' : 'is'} the same on every story of this kind, and a headline is copied from the archive.` : 'A headline is copied from the archive.',
+    [fixed.length ? `${fixed.join(' and ')} ${fixed.length > 1 ? 'are' : 'is'} the same on every story of this kind.` : '', copied].filter(Boolean).join(' '),
     'Fixed or copied words, and the capitals a still is set in, are not a brand voice on their own, and the format is not generic on its own.',
     `Decide engaging and swiftieVoice on what was chosen for this still, ${chosen}`,
     'A question nobody would care to answer, or a still any brand could post about any artist, still scores 3 or lower.',

@@ -330,7 +330,7 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           node scripts/social/judge-drafts.mjs --pass 2 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary-2.md" \
-            --judged-out "$RUNNER_TEMP/judged2.json" --already "$RUNNER_TEMP/judged.json" "${FILES[@]}"
+            --judged-out "$RUNNER_TEMP/judged2.json" --already "$RUNNER_TEMP/judged.json" --carry "$RUNNER_TEMP/judge-summary.md" "${FILES[@]}"
 
       # Separate step: ONLY SOCIAL_JUDGE_KEY is in its env (no Claude token, never SOCIAL_APPROVAL_KEY).
       # Signs exactly the records the judge step wrote this run. Without the key the records stay

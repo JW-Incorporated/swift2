@@ -62,7 +62,7 @@ export function readVerdicts({ repo, now = Date.now(), api = ghApi }) {
 }
 
 /** The check a hold code belongs to: `onVoice 3` -> `onVoice`, `peer:engaging` -> `peer review: engaging`. */
-const checkOf = (hold) => (hold.startsWith('peer:') ? `peer review: ${hold.slice(5)}` : hold === 'not-judged' ? 'the judge could not score it' : hold.split(' ')[0]);
+const checkOf = (hold) => (hold.startsWith('peer:') ? `peer review: ${hold.slice(5)}` : hold === 'not-judged' ? 'the judge could not score it' : hold === 'unexplained' ? 'held with no recorded reason (a fault in the judge: fix it first)' : hold.split(' ')[0]);
 
 /** `{ exitCode, line, body, rate, sample }` over the newest SAMPLE verdicts. */
 export function evaluate(verdicts, { repo = '' } = {}) {

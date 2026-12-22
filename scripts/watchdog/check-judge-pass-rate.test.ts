@@ -48,6 +48,11 @@ describe('evaluate', () => {
     expect(body).toContain('Never lower the bar');
   });
 
+  it('names a hold with no recorded reason as a fault in the judge', () => {
+    const body = evaluate([...pass(6), ...held(6, ['unexplained'], 'critique.judge.model: must be the judge model')], { repo: REPO }).body;
+    expect(body).toContain('- held with no recorded reason (a fault in the judge: fix it first): 6');
+  });
+
   it('counts a draft the judge could not score as not passed', () => {
     expect(evaluate([...pass(7), ...held(5, ['not-judged'], 'timeout')]).exitCode).toBe(1);
   });
@@ -76,7 +81,7 @@ describe('readVerdicts', () => {
 
   it('reads the final verdict per draft file, newest PR first, from the judge\'s own comments only', () => {
     const { api, calls } = fake({
-      7: { ref: 'tree/draft/2026-12-19', comments: [bot(`${marker(1, { 'a.json': true, 'b.json': false })}\n${marker(2, { 'b.json': true })}`, '2026-12-19T11:00:00Z')] },
+      7: { ref: 'tree/draft/2026-12-19', comments: [bot(`${marker(1, { 'a.json': true, 'b.json': false })}\n${marker(2, { 'a.json': true, 'b.json': true })}`, '2026-12-19T11:00:00Z')] },
       5: { ref: 'tree/draft/reel-x', comments: [
         bot(marker(1, { 'r.json': true }), '2026-12-17T00:00:00Z'),
         bot(marker(1, { 'r.json': false }), '2026-12-17T16:00:00Z'),
