@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 76
+
+## Discussion Continues on Lockout After 21 Days
+
+- first seen: 2026-12-22 15:37 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The ongoing lockout situation reaches its 21st day, with discussions being highlighted in the latest McCovey Chronicles update.
+- sources:
+  - [unverified] McCovey Chronicles — https://www.mccoveychronicles.com/san-francisco-giants-discussion/113153/mlb-2026-lockout-talk-day-21
+
+## Taylor Swift Supports Travis Kelce at Chiefs Game in Festive Attire
+
+- first seen: 2026-12-22 15:37 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted at a Chiefs game wearing a matching festive peacoat and lipstick while cheering for her husband, Travis Kelce, during a pre-Christmas match.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-chiefs-game-matching-red-peacoat-lipstick-1239509463/
+
+## Taylor Swift's Lookalike: Insights on AI from Forbes
+
+- first seen: 2026-12-22 15:37 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Forbes discusses how a lookalike of Taylor Swift is providing insights into artificial intelligence. The article explores the intersection of celebrity culture and technology.
+- sources:
+  - [established] Forbes — https://www.forbes.com/sites/nirbashan/2026/12/22/taylor-swifts-lookalike-can-teach-you-a-lot-about-ai/
+
+## Taylor Swift Attends Chiefs Game, Celebrates Touchdown
+
+- first seen: 2026-12-22 15:37 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made an appearance at a recent Chiefs game, showing excitement after the team scored a touchdown. Her presence at the event drew attention from fans and media alike.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/22/taylor-swift-cheers-on-travis-kelce-at-chiefs-game/
 
 ## Taylor Swift Wears Special Winter Outfit Connected to Her Wedding
 
@@ -621,20 +653,3 @@ Stories: 74
 - summary: A writer from Vanity Fair has reportedly relocated following harassment from Taylor Swift fans over a published article. The situation highlights the intense reactions that Swift's fanbase can have regarding media coverage.
 - sources:
   - [unverified] Complex — https://www.complex.com/music/a/complex/taylor-swift-vanity-fair-may-jeong-fan-harassment
-
-## Randy Newman Performs with Taylor Swift After Years in Wheelchair
-
-- first seen: 2026-12-19 14:56 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Randy Newman recently performed alongside Taylor Swift, marking a notable moment after having been in a wheelchair for several years. The collaboration highlights both artists' talents and Newman’s return to the stage.
-- sources:
-  - [established] People — https://people.com/randy-newman-wheelchair-years-before-performing-taylor-swift-12393551
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/randy-newman-says-had-wheelchair-210335974.html
-
-## Vanity Fair Writer Shares Experience of Harassment Related to Taylor Swift
-
-- first seen: 2026-12-19 14:56 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A writer for Vanity Fair disclosed that she faced severe harassment linked to Taylor Swift, prompting her to leave her home. This revelation highlights the challenges faced by individuals writing about or associated with the celebrity.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-vanity-fair-writer-142010645.html
