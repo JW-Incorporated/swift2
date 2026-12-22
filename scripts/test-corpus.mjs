@@ -121,54 +121,93 @@ export function failedFiles(report) {
   return (report?.testResults ?? []).filter((r) => r.status === 'failed').map((r) => r.name);
 }
 
+const WHOLE_FILE = '(the whole file)';
+const shortPath = (name) => relative(ROOT, name).split('\\').join('/');
+
 /**
- * Whose fault is a failed corpus run? Judged file by file, so one test that is red on main cannot hide
- * another that this content breaks. `failed` failed in the full run, `stillFailing` fail on their own
- * too, `failingOnBase` fail with the base commit's files (undefined: there was no base to ask).
- *   'unknown'          no failed file was reported (vitest itself broke): blocks.
- *   'flaky'            every failed file passes on its own: tests that fail only beside others. Does not block.
- *   'not-this-content' every file that still fails is red on the base too: main is red, with or without this PR. Does not block.
- *   'this-content'     a file passes on the base and fails here, or there was no base to ask: blocks, naming `blockers`.
+ * One id per test of a vitest JSON report with this status: `<file> > <full test name>`. A file that failed
+ * with no failed test in it (it did not load) counts once, as a whole; so does a file that passed.
+ */
+export function testsWith(report, status) {
+  const ids = [];
+  for (const file of report?.testResults ?? []) {
+    const own = (file.assertionResults ?? []).filter((t) => t.status === status).map((t) => `${shortPath(file.name)} > ${t.fullName}`);
+    ids.push(...own);
+    if (status === 'failed' ? file.status === 'failed' && !own.length : file.status === status) ids.push(`${shortPath(file.name)} > ${WHOLE_FILE}`);
+  }
+  return ids;
+}
+
+/** The failed tests that a run on their own did not show passing. A rerun that died shows nothing, so all of them. */
+export function stillFailingAfter(failed, retryReport) {
+  const passed = new Set(testsWith(retryReport, 'passed'));
+  return failed.filter((id) => !passed.has(id));
+}
+
+/**
+ * What the run on the base commit's files proves: the tests it names as failing there, `[]` when it passed,
+ * and undefined when it cannot tell (vitest crashed, was killed, or wrote no report that names a failed test).
+ */
+export function failuresOnBase(status, report) {
+  if (status === 0) return [];
+  const named = testsWith(report, 'failed');
+  return named.length ? named : undefined;
+}
+
+/**
+ * Whose fault is a failed corpus run? Judged test by test, so one test that is red on main cannot hide
+ * another that this content breaks, in the same file or not. `failed` failed in the full run,
+ * `stillFailing` did not pass on their own, `failingOnBase` fail with the base commit's files
+ * (undefined: no base was asked, or the base run could not tell).
+ *   'unknown'          no failed test was reported (vitest itself broke): blocks.
+ *   'flaky'            every failed test passes on its own: tests that fail only beside others. Does not block.
+ *   'not-this-content' every test that still fails is named as failing on the base too: main is red, with or without this PR. Does not block.
+ *   'this-content'     a test does not fail on the base and fails here, or the base could not tell: blocks, naming `blockers`.
  */
 export function blame({ failed, stillFailing, failingOnBase }) {
   if (!failed.length) return { verdict: 'unknown', blockers: [] };
   if (!stillFailing.length) return { verdict: 'flaky', blockers: [] };
-  const blockers = failingOnBase ? stillFailing.filter((file) => !failingOnBase.includes(file)) : stillFailing;
+  const blockers = failingOnBase ? stillFailing.filter((id) => !failingOnBase.includes(id)) : stillFailing;
   return { verdict: blockers.length ? 'this-content' : 'not-this-content', blockers };
 }
 
-const shown = (files) => files.map((f) => relative(ROOT, f).split('\\').join('/')).join(', ');
-
 /** One line for the log and the job summary. */
 export function verdictLine({ verdict, blockers }, failed) {
-  if (verdict === 'flaky') return `::warning title=Corpus tests flaky::Passed when run on their own, so this content is not the cause: ${shown(failed)}. A test that fails only beside other tests shares something with them; file it.`;
-  if (verdict === 'not-this-content') return `::warning title=Corpus tests red on main too::Each of these either passes on its own or fails with the base commit's files as well, so this content is not the cause and is not blocked: ${shown(failed)}. Main needs the fix.`;
-  if (verdict === 'this-content') return `::error title=This content breaks a test::${shown(blockers)}`;
-  return '::error title=Corpus tests did not finish::vitest failed without naming a failed test file.';
+  if (verdict === 'flaky') return `::warning title=Corpus tests flaky::Passed when run on their own, so this content is not the cause: ${failed.join('; ')}. A test that fails only beside other tests shares something with them; file it.`;
+  if (verdict === 'not-this-content') return `::warning title=Corpus tests red on main too::Each of these either passes on its own or fails with the base commit's files as well, so this content is not the cause and is not blocked: ${failed.join('; ')}. Main needs the fix.`;
+  if (verdict === 'this-content') return `::error title=This content breaks a test::${blockers.join('; ')}`;
+  return '::error title=Corpus tests did not finish::vitest failed without naming a failed test.';
 }
 
-/** Runs these test files on their own, one after another. Returns the ones that fail; all of them when vitest names none. */
-function failingAlone(vitest, files) {
-  if (!files.length) return [];
+const readReport = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null);
+
+/** Runs these test files on their own, one after another: `{ status, report }`, report null when vitest wrote none. */
+function runAlone(vitest, files) {
   const reportFile = join(mkdtempSync(join(tmpdir(), 'test-corpus-')), 'report.json');
   const args = [vitest, 'run', '--no-file-parallelism', '--reporter=default', '--reporter=json', `--outputFile.json=${reportFile}`, ...files];
-  if (spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' }).status === 0) return [];
-  const named = failedFiles(existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : null);
-  const key = (file) => (process.platform === 'win32' ? resolve(file).toLowerCase() : resolve(file));
-  const same = (a, b) => key(a) === key(b);
-  const failing = files.filter((file) => named.some((name) => same(name, file)));
-  return failing.length ? failing : files;
+  const { status } = spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' });
+  return { status, report: readReport(reportFile) };
 }
 
 function afterFailure(status, reportFile, own, vitest) {
-  const failed = failedFiles(existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : null);
-  const stillFailing = failingAlone(vitest, failed);
+  const first = readReport(reportFile);
+  const failed = testsWith(first, 'failed');
+  const stillFailing = failed.length ? stillFailingAfter(failed, runAlone(vitest, failedFiles(first)).report) : [];
   const at = own.indexOf('--base');
   let failingOnBase;
   if (stillFailing.length && at > -1) {
     if (process.env.CI !== 'true') console.error('test-corpus: --base rewrites the working tree and only runs in CI; ignored here.');
-    // A test file the base does not have cannot be red on main: it is never asked there, so it stays a blocker.
-    else failingOnBase = onBaseFiles(own[at + 1], () => failingAlone(vitest, stillFailing.filter((file) => existsSync(file))));
+    else {
+      const files = [...new Set(stillFailing.map((id) => join(ROOT, id.split(' > ')[0])))];
+      failingOnBase = onBaseFiles(own[at + 1], () => {
+        // A test file the base does not have cannot be red on main: it is never asked there, so its tests stay blockers.
+        const there = files.filter((file) => existsSync(file));
+        if (!there.length) return [];
+        const base = runAlone(vitest, there);
+        return failuresOnBase(base.status, base.report);
+      });
+      if (!failingOnBase) console.error('test-corpus: the run on the base commit could not tell which tests fail there, so every failure counts as this content\'s.');
+    }
   }
   const result = blame({ failed, stillFailing, failingOnBase });
   const line = verdictLine(result, failed);
