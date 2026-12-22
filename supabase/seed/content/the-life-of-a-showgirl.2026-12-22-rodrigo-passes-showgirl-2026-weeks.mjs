@@ -24,7 +24,7 @@ export default {
       relatedIds: ['moment:vault-tloas-showgirl-reaches-15-weeks-at-no-1-as-patient-zero-makes-it-t'],
       moment: {
         context:
-          'For most of 2026, "The Life of a Showgirl" was the year\'s longest-running No. 1 album in the U.S., with five weeks at the top of the Billboard 200 inside the calendar year. In the chart news of Dec. 21, 2026, that title changed hands. Olivia Rodrigo\'s third album, "You Seem Pretty Sad for a Girl So in Love," climbed back from No. 3 to No. 1 on another 80,000 equivalent album units, its sixth week on top.\n\nThe five-week count covers 2026 only. Showgirl came out in October 2025 and debuted at No. 1 that fall, then went back to the top after the Encore edition\'s four new songs arrived in late September 2026, and had 15 weeks at No. 1 in all by the chart dated Oct. 24, 2026.\n\nRodrigo\'s album opened in June with 485,000 equivalent units, her third straight No. 1, and the sixth week also passes the five her debut, "Sour," spent on top in 2021.',
+          '"The Life of a Showgirl" spent five weeks at No. 1 on the Billboard 200 in calendar 2026. In the chart news of Dec. 21, 2026, Olivia Rodrigo went past it. Olivia Rodrigo\'s third album, "You Seem Pretty Sad for a Girl So in Love," climbed back from No. 3 to No. 1 on another 80,000 equivalent album units, its sixth week on top.\n\nThe five-week count covers 2026 only. Showgirl came out in October 2025 and debuted at No. 1 that fall, then went back to the top after the Encore edition\'s four new songs arrived in late September 2026, and had 15 weeks at No. 1 in all by the chart dated Oct. 24, 2026.\n\nRodrigo\'s album opened in June with 485,000 equivalent units, her third straight No. 1, and the sixth week also passes the five her debut, "Sour," spent on top in 2021.',
         sources: [
           {
             outlet: 'The Independent',
@@ -51,7 +51,10 @@ export default {
         ],
         // Re-downloaded and viewed 2026-12-22: HTTP 200, image/jpeg, 1000x563.
         // The same Variety photo the 15th-week moment leads with: Taylor in a
-        // pale strapless gown at the Academy Museum Gala, Oct. 17, 2026.
+        // pale strapless gown at the Academy Museum Gala, Oct. 17, 2026. A
+        // chart story has no filmed subject, so a dated, credited Showgirl-era
+        // photo of Taylor (already used on the album's chart-run moment) is the
+        // connected visual; neither source carried a usable image of its own.
         photos: [
           {
             url: 'https://variety.com/wp-content/uploads/2026/10/GF2_8744-e1792352715384.jpg?crop=0px%2C21px%2C1200px%2C675px&resize=1000%2C563',
