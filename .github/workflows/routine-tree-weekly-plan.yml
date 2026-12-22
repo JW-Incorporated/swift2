@@ -149,6 +149,12 @@ jobs:
       # the agent saved (taste-ruling.mjs save). Only that one small JSON is ever written there;
       # retention is 1 day (routine-template.yml).
       post_run_artifact: tree-weekly-plan-out
+      # #7977: this workflow is dispatched by other workflows' GITHUB_TOKEN
+      # (social-event-status.yml / social-approval-poll.mjs fire mode=replan, the
+      # home clock fires mode=plan), so the actor is github-actions[bot] and
+      # claude-code-action refuses the run in ~2s unless allowed_bots names it.
+      # Same one-liner as routine-tree-daily-draft.yml:100.
+      allowed_bots: github-actions
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
