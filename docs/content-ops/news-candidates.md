@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 77
+
+## Taylor Swift and Travis Kelce React to Viral Moment During Game
+
+- first seen: 2026-12-22 06:39 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift and Travis Kelce's reactions to a humorous moment where a toss from Patrick Mahomes hit Kelce in the helmet have gone viral. The incident has attracted attention on social media.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-kansas-city-star-1592484/5084275709917-kelce-taylor-swift-s-reactions-as-mahomes-toss-smacks-travis-in-helmet-go-viral
 
 ## Invitation to Taylor Swift's Wedding Deleted, Causing Surprise Reaction
 
