@@ -1,22 +1,29 @@
 // Which held queue items / open draft PRs can still post. Tree's "held N/8" backlog used to count every open
 // draft, so dead ones (expired, red checks, conflicting, refused by the judge) kept the calendar drafting
-// switched off and nothing new was written. Dead drafts stay visible to the photo ledger and the duplicate
-// checks; they just do not count as held. Pure: callers pass `now` and, for a PR draft, `pr` on the item.
+// switched off and nothing new was written. Dead drafts stay visible to the photo ledger and check-drafts' reuse
+// rules; they just do not count as held. The peer review's duplicate check leaves out the narrower set that
+// `cannotPostAsItStands` (below). Pure: callers pass `now` and, for a PR draft, `pr` on the item.
 import { isStaleApproved, isStaleDue } from './queue.mjs';
 import { peerReviewPassed } from './peer-review.mjs';
-import { strictReview } from './reel-item.mjs';
+import { hasOwnLane, judgedContent, reelDeadline, strictReview } from './reel-item.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './judge-rubric.mjs';
 
 /**
- * A judge record that is final for this body: signed, by the current judge model, bound to the current body, with its
- * peer review. An unsigned, older, stale-bodied or review-less record is about to be judged again, so it is not a verdict
+ * A judge record that is final for this piece: signed, by the current judge model, bound to what the judge scored
+ * (`judgedContent`: for a reel, carousel or story that is more than the caption, so comparing the caption alone never
+ * matched and a refused reel kept counting as held), with its peer review. An unsigned, older, stale-bodied or review-less record is about to be judged again, so it is not a verdict
  * (same test as rescue-refused-draft.mjs).
  */
 function finalJudge(data) {
   const j = data.critique?.judge;
-  const ok = j && typeof j.sig === 'string' && j.sig !== '' && j.model === JUDGE_MODEL && j.bodyHash === bodyHash(data.body) && j.review;
+  const ok = j && typeof j.sig === 'string' && j.sig !== '' && j.model === JUDGE_MODEL && j.bodyHash === bodyHash(judgedContent(data)) && j.review;
   return ok ? j : null;
 }
+
+const refusedByJudge = (data) => {
+  const j = !data.approval ? finalJudge(data) : null;
+  return Boolean(j) && (!peerReviewPassed(j, { strict: strictReview(data) }) || JUDGE_DIMENSIONS.some((d) => !(j.scores?.[d] >= JUDGE_MIN_SCORE)));
+};
 
 /** Why this one item can never post on its own, or null. Does not look at its siblings. */
 export function deadReason(item, nowMs) {
@@ -30,9 +37,24 @@ export function deadReason(item, nowMs) {
   const pr = item.pr;
   if (pr?.failingChecks?.length) return `failed: ${pr.failingChecks.join(', ')} red on the PR`;
   if (pr?.mergeable === 'CONFLICTING') return 'unmergeable: the PR conflicts with main';
-  const j = !data.approval ? finalJudge(data) : null;
-  if (j && (!peerReviewPassed(j, { strict: strictReview(data) }) || JUDGE_DIMENSIONS.some((d) => !(j.scores?.[d] >= JUDGE_MIN_SCORE)))) return 'blocked: the independent judge held it back';
+  if (refusedByJudge(data)) return 'blocked: the independent judge held it back';
   return null;
+}
+
+/**
+ * For the peer review's duplicate check (judge-drafts.mjs `peerContext`): a draft in ANOTHER open PR that cannot post as
+ * it stands, so nothing can be "the same post again" as it. Either the judge finally refused it (unapproved, a signed
+ * failing record for exactly what it holds now), or its own deadline is over (a reel, carousel or story by
+ * `reelDeadline`, anything else by the poster's 48h rule). Getting such a draft out takes a new push, and every push is
+ * judged, and checked for duplicates, again; so leaving it out can never let the same post go out twice. Red checks and
+ * conflicts are NOT counted here: those can clear without a push.
+ */
+export function cannotPostAsItStands(data, nowMs) {
+  if (!data || typeof data !== 'object') return false;
+  if (refusedByJudge(data)) return true;
+  if (hasOwnLane(data)) return Number.isFinite(Date.parse(data.scheduledAt)) && nowMs >= reelDeadline(data);
+  if (Number.isFinite(Date.parse(data.approval?.at))) return isStaleApproved(data, new Date(nowMs));
+  return Number.isFinite(Date.parse(data.scheduledAt)) && isStaleDue(data, new Date(nowMs));
 }
 
 /**

@@ -69,6 +69,8 @@ export const HANDLER_CLASS = new Map([
   ['social-silence', 'escalate'],
   // Stories that are written and not on the site: the owner hears of it the same hour.
   ['content-prs-stuck', 'escalate'],
+  // The judge holds back most drafts: the account goes quiet within days, and whether to fix the drafts or the judge is a call.
+  ['judge-pass-rate', 'escalate'],
 ]);
 
 /** Handler classes that end at a founder either way. */

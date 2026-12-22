@@ -153,11 +153,12 @@ export const PEER_REVIEW_SCHEMA = {
 
 const stripTags = (v) => String(v ?? '').replace(/<\/?(?:caption|past|post)>/gi, '');
 
-export function buildPeerReviewUserMessage({ platform, body, nearest = [], now = new Date() }) {
+/** `piece` says what the words are when they are not a caption (a story: lib/story-rubric.mjs); it is our own text, never the draft's. */
+export function buildPeerReviewUserMessage({ platform, body, nearest = [], now = new Date(), piece = '' }) {
   const past = nearest.length
     ? nearest.map((p, i) => `<post>\n${i + 1}. ${p.platform ?? ''} ${String(p.postedAt ?? '').slice(0, 10)}\n${stripTags(p.body)}\n</post>`).join('\n')
     : '(no posts in the last 60 days)';
-  return [`TODAY (UTC): ${new Date(now).toISOString().slice(0, 10)}`, `PLATFORM: ${platform}`, '<caption>', stripTags(body), '</caption>', '<past>', past, '</past>'].join('\n');
+  return [`TODAY (UTC): ${new Date(now).toISOString().slice(0, 10)}`, `PLATFORM: ${platform}`, ...(piece ? [`PIECE: ${piece}`] : []), '<caption>', stripTags(body), '</caption>', '<past>', past, '</past>'].join('\n');
 }
 
 /** The model's answer, or null when it is not exactly the schema's shape. */
@@ -171,6 +172,8 @@ export function parsePeerReview(data) {
     voice: v.swiftieVoice,
     speaksAsTaylor: v.speaksAsTaylor,
     notes: { duplicate: oneLine(v.sameAsPast_reason), engaging: oneLine(v.engaging_reason), voice: oneLine(v.swiftieVoice_reason) },
+    // In full, for this run's rewrite pass only (lib/rewrite-reasons.mjs); buildReviewRecord keeps the short notes.
+    reasons: { duplicate: String(v.sameAsPast_reason ?? ''), engaging: String(v.engaging_reason ?? ''), voice: String(v.swiftieVoice_reason ?? '') },
   };
 }
 

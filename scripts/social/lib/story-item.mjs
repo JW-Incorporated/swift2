@@ -17,6 +17,8 @@ export const STORY_SIZE = { width: 1080, height: 1920 };
 /** The apps cover the top and the bottom with their own buttons: no words there. */
 export const STORY_TEXT_AREA = { top: 250, bottom: 1920 - 250 };
 export const STORY_LABELS = { day: 'On this day', pick: 'This or that' };
+/** The line under a "This or that" question. Fixed; a `day` story's note is copied from its archive story instead. */
+export const PICK_NOTE = 'Reply with your pick';
 /**
  * Per kind, in UTC hours of its day: planned from, planned until, sent until (24 = midnight).
  * Earlier than 8 it is still the day before in America. "On this day" must not be shown
