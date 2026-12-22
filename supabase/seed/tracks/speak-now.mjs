@@ -963,8 +963,8 @@ const TRACKS = [
           url: 'https://en.wikipedia.org/wiki/Long_Live_(Taylor_Swift_song)',
         },
         {
-          name: "Taste of Country: Taylor Swift and Paula Fernandes Team Up for 'Long Live' Video",
-          url: 'https://tasteofcountry.com/taylor-swift-long-live/',
+          name: "Taste of Country: Taylor Swift's 'Long Live' Featured in New Paula Fernandes Video",
+          url: 'https://tasteofcountry.com/taylor-swift-long-live-paula-fernandes-video/',
         },
       ],
     },

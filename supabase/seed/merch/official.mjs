@@ -6925,7 +6925,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-12-19T14:17:24.000Z"
+    "verifiedAt": "2026-12-21T00:00:00.000Z"
   },
   {
     "sourceId": "8319972638920",

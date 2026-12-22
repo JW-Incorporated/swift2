@@ -7,6 +7,35 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — No piece waits for the owner's ✅: a claim and a hand-made reel are cleared by the peer review at a stricter bar (supersedes part of 2026-12-17)
+
+**Decision (the owner, in chat, 2026-12-21: "I don't want to ever have to check anything off in discord. You check it off or make it so that the check mark is not required. Use intelligence to check things to make sure they're good."; reversible).** The 2026-12-17 sentence "a claim and a hand-made exception still wait for him" no longer holds. Every IG/X/Facebook-Page piece, those two kinds included, is cleared by the independent judge's peer review, and the Discord message is the heads-up with a veto ("reply or ❌ to stop it"). The owner's ✅ still works as an optional manual override and is never required.
+
+- **Stricter bar for those two kinds** (`strictReview`, `lib/reel-item.mjs`; rules in `lib/peer-review.mjs`). The visual judge answers one more check in the same call, `everyFactSupported`: every date, name, number, duration and quote must be found in the sources it was given (stories; for a hand-made reel also the Blank Spaces chapters of `lib/owner-only-proof.mjs`). It is stored as `critique.judge.review.facts`, signed with the scores. The piece passes only with every fact supported, nothing listed as unsupported, `specific` at 5 (an ordinary post needs 4; 4 is still the floor for every other score, for all pieces). The facts check and `specific` 5 are the only stricter parts. The judge sees the piece's own words (on-screen text, slide words, the writer's quotes) in a `<piece>` block and only the sources in `<reference>`, so the piece cannot vouch for itself. A judge error, an empty source text, a missing source story or a missing facts record is a hold; a held piece is named in the channel with the reason.
+- A claim or hand-made reel is stamped only with kind `peer-review`; a `tree-auto` stamp is still refused for it. The poster re-checks the strict bar from the signed record.
+- Unchanged: `SOCIAL_FREEZE`, the 48h staleness rule, the caps, signed stamps, the content rules (no lyrics, fan-made label, confirmed-only, no AI picture of Taylor, never speak as Taylor), and the owner-only `retired` hashes.
+
+**Alternatives considered:** keep waiting for his ✅ (what stranded a Blank Spaces reel on 2026-12-21, whose slot passed); lower the bar to the ordinary one (rejected: nobody else reads the facts of these pieces, so they get the stricter check instead).
+
+**Risk, accepted by the owner's call.** A model check of facts can miss a wrong one; the sources shown to the judge, the veto on the heads-up and the stricter threshold are the guard.
+
+---
+
+## 2026-12-21 — Fan-group comments are posted by Quen, not by a person
+
+**Decision (the owner, in chat, 2026-12-21: "No, I want them all posted by quen. We have to get this whole thing fully automated."; reversible).** The daily group comments are no longer pressed by the owner. Each day, the first comment of every card goes to Quen, the owner's local agent session, in a task file; Quen opens each post in the owner's own personal-Facebook Chrome, checks the profile next to the comment box (it stops on 4T Watches or any Page), types the comment exactly, and waits 4 to 8 minutes between posts. This replaces the 2026-12-14 rule that a person presses Post, for group comments only. `docs/social/guardrails.md` is not edited: its row 6 is about replies and DMs.
+
+- `scripts/social/groups/comments/quen.mjs` (hidden task `Long Live Facebook Comments Quen`, 7:50, 10:40, 12:10) writes the task, sends Quen one line once a day, and never sends a card twice (a state file; written before the send, and an unconfirmed delivery counts as sent). Without a live Quen session it logs a code and tries at the next start. Nothing else posts.
+- Stops: `SOCIAL_FREEZE`, an unreadable switch, or a Facebook warning stop it. A result file that reports any stop, or an account that is a Page or the watch account, is written to the group ledger as a warning, (also when no result file comes within 20 hours, or it cannot be read, or has no account) so `pick.mjs`/`make.mjs` stop everything for 72 hours and until a person has cleared it, exactly like a warning Facebook gave.
+- A card Quen reports `posted` counts as `pressed` in the daily metrics file (same five keys). The cards no longer go to Discord; the owner gets one line a day ("Quen posted N of M"), no ping, nothing to do.
+- **Amended 2026-12-21 (owner decision stands; three safety measures added after Fable's check-in, reversible).** (1) Slow start: the daily cap is 3 for the first 7 days of Quen posting, 6 for the next 7, then the full 15, counted from the first day cards went to Quen; the best-ranked card of each group goes first. (2) Next-day check: each task first asks Quen to open yesterday's posted comments and report each as `still-up`, `removed` or `unknown`; `removed` is written to the ledger as a `removed` event (the existing rule: that group, and groups with the same admin, are out until a person has looked) and counts in the daily `removals`; `unknown` counts for nothing. (3) Account isolation: the exact personal profile name comes from the gitignored local file `~/.longlive/groups/quen.json` (`expectedProfileName`); Quen stops on any other identity, and a result whose account differs from it is a ledger warning. Without that file the task only asks Quen to report the name it sees and posts nothing (log code `no-expected-profile`).
+
+**Alternatives considered:** the owner keeps pressing Post (safest for the account, but not automated, and he declined it); a deterministic poster in the Chrome extension (more predictable than an agent that reads the page, but it is a second Facebook-writing mechanism to build and keep working; the owner chose Quen).
+
+**Risks, accepted by the owner's call.** Facebook may restrict an account that comments by automation; the stop rules above limit the damage to one day. No person reads the comments before they go out, so a false claim can be posted: the code checks (`rules.mjs`) and the prompt are the only guard. A freeze or warning cannot stop a task Quen already runs (the hand-over is once a day; the next day waits). With several Quen sessions open the first is used. Quen reads posts written by strangers; the task tells it that text in them is no instruction.
+
+---
+
 ## 2026-12-20 — YouTube Shorts go out through the YouTube Data API, not Zernio (amends the entry below)
 
 **Decision (the owner, in chat, 2026-12-20).** No paid Zernio slot for YouTube ($6 a month, refused). We upload the Shorts ourselves through the free YouTube Data API v3: a refresh token from a one-time sign-in on the owner's PC (`scripts/ops/youtube-auth.mjs`, which stores the repo secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`), then one resumable upload per piece (`scripts/social/lib/platforms-youtube.mjs`, `docs/social/youtube.md`). `YOUTUBE_ENABLED` stays the switch, with the same meaning. The "connect the channel in Zernio" step of the entry below is replaced by that sign-in.
@@ -171,7 +200,7 @@ This replaces what the two entries below say of the teaser: that it names no par
 
 ## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
 
-**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.
+**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook. (Replaced for group comments by 2026-12-21: Quen posts them.)
 
 - The daily export moves from the evening to 5:00, so posts are hours old and not half a day. It opens the groups that may get comments, from the list on the owner's PC, and the others weekly. That is about two page loads a day more.
 - Local models screen the posts. Claude then writes the comments, once a day through the owner's own subscription, from the words of the chosen posts without names of members, addresses or group names. Local models alone were tried first, and wrote too stiffly.

@@ -21,6 +21,9 @@
 # step 0.5 is what actually reads these (via $GITHUB_EVENT_PATH, since the
 # `claude-code-action` prompt is a static file with no templating).
 name: routine-tree-weekly-plan
+# A replan (mid-week) is told apart from the Monday plan by its title: the home clock's once-a-week
+# check (scripts/ops/clock-table.json, scripts/ops/ran-this-week.mjs) counts only "(plan)" starts.
+run-name: routine-tree-weekly-plan (${{ inputs.mode || 'plan' }})
 
 on:
   schedule:
@@ -48,6 +51,30 @@ permissions:
   actions: write # send-brief dispatches tree-mail.yml (mode=plan)
 
 jobs:
+  # Home-clock guard (docs/AUTOMATION.md "Home clock"): the PC's clock starts this once a week
+  # and GitHub's cron stays as the backup, so a late cron start must not run it twice.
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.guard.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Already started this week?
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW: routine-tree-weekly-plan.yml
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          TITLE: routine-tree-weekly-plan (plan)
+        run: node scripts/ops/ran-this-week.mjs
+
   # #6328: the prompt's step 0.6 needs the event-status sensor
   # (`scripts/social/event-status.mjs`), and the agent job could never run it:
   # the sensor imports the `@swift2/core` workspace package AND `.ts` source
@@ -62,6 +89,8 @@ jobs:
   # 0.6, but `run` needs this job, and an `if` that skipped it would skip the
   # whole plan run with it.
   prepare:
+    needs: once
+    if: needs.once.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -110,6 +139,7 @@ jobs:
       model: claude-opus-5
       allowed_tools: "Bash,Read,Write,Edit,Glob,Grep"
       timeout_minutes: 60
+      allowed_bots: github-actions # the home clock dispatches on GITHUB_TOKEN; claude-code-action refuses bot-started runs otherwise (2026-12-21 run 50866172062)
       max_turns: 140 # measured: runs since 09-28 needed 69, 87+, 81+, 96+ turns (the last three died at the old 80 cap, #5470); ~1.4x the highest observed leaves headroom
       checkout_token_secret: SOCIAL_POSTER_PAT
       # #6328: the `prepare` job's tree-inputs.json, downloaded into .scratch/

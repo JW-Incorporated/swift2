@@ -11,15 +11,17 @@ const DATE = '(\\d{4}-\\d\\d-\\d\\d)';
 const STORY_RE = new RegExp(`^${DRAFT_PREFIX}story-${DATE}(?:-([a-z0-9-]+)-vs-([a-z0-9-]+))?$`);
 const CAROUSEL_RE = new RegExp(`^${DRAFT_PREFIX}carousel-([a-z0-9-]+)-${DATE}$`);
 const PIECE_RE = new RegExp(`^carousel-([a-z0-9-]+)-${DATE}$`);
-const REEL_RE = new RegExp(`^${DRAFT_PREFIX}reel-([a-z0-9-]+)$`);
+const REEL_RE = new RegExp(`^${DRAFT_PREFIX}reel-([a-z0-9-]+?)(-retry)?$`);
+/** The branch of a second try: the first one stays on GitHub after its PR is closed, and a name is used once. */
+export const RETRY_SUFFIX = '-retry';
 const DAY_MS = 86_400_000;
 /** No rest is longer than a theme's, so an older draft needs no look inside. */
 const LOOK_INSIDE_DAYS = THEME_REST_DAYS + 7;
 
 export const carouselId = (theme, date) => `carousel-${theme}-${date}`;
-export function branchOf(item) {
+export function branchOf(item, { retry = false } = {}) {
   const pair = item.slides?.[0]?.kind === 'pick' ? `-${item.slides[0].eraId}-vs-${item.slides[0].otherEraId}` : '';
-  return `${DRAFT_PREFIX}${item.mediaKind === 'reel' ? `reel-${item.reelId}` : `${item.pieceId}${pair}`}`;
+  return `${DRAFT_PREFIX}${item.mediaKind === 'reel' ? `reel-${item.reelId}${retry ? RETRY_SUFFIX : ''}` : `${item.pieceId}${pair}`}`;
 }
 
 /** A queue item or a record as the history keeps it. */
@@ -37,7 +39,7 @@ export function fromBranch({ ref, date }) {
   const [story, carousel, reel] = [STORY_RE, CAROUSEL_RE, REEL_RE].map((re) => re.exec(ref));
   if (story) return { kind: 'story', id: `story-${story[1]}`, date: story[1], stories: [], ...(story[2] ? { pair: [story[2], story[3]] } : {}) };
   if (carousel) return { kind: 'carousel', id: carouselId(carousel[1], carousel[2]), date: carousel[2], stories: [], theme: carousel[1] };
-  return reel ? { kind: 'reel', id: reel[1], date, stories: [] } : null;
+  return reel ? { kind: 'reel', id: reel[1], date, stories: [], ...(reel[2] ? { retry: true } : {}) } : null;
 }
 
 /** Did the judge score it below the bar? Its record has to be signed, as in rescue-refused-draft.mjs. */
@@ -63,12 +65,18 @@ export function historyOf({ items, branches, reels = [], today, readDraft = () =
   // A day can have a closed draft and a later one: the live one speaks for it.
   for (const pr of [...branches].sort((a, b) => (a.state === 'CLOSED') - (b.state === 'CLOSED'))) {
     const named = fromBranch(pr);
-    if (!named || pieces.has(`${named.kind} ${named.id}`)) continue;
+    if (!named) continue;
+    // A reel can have a first draft and a second try: the count is what bounds the tries (place.mjs, `mayTryAgain`).
+    const known = pieces.get(`${named.kind} ${named.id}`);
+    if (known) {
+      if (named.kind === 'reel' && known.drafts) known.drafts += 1;
+      continue;
+    }
     const recent = !today || Date.parse(today) - Date.parse(pr.date) <= LOOK_INSIDE_DAYS * DAY_MS;
     const item = recent ? readDraft({ number: pr.number, id: named.id }) : null;
     const closed = pr.state === 'CLOSED';
     const cleaned = closed && recent && tidied(pr);
-    pieces.set(`${named.kind} ${named.id}`, { ...named, ...(item ? fromItem(item) : {}), counts: !closed || cleaned, ...(scoredTooLow(item) && (!closed || cleaned) ? { judgedDown: true } : {}) });
+    pieces.set(`${named.kind} ${named.id}`, { ...named, ...(item ? fromItem(item) : {}), counts: !closed || cleaned, ...(named.kind === 'reel' ? { drafts: 1, pr: { number: pr.number, state: pr.state } } : {}), ...(scoredTooLow(item) && (!closed || cleaned) ? { judgedDown: true } : {}) });
   }
   const made = reels.map(({ id, date, stories }) => ({ kind: 'made', id, date, counts: false, stories }));
   return { pieces: [...pieces.values(), ...made] };

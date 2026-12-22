@@ -8,7 +8,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
-import { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, POLL_STAMP_EMAIL, POLL_STAMP_SUBJECT_RE, decidePr, formatOutputs, isMachineryCommit, resolveTarget, sweep } from './judge-target.mjs';
+import { JUDGE_DISPATCHERS, MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, POLL_STAMP_EMAIL, POLL_STAMP_SUBJECT_RE, decidePr, formatOutputs, isMachineryCommit, needsFactsJudge, resolveTarget, sweep } from './judge-target.mjs';
+import { judgedContent } from './lib/reel-item.mjs';
+import { TREE_COMMIT_AUTHORS, TREE_DISPATCHERS } from './tree-approve-gate.mjs';
 
 const REPO = 'o/r';
 const SHA = 'a'.repeat(40);
@@ -262,5 +264,45 @@ describe('the machinery-commit rule matches social-draft-judge.yml', () => {
     expect(isMachineryCommit({ email: MACHINERY_EMAIL, subject: 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #1)' })).toBe(false);
     expect(isMachineryCommit({ email: POLL_STAMP_EMAIL, subject: 'social: independent judge scores (PR #1)' })).toBe(false);
     expect(isMachineryCommit({ email: POLL_STAMP_EMAIL, subject: 'social-approval: edit social/queue/a.json (discord ✏️ by founder, PR #1)' })).toBe(false);
+  });
+});
+
+describe('a strict piece judged before the facts check is swept again (docs/decisions.md 2026-12-21)', () => {
+  const strictDraft = (facts?: object) => {
+    const item = { mediaKind: 'reel', reelId: 'twelve-worlds', body: 'caption', claims: [{ word: 'first', quotes: ['q'] }], video: { sha256: 'f'.repeat(64) }, onScreenText: ['x'], sources: ['s'] };
+    return { ...item, critique: { judge: { model: 'm', scores: {}, at: HEAD_DATE, bodyHash: bodyHash(judgedContent(item as never)), review: { v: 1, ...(facts ? { facts } : {}) } } } };
+  };
+  const decideOn = (item: unknown, message: string, email = MACHINERY_EMAIL) => decidePr({
+    repo: REPO, pr: '12', judgeRuns: [],
+    ghApi: fakeApi(world({ contents: { 'social/queue/a.json': item as object }, head: { commit: { message, author: { email }, committer: { date: HEAD_DATE } } } })),
+  });
+  const JUDGE_SUBJECT = 'social: independent judge scores (PR #12)';
+
+  it('an old strict record without facts is judged again, even on our own judge commit', () => {
+    expect(needsFactsJudge(strictDraft())).toBe(true);
+    expect(decideOn(strictDraft(), JUDGE_SUBJECT)).toMatchObject({ decision: 'needs-judge', reason: 'unjudged=1' });
+    expect(decideOn(strictDraft(), 'social: judge rewrite and scores (PR #12)').decision).toBe('needs-judge');
+  });
+  it('a strict record with facts, supported or not, is not swept again: no loop', () => {
+    for (const facts of [{ supported: true, unsupported: '' }, { supported: false, unsupported: 'a date' }]) {
+      expect(needsFactsJudge(strictDraft(facts))).toBe(false);
+      expect(decideOn(strictDraft(facts), JUDGE_SUBJECT)).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+      expect(decideOn(strictDraft(facts), 'social: tree: draft')).toMatchObject({ decision: 'skip', reason: 'already-judged' });
+    }
+  });
+  it('keeps the machinery skip for everything else: an ordinary record, a stamp, a poll stamp', () => {
+    expect(decideOn(judged, JUDGE_SUBJECT)).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+    expect(decideOn(strictDraft(), 'social: tree-auto approval stamp (PR #12)')).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+    expect(decideOn(strictDraft(), 'social-approval: stamp social/queue/a.json (discord ✅ by founder, PR #12)', POLL_STAMP_EMAIL)).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+    expect(needsFactsJudge({ ...strictDraft(), approval: { v: 5 } })).toBe(false);
+  });
+  it('the sweep dispatches it with the identities the judge accepts', () => {
+    expect(JUDGE_DISPATCHERS).toContain('github-actions[bot]');
+    expect(TREE_COMMIT_AUTHORS).toContain('github-actions[bot]');
+    expect(TREE_DISPATCHERS).toContain('sffan15-sys');
+    const routes = { ...world({ contents: { 'social/queue/a.json': strictDraft() as object }, head: { commit: { message: JUDGE_SUBJECT, author: { email: MACHINERY_EMAIL }, committer: { date: HEAD_DATE } } } }), [`repos/${REPO}/pulls?state=open&per_page=100&page=1`]: [{ number: 12, head: { ref: 'tree/draft/day-12' }, labels: [{ name: 'social-draft' }] }], [`repos/${REPO}/actions/workflows/social-draft-judge.yml/runs?per_page=50`]: { workflow_runs: [] } };
+    const calls: string[][] = [];
+    sweep({ repo: REPO, dispatch: true, ghApi: fakeApi(routes), gh: (a: string[]) => void calls.push(a), log: () => {} });
+    expect(calls).toEqual([['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12']]);
   });
 });

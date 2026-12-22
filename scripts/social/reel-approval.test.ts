@@ -133,7 +133,7 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
   it.each(Object.values(OWNER_ONLY_REELS).flatMap((reel) => reel.retired))('a retired version is still known and cannot be queued, whoever approves it: %s', (sha256) => {
     const change = { video: { ...reelItem().video, sha256 } };
     expect(ownerOnlyReel(reelItem(change) as never)).not.toBeNull();
-    expect(as(true, reelItem(change))).toContain('only the owner may approve');
+    expect(as(true, reelItem(change))).toContain('only a peer review at the strict bar');
     expect(as(false, reelItem(change))).toContain('was retired');
     expect(queued(change)).toContain('was retired');
   });
@@ -164,7 +164,7 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
 
   it.each(disguises)('never counts with a stamp of Tree, only with the owner\'s: %s', (_n, change) => {
     expect(as(true, reelItem())).toBeNull();
-    expect(as(true, reelItem(change))).toContain('only the owner may approve');
+    expect(as(true, reelItem(change))).toContain('only a peer review at the strict bar');
     expect(as(false, reelItem(change))).toBeNull();
   });
 
@@ -178,7 +178,7 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
         return stampTreeAuto([FILE], { pr: 9, at: new Date().toISOString(), key: KEY, judgeKey: 'j', root, checkDraftsImpl: () => ({ ok: true, output: '' }), readMediaImpl: () => Buffer.from('p') } as never);
       };
       expect(stamp(reelItem()).reason).toContain('waiting for the judge');
-      expect(stamp(reelItem(change))).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('made by hand under an exception') });
+      expect(stamp(reelItem(change))).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('waiting for the judge') });
       expect(readFileSync(path.join(root, FILE), 'utf8')).not.toContain('approval');
     } finally { rmSync(root, { recursive: true, force: true }); }
   });
@@ -187,7 +187,7 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
     const { hook, films: files } = OWNER_ONLY_REELS[own as keyof typeof OWNER_ONLY_REELS] as unknown as { hook: string; films: string[] };
     for (const change of [{ reelId: own }, { reelId: `${own}-20261223` }, { onScreenText: [hook.toUpperCase()] }, ...files.map((sha256) => ({ video: { ...reelItem().video, sha256 } }))]) {
       expect(ownerOnlyReel(reelItem(change) as never)).toBe(own);
-      expect(as(true, reelItem(change))).toContain('only the owner may approve');
+      expect(as(true, reelItem(change))).toContain('only a peer review at the strict bar');
     }
   });
 

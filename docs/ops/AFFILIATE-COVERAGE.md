@@ -311,7 +311,6 @@ The explanation column is required for every uncovered row. It reports only the 
 | Lover Standard Edition Physical CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Tumbler | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| Low Slung Baggy Jean | agolde.com | none | awin-apply | direct retailer URL | tloas.vault-tloas-a-low-key-game-day-layer-for-the-colts-game |  |
 | Lux Velvet Shirt Dress | revolve.com | none | uncovered | direct retailer URL | folklore.vault-folklore-a-free-people-velvet-shirt-dress-for-the-long-pond-studio-se | not listed in checked-in E0 Awin advertiser directory |
 | Magic, Madness, Heaven, Sin Baby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Mardi Gras Sequin High-Waist Shorts | mardigrasapparel.us | none | uncovered | direct retailer URL | reputation.vault-reputation-jessica-jones-sequin-shorts-and-ren-caovilla-boots-for-the-p | not listed in checked-in E0 Awin advertiser directory |
@@ -734,9 +733,9 @@ The explanation column is required for every uncovered row. It reports only the 
 
 | status | count |
 | --- | ---: |
-| total | 720 |
+| total | 719 |
 | wrapped | 0 |
-| awin-apply | 7 |
+| awin-apply | 6 |
 | pending-signup | 8 |
 | uncovered | 97 |
 | direct-by-policy | 608 |

@@ -8544,7 +8544,7 @@ export default {
         ],
         // Shop pass (2026-07-26): the Agolde jeans are curl-verified live and
         // in stock (agolde.com, price matches the $248 sourced above); linked
-        // below. The GiR "Alpine Collegiate Polo" in Sandstone Combo is still
+        // then, removed 2026-12-20 (see below). The GiR "Alpine Collegiate Polo" in Sandstone Combo is still
         // unlinkable -- the exact colorway is delisted from guestinresidence.com
         // (404), and the only live listing (Shopbop's "Cashmere Alpine
         // Collegiate Polo") carries just the Midnight Combo colorway, itself
@@ -8553,20 +8553,10 @@ export default {
         // The Sezane belt could not be verified either way this pass --
         // sezane.com returns 403 to both curl and the fetch tool (bot
         // protection), so it's skipped rather than guessed.
-        products: [
-          {
-            brand: 'Agolde',
-            item: 'Low Slung Baggy Jean',
-            retailer: 'agolde.com',
-            url: 'https://agolde.com/products/low-slung-baggy-reset',
-            matchTier: 'unscored',
-            kind: 'bottom',
-            imageUrl: 'https://cdn.shopify.com/s/files/1/0269/4076/8349/files/A9079-1556_LOW_SLUNG_BAGGY_RESET_0011.jpg?v=1774553487',
-            price: '$248.00',
-            inStock: true,
-            verifiedAt: '2026-08-30T19:22:10.691Z'
-          },
-        ],
+        // Stylist upkeep 2026-12-20: the Agolde "Low Slung Baggy Reset" page now
+        // 404s (/products/low-slung-baggy-reset and its .json both gone, and the
+        // storefront redirects to the homepage), so the product entry was removed.
+        // Re-checked 2026-12-21 (.json still 404).
       },
     },
     {
@@ -10079,12 +10069,12 @@ export default {
       category: 'music',
       title: '"I Knew It, I Knew You" enters the Oscar conversation — not a nominee, not yet',
       snippet:
-        "Taylor's Toy Story 5 song, co-written with Jack Antonoff, is drawing real Best Original Song buzz — including praise from a rival songwriter — but nothing about an actual nomination is decided.",
+        "Taylor's Toy Story 5 song, co-written with Jack Antonoff, is one of the 15 songs on the Academy's Best Original Song shortlist. The five nominees are named Jan. 21, 2027.",
       sourceUrl: 'https://variety.com/2026/film/news/moana-lin-manuel-miranda-oscar-race-taylor-swift-1236802380/',
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race — not because of hype, but because of who\'s saying so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee. It has cleared the first step: TheWrap\'s Dec. 11 list of Oscar qualifiers puts it among 67 eligible songs. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1 (Taylor\'s 15th chart-topper there), the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted) — Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
+          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race, and a rival songwriter says so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee. It has cleared two steps: TheWrap\'s Dec. 11 qualifier list put it among 67 eligible songs, and on Dec. 15 the Academy named it to the 15-song shortlist. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1, the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted), and neither went further. Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
         sources: [
           {
             outlet: 'Variety',
@@ -10178,6 +10168,28 @@ export default {
             accessed_at: '2026-12-12',
             reliability_score: 4,
             notes: 'By Steve Pond, Dec. 11, 2026; read directly. Primary for the song qualifying for Best Original Song, the 67-song field, the up-to-15 shortlist vote and the January round to five.',
+          },
+          // Content Shift (Vault Run 2026-12-16, intake #7819): the Dec. 15
+          // Academy shortlist, read directly at ABC News.
+          {
+            outlet: 'ABC News',
+            url: 'https://abcnews.com/GMA/Culture/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist/story?id=138950688',
+            source_title: 'Taylor Swift, Noah Kahan, Lady Gaga make Oscar shortlist for best original song',
+            publisher: 'ABC News',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-16',
+            reliability_score: 4,
+            notes: 'By Angeline Jane Bernabe, Dec. 15, 2026; read directly. Primary for the 15-song shortlist drawn from 67 eligible entries, the Swift/Antonoff credit, and the Jan. 21, 2027 nominations date.',
+          },
+          {
+            outlet: 'Deadline',
+            url: 'https://deadline.com/2026/12/taylor-swift-la-bola-negra-eisenberg-oscar-original-song-1237250964/',
+            source_title: 'Taylor Swift, Guitarricadelafuente & Jesse Eisenberg Make Oscar Original Song Shortlist With Diane Warren (Twice)',
+            publisher: 'Deadline',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-16',
+            reliability_score: 4,
+            notes: 'Dec. 15, 2026. Paywall redirect for this run, so it corroborates only; every claim rests on ABC News.',
           },
           // Depth ledger #1100 (2026-07-29): the official 99th Oscars calendar
           // (submission/shortlist/nomination/ceremony dates) and Swift's actual
@@ -11343,6 +11355,7 @@ export default {
         'moment:vault-tloas-four-songs-in-the-adult-contemporary-top-10-a-first-in-the-c',
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
         'moment:vault-tloas-a-record-16th-no-1-i-knew-it-i-knew-you-tops-adult-pop-airpl',
+        'moment:vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r',
       ],
       year: 2026,
       month: 7,
@@ -12926,7 +12939,7 @@ export default {
             source_title: 'Travis Kelce, Taylor Swift Make First Appearance Since Training Camp',
             publisher: 'heavy.com',
             source_type: 'reputable_press',
-            accessed_at: '2026-09-27',
+            accessed_at: '2026-12-16',
             reliability_score: 2,
           },
           {
@@ -12947,10 +12960,10 @@ export default {
             reportedOn: '2026-08-09',
             status: 'faded',
             url: 'https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-make-first-appearance-training-camp/',
-            note: 'Deuxmoi tip + unverified social photos via heavy.com/Yahoo; no established outlet confirmed it (social tier). Region-coarsened. Faded 2026-09-27: reported Aug 9, rechecked 09-22 and 09-27 (day 49, past the 45-day quiet window) — still no confirmation or denial. The separately confirmed mid-September 1587 Prime date nights are distinct, later events that never corroborated this tip.',
+            note: 'Deuxmoi tip + unverified social photos via heavy.com/Yahoo; no established outlet confirmed it (social tier). Region-coarsened. Faded 2026-09-27, past the 45-day quiet window. The later, confirmed 1587 Prime date nights are distinct events that never corroborated it. Rechecked 2026-12-16: heavy.com live, still no confirmation or denial.',
             sourceTier: 'social',
             locationSpecificity: 'region',
-            lastCheckedOn: '2026-09-27',
+            lastCheckedOn: '2026-12-16',
           },
         ],
         photos: [
@@ -14537,7 +14550,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'With Travis Kelce away at Chiefs training camp — about seven weeks after the couple’s July wedding — Taylor was reported to have slipped out for a Friday-night catch-up with Dakota Johnson, a friend of more than a decade, somewhere in Los Angeles on Aug. 21, 2026. Fans framed it as her first proper girls’ night since becoming a newlywed.\n\nThe sourcing is thin and worth naming plainly. The report originated with the gossip account Deuxmoi and was picked up as a “report” by outlets including Just Jared and InStyle — all of them tracing back to that single blind item rather than confirming it independently. Neither Taylor nor Dakota appears in any photograph from the night, and neither has said a word about it. It is an easy-to-believe item that fits what is already known — the two have been close for years, and Taylor’s husband is in-season and out of town — without any of that making it confirmed. If a named outlet or either camp verifies the outing, the Rumor Desk can promote it; if it stays a lone social tip, it fades.',
+          'With Travis Kelce away at Chiefs training camp — about seven weeks after the couple’s July wedding — Taylor was reported to have slipped out for a Friday-night catch-up with Dakota Johnson, a friend of more than a decade, somewhere in Los Angeles on Aug. 21, 2026. Fans framed it as her first proper girls’ night since becoming a newlywed.\n\nThe sourcing is thin and worth naming plainly. The report originated with the gossip account Deuxmoi and was picked up as a “report” by outlets including Just Jared and InStyle — all of them tracing back to that single blind item rather than confirming it independently. Neither Taylor nor Dakota appears in any photograph from the night, and neither has said a word about it. It is an easy-to-believe item that fits what is already known — the two have been close for years, and Taylor’s husband is in-season and out of town — without any of that making it confirmed. It has since faded: reported in August, never confirmed or denied by a named outlet or either camp.',
         sources: [
           {
             outlet: 'Just Jared',
@@ -14545,7 +14558,7 @@ export default {
             source_title: 'Taylor Swift Keeps Low Profile for Night Out with Dakota Johnson at L.A. Hotspot (Report)',
             publisher: 'Just Jared',
             source_type: 'reputable_press',
-            accessed_at: '2026-09-23',
+            accessed_at: '2026-12-16',
             reliability_score: 2,
           },
           {
@@ -14566,10 +14579,10 @@ export default {
             reportedOn: '2026-08-21',
             status: 'faded',
             url: 'https://www.justjared.com/2026/08/23/taylor-swift-keeps-low-profile-for-night-out-with-dakota-johnson-at-l-a-hotspot-report/',
-            note: 'Deuxmoi blind item re-reported by outlets (Just Jared, InStyle) tracing to the same tip, not independent confirmation (social tier). Region-coarsened; venue and security detail dropped per redlines. Faded 2026-10-26: reported in August, never confirmed or denied. Two months on there is still no photo of either woman and no comment from either camp.',
+            note: 'Deuxmoi blind item re-reported by Just Jared and InStyle, all tracing to the same tip (social tier). Region-coarsened; venue and security detail dropped per redlines. Faded 2026-10-26: never confirmed or denied, no photo, no comment from either camp. Rechecked 2026-12-16: Just Jared live; a fresh search found only re-reports of the tip.',
             sourceTier: 'social',
             locationSpecificity: 'region',
-            lastCheckedOn: '2026-10-26',
+            lastCheckedOn: '2026-12-16',
           },
         ],
         // Photo pass #762 (2026-08-30): no photo of the rumored night exists —
@@ -18776,7 +18789,7 @@ export default {
       // no venue or home detail from the shoot or the interview setting.
       slug: 'showgirl-julia-roberts-thr-interview',
       significance: 'notable',
-      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden', 'moment:vault-tloas-julia-roberts-at-the-wedding-youre-the-only-one-i-really-car'],
       year: 2026,
       month: 12,
       day: 2,
@@ -18945,8 +18958,19 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive. The Chiefs won 17-10 and moved to 9-3.',
+          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive, a vintage piece from the Kansas City boutique Westside Storey. Her earrings were Cartier\'s Grain de Café drops, a $12,000 pair in yellow and white gold set with six small diamonds. Cartier is a house the couple has shared for a while: they were spotted in matching Cartier Love Unlimited bracelets in the months before the wedding. The Chiefs won 17-10 and moved to 9-3.\n\nThe gala was no side errand. Taylor was on the cover of THR\'s Women in Entertainment issue and accepted the Sherry Lansing Leadership Award, presented by Greta Gerwig. Her appearance at SoFi the next night came as a surprise.',
         sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/',
+            source_title: 'Taylor Swift Makes Surprise Cameo at Chiefs Game in L.A.',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-20',
+            reliability_score: 4,
+            notes:
+              'Published Dec. 4, 2026; page text read directly. Corroborates the SoFi appearance, the box with Dakota Johnson and Alana Haim, the white Chiefs sweater, the last away game (AFC Championship vs. Baltimore, January 2024), and the WIE cover story and Sherry Lansing Leadership Award presented by Greta Gerwig.',
+          },
           {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/',
@@ -18957,6 +18981,18 @@ export default {
             reliability_score: 4,
             notes:
               'By Gil Kaufman, Dec. 4, 2026; page text read directly. Primary for SoFi Stadium, the box guests, the white Chiefs sweater, the 17-10 score and 9-3 record, the Jan. 28, 2024 last road game, and the LA trip for the THR gala.',
+          },
+          {
+            // Content Shift, Vault Run 2026-12-19 (intake #7548): the jewelry.
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/taylor-swift-s-12-000-game-day-accessory-has-a-special-connection-to-travis-kelce',
+            source_title: "Taylor Swift's $12,000 Game-Day Accessory Has a Special Connection to Travis Kelce",
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-19',
+            reliability_score: 4,
+            notes:
+              'By Maggie MacKenzie, Dec. 6, 2026; read directly. Primary for the Cartier Grain de Café earrings ($12,000, yellow and white gold, six diamonds), the vintage Westside Storey sweater, and the matching Cartier Love Unlimited bracelets before the wedding. Its lead photo is from the CMAs, not this game, so it is not used.',
           },
         ],
         // Downloaded and viewed 2026-12-04: HTTP 200, image/jpeg, 1024x682.
@@ -19203,6 +19239,9 @@ export default {
       // Stereogum read directly this run. WWD and Deadline were in the ticket
       // and not reloaded; two established outlets already carry every fact.
       slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
+      relatedIds: [
+        'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
+      ],
       year: 2026,
       month: 12,
       day: 7,
@@ -19423,12 +19462,12 @@ export default {
       category: 'music',
       title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
       snippet:
-        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and he posted their photo the next morning.',
+        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and the studio version came out Dec. 18.',
       sourceUrl: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
       thumbnailUrl: null,
       moment: {
         context:
-          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.',
+          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.\n\nTen days later, on Dec. 18, the studio version came out on streaming services under its full title, "Take Me Back (My Night of Glory)." Newman, 83, wrote it this fall and recorded it at home, and it is his first non-soundtrack release since a pandemic song in 2020. One line sums up the joke: "We did a song of mine / In my key / Not her key." He said he gave Taylor a heads-up before playing it in front of her, and that the tight end from Cleveland is in there because she has talked about how she and Travis, especially Travis, are fans of his 1972 song "Burn On." His verdict on her: "She couldn\'t have been nicer — I mean, impossible. Even for show business."',
         // Embed verified 2026-12-10: instagram.com/p/DgvSYYsPtkr/embed/captioned
         // returns HTTP 200, account @randynewmanofficial, caption "Last night
         // at @largolosangeles". Image viewed: Newman and Taylor seated together
@@ -19474,6 +19513,28 @@ export default {
             reliability_score: 4,
             notes:
               'By Madison E. Goldberg; Yahoo syndication timestamped Dec. 10, 2026 (UTC); read in full. Primary for the Dec. 8 date, the Food on Foot benefit, Apatow and Armisen as hosts, the title "Take Me Back," his "very nice person" quote, that he never announced her from the stage, and the Instagram caption.',
+          },
+          {
+            // Content Shift, Vault Run 2026-12-18 (intake #7882): the studio release.
+            outlet: 'Rolling Stone',
+            url: 'https://www.rollingstone.com/music/music-features/randy-newman-taylor-swift-song-take-me-back-1235678055/',
+            source_title: "Randy Newman on His New Song About Taylor Swift: 'I Wanted to See This Phenomenon Up Close'",
+            publisher: 'Rolling Stone',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-18',
+            reliability_score: 4,
+            notes:
+              'By Jonathan Bernstein, Dec. 18, 2026; read directly. Primary for the studio version and full title, writing it this fall and recording it at home, his age, first non-soundtrack release since 2020, the "in my key / not her key" lyric, the heads-up to Taylor, the "Burn On" tight-end explanation, and the "couldn\'t have been nicer" quote.',
+          },
+          {
+            outlet: 'Stereogum',
+            url: 'https://stereogum.com/2571306/randy-newman-releases-his-song-about-taylor-swift-take-me-back-my-night-of-glory/music',
+            source_title: 'Randy Newman Releases His Song About Taylor Swift, "Take Me Back (My Night Of Glory)"',
+            publisher: 'Stereogum',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-18',
+            reliability_score: 4,
+            notes: 'By Margaret Farrell and Chris DeVille, Dec. 18, 2026; read directly. Independently confirms the studio recording arriving on streaming services Dec. 18 and the June premiere duet as its subject.',
           },
         ],
       },
@@ -19614,6 +19675,10 @@ export default {
       // (a Facebook post and an unrelated NBC New York Halloween story) are
       // not sources for this and are not cited.
       slug: 'showgirl-patient-zero-pop-airplay-30th-top-10-ties-rihanna',
+      relatedIds: [
+        'moment:vault-tloas-one-shy-of-rihanna-i-knew-it-i-knew-you-takes-her-29th-pop-a',
+        'moment:vault-tloas-i-knew-it-i-knew-you-tops-pop-airplay-a-record-extending-16t',
+      ],
       year: 2026,
       month: 10,
       day: 27,
@@ -19832,6 +19897,259 @@ export default {
             reliability_score: 3,
             notes:
               'By Katie Fitzpatrick, Dec. 14, 2026; read directly. Independently confirms the Story, photo and caption, the 13th straight 50-catch season, and primary for the Chiefs\' "Something about the number 13" post.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-15 (intake #7638). Billboard was read
+      // directly and embeds this episode; the upload is oEmbed-verified (200,
+      // author "New Heights", allowlisted). Left out: the Yahoo/Cosmopolitan
+      // rehashes of the same cycle, which this run did not read.
+      slug: 'showgirl-travis-kelce-taylor-yells-at-refs-new-heights',
+      year: 2026,
+      month: 12,
+      day: 9,
+      publishedOn: '2026-12-15',
+      category: 'relationship',
+      relatedIds: ['moment:vault-tloas-taylor-returns-to-arrowhead-for-the-chiefs-season-opener-wit'],
+      title: '"That wasn\'t a f—king hold!": Travis says Taylor yells at the refs now',
+      snippet:
+        'On New Heights with guest 50 Cent, Travis said Taylor went from not knowing what a first down was to disputing calls from the stands.',
+      sourceUrl: 'https://www.youtube.com/watch?v=60epN3cyKr4',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-15: HTTP 200, title as below, author_name
+      // "New Heights" (allowlisted channel). The same id Billboard embeds.
+      video: {
+        youtubeId: '60epN3cyKr4',
+        title: 'Air Kenny, Sending a Nude and Ruining 50 Cent’s Good Guy Act | 215',
+      },
+      moment: {
+        context:
+          'On the New Heights episode posted Wednesday, Dec. 9, Travis told guest 50 Cent how far Taylor has come as a football fan. "My wife had no idea what a first down was when we first started talking," he said, laughing. "I was fortunate that she was a quick learner in figuring out the game."\n\nNow, he said, "she knows everything," and she takes the calls personally. "[If] she feels like we\'re getting shafted by the refs, she\'s like, \'That wasn\'t a f—king hold! That was a catch! I don\'t know what they\'re watching.\'" It\'s the next chapter of a running story. When Tom Cruise was on the show in September, Travis said she used to think the two teams "were basically out there boxing each other on the field." Now she spots the flags coming in herself.',
+        sources: [
+          {
+            outlet: 'New Heights (YouTube)',
+            url: 'https://www.youtube.com/watch?v=60epN3cyKr4',
+            source_title: 'Air Kenny, Sending a Nude and Ruining 50 Cent’s Good Guy Act | 215',
+            publisher: 'New Heights official YouTube channel',
+            source_type: 'official',
+            accessed_at: '2026-12-15',
+            reliability_score: 5,
+            notes: 'The episode itself, oEmbed-verified on the show\'s channel; the same video Billboard embeds in its write-up.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-yells-refs-chiefs-games-1236400151/',
+            source_title: 'Travis Kelce Says Taylor Swift Yells at Refs During Chiefs Games: \'She\'s Like, \'That Wasn\'t a F–king Hold!\'',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 9, 2026; read directly. Primary for the Wednesday Dec. 9 posting, guest 50 Cent, every Kelce quote, and the earlier Tom Cruise-episode "boxing" line.',
+          },
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/travis-kelce-reveals-what-taylor-swift-really-says-while-watching-chiefs-games',
+            source_title: 'Travis Kelce Reveals What Taylor Swift Really Says While Watching Chiefs Games',
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Maggie MacKenzie, Dec. 10, 2026; read directly. Independently confirms the Wednesday Dec. 9 episode, the 50 Cent conversation, the first-down quote and the "hold" / "that was a catch" quote.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-15 (intake #7795). Harper's Bazaar
+      // and Billboard were both read directly. The restaurant is a documented
+      // past event she has left (L2, privacy-redlines.md). Left out: a
+      // longtime friend who is a private individual, the jewelry prices and
+      // eyeliner (People/WWD, not read this run), and all pregnancy chatter
+      // around the day (Never-OK). Every photo of the night is agency-owned,
+      // so the visual is a dated Commons reference photo of Karlie Kloss.
+      slug: 'showgirl-37th-birthday-dinner-waverly-inn-og-squad',
+      year: 2026,
+      month: 12,
+      day: 13,
+      publishedOn: '2026-12-15',
+      category: 'sighting',
+      title: 'The squad, reunited: Taylor\'s 37th birthday dinner in the West Village',
+      snippet:
+        'Karlie Kloss, Gigi Hadid, Cara Delevingne and Lena Dunham joined Taylor at the Waverly Inn on her birthday, with Sabrina Carpenter and Jack Antonoff at the table too.',
+      sourceUrl: 'https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Taylor spent the evening of her 37th birthday, Sunday, Dec. 13, at dinner with friends at the Waverly Inn in New York\'s West Village, and the guest list read like 2014. Cara Delevingne, Gigi Hadid and Lena Dunham were there, and so was Karlie Kloss, with her husband Joshua Kushner. Kloss had already turned up at the wedding at Madison Square Garden and at a Chiefs game with Taylor in November, after years of rumors about a rift. Newer friends came too: Jack Antonoff, Sabrina Carpenter and podcaster Owen Thiele.\n\nTaylor wore a pale-blue Prada minidress with teal beading at the hem, a baby-blue diamond necklace, metallic Aquazzura mules and long De Beers diamond earrings, under an ivory bouclé Sentaler wrap coat. Carpenter matched her in her own blue minidress and long coat. It was Taylor\'s first night out in New York since a run of Los Angeles industry events for the "I Knew It, I Knew You" Oscar campaign.',
+        // Downloaded and viewed 2026-12-15: HTTP 200, image/jpeg, 960px.
+        // Commons "Karlie Kloss (47541292642) (cropped).jpg" (Erik Drost,
+        // April 2019): Kloss, head and shoulders, in a black top.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Karlie_Kloss_%2847541292642%29_%28cropped%29.jpg/960px-Karlie_Kloss_%2847541292642%29_%28cropped%29.jpg',
+            credit: 'Erik Drost, CC BY 2.0, via Wikimedia Commons',
+            caption: 'Reference image: Karlie Kloss in April 2019, not from the Dec. 13, 2026 birthday dinner.',
+            kind: 'reference',
+            focalPoint: '50% 25%',
+          },
+        ],
+        sources: [
+          {
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/',
+            source_title: 'Taylor Swift Reunites With Her Posse for an Intimate, Starry 37th Birthday Dinner',
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Rosa Sanchez, Dec. 14, 2026; read directly. Primary for the Sunday Dec. 13 dinner at the Waverly Inn in the West Village, the guest list, Kloss\'s earlier surprise appearance at the MSG wedding, and every outfit detail (Prada dress with teal beading, necklace, Aquazzura mules, De Beers earrings, Sentaler coat, Carpenter\'s matching blue look).',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/',
+            source_title: "Taylor Swift Reunites With Karlie Kloss & More O.G. 'Squad' Members for 37th Birthday Dinner in NYC",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 14, 2026; read directly. Independently confirms the Waverly Inn dinner and guests, and primary for the November Chiefs-game reunion with Kloss after the rumored rift, the "squad" circa 2014 framing, and this being her first NYC outing since the Los Angeles industry events.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-17 (intake #7636). SI and THR both
+      // read directly. People's WAG World page was 403 to the ticket's runner
+      // and wasn't retried; SI quotes it. Claire's mother is a private person,
+      // so she stays unnamed here.
+      slug: 'showgirl-julia-roberts-kittles-wedding-phone-number',
+      year: 2026,
+      month: 12,
+      day: 10,
+      publishedOn: '2026-12-17',
+      category: 'relationship',
+      relatedIds: ['moment:vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar'],
+      title: 'Julia Roberts at the wedding: "You\'re the only one I really cared to meet here tonight"',
+      snippet:
+        'Claire Kittle says Julia Roberts, a longtime 49ers fan, went looking for George Kittle at Taylor and Travis\'s wedding. With no phones allowed, the number swap took a pen and paper.',
+      sourceUrl: 'https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Julia Roberts told this one first, in her Hollywood Reporter cover interview with Taylor. When Taylor talked about the no-phones rule at the July wedding at Madison Square Garden, Roberts said the only time she missed hers was "when I met the Kittles" and wanted to swap numbers. "No offense, I\'m a 49er," she told Taylor, who answered: "Oh my God, I have to tell Claire you said that."\n\nOn Dec. 10, Claire Kittle, George Kittle\'s wife, told her side on People\'s "WAG World." She was with George, her mother and his parents when Roberts walked up. "I\'m so sorry. I just have to introduce myself. You\'re the only one I really cared to meet here tonight," Claire remembers her saying. George\'s reaction was "Us? Are you talking to me?" Claire admits she spent the conversation staring at Roberts\'s smile.\n\nThe Kittles invited her to watch a game from their suite, which left the phone problem. Claire\'s mother had brought a pen and paper, so Claire wrote down her number. "I wake up the next day with a text from Julia Roberts," she said. The invitation, she added on the show, still stands.',
+        // Downloaded and viewed 2026-12-17: HTTP 200, image/jpeg, 960px.
+        // Commons "George Kittle (cropped).jpg", CC BY-SA 2.0,
+        // AlexanderJonesi, 2019: Kittle in headphones and a neon-yellow
+        // long-sleeve tee in a stadium tunnel. No free image of the wedding
+        // exists (no-phones event).
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/George_Kittle_%28cropped%29.jpg/960px-George_Kittle_%28cropped%29.jpg',
+            credit: 'AlexanderJonesi, CC BY-SA 2.0, via Wikimedia Commons',
+            caption: 'Reference image: George Kittle with the 49ers in 2019, not from the July 2026 wedding.',
+            kind: 'reference',
+            focalPoint: '45% 20%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding',
+            source_title: 'Claire Kittle Reveals What Happened When Julia Roberts Approached Her at Taylor Swift\'s Wedding',
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Maggie MacKenzie, Dec. 10, 2026; read directly. Primary for Claire Kittle\'s WAG World account: who was with her, Roberts\'s quote, George\'s reaction, the suite invitation, the pen and paper, and the next-morning text. Intake #7636.',
+          },
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/',
+            source_title: 'Taylor Swift Interviewed by Julia Roberts',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'Re-read directly 2026-12-17. Primary for Roberts\'s own account ("I\'m a 49er," "when I met the Kittles") and Taylor\'s "I have to tell Claire you said that."',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-17 (intake #7854; current-tier row
+      // 5278aa05). Variety, Deadline and Billboard all read directly. The
+      // ticket named the category "Outstanding Original Song, Visual Media";
+      // all three outlets print "Outstanding Original Song for a Comedy or
+      // Musical", which is what this says. THR was not reloaded.
+      slug: 'showgirl-i-knew-it-i-knew-you-scl-awards-nomination',
+      year: 2026,
+      month: 12,
+      day: 16,
+      publishedOn: '2026-12-17',
+      category: 'music',
+      title: '"I Knew It, I Knew You" lands a Society of Composers & Lyricists nomination',
+      snippet:
+        'The Toy Story 5 song is up for Outstanding Original Song for a Comedy or Musical at the eighth SCL Awards on Feb. 4. Only Taylor is named, because Jack Antonoff isn\'t an SCL member.',
+      sourceUrl: 'https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Society of Composers & Lyricists named the nominees for its eighth annual SCL Awards on Dec. 16, 2026, and "I Knew It, I Knew You" from Toy Story 5 is one of six songs in Outstanding Original Song for a Comedy or Musical. That category takes in TV as well as film. The other five are "The Saddest Song" from Artificial (Damon Albarn), "Brothers Keep Goin\' Anyway" from Brother Verses Brother (Ethan Gold), "Same Ol\' Fool" from Focker-In-Law (Jon Batiste), "Mis Figuritas" from Hacks (David Stal and Carlos Rafael Rivera) and "The Devil You Know" from Spider-Noir (Warren Oak Felder, Sebastian Kole and Daniel Pemberton).\n\nThe nomination is credited to Taylor alone. Jack Antonoff co-wrote the song, but SCL nominees have to be members of the guild and he isn\'t one. The same rule left Lucas Duran off the nomination for "La Nieve," which is up in the drama or documentary song category.\n\n"I Knew It, I Knew You" is one of three songs on this list that also picked up a Golden Globe nomination on Dec. 7 and made the Academy\'s Original Song shortlist on Dec. 15. The other two are "La Nieve" from La Bola Negra and Jesse Eisenberg\'s "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut. Judith Owen hosts the ceremony in Los Angeles on Feb. 4, 2027.',
+        // Downloaded and viewed 2026-12-17: HTTP 200, image/jpeg, 1024x682.
+        // Billboard's lead image for the cited SCL article (also used on the
+        // song's Pop Airplay card): Taylor in an off-the-shoulder floral dress
+        // beside a costumed Jessie at the Toy Story 5 premiere backdrop. No
+        // watermark.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/06/taylor-swift-jessie-toy-story-5-premiere-2026-billboard-1800.jpg?w=1024',
+            credit: 'Kevin Mazur/Getty Images for TAS Rights Management (via Billboard)',
+            caption: 'Taylor with Jessie at the Toy Story 5 world premiere in Los Angeles, June 2026.',
+            kind: 'reference',
+            focalPoint: '72% 30%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/',
+            source_title: 'Taylor Swift, Guitarricadelafuente and Ludwig Göransson Lead Society of Composers & Lyricists Awards Nominations',
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Jazz Tangcay, Dec. 16, 2026; read directly. Primary for the category name, the full six-song slate with credits, the Feb. 4 Los Angeles ceremony and Judith Owen as host. Intake #7854.',
+          },
+          {
+            outlet: 'Deadline',
+            url: 'https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/',
+            source_title: 'Society of Composers & Lyricists Lays Down 2027 SCL Awards Nominations',
+            publisher: 'Deadline',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Erik Pedersen, Dec. 16, 2026; read directly. Independently confirms the eighth annual edition, the category and the five rival songs, that the category covers film and TV, and the Feb. 4 date and host.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/awards/scl-awards-2027-nominees-list-taylor-swift-ludwig-goransson-1236407864/',
+            source_title: 'Taylor Swift, Ludwig Göransson & More Oscar Front-Runners Nominated for 2027 SCL Awards: Full List',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-17',
+            reliability_score: 4,
+            notes:
+              'By Paul Grein, Dec. 16, 2026; read directly. Primary for Antonoff and Lucas Duran being left off because nominees must be SCL members, and the three songs that also have Globe nominations and Oscar shortlist spots. Source of the photo.',
           },
         ],
       },
