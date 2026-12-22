@@ -169,15 +169,15 @@ export async function validateRewrite(item, candidate, { posted = [], now = Date
  * carries the new `body` and `critique.rewrite`, with the stale
  * `critique.judge` removed, only when the outcome is `ok`.
  */
-export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [] } = {}) {
+export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {} } = {}) {
   const judge = item?.critique?.judge;
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
   }
   // A planner's piece whose caption a model wrote gets a new one by the same writer; its pictures stay (docs/social/captions.md).
-  // What the peer review held back and new words can mend (engaging, voice): the same one rewrite answers it.
+  // What the peer review held back and new words can mend (engaging, voice, or at the strict bar a specific that is 4 of 5 with every fact supported): the same one rewrite answers it.
   const peer = peerHolds(item, peerReasons);
-  if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, peer, claude, now });
+  if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, peer, claude, now, ...captionContext });
   if (item.mediaKind === 'reel') {
     return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
   }

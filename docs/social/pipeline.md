@@ -420,11 +420,12 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    (`rescue-refused-draft.mjs`) and the planner's second try (`formats/place.mjs`) now count a hold on engaging
    or voice as a refusal, and Tree's `refusedToday` carries the held-back line. A duplicate gets none of this:
    new words do not make it another post.
-   **A strict piece held only on `specific` 4 of 5 is rewritten too** (2026-12-22, `SPECIFIC_ONLY` in
+   **A strict piece held only on `specific` 4 of 5 is rewritten too** (2026-12-22, `specificOnly` in
    `lib/rewrite-reasons.mjs`; #8017 died on it with "no failing judge record to rewrite from"). Only when the facts
    check passed (every fact supported) and the judge's `specific` is under 5. The writer is told to be more specific using
    only what the story sources and the film already state, and to add no claim. A hold on an unsupported or unchecked
-   fact is never rewritten. The bar and the one-rewrite cap are unchanged, and the same judge and peer review score the result.
+   fact is never rewritten. The same hold also counts as a refusal for the same-day rescue and for the planner's
+   second-try reel (`scoredTooLow`), since both send the result back through the same judge and strict review. The bar and the one-rewrite cap are unchanged, and the same judge and peer review score the result.
    **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,
    `<!-- social-judge-verdict v1: {...} -->` (`lib/judge-verdict.mjs`): per draft, passed or held, the checks that
    held it and the judge's reason. Each pass's line is the last line of its summary and holds every draft of the run (pass 2 carries what it did not judge again, `--carry`), so a reader takes only the last one of a comment. A hold that no score and no peer check explains is written as `unexplained` with what the gate said, never dropped. The daily

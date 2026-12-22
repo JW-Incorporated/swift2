@@ -135,6 +135,18 @@ describe('the same-day rescue on a peer-review hold', () => {
   });
 });
 
+describe('a strict piece held only on specific (rescue and second try)', () => {
+  const strictDraft = () => draft(review({ facts: { supported: true, unsupported: '' } }), { mediaKind: 'reel', claims: [], madeBy: 'planner' });
+  it('counts as refused for the same-day rescue and for scoredTooLow', () => {
+    const [row] = refusedItems([{ path: 'social/queue/a.json', data: strictDraft() }]);
+    expect(row.below).toEqual(['peer review facts']);
+    expect(scoredTooLow(strictDraft())).toBe(true);
+    const supportedAndFive = strictDraft();
+    (supportedAndFive.critique.judge as { scores: Record<string, number> }).scores = { ...scores, specific: 5 };
+    expect(scoredTooLow(supportedAndFive)).toBe(false);
+  });
+});
+
 describe("the planner's second try (formats/place.mjs)", () => {
   it('counts a piece held on engaging or voice as refused for its words, and never a duplicate', () => {
     const dup = draft(review({ duplicateHit: 'same source "x" as queued other', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null }));
