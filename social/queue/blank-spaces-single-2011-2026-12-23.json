@@ -50,6 +50,35 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T14:50:14.795Z",
+      "bodyHash": "sha256:781fa187545543338e9a1a23b754d8e4be9f2e81a97523b6877b358fa94fbf18",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about Mean or its two Grammys. Post 4 is also from the Speak Now era, but it covers the tour…",
+          "engaging": "It's a sweet, relatable moment, and the last line about playing it whenever someone says you can't do something is a go…",
+          "voice": "It's lowercase and warm, and the personal closing line about putting the song on sounds like a real fan. The middle par…"
+        },
+        "facts": {
+          "supported": true,
+          "unsupported": ""
+        }
+      },
+      "sig": "3868d226fc81b96c4b20ce7f9c0f7549811fc1c7936e57f35447dc446db4dfeb"
+    }
   }
 }
