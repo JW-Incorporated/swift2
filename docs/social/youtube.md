@@ -26,7 +26,8 @@ Our reels also go to YouTube as Shorts (owner decisions 2026-12-20, `docs/decisi
 
 A repo variable, read like the other `*_ENABLED` switches: only the exact text `true` is on, and it is off when unset. `lib/youtube-rollout.mjs` reads it **when a piece is planned** (`planner/record.mjs`, in `social-reel-planner.yml`) and then adds `youtube` to the piece's `targets`. The approval signs `targets`, so:
 
-- a piece planned before the switch is on never goes to YouTube, also once its draft opens;
+- a planner piece planned before the switch is on never goes to YouTube, also once its draft opens;
+- a Blank Spaces series reel (`social/scheduled/`, staged weeks ahead) is planned when its draft opens: `series-drafts.mjs` `openedItem` adds `youtube` then, while the switch is on (owner, 2026-12-22). A draft already open keeps its targets;
 - a piece planned while it was on keeps YouTube even if the switch goes off later. To stop those, use `SOCIAL_FREEZE`, or delete the `YOUTUBE_REFRESH_TOKEN` secret (the lane then goes on without YouTube).
 
 ## The owner's one-time steps

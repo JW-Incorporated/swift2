@@ -134,7 +134,7 @@ describe('putDraft', () => {
     putDraft({ root, id, env: {} });
     const queued = JSON.parse(readFileSync(path.join(root, 'social/queue', `${id}.json`), 'utf8'));
     expect(queued.targets).toEqual(targets);
-    expect(queued).toEqual(openedItem(item));
+    expect(queued).toEqual(openedItem(item, {}));
     // The staged file stays as it was: the rule is applied when the draft opens.
     expect(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')).targets).toEqual(['instagram', 'facebook']);
   });

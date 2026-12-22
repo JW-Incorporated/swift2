@@ -109,6 +109,8 @@ Format: date, decision, why, alternatives considered, who approved.
 - **Pinterest: declined.** The owner takes it only if fully automated and robust; it fails that test, because an expired token needs a manual reconnect.
 - **Website push:** the VAPID keys were added to Vercel production on 2026-12-20. The opt-in page is still unlinked; going live needs the owner's go.
 
+**Addendum 2026-12-22 (the owner, in chat: "Yes, add YouTube").** The Blank Spaces series reels already staged in `social/scheduled/` go to YouTube too. The rule "pieces already planned never gain YouTube" stays for the planner's pieces; for a series reel, staged weeks ahead, the draft's opening is when it is planned, so `openedItem` (`series-drafts.mjs`) adds `youtube` while `YOUTUBE_ENABLED` is `true`. Drafts already open (#8010) keep their targets.
+
 **Why.** More places for the reels we already make, through the Zernio connection TikTok already uses; every lane that needs a person by hand is declined or left to the owner.
 
 **Alternatives considered.** Pinterest now (declined, above); Threads now (later, above); a dated switch in code for YouTube like TikTok's (not chosen: the start depends on the owner's connect step, so a variable he can have flipped without code).

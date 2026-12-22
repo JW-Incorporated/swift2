@@ -32,6 +32,7 @@ import { REEL_REPO } from './lib/reel-store.mjs';
 import { SCHEDULED_DIR, add } from './store-reel.mjs';
 import { MAX_MEDIA_BYTES } from './tree-approve-gate.mjs';
 import { plannedTargets } from './lib/tiktok-rollout.mjs';
+import { withYouTube } from './lib/youtube-rollout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HOUR_MS = 3_600_000;
@@ -120,15 +121,19 @@ export function plan({ root, now = Date.now(), gh = runGh, env = process.env }) 
   return { frozen: false, rows };
 }
 
-/** The queue item a waiting reel opens as: its targets follow TikTok's start by date (lib/tiktok-rollout.mjs), set here so the judge and the stamp see them. */
-export const openedItem = (item) => ({ ...item, targets: plannedTargets(item.targets, item.scheduledAt) });
+/**
+ * The queue item a waiting reel opens as: its targets follow YouTube's switch (lib/youtube-rollout.mjs, owner 2026-12-22) and
+ * TikTok's start by date (lib/tiktok-rollout.mjs), set here so the judge and the stamp see them. A series reel is staged weeks
+ * ahead, so for it "planned" means "opened"; a draft already open keeps the targets it was opened with.
+ */
+export const openedItem = (item, env = process.env) => ({ ...item, targets: plannedTargets(withYouTube(item.targets, env), item.scheduledAt) });
 
 /** Puts one waiting reel into `root`: social/queue/<id>.json and its poster. Returns what the PR needs. */
 export function putDraft({ root, id, env = process.env }) {
   if (isFrozen(env)) throw new Error('SOCIAL_FREEZE is set: nothing is opened');
   if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
   const from = path.join(root, SCHEDULED_DIR, `${id}.json`);
-  const item = openedItem(JSON.parse(readFileSync(from, 'utf8')));
+  const item = openedItem(JSON.parse(readFileSync(from, 'utf8')), env);
   const fault = seriesFault(item, `${id}.json`) ?? posterFault(path.join(root, SCHEDULED_DIR, `${id}.jpg`));
   if (fault) throw new Error(`${id}: ${fault}`);
   const queueFile = path.posix.join('social', 'queue', `${id}.json`);
