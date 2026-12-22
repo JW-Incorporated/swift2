@@ -354,6 +354,21 @@ jobs:
           IS_DAILY: ${{ ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *') && '1' || '0' }}
         run: node scripts/watchdog/check-cadence.mjs --alerts
 
+      # Red main (2026-12-21: red for seven hours, every PR blocked, nobody told). On EVERY trigger:
+      # the newest finished build of a push to main failed -> one alert, the owner paged when it
+      # opens; closes on the first green build. Logic: scripts/watchdog/check-main-red.mjs.
+      - name: Main is red
+        if: (!cancelled())
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/watchdog/check-main-red.mjs --alerts
+
       # Tidewatch's collector is dispatch-only, so neither the cadence view above nor
       # the per-workflow view below sees it, and its own alarm
       # (tidewatch-shadow-report --alert) is a paused lane. Checked on every
