@@ -1,0 +1,37 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "Wikithebeavr (CC BY 4.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_TTPD_Dress.jpg",
+  "altText": [
+    "Taylor Swift on a dark stage in a full-skirted white dress printed with lines of handwriting, striding forward with her microphone thrust high above her tilted-back head, during The Tortured Poets Department set of the Eras Tour, June 2024."
+  ],
+  "scheduledAt": "2026-12-22T22:00:00Z",
+  "campaign": "thread:taylors-version:behind-the-data:2026-12-hero",
+  "photoId": "wikimedia-164040643",
+  "media": [
+    "/social/library/photos/wikimedia-164040643.jpg"
+  ],
+  "body": "i love that we had to EARN these songs!! 1989 (Taylor's Version) came with five vault tracks nobody had ever heard, and the titles showed up as symbols first, so fans decoded them together before a single second of audio 🫶 https://www.longlivets.com/?lens=taylors-version&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Dec 22 Taylor's Version thread hero, behind-the-data angle; X written first. The one number: 1989 (TV) had 5 vault tracks, all previously unreleased, titles teased only as symbols and decoded by fans as a group puzzle (supabase/seed/lenses/rerecords.mjs rr-1989 context + fanReaction, shown on the /?lens=taylors-version lens). Chose this over Red's 9 because the Nov 21 X post already used 'biggest vault'. Photo is the pre-computed never-used pick (an Eras Tour stage shot); its era is deliberately not named.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the joy of fans earning the songs, then one sourced number (five unheard vault tracks) explained by the symbol-title puzzle, straight off the 1989 card in the lens. The photo is a real credited Taylor shot but only loosely tied to 1989.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

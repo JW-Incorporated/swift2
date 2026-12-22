@@ -1,0 +1,37 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "Wikithebeavr (CC BY 4.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_TTPD_Dress.jpg",
+  "altText": [
+    "Taylor Swift on a dark stage in a full-skirted white dress printed with lines of handwriting, striding forward with her microphone thrust high above her tilted-back head, during The Tortured Poets Department set of the Eras Tour, June 2024."
+  ],
+  "scheduledAt": "2026-12-22T22:00:00Z",
+  "campaign": "thread:taylors-version:behind-the-data:2026-12-hero",
+  "photoId": "wikimedia-164040643",
+  "media": [
+    "/social/library/photos/wikimedia-164040643.jpg"
+  ],
+  "body": "five songs from the vault, and not one of us had ever heard a note of them. i still get a little giddy thinking about that 😭\n\nTaylor announced 1989 (Taylor's Version) from the stage at her final SoFi Stadium show in Los Angeles on August 9, 2023.\n\nall five vault tracks were brand new to us, and the titles arrived as symbols first. fans cracked them as one giant group puzzle, and \"Slut!\" had everyone talking before anybody heard it.\n\nwhich vault title did you work out first?\n\nphoto: Wikithebeavr (CC BY 4.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?lens=taylors-version&utm_source=instagram&utm_medium=social&utm_campaign=thread\n\n#taylorswift #taylorsversion #1989taylorsversion #swifties #longlive",
+  "why": "Instagram sibling of the Dec 22 Taylor's Version behind-the-data hero. Same number as X (1989 TV's 5 vault tracks, all previously unreleased), different facet: the Aug 9, 2023 announcement from the stage at the final SoFi show and 'Slut!' driving talk before any audio. All from supabase/seed/lenses/rerecords.mjs rr-1989 (context, vaultHighlight, fanReaction), shown on the /?lens=taylors-version lens. Share hook is the decode memory itself. Photo is the pre-computed pick; its era is deliberately not named.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the giddy feeling of five never-heard songs, then the dated SoFi announcement and the symbol-title puzzle, all on the lens's 1989 card. The photo is a real credited Taylor shot, loosely tied to the subject.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
