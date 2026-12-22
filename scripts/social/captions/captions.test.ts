@@ -20,6 +20,7 @@ import { buildCarousel } from '../carousel/build.mjs';
 import { briefOf, signOff } from './brief.mjs';
 import { CALLS_PREFIX, callsName, callsToday, markOf, run as runCli, writeAll } from './cli.mjs';
 import { mayRewrite, rewriteAfterJudge } from './after-judge.mjs';
+import { peerHolds } from '../lib/rewrite-reasons.mjs';
 import { recentCaptions } from './recent.mjs';
 import { captionFaults } from './gate.mjs';
 import { MAX_CALLS_PER_DAY, MAX_TRIES, budgetOf, unwritten, withCaption, writeCaption, writerMessage } from './write.mjs';
@@ -312,7 +313,7 @@ describe('after a refusal of the judge', () => {
   const judge = { scores: { onVoice: 3, specific: 4, formula: 4, notEmbarrassed: 4 } };
   const refused = (over: object = {}) => ({ ...withCaption({ ...reelItem(), madeBy: 'planner' } as never, { body: 'the old words', calls: 1 }), critique: { judge }, ...over });
   const again = (item: object, claude: unknown, reasons: object = { onVoice: 'a narrator talks' }) =>
-    rewriteItem(item as never, { claude, reasons, now: () => new Date('2026-12-14T10:00:00Z') } as never) as unknown as Promise<{ item: Record<string, never>; outcome: { status: string; reason?: string } }>;
+    rewriteItem(item as never, { claude, reasons, now: () => new Date('2026-12-14T10:00:00Z'), captionContext: { around: async () => ({ archive, recent: [], posted: [], openers: [] }), brief: async () => brief } } as never) as unknown as Promise<{ item: Record<string, never>; outcome: { status: string; reason?: string } }>;
   const direct = (item: object, claude: unknown, reasons: object = { onVoice: 'a narrator talks' }) =>
     rewriteAfterJudge(item as never, { claude, reasons, around: async () => ({ archive, recent: [], posted: [], openers: [] }), brief: async () => brief } as never) as unknown as Promise<{ item: { body: string; critique?: object; captionBy: { afterJudge: object; bodyHash: string }; video: object }; outcome: { status: string; reason?: string } }>;
 
@@ -351,6 +352,54 @@ describe('after a refusal of the judge', () => {
     expect((await again(refused({ madeBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
     expect((await again((() => { const r = refused(); return { ...r, captionBy: { ...r.captionBy, afterJudge: {} } }; })(), never)).outcome.reason).toContain('once');
     expect(never).not.toHaveBeenCalled();
+  });
+  describe('a strict piece held on the facts check (docs/decisions.md 2026-12-21)', () => {
+    const rev = (facts: object, over: object = {}) => ({ v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {}, facts, ...over });
+    const strict = (review: object) => refused({ claims: [], critique: { judge: { scores: { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 }, review } } });
+    it('is rewritten when every fact is supported and only specific is 4 of 5, told to add no claim', async () => {
+      const claude = vi.fn().mockResolvedValue(answer(good));
+      const item = strict(rev({ supported: true, unsupported: '' }));
+      expect(mayRewrite(item as never)).toBe(true);
+      const r = await again(item, claude, {});
+      expect(r.outcome).toMatchObject({ status: 'ok', failed: ['peer review facts'] });
+      expect(claude.mock.calls[0][0].user).toMatch(/peer review, facts: judge specific 4\/5, needs 5[\s\S]*ONLY facts[\s\S]*film or slides[\s\S]*Add no claim/);
+      expect(r.item.critique).toBeUndefined();
+    });
+    it('names both holds when specific-only facts come with engaging 3', async () => {
+      const claude = vi.fn().mockResolvedValue(answer(good));
+      const item = strict(rev({ supported: true, unsupported: '' }, { engaging: 3, notes: { engaging: 'small story' } }));
+      expect(peerHolds(item as never).map((h) => h.check)).toEqual(['engaging', 'facts']);
+      const r = await again(item, claude, {});
+      expect(r.outcome).toMatchObject({ status: 'ok', failed: ['peer review engaging', 'peer review facts'] });
+      const sent = claude.mock.calls[0][0].user as string;
+      expect(sent).toContain('peer review, engaging: 3/5, needs 4');
+      expect(sent).toContain('peer review, facts: judge specific 4/5, needs 5');
+    });
+    it('reads the data, not the sentence: failedPeerChecks on a record, and no hold at specific 5', () => {
+      const held = peerHolds(strict(rev({ supported: true, unsupported: '' })) as never);
+      expect(held).toHaveLength(1);
+      const five = strict(rev({ supported: true, unsupported: '' })) as { critique: { judge: { scores: Record<string, number> } } };
+      five.critique.judge.scores.specific = 5;
+      expect(peerHolds(five as never)).toEqual([]);
+      // unsupported with specific 4 is not a specific-only hold, whatever its text says
+      expect(peerHolds(strict(rev({ supported: false, unsupported: 'judge specific 4/5, needs 5' })) as never)).toEqual([]);
+    });
+    it('is not rewritten when a fact is unsupported or the facts were never checked', async () => {
+      const never = vi.fn();
+      for (const facts of [{ supported: false, unsupported: 'the date' }, undefined]) {
+        const r = await again(strict(rev(facts as never)), never, {});
+        expect(r.outcome).toMatchObject({ status: 'skipped', reason: 'no failing judge record to rewrite from' });
+      }
+      expect(never).not.toHaveBeenCalled();
+    });
+    it('is not rewritten when it is a duplicate, and not a second time', async () => {
+      const never = vi.fn();
+      const dup = strict(rev({ supported: true, unsupported: '' }, { duplicateHit: 'same source as a posted one', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null }));
+      expect((await again(dup, never, {})).outcome.status).toBe('skipped');
+      const spent = (() => { const r = strict(rev({ supported: true, unsupported: '' })) as { captionBy: object }; return { ...r, captionBy: { ...r.captionBy, afterJudge: {} } }; })();
+      expect((await again(spent, never, {})).outcome.reason).toContain('once');
+      expect(never).not.toHaveBeenCalled();
+    });
   });
   it('leaves a caption that a person edited as it is, in the whole rewrite step', async () => {
     const never = vi.fn();

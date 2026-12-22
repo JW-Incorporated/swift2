@@ -18,3 +18,5 @@ these to `true`; only the owner may lift them.
 | 2026-12-14T15:45:16.834Z | SOCIAL_FORMAT_PLANNER_ENABLED | (unset) -> true | owner 2026-12-14: reels, carousels and stories post automatically on their schedule; he approves the first 5/3/5 (decisions.md, #7769) |
 | 2026-12-14T15:45:17.946Z | SOCIAL_REEL_PLANNER_ENABLED | (unset) -> true | owner 2026-12-14: reels, carousels and stories post automatically on their schedule; he approves the first 5/3/5 (decisions.md, #7769) |
 | 2026-12-20T23:33:51.522Z | YOUTUBE_ENABLED | (unset) -> true | owner chose direct YouTube upload 2026-12-20; channel Long Live Fan Timeline signed in, secrets set |
+| 2026-12-22T17:24:45.009Z | YOUTUBE_ENABLED | true -> false | owner 2026-12-22: YouTube must post on Marjorie's Google account, not the owner's; off until her channel is signed in |
+| 2026-12-22T18:39:38.304Z | YOUTUBE_ENABLED | false -> true | owner 2026-12-22: YouTube moved to Marjorie's Google account; new channel Long Live Fan Timeline UCnARvC4kh0mFUnsTSbgIeLw signed in, secrets replaced |
