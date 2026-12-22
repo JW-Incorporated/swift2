@@ -32,7 +32,7 @@ import { STATE_PREFIX, makeDue, placesDue, stateName } from './make.mjs';
 import { withCaption } from '../captions/write.mjs';
 import { putPiece, reelsToOpen } from './place.mjs';
 import { THEMES } from './themes.mjs';
-import { WEEK, opensInTime } from './week.mjs';
+import { WEEK, opensInTime, tooLate } from './week.mjs';
 
 const plan = vi.hoisted(() => ({ accepted: true }));
 vi.mock('../lib/reel-policy.mjs', async (original) => {
@@ -246,14 +246,17 @@ describe('a run', () => {
     expect(friday([])).toBeGreaterThan(0);
     expect(friday([piece({ kind: 'carousel', theme: 'fan-days', date: '2027-01-07', counts: false })])).toBe(0);
   });
-  it('a story lost because the run came too late stands in the state; before noon nothing is lost', () => {
+  it('no run of a day comes too late for tomorrow\'s story any more; a place that is really out of time still stands in the state', () => {
     const state = (time: string, pieces: Piece[] = []) => {
       const plan = { today: '2027-01-06', now: Date.parse(`2027-01-06T${time}Z`), params, pool, history: { pieces }, log: () => {} } as never;
       return stateName(plan, placesDue(plan) as never);
     };
     expect(state('11:47:00')).not.toContain('missed');
-    expect(state('14:30:00')).toMatch(/\.missed\.themes-\d+$/);
-    expect(state('14:30:00', [piece({ id: 'story-2027-01-07', date: '2027-01-07' })])).not.toContain('missed');
+    // Until 2026-12-21 a day was kept for the owner's tick, and a run after 14:00 lost tomorrow's story.
+    for (const time of ['14:30:00', '23:59:00']) expect(state(time)).not.toContain('missed');
+    expect([tooLate('2027-01-07T16:00:00Z', Date.parse('2027-01-07T11:00:00Z')), tooLate('2027-01-07T16:00:00Z', Date.parse('2027-01-07T11:00:01Z'))]).toEqual([false, true]);
+    const lost = [{ missed: () => true }];
+    expect(stateName({ today: '2027-01-06', params, pool, history: { pieces: [] } } as never, lost as never)).toMatch(/\.missed\.themes-\d+$/);
   });
   it('the second run of the day comes while there is still time, and only one of the two runs at a time', () => {
     const file = parse(readFileSync(join(ROOT, '.github/workflows/social-format-planner.yml'), 'utf8'));
@@ -269,10 +272,13 @@ describe('a run', () => {
     expect((await make()).made).toEqual([]);
     expect((await make({ rehearse: true, params: real })).made).toHaveLength(3);
   });
-  it('a story that comes too late for its judge and the owner is not made', async () => {
-    const { made, dropped } = await make({ now: Date.parse('2027-01-06T14:30:00Z') });
+  it('a story that leaves the judge, the veto and the poster no time is not made; the afternoon before is in time', async () => {
+    const ids = (made: { pieceId: string }[]) => made.map((i) => i.pieceId);
+    // Until 2026-12-21 a day was kept for the owner's tick, and this run made no story.
+    expect(ids((await make({ now: Date.parse('2027-01-06T14:30:00Z') })).made as never)).toContain('story-2027-01-07');
+    const { made, dropped } = await make({ now: Date.parse('2027-01-07T11:30:00Z') }); // four and a half hours before its end
     expect(dropped).toEqual([]); // not even tried, so the run stays green
-    expect(made.map((i: { pieceId: string }) => i.pieceId)).toEqual([expect.stringMatching(/^carousel-/)]);
+    expect(ids(made as never)).not.toContain('story-2027-01-07');
   });
   it('words that do not fit are drawn again without the notes; another fault takes the next piece', async () => {
     const tight = async (slides: { note?: string; kind: string }[]) => { if (slides.some((s) => s.kind === 'fact' && s.note)) throw new Error('slide 2: the words do not fit: x'); return render(slides); };

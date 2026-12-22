@@ -7,6 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-21 — A story needs three hours after the judge, not a day for the owner's tick
+
+**Decision (Claude, reversible; follows the owner's call of 2026-12-21 that no piece waits for his ✅).** `lib/story-lead.mjs` kept 24 hours between the judge's score and a story's end, "so that the owner has a day to approve it". Nobody approves a story by hand any more, so that day protected nothing and cost stories: one the judge scored later than 16:00 UTC of the day before was refused by the draft check and never sent (#7788: the judge failed on its picture, and when that was fixed the story was past the limit). The lead is now what the poster and the peer review need.
+
+- **Three hours after the judge's score** (`SEND_LEAD_HOURS`): the 60-minute veto window (`PEER_REVIEW_HOLD_MINUTES`, imported, so a longer veto lengthens this lead by itself), up to 30 minutes for the build in the approval run, and two rounds of the poster (30 minutes, 40 at the longest), rounded up to whole hours.
+- **Two more hours before it has been judged** (`JUDGE_HOURS`), unchanged. So the draft check (`check-drafts.mjs`) refuses a story drafted later than 5 hours before its end, or scored later than 3 hours before; it was 26 and 24.
+- The format planner uses the same rule (`formats/week.mjs`), for a swipe post as well. It still drafts tomorrow's story today, so the gain is a day of room for the judge, a rewrite or a second run, not a new slot.
+- **Unchanged:** the peer review and its bar, the veto, the hours a story may go out, its end, one story a day and five a week, and that a story scored in time stays in time.
+
+**Alternatives considered:** keep 24 hours (rejected: it guards a step that no longer exists); count the minutes exactly with no margin (rejected: one missed poster run would lose the story).
+
+**To undo:** set `SEND_LEAD_HOURS` in `scripts/social/lib/story-lead.mjs` back to 24.
+
+---
+
 ## 2026-12-21 — Seven reels a week, still one a day (replaces "four a week" of 2026-12-17)
 
 **Decision (Claude, reversible; carries out priority 1 of the owner's growth check-in of 2026-12-21, "get volume out", and his instruction of the same day to fix everything it found).** `reels.maxPerPlatformPerWeek` in `social/strategy-params.json` goes from 4 to 7. `reels.maxPerPlatformPerDay` stays 1. `WEEK.reel` in `scripts/social/formats/week.mjs`, a second copy of the 4, becomes the poster's own ceiling (7), so the params file is the one number.
