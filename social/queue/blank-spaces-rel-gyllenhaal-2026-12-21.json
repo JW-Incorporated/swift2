@@ -61,7 +61,7 @@
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-22T02:03:19.653Z",
+      "at": "2026-12-22T02:15:57.753Z",
       "bodyHash": "sha256:7d983cd324db82f85432f0cdfbc1d95fd8bcdf84e194b9a390b21900e1ac9928",
       "review": {
         "v": 1,
@@ -71,16 +71,16 @@
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "None of the past posts cover the Jake Gyllenhaal chapter or All Too Well. The closest are the John Mayer and 1989 posts…",
-          "engaging": "Most fans would stop for the 10:13 All Too Well taking No. 1, and the scarf emoji is a nice touch. The Moment I Knew is…",
-          "voice": "It's lowercase and warm, and the scarf and \"always deserved more love\" sound like a real fan. The disclaimer and the li…"
+          "duplicate": "None of the past posts cover the Jake Gyllenhaal chapter or All Too Well. The other Blank Spaces timeline posts are abo…",
+          "engaging": "Most fans would stop for the contrast between a three-month relationship and a ten-minute No. 1 song. Mentioning The Mo…",
+          "voice": "It's lowercase and warm, with a scarf emoji in-joke and a personal \"i sing the whole thing start to finish\" confession.…"
         },
         "facts": {
           "supported": true,
           "unsupported": ""
         }
       },
-      "sig": "924c12040f8587bd954ccc992547b59ffd8bc95c394e82df16f292dd1c893fe7"
+      "sig": "972339bd1b971aa9ddc12b84cebb93c249027918e8d0f2ca20f0ffcedbdb8b4f"
     }
   }
 }
