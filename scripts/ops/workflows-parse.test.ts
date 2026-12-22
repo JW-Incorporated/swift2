@@ -90,3 +90,37 @@ describe('every local action file is strict YAML', () => {
     expect(faults).toEqual([]);
   });
 });
+
+// A job with a job-level `always()` cannot be cancelled. In a group that cancels superseded runs
+// that is a trap: the old run keeps going, and the new one waits behind it. ci.yml's 10-minute
+// build did so until 2026-12-22, which starved the `build` check on draft branches (PR #7964).
+describe('a job that a newer run should cancel can be cancelled', () => {
+  type Group = { 'cancel-in-progress'?: unknown } | string | undefined;
+  type CJob = { if?: unknown; steps?: unknown[]; uses?: unknown; concurrency?: Group };
+  const cancels = (group: Group) => typeof group === 'object' && group !== null && group['cancel-in-progress'] !== undefined && group['cancel-in-progress'] !== false;
+  /** Jobs with `always()` in a cancelling group, except a short final gate (it must still report after a cancel). */
+  const uncancellable = (text: string) => {
+    const wf = parseDocument(text).toJS() as { concurrency?: Group; jobs?: Record<string, CJob> };
+    return Object.entries(wf.jobs ?? {})
+      .filter(([, job]) => /\balways\(\)/.test(String(job.if ?? '')) && cancels(job.concurrency ?? wf.concurrency))
+      .filter(([, job]) => typeof job.uses === 'string' || (job.steps ?? []).length > 2)
+      .map(([name]) => name);
+  };
+
+  it('catches the old ci.yml shape, and lets a one-step gate through', () => {
+    const steps = (n: number) => Array.from({ length: n }, () => '      - run: echo').join('\n');
+    const wf = (jobIf: string, n: number, cancel: string) => `on: pull_request\nconcurrency:\n  group: g\n  cancel-in-progress: ${cancel}\njobs:\n  work:\n    if: ${jobIf}\n    runs-on: ubuntu-latest\n    steps:\n${steps(n)}\n`;
+    expect(uncancellable(wf('always() && true', 5, "${{ github.event_name == 'pull_request' }}"))).toEqual(['work']);
+    expect(uncancellable(wf('always()', 5, 'true'))).toEqual(['work']);
+    expect(uncancellable(wf('"!cancelled() && true"', 5, 'true'))).toEqual([]);
+    expect(uncancellable(wf('always()', 1, 'true'))).toEqual([]);
+    expect(uncancellable(wf('always()', 5, 'false'))).toEqual([]);
+  });
+
+  it('holds for every workflow', () => {
+    const bad = readdirSync(workflowsDir)
+      .filter((f) => /\.ya?ml$/.test(f))
+      .flatMap((file) => uncancellable(readFileSync(path.join(workflowsDir, file), 'utf8')).map((job) => `${file} job ${job}: use !cancelled() in place of always()`));
+    expect(bad).toEqual([]);
+  });
+});
