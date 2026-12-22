@@ -386,7 +386,11 @@ jobs:
             [ -s "$RUNNER_TEMP/$f" ] && { cat "$RUNNER_TEMP/$f" >> "$RUNNER_TEMP/judge-comment.md"; echo >> "$RUNNER_TEMP/judge-comment.md"; }
           done
           if [ -s "$RUNNER_TEMP/judge-comment.md" ]; then
-            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
+            # This comment is the only lasting record of a hold (the PR closes unmerged) and what the daily pass-rate
+            # alarm counts, so try twice and say so when it is lost. Never fail here: the approval dispatch comes next.
+            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" \
+              || { sleep 10; gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md"; } \
+              || echo "::warning::The judge's verdict could not be written to PR #$PR. Its reasons are in this run's log only, and the pass-rate alarm will not count this run."
           fi
 
       # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Nothing waits

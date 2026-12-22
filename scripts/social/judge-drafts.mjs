@@ -68,6 +68,7 @@ import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
 import { plannerMade } from './lib/made-by.mjs';
 import { cannotPostAsItStands } from './lib/live-drafts.mjs';
+import { verdictMarker, verdictOf } from './lib/judge-verdict.mjs';
 import { PEER_REVIEW_SCHEMA, PEER_REVIEW_SYSTEM_PROMPT, buildPeerReviewUserMessage, buildReviewRecord, findDuplicate, heldBackLine, parsePeerReview } from './lib/peer-review.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
@@ -256,6 +257,7 @@ async function main() {
     alreadyFlag ? JSON.parse(readFileSync(alreadyFlag, 'utf8')).map((f) => path.resolve(f)) : [],
   );
   const lines = [];
+  const verdicts = []; // one per draft judged in this pass, written as data under the prose (lib/judge-verdict.mjs)
   const judgedFiles = [];
   const reasons = {};
   let failed = false;
@@ -272,10 +274,11 @@ async function main() {
     } else if (outcome.status !== 'skipped') failed = true;
     if (checkJudge(judged, { required: true, requireReview: true }).length > 0) allPass = false;
     lines.push(summaryLine(path.basename(file), outcome, judged));
+    verdicts.push(verdictOf(path.basename(file), outcome, judged, outcome.reasons));
   }
   const pass = flag(args, '--pass');
   const label = pass ? ` — judge pass ${pass}` : '';
-  const summary = `## Independent social judge (${model})${label}\n\n${lines.join('\n')}\n`;
+  const summary = `## Independent social judge (${model})${label}\n\n${lines.join('\n')}\n\n${verdictMarker(pass, verdicts)}\n`;
   const judgedOut = flag(args, '--judged-out');
   if (judgedOut) writeFileSync(judgedOut, JSON.stringify(judgedFiles));
   const reasonsOut = flag(args, '--reasons-out');
