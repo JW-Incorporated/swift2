@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T15:53:25.009Z",
+      "bodyHash": "sha256:e5f99b026ed7d8b79466959fb0d62928ef956b1d4739b0b062a9a2587c49de68",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover a Chiefs game or Taylor's reaction in the suite. They're about the 2016 F1 show, Toy Story…",
+          "engaging": "A specific, relatable moment that's easy to picture: Travis's helmet deflecting the pass and Taylor's head dropping. Fa…",
+          "voice": "It reads like a real fan: emotional opener, emoji, and specific details like the red coat and the suite. It's slightly …"
+        }
+      },
+      "sig": "dcf0be0e146a32356b4d2707b64fe78ba382e22a3f0f56275838e37237ac4ed9"
+    }
   }
 }

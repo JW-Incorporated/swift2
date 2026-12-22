@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T15:53:10.147Z",
+      "bodyHash": "sha256:6fe6c02a1fd916ec37b64c4271513005664b87cd79b2af94caf9ed5693d65fd2",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about Taylor at a Chiefs game. They cover the elevator album tease, the Sherry Lansing award…",
+          "engaging": "It's built around one specific, funny moment: the ball bouncing off Travis's helmet, then Taylor's sigh and head drop. …",
+          "voice": "It sounds like a real fan: warm and casual, with \"OMG\", \"my favorite genre of content\", \"THE moment\" and \"honestly, sam…"
+        }
+      },
+      "sig": "7d3de9d81290dfeb3d0fe42ba82ae5bea35bd18d3a15067efbc2aa5907f6196d"
+    }
   }
 }
