@@ -1,0 +1,74 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "Wikithebeavr (CC BY 4.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_TTPD_Dress.jpg",
+  "altText": [
+    "Taylor Swift on a dark stage in a full-skirted white dress printed with lines of handwriting, striding forward with her microphone thrust high above her tilted-back head, during The Tortured Poets Department set of the Eras Tour, June 2024."
+  ],
+  "scheduledAt": "2026-12-22T22:00:00Z",
+  "campaign": "thread:taylors-version:behind-the-data:2026-12-hero",
+  "photoId": "wikimedia-164040643",
+  "media": [
+    "/social/library/photos/wikimedia-164040643.jpg"
+  ],
+  "body": "i love that we had to EARN these songs!! 1989 (Taylor's Version) came with five vault tracks nobody had ever heard, and the titles showed up as symbols first, so fans decoded them together before a single second of audio 🫶 https://www.longlivets.com/?lens=taylors-version&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Dec 22 Taylor's Version thread hero, behind-the-data angle; X written first. The one number: 1989 (TV) had 5 vault tracks, all previously unreleased, titles teased only as symbols and decoded by fans as a group puzzle (supabase/seed/lenses/rerecords.mjs rr-1989 context + fanReaction, shown on the /?lens=taylors-version lens). Chose this over Red's 9 because the Nov 21 X post already used 'biggest vault'. Photo is the pre-computed never-used pick (an Eras Tour stage shot); its era is deliberately not named.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the joy of fans earning the songs, then one sourced number (five unheard vault tracks) explained by the symbol-title puzzle, straight off the 1989 card in the lens. The photo is a real credited Taylor shot but only loosely tied to 1989.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-22T11:07:06.501Z",
+      "bodyHash": "sha256:7adeef75b88372514ef5efc515ba4344917109a3b4f33ace15373989c6919fde",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about 1989 (Taylor's Version) or fans decoding the vault track titles together. Posts 1 and …",
+          "engaging": "Lots of fans remember solving the vault puzzles together, so the nostalgia should get reactions. But there's no questio…",
+          "voice": "It's mostly lowercase and warm, with lines like \"we had to EARN these songs!!\" and a 🫶. That sounds like a real fan re…"
+        }
+      },
+      "sig": "f04a261c8484ab912df65a2ab64086f48f94ed273b583232971fb01381f2c299"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-22T11:08:43.434Z",
+    "pr": 8008,
+    "message": "social-tree-approve run 51041884209",
+    "contentHash": "sha256:b9b9f7172806eb3e11b7733b4d2e25dbd34d340fae333b1aecd9d32431f33078",
+    "mediaDigest": "sha256:d1fc0e0307fde079521e8263988d74b2439efe02917e06b87bf0191712c16967",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:1c8d3c39e49efd5e0eacf54cae4108c1746f32a34d04b05219ad8e86f30cbc27",
+    "sig": "hmac-sha256:57db367c93a7ebed72ebc4e23eb22a1e32f359bd9f1899f3e3a7335d5616d66e"
+  }
+}
