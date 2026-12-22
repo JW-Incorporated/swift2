@@ -411,6 +411,14 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    (`rescue-refused-draft.mjs`) and the planner's second try (`formats/place.mjs`) now count a hold on engaging
    or voice as a refusal, and Tree's `refusedToday` carries the held-back line. A duplicate gets none of this:
    new words do not make it another post.
+   **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,
+   `<!-- social-judge-verdict v1: {...} -->` (`lib/judge-verdict.mjs`): per draft, passed or held, the checks that
+   held it and the judge's reason. A hold with no reason cannot be written (`verdictOf` throws). The daily
+   watchdog step "Judge pass-rate alarm" (`scripts/watchdog/check-judge-pass-rate.mjs`) reads these comments on the
+   `tree/draft/*` PRs of the last 14 days and opens `Watchdog: the social judge passes fewer than 60% of drafts`
+   when under 60% of the newest 12 judged drafts passed; the alert lists which checks held them and why, and
+   reaches the owner the same hour (class `escalate`). The bar is from the record: 72%, 87% and 71% per week
+   before 2026-12-17, and 33% to 58% over the newest 12 from 12-15 to 12-17, which nobody saw for four days.
 7. **One refused pair never strands the others** (2026-12-21, #7897). A draft PR clears as a whole, so one pair the
    judge finally refused used to hold back every pair that had passed. When the final verdict refuses something and
    at least one pair (grouped by `campaign`; a file with no campaign is its own group) cleared every judge score and
