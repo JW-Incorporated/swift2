@@ -1,0 +1,38 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-22T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:chiefs-patriots-mnf-red-coat-2026-12-22",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "body": "i felt that sigh in my SOUL 😭 Monday Night Football at Arrowhead, Chiefs vs Patriots, Taylor in a red coat cheering away, and then a Mahomes pass bounced off Travis's helmet and her head went straight down in the suite https://www.longlivets.com/?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8013: Taylor at the Chiefs vs. Patriots Monday Night Football game at Arrowhead Stadium, Kansas City, Mon Dec 21, 2026. Sources read: Fox News/OutKick (Dec 21, 2026: the game on ESPN MNF at Arrowhead; a Mahomes pass bounced off Kelce's helmet, Taylor had been cheering, then gave \"an emphatic sigh\" and put her head down in the suite) and Yahoo Sports (\"Taylor Swift wears red coat to watch Travis Kelce and Chiefs at Arrowhead Stadium\"), with Rolling Stone (\"Watch Taylor Swift Cheer on Travis Kelce at Monday Night Chiefs Game\"). Coat designer and the score are left out (not read in a source). Pregnancy speculation some outlets attached is left out (blocklist). Photo is an earlier red-carpet shot, not from this game. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the fan's own reaction to her sigh, then the one checkable moment: the Mahomes pass off Travis's helmet at Arrowhead on Monday Night Football. The photo is a real shot of Taylor in red, but from an earlier event, not this game.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

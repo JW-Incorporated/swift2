@@ -1,0 +1,38 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-furious-grammy-snub/",
+  "altText": [
+    "Close-up of Taylor Swift glancing over her shoulder with a slight smile, in a red sequined one-shoulder dress, red jeweled earrings and red lipstick, her long wavy hair down with bangs, against a dark backdrop with white lettering."
+  ],
+  "scheduledAt": "2026-12-22T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:chiefs-patriots-mnf-red-coat-2026-12-22",
+  "photoId": "press-1aeebb7d0d41",
+  "media": [
+    "/social/library/photos/press-1aeebb7d0d41.jpg"
+  ],
+  "body": "OMG Taylor watching a football game is my favorite genre of content ❤️\n\nmonday night at Arrowhead, Chiefs vs Patriots, the week before Christmas, and she was up in the suite in a red coat cheering for Travis.\n\nthen THE moment: Mahomes threw to Travis, the ball bounced right off his helmet, and Taylor let out the most emphatic sigh and dropped her head. honestly, same.\n\n(this photo is an older red-carpet one, not Monday's look, but the red lipstick fits the mood)\n\nhttps://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8013: Taylor at the Chiefs vs. Patriots Monday Night Football game at Arrowhead Stadium, Kansas City, Mon Dec 21, 2026. Sources read: Fox News/OutKick (Dec 21, 2026: the game on ESPN MNF at Arrowhead; a Mahomes pass bounced off Kelce's helmet, Taylor had been cheering, then gave \"an emphatic sigh\" and put her head down in the suite) and Yahoo Sports (\"Taylor Swift wears red coat to watch Travis Kelce and Chiefs at Arrowhead Stadium\"), with Rolling Stone (\"Watch Taylor Swift Cheer on Travis Kelce at Monday Night Chiefs Game\") and Yahoo (\"Taylor Swift Attends Kansas City Chiefs' Pre-Christmas Game Against the New England Patriots\"). Coat designer and the score are left out (not read in a source). Pregnancy speculation some outlets attached is left out (blocklist). Photo is an earlier red-carpet shot, not from this game. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush first, then the dated detail a fan can check: Monday Night Football at Arrowhead, a Mahomes pass off Travis's helmet and Taylor's sigh in the suite. The caption is honest that the photo is an older red look, not this game.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
