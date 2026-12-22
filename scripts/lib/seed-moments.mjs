@@ -9,6 +9,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { momentIds } from './moment-ids.mjs';
+import { byEraThenStory, eraOfFile } from './story-files.mjs';
 import { effectiveSlugs, eraIdOf } from './story-slug.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -17,16 +18,19 @@ export const LEDGER_FILE = 'story-ledger.mjs';
 
 const importDefault = async (file) => (await import(pathToFileURL(file).href)).default;
 
-/** Era files of a seed tree, by file name: `[{ file, eraSlug, eraId, items }]`. */
+/**
+ * The content seed files of a tree, each era's file followed by its story files
+ * (scripts/lib/story-files.mjs): `[{ file, eraSlug, eraId, items }]`.
+ */
 export async function loadEraFiles(seedRoot = SEED_ROOT, read = importDefault) {
   const dir = path.join(seedRoot, 'content');
   const names = readdirSync(dir)
     .filter((name) => name.endsWith('.mjs') && !name.startsWith('_'))
-    .sort();
+    .sort(byEraThenStory);
   const files = [];
   for (const file of names) {
     const data = await read(path.join(dir, file));
-    const eraSlug = data?.eraSlug ?? file.slice(0, -'.mjs'.length);
+    const eraSlug = data?.eraSlug ?? eraOfFile(file);
     files.push({ file, eraSlug, eraId: eraIdOf(eraSlug), items: data?.items ?? [] });
   }
   return files;

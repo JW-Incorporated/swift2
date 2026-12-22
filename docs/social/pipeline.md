@@ -90,8 +90,9 @@ repo secrets `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`. X posts can carry
 images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
-**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook and
-TikTok, with our own music, its own daily slot and its own records. Its
+**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook,
+TikTok and YouTube Shorts ([`youtube.md`](youtube.md), from 2026-12-20, uploaded by us
+through the YouTube Data API, off until the channel is signed in; private until Google's audit passes), with our own music, its own daily slot and its own records. Its
 switches: [`switching-on.md`](switching-on.md); its rules: [`reels.md`](reels.md).** A posted reel is not a photo post: it
 does not use the photo slot, count in a pair or get the Facebook cross-post below.
 
@@ -342,7 +343,7 @@ from the X API, not a bug: the account really does have ~0 followers.
 ## Peer review instead of the owner's ✅ (2026-12-17, owner decision)
 
 Every IG/X/Facebook-Page item in `social/queue/` (reels, carousels, stories, Tree's drafts, news, the series)
-posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: a human presses Post.
+posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are not part of this: Quen, the owner's local agent session, posts them (decision 2026-12-21).
 
 1. **Judge + review** (`social-draft-judge.yml` → `judge-drafts.mjs`, rules in `lib/peer-review.mjs`). Before
    judging, the workflow lays the poster's rolling records over main (`rolling-view.mjs`) and lists every other
@@ -353,6 +354,12 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      caption with word-bigram Jaccard ≥ `CAPTION_NEAR_IDENTICAL` (0.8), against posted records of the last
      `DUPLICATE_LOOKBACK_DAYS` (60), main's queue, other open draft PRs and the PR's own other files. The other
      half of the same post (same campaign, other platform) never counts. A hit fails with no model call.
+     A draft of another open PR that cannot post as it stands is left out (`cannotPostAsItStands` in
+     `lib/live-drafts.mjs`, 2026-12-22): the judge finally refused it, or its own deadline is over. Getting such a
+     draft out takes a new push, and every push is judged and duplicate-checked again, so the same post still
+     cannot go out twice; the run log names what was left out. Before this a refused draft blocked every other
+     draft on the same story for as long as its PR stayed open (#7850 sat refused for 71 hours; #7916 was held
+     against a carousel draft that could no longer post). Posted records and main's queue are compared as before.
      Otherwise Opus sees the `NEAREST_FOR_MODEL` (5) closest posts and answers `sameAsPast`.
    - **engaging** — Opus `engaging` ≥ `ENGAGING_MIN` (4) and the judge's `specific` ≥ 4.
    - **voice** — Opus `swiftieVoice` ≥ `VOICE_MIN` (4), `speaksAsTaylor` false, and the judge's `onVoice` ≥ 4.
@@ -360,18 +367,37 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    (`failedPeerChecks`). A model error or timeout fails the step, so nothing is dispatched. The rewrite pass,
    the two-runs-per-draft cap and "a changed body is judged again" are unchanged; a signed record from before
    the review is judged again.
-2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. (A piece that waits for the owner himself, a
-   claim or a hand-made exception, gets his approval message from `social-approval-notify.yml` instead.)
+2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. Nothing waits for the owner's ✅ (2026-12-21): a
+   claim backed by quotes or a hand-made exception reel is held to the strict bar (item 8) and then goes the same way.
 3. **Stamp** (`stamp-tree-auto.mjs`, main-only `social` environment). With `SOCIAL_JUDGE_KEY` set it requires a
    passing review on every file, re-runs the deterministic duplicate check against main as it is now, refuses
    under `SOCIAL_FREEZE`, keeps the 48h-ahead, allowed-files and check-drafts refusals, and mints
    `{ v: 4, kind: 'peer-review', by: 'judge:peer-review', verdict: verdictHash(critique.judge), … }`, HMAC-signed
    with `SOCIAL_APPROVAL_KEY` (`approvalSigPayload` appends `verdict` for this kind only; `tree-auto` stamps
-   verify as before). The workflow merges it. A claim backed by quotes and an owner-only exception reel still
-   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp. Right before
+   verify as before). The workflow merges it. A claim backed by quotes and a hand-made exception reel are stamped only by the
+   peer review (a `tree-auto` stamp is refused for them), at the strict bar of item 8; the "owner approves the first N"
+   count does not apply to a peer-review stamp. Right before
    the merge the workflow sends the heads-up (`peer-heads-up.mjs`: "passed peer review, posts at <time>; reply or ❌
    to stop it", bound to the stamp commit) and merges only when Discord took every message; anything else fails the
    run, and the stamp is removed.
+   **A failed approval is tried again, bounded, and never judged again** (2026-12-22, PR #7964). The run waits up
+   to 30 minutes for CI's `build` check to appear on the stamp commit: `build` is CI's last job, and a draft with a
+   picture under `apps/web/public/social/` takes the `build-full` path (7.7 to 12.5 minutes over 47 green runs on
+   2026-12-21/22; the old 10-minute wait failed about half of them). When a run fails after stamping it reverts the
+   stamp; the judge workflow sees that revert as its own commit, judges nothing (the signed record under it is
+   still the one for this body), and `approve-retry.mjs` sends approval again while fewer than
+   `MAX_APPROVE_ATTEMPTS` (3) attempts in a row have failed. At the bound the draft is held and the approval
+   channel gets one line ("Not posted: PR #N passed the review, but approving it failed 3 times in a row"); if
+   that line cannot be sent the judge run goes red.
+   **That judge run is the only thing that moves a draft after a failed approval, so the sweep watches it.** On
+   PR #7964 the run on the revert (50962684620) sat 19 minutes in the ffmpeg install, hit the job's 20-minute
+   limit and was cancelled; the sweep skipped the revert as a machinery commit, so nothing would ever have sent
+   approval again. Now `judge-target.mjs` treats a stamp-revert head like an unjudged draft for run counting
+   only: it starts the judge when no judge run for that head is running or has succeeded, at most two runs per
+   head (log line `dispatched approve-retry attempts=1/3`, or `approve-held attempts=3/3` when the run is only
+   there to tell the channel). Nothing is judged on that run. The ffmpeg install itself is bounded too: two
+   attempts under `sudo timeout`, 9 minutes for the step, so a stalled mirror gives a red run in minutes
+   (`revert-head-sweep.test.ts`).
 4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
    judge record on the item, and that its review passes. It also holds a peer-review item until
    `PEER_REVIEW_HOLD_MINUTES` (60) after the signed `approval.at`, whatever its `scheduledAt`: the veto window. The poll
@@ -384,6 +410,48 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    can post. An unreadable feedback ledger or a torn line is a warning.
 6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
    (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
+   **A peer-review hold gets the same one rewrite as a low score** (2026-12-22, `lib/rewrite-reasons.mjs`). A
+   caption held as not engaging or not in a fan's voice (`REWRITABLE_PEER_CHECKS`) used to get no rewrite, or one
+   that was never told about the peer check (#7897 passed 4/4/4/4 after its rewrite and was held on engaging 3).
+   Now the rewriter's `<judge>` block carries the reviewer's own reason in full (handed on through
+   `--reasons-out`, never committed) and its rubric lines; the result goes through the same judge and the same
+   peer review, and `critique.rewrite` still caps it at one. A planner's reel or carousel caption
+   (`captions/after-judge.mjs`) gets the same. If it is still refused, the same-day rescue
+   (`rescue-refused-draft.mjs`) and the planner's second try (`formats/place.mjs`) now count a hold on engaging
+   or voice as a refusal, and Tree's `refusedToday` carries the held-back line. A duplicate gets none of this:
+   new words do not make it another post.
+   **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,
+   `<!-- social-judge-verdict v1: {...} -->` (`lib/judge-verdict.mjs`): per draft, passed or held, the checks that
+   held it and the judge's reason. Each pass's line is the last line of its summary and holds every draft of the run (pass 2 carries what it did not judge again, `--carry`), so a reader takes only the last one of a comment. A hold that no score and no peer check explains is written as `unexplained` with what the gate said, never dropped. The daily
+   watchdog step "Judge pass-rate alarm" (`scripts/watchdog/check-judge-pass-rate.mjs`) reads these comments on the
+   `tree/draft/*` PRs of the last 14 days and opens `Watchdog: the social judge passes fewer than 60% of drafts`
+   when under 60% of the newest 12 judged drafts passed; the alert lists which checks held them and why, and
+   reaches the owner the same hour (class `escalate`). The bar is from the record: 72%, 87% and 71% per week
+   before 2026-12-17, and 33% to 58% over the newest 12 from 12-15 to 12-17, which nobody saw for four days.
+7. **One refused pair never strands the others** (2026-12-21, #7897). A draft PR clears as a whole, so one pair the
+   judge finally refused used to hold back every pair that had passed. When the final verdict refuses something and
+   at least one pair (grouped by `campaign`; a file with no campaign is its own group) cleared every judge score and
+   all three peer checks, `drop-refused-pairs.mjs` removes the refused pairs' files and their own pictures from the PR
+   branch (a `social: independent judge scores (refused pairs dropped, ...)` commit), comments what went, and
+   dispatches `social-tree-approve.yml` for the rest; kept files are untouched and approval re-verifies every signed
+   record. The rescue is skipped for that PR (the branch stays open for the approval); a draft with no cleared pair is
+   rescued as before. Trade-off: a split draft gives up its same-day rescue, so if approval later refuses the
+   remainder (for example a `scheduledAt` over 48h ahead) it waits for the stale-draft sweep.
+8. **Strict bar for a claim or a hand-made reel** (2026-12-21, owner decision). A piece with `claims`, or a reel made by
+   hand under an exception (`strictReview` in `lib/reel-item.mjs`), has no person look at it, so the visual judge answers
+   one more check in the same call, `everyFactSupported`: every date, name, number, duration and quote it shows is found
+   in the sources it was given (the stories, and for a hand-made reel the chapters of Blank Spaces from
+   `lib/owner-only-proof.mjs`), each unsupported one listed. It is stored as `critique.judge.review.facts`, signed with the
+   scores. The piece passes only with every fact supported, none listed, `specific` at
+   `STRICT_SPECIFIC_MIN` (5, against 4 for an ordinary post); every other score keeps the normal floor of 4. Only the facts
+   check and `specific` 5 are stricter. The piece's own words go to the judge in a `<piece>` block, outside `<reference>`,
+   which holds only the sources. A judge error, an empty source text, a missing source story
+   or a missing facts record is a hold, never a pass, and the channel gets the usual "held back: facts, ..." line. The
+   Discord message is the same heads-up with a veto; `SOCIAL_FREEZE`, the 48h rule, the caps, the signed stamps, the
+   content rules and the retired hashes of `lib/owner-only-reels.mjs` are unchanged.
+   A claim or hand-made piece judged before this check, with no `review.facts`, counts as not judged: the sweep
+   (`judge-target.mjs`, `needsFactsJudge`) dispatches the judge for it even when the PR head is the bot's own judge commit
+   (never a stamp), and once the record has `facts` it is not swept again.
 
 The owner's own ✅ keeps working as a manual override. Agents never write an `approval` key and never
 dispatch the poster.
@@ -409,6 +477,20 @@ all — they write a fact sheet to `social/inbox/`, and Tree drafts (or
 declines) any post from it in its own next daily run, under the same
 clearing path as every other post (Tree's own `social-tree-approve.yml`
 dispatch since 2026-10-09; a founder ✅ before that).
+
+**No bare-title intents (2026-12-19, issue #7535).** A fact sheet whose only
+content fact was the video title was an intent Tree could only decline — 2 of
+the week of 2026-12-07's 12 fast-lane declines (GMA 12-02, TODAY 12-06) said
+exactly that, because any caption written off an unwatched title would
+embellish it. The lane now stages an intent only when the feed gave something
+verified beyond the title: the channel's own `media:description`, scrubbed of
+URLs, chapter timestamps, hashtags and subscribe boilerplate and restated
+verbatim as `facts.videoDescription`, or first-party provenance when the
+upload is on Taylor's own channel (`all-uploads`). Everything else gets its
+intake issue and no intent — the slow lane still owns the video, and
+`official_youtube` notifications are unaffected. Gate:
+`hasContentBeyondTitle` in `scripts/appearance-discovery/lib/appearance-intent.mjs`;
+suppressions are counted as `bare-title (no intent)` in the run summary.
 
 ## Reply notifier (2026-10-01)
 

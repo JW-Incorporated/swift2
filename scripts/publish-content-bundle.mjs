@@ -67,10 +67,11 @@ export async function publishBundle({
   generatedAt,
   keepPrevious = false,
   appConfigPath = DEFAULT_APP_CONFIG_PATH,
+  resyncWith,
 } = {}) {
   // Validate first: an invalid config must fail the publish before anything is written.
   const appConfigBody = await readAppConfigBody(appConfigPath);
-  const { manifest, dir } = await writeBundle({ outRoot, resync, generatedAt });
+  const { manifest, dir } = await writeBundle({ outRoot, resync, generatedAt, resyncWith });
 
   if (!keepPrevious) {
     await mkdir(outRoot, { recursive: true });

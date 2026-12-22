@@ -11,6 +11,7 @@ import { LIMITS, patiently } from './limits.mjs';
 import { settled, siteFonts } from './loads.mjs';
 import { fitCards, unfitTitles } from './standing.mjs';
 import { installPageKit } from './page-kit.mjs';
+import { markRecorder } from '../lib/recorder-mark.mjs';
 import { expectedTitle, pageFault } from './page-check.mjs';
 
 const TITLE_WAIT_MS = 12_000;
@@ -129,6 +130,7 @@ export async function openStage(
   });
   const lost = new Map();
   await cacheNetwork(context, cacheDir, { lost });
+  await markRecorder(context);
   const page = await context.newPage();
   await page.clock.install();
   await page.addInitScript(installPageKit);

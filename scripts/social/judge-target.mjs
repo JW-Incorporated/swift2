@@ -22,32 +22,21 @@
 // sweep:   node judge-target.mjs sweep --repo OWNER/NAME [--dispatch]
 // others:  node judge-target.mjs others --pr N --repo OWNER/NAME --out FILE   (read-only)
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
-import { judgedContent } from './lib/reel-item.mjs';
+import { MAX_APPROVE_ATTEMPTS, failedAttempts, isMachineryCommit, isStampRevert } from './lib/machinery-commits.mjs';
+import { judgedContent, strictReview } from './lib/reel-item.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
 export const JUDGE_WORKFLOW = 'social-draft-judge.yml';
 /** Who may start a judge run by dispatch: the owner/Tree login, and this repo's own token (the sweep). */
 export const JUDGE_DISPATCHERS = ['sffan15-sys', 'github-actions[bot]'];
 export const MAX_DISPATCHES = 3;
-
-// The judge's own skip rule (social-draft-judge.yml, "Fetch the PR head as data"): a head commit
-// by github-actions[bot] whose subject is a judge commit, a rewrite commit or the tree-auto stamp.
-// social-draft-judge-workflow.test.ts pins this against the workflow text.
-export const MACHINERY_EMAIL = '41898282+github-actions[bot]@users.noreply.github.com';
-export const MACHINERY_SUBJECT_RE = /^social: (independent judge scores|judge rewrite|tree-auto approval stamp) /;
-// social-approval-poll.mjs's ✅ stamp commit (PR #7853: a judge run on it rewrote the record the stamp had just
-// signed, so the poster refused the item as edited after approval). That script commits as this plainer address.
-export const POLL_STAMP_EMAIL = 'github-actions[bot]@users.noreply.github.com';
-export const POLL_STAMP_SUBJECT_RE = /^social-approval: stamp /;
-export function isMachineryCommit({ email, subject }) {
-  const s = String(subject ?? '');
-  return (email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(s)) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
-}
+// Which head commits are the machinery's own: one rule, shared with approve-retry.mjs.
+export { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, POLL_STAMP_EMAIL, POLL_STAMP_SUBJECT_RE, STAMP_REVERT_SUBJECT_RE, isMachineryCommit } from './lib/machinery-commits.mjs';
 
 export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
 
@@ -99,7 +88,16 @@ export function listPages(ghApi, base, maxPages = 30) {
   throw new Error(`more than ${maxPages * 100} rows from ${base}`);
 }
 
-/** True when the draft carries a judge record for its CURRENT body (the bodyHash judge-drafts.mjs writes). */
+/**
+ * A claim or hand-made piece (strictReview) whose judge record has no facts check: judged before the strict bar
+ * (docs/decisions.md 2026-12-21), so it counts as not judged. Once the judge writes `review.facts` (supported or
+ * not) this is false, so a re-judged draft is never swept again.
+ */
+export const needsFactsJudge = (item) => Boolean(item) && !item.approval && strictReview(item) && !item?.critique?.judge?.review?.facts;
+/** Only our own judge commit may be judged on top of, and only for that: never a stamp (#7853). */
+const JUDGE_COMMIT_RE = /^social: (independent judge scores|judge rewrite) /;
+
+/** True when the draft carries a judge record for its CURRENT body (the bodyHash judge-drafts.mjs writes). Other callers (approval-prompt.mjs) rely on exactly this; the sweep adds needsFactsJudge. */
 export function hasCurrentJudgeRecord(item) {
   const judge = item?.critique?.judge;
   return Boolean(judge) && typeof judge === 'object' && judge.bodyHash === bodyHash(judgedContent(item));
@@ -141,6 +139,9 @@ export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
  * changed queue file lacks a current judge record; and of the runs that count for this head
  * (runsForHead): none is still running, and there is none, or exactly one that ended in failure,
  * cancelled or timed_out (one retry; never more than two judge runs per head commit).
+ * A stamp-revert head is the one machinery head that still needs the judge: nothing is judged on it, but that run
+ * alone sends approval again or says the draft is held (approve-retry.mjs). Cancelled, it stranded the draft
+ * (PR #7964, run 50962684620), so the same run cap covers it: none running or succeeded, two in all.
  */
 export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   let draft = false;
@@ -153,17 +154,23 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
     .filter((f) => f?.status !== 'removed' && QUEUE_RE.test(f?.filename ?? ''))
     .map((f) => f.filename);
   draft = files.length > 0;
-  if (isMachineryCommit({ email: head?.commit?.author?.email, subject })) return skip('machinery-head', r.pr);
+  const items = files.map((f) => readQueueItem(ghApi, repo, f, r.headSha));
+  // The one exception to the machinery-head skip: a strict piece judged before the facts check existed (social-draft-judge.yml allows it too).
+  const machinery = isMachineryCommit({ email: head?.commit?.author?.email, subject });
+  const reverted = isStampRevert(head);
+  if (machinery && !reverted && !(JUDGE_COMMIT_RE.test(subject) && items.some(needsFactsJudge))) return skip('machinery-head', r.pr);
   if (files.length === 0) return skip('no-queue-files', r.pr);
-  const unjudged = files.filter((f) => !hasCurrentJudgeRecord(readQueueItem(ghApi, repo, f, r.headSha)));
-  if (unjudged.length === 0) return skip('already-judged', r.pr);
+  const unjudged = files.filter((f, i) => !hasCurrentJudgeRecord(items[i]) || needsFactsJudge(items[i]));
+  if (!reverted && unjudged.length === 0) return skip('already-judged', r.pr);
   const committedAt = Date.parse(head?.commit?.committer?.date ?? '');
   if (!Number.isFinite(committedAt)) return skip('no-commit-date', r.pr);
   const counted = runsForHead(judgeRuns, { pr: r.pr, headRef: r.headRef, committedAt });
   if (counted.some((run) => run?.status !== 'completed')) return skip('judge-in-flight', r.pr);
   if (counted.length >= 2) return skip('judge-attempts-spent', r.pr);
   if (counted.length === 1 && ['success', 'skipped'].includes(counted[0]?.conclusion)) return skip('judge-ran-after-head', r.pr);
-  return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
+  if (!reverted) return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
+  const attempts = failedAttempts(listPages(ghApi, `repos/${repo}/pulls/${r.pr}/commits`));
+  return { pr: r.pr, decision: 'needs-judge', reason: `${attempts < MAX_APPROVE_ATTEMPTS ? 'approve-retry' : 'approve-held'} attempts=${attempts}/${MAX_APPROVE_ATTEMPTS}`, draft };
 }
 
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -256,7 +263,7 @@ function arg(argv, name) {
 async function main(argv) {
   const mode = argv[0];
   const repo = arg(argv, 'repo') ?? '';
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || !['resolve', 'sweep', 'others'].includes(mode)) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || !['resolve', 'sweep', 'others', 'needs-facts'].includes(mode)) {
     console.error('usage: judge-target.mjs resolve --pr N --repo OWNER/NAME | sweep --repo OWNER/NAME [--dispatch]');
     return 2;
   }
@@ -268,6 +275,12 @@ async function main(argv) {
     console.log(`judge-target: pr=${r.pr || '-'} ok=${r.ok} reason=${r.reason}${r.ok ? ` head_ref=${r.headRef} head_sha=${r.headSha}` : ''}`);
     if (r.error) console.error(`::error::judge-target: ${r.detail}`);
     return r.error ? 1 : 0;
+  }
+  if (mode === 'needs-facts') {
+    // Queue files read from the PR head as data: prints needs-facts=true when one is a strict piece with no facts check.
+    const items = argv.slice(1).filter((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--repo').map((f) => JSON.parse(readFileSync(f, 'utf8')));
+    console.log(`needs-facts=${items.some(needsFactsJudge)}`);
+    return 0;
   }
   if (mode === 'others') {
     const out = arg(argv, 'out');

@@ -93,9 +93,11 @@ export function piecesOf(records, posted, w) {
 /** Sum of per-day group counts pushed from the PC (`social/metrics/groups/<day>.json`). No file in the window = no data, never zero. */
 export function groupsBlock(days, w) {
   const mine = (days ?? []).filter((d) => d && inside(`${d.date}T12:00:00Z`, w));
-  if (!mine.length) return { offered: null, pressed: null, removals: null, warnings: null, days: 0, note: 'No data: the PC sent no counts this week (it may have been off).' };
+  if (!mine.length) return { offered: null, pressed: null, removals: null, warnings: null, readBack: null, stillUp: null, reactions: null, replies: null, days: 0, note: 'No data: the PC sent no counts this week (it may have been off).' };
   const sum = (k) => mine.reduce((a, d) => a + (num(d[k]) ?? 0), 0);
-  return { offered: sum('offered'), pressed: sum('pressed'), removals: sum('removals'), warnings: sum('warnings'), days: mine.length, note: null };
+  // What the comments were worth, only from days that say so: read back after posting, still up the next day, and the reactions and replies on those.
+  const worth = (k) => (mine.some((d) => num(d[k]) !== null) ? sum(k) : null);
+  return { offered: sum('offered'), pressed: sum('pressed'), removals: sum('removals'), warnings: sum('warnings'), readBack: worth('readBack'), stillUp: worth('stillUp'), reactions: worth('reactions'), replies: worth('replies'), days: mine.length, note: null };
 }
 
 /** Up to 10 recently posted pieces the Opus judge scored, one per campaign, without its scores. */

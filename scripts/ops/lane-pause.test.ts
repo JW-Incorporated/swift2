@@ -80,7 +80,7 @@ describe('paused lanes', () => {
   it('every reader is told about every switch, and an agent can flip each one', () => {
     const steps = ['bot-chat-poll.yml', 'watchdog.yml'].flatMap((f) =>
       Object.values(parse(read(f)).jobs as Record<string, { steps: { run?: string; env?: Record<string, string> }[] }>).flatMap((j) => j.steps),
-    ).filter((s) => /lane-pause\.mjs|clock-dispatch\.mjs/.test(s.run ?? ''));
+    ).filter((s) => /lane-pause\.mjs|clock-dispatch\.mjs|check-cadence\.mjs --alerts$/.test(s.run ?? ''));
     expect(steps).toHaveLength(4);
     for (const s of steps) {
       for (const n of SWITCHES) expect(s.env?.LANE_SWITCHES).toContain(`${n}=\${{ vars.${n} }}`);

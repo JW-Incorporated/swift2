@@ -69,8 +69,8 @@
   },
   "reels": {
     "maxPerPlatformPerDay": 1,
-    "maxPerPlatformPerWeek": 4,
-    "why": "2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13), and four a week (Monday to Sunday, UTC), which the planner and the poster both obey. Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
+    "maxPerPlatformPerWeek": 7,
+    "why": "2026-12-21: seven a week, was four (docs/decisions.md 2026-12-21): the Blank Spaces series takes three places, which left the planner one reel a week, too few to post or to learn from. Still one a day. 2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13), and four a week (Monday to Sunday, UTC), which the planner and the poster both obey. Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
   },
   "carousels": {
     "maxPerPlatformPerWeek": 1,

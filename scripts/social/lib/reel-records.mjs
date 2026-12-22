@@ -48,7 +48,7 @@ const keyOf = (r) => `${r.reelId}--${r.platform}`;
 
 /**
  * `{ published, troubles, waiting }`.
- *  published: one per piece and platform that is live: `{ ...piece, platform, postId, url, postedAt }`.
+ *  published: one per piece and platform that is live: `{ ...piece, platform, postId, url, postedAt, note? }`. `note` is the ledger note, e.g. a YouTube upload Google kept private.
  *  troubles:  one per piece and platform that was given up for good:
  *             `{ ...piece, platform, tries, at, reason }`. `tries` is 0 for a piece that was never sent.
  *  waiting:   approved pieces still in the queue: `{ ...piece, targets, approvedAt }`.
@@ -60,7 +60,7 @@ export function readReels(root) {
 
   const published = read('posted')
     .filter((r) => onPlatform(r) && time(r.postedAt) !== null)
-    .map((r) => ({ ...piece(r), platform: r.platform, postId: r.platformPostId ?? null, url: r.url ?? null, postedAt: r.postedAt }));
+    .map((r) => ({ ...piece(r), platform: r.platform, postId: r.platformPostId ?? null, url: r.url ?? null, postedAt: r.postedAt, ...(typeof r.note === 'string' ? { note: r.note } : {}) }));
   const live = new Set(published.map(keyOf));
   const troubles = read('failed')
     .filter((r) => onPlatform(r) && !live.has(keyOf(r)))

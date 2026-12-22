@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildReelReport, renderReelReport } from './reel-report.mjs';
 import { readReels } from './reel-records.mjs';
+import { isPrivateNote, privacyNote } from './platforms-youtube.mjs';
 import { readMetaAccess, updateHealth } from './reel-health.mjs';
 import { measuredPieces } from './reel-results.mjs';
 import { buildScorecard, renderScorecard } from '../weekly-scorecard.mjs';
@@ -98,6 +99,13 @@ describe('from the files to the scorecard', () => {
     expect(published).toMatchObject([{ reelId: 'a-b', platform: 'instagram', postId: '11', format: 'site-cut', durationSec: 15 }]);
     expect(troubles).toMatchObject([{ platform: 'tiktok', tries: 3, reason: 'failed 3 time(s): no' }]);
     expect(troubles).toHaveLength(1);
+  });
+  it('carries the ledger note of a posted piece, e.g. a YouTube upload Google kept private', () => {
+    put('posted/a-b--youtube.json', item({ platform: 'youtube', platformPostId: 'abcdefghijk', postedAt: new Date(ago(4)).toISOString(), url: 'https://x', note: privacyNote({ privacyStatus: 'private', uploadStatus: 'processed' }) }));
+    put('posted/a-b--instagram.json', live);
+    const { published } = readReels(root);
+    expect(isPrivateNote(published.find((p: { platform: string }) => p.platform === 'youtube')?.note)).toBe(true);
+    expect(published.find((p: { platform: string }) => p.platform === 'instagram')).not.toHaveProperty('note');
   });
   it('changes no file', () => {
     put('posted/a.json', live);

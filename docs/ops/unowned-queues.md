@@ -80,6 +80,9 @@ watchdog alert and posts a single line to `#longlive-tree`. Silent while
 `SOCIAL_FREEZE` is held (a founder's kill switch is not a fault). The exact
 2026-07/08 failure — a poster running perfectly while nothing lands — now
 reddens within a day instead of waiting for a metric to read zero.
+(2026-12-21: that daily 48h step missed a 70-hour outage and was replaced by the
+hourly 40h `scripts/watchdog/check-social-silence.mjs`, which also catches Tree
+running green while drafting nothing. The #longlive-tree line went with it.)
 
 Grouping the twelve by failure signature is what makes them legible, and it
 changes the reading completely:

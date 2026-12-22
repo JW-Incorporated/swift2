@@ -4,6 +4,11 @@
 // or slug that no longer opens anything, one that now opens a different story,
 // an alias removed or re-pointed, a withdrawn name brought back.
 //
+// It also holds the layout rule of docs/decisions.md 2026-12-21: an era file
+// (`<era>.mjs`) takes no new rows, because every new story added at its last
+// line made any two open content PRs conflict. A new story is its own file
+// (scripts/lib/story-files.mjs).
+//
 //   node scripts/check-story-urls.mjs [--base <ref>]
 //
 // Without --base it compares with the commit this branch left main at. CI
@@ -11,14 +16,15 @@
 // push to main, the commit the push replaced (ci.yml). There is no way to skip
 // it: a base that cannot be read is exit 2, never a pass.
 //
-// Exit codes: 0 = every old name still works; 1 = one does not; 2 = the check
-// itself could not run.
+// Exit codes: 0 = every old name still works and no era file grew; 1 = one
+// does not, or one did; 2 = the check itself could not run.
 import { rmSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runMain } from './lib/cli.mjs';
 import { mergeBaseWithMain, seedTreeAt } from './lib/seed-at-ref.mjs';
 import { loadTree } from './lib/seed-moments.mjs';
+import { eraFileGrowth } from './lib/story-files.mjs';
 import { storyHistoryErrors } from './lib/story-ledger-rules.mjs';
 
 /** The base ref named on the command line, else the commit this branch left main at. */
@@ -50,12 +56,15 @@ async function main() {
     console.error(`check-story-urls: BROKEN: could not read the base seed: ${error.message}`);
     return 2;
   }
+  // A new story is its own file; an era file that grew is refused here because this
+  // check already holds both trees (docs/decisions.md 2026-12-21).
+  const grown = eraFileGrowth(trees.base, trees.head);
+  for (const { message } of grown) console.error(`ERROR ${message}`);
   const errors = storyHistoryErrors(trees.base, trees.head);
   for (const { message } of errors) console.error(`ERROR ${message}`);
-  if (errors.length > 0) {
-    console.error(`check-story-urls: ${errors.length} name(s) published at ${ref} would break.`);
-    return 1;
-  }
+  if (errors.length > 0) console.error(`check-story-urls: ${errors.length} name(s) published at ${ref} would break.`);
+  if (grown.length > 0) console.error(`check-story-urls: ${grown.length} era file(s) took a new story; it goes in a story file.`);
+  if (errors.length > 0 || grown.length > 0) return 1;
   console.log(
     `check-story-urls: ${trees.base.moments.length} stories at ${ref}, ${trees.head.moments.length} now; every id, slug and alias still opens its story.`,
   );

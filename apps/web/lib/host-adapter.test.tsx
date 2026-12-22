@@ -19,7 +19,7 @@ vi.mock('next/image', () => ({
   ),
 }));
 
-import { WebImage, WebLink, createWebAdapter, createWebStorage } from './host-adapter';
+import { WebImage, WebLink, createWebAdapter, createWebStorage, webPushHost } from './host-adapter';
 
 const router = { push: vi.fn(), replace: vi.fn() };
 
@@ -142,5 +142,29 @@ describe('web host adapter', () => {
     vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site');
     expect(createWebAdapter(router).env.turnstileSiteKey).toBe('site');
     vi.unstubAllEnvs();
+  });
+});
+
+describe('webPushHost (settings 404 dead end)', () => {
+  it('rejects a failed prefs call with the HTTP code on status, so the driver can re-register on 404', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 404 })));
+    await expect(webPushHost.loadPrefs('d')).rejects.toMatchObject({ message: 'HTTP 404', status: 404 });
+    await expect(webPushHost.savePrefs('d', {})).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('hasSubscription: false with no service worker registration, true with a live subscription', async () => {
+    vi.stubGlobal('PushManager', function PushManager() {});
+    vi.stubGlobal('Notification', { permission: 'granted' });
+    const getRegistration = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { getRegistration } });
+    expect(await webPushHost.hasSubscription!()).toBe(false);
+    getRegistration.mockResolvedValue({ pushManager: { getSubscription: async () => ({ endpoint: 'e' }) } });
+    expect(await webPushHost.hasSubscription!()).toBe(true);
+    getRegistration.mockRejectedValue(new Error('blocked'));
+    expect(await webPushHost.hasSubscription!()).toBe(false);
+  });
+
+  afterEach(() => {
+    delete (navigator as { serviceWorker?: unknown }).serviceWorker;
   });
 });

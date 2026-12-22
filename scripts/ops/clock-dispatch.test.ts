@@ -113,14 +113,67 @@ describe('shadow report entries', () => {
   });
 });
 
+describe('weekday and date limits', () => {
+  const row = (w: string) => TABLE.find((e: { workflow: string }) => e.workflow === w);
+  const at = (w: string, iso: string, runs: object[] = []) => {
+    const gh = (args: string[]) => (args[0] === 'run' ? JSON.stringify(runs) : '');
+    return clockDispatch({ gh, repo: 'o/r', now: Date.parse(iso), log: () => {}, table: [row(w)] })[0].result;
+  };
+  const plan = 'routine-tree-weekly-plan.yml';
+  const title = 'routine-tree-weekly-plan (plan)';
+  it('starts the Monday plan on Monday after 10:00, or Tuesday if Monday was missed, once a week', () => {
+    expect(at(plan, '2026-12-21T09:59:00Z')).toBe('skipped');
+    expect(at(plan, '2026-12-21T10:01:00Z')).toBe('dispatched');
+    expect(at(plan, '2026-12-22T10:30:00Z')).toBe('dispatched');
+    expect(at(plan, '2026-12-23T12:00:00Z')).toBe('skipped');
+    expect(at(plan, '2026-12-22T10:30:00Z', [{ createdAt: '2026-12-21T10:03:00Z', event: 'workflow_dispatch', displayTitle: title }])).toBe('skipped');
+    expect(at(plan, '2026-12-28T10:01:00Z', [{ createdAt: '2026-12-21T23:00:00Z', event: 'schedule', displayTitle: title }])).toBe('dispatched');
+  });
+  it('retries the Monday plan once after a failed start, never twice, never while one runs', () => {
+    const failed = { createdAt: '2026-12-21T18:10:00Z', event: 'workflow_dispatch', displayTitle: title, conclusion: 'failure' };
+    expect(at(plan, '2026-12-21T19:30:00Z', [failed])).toBe('dispatched');
+    const retry = { createdAt: '2026-12-21T19:30:00Z', event: 'workflow_dispatch', displayTitle: title, conclusion: 'failure' };
+    expect(at(plan, '2026-12-21T20:30:00Z', [retry, failed])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: '' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: 'success' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, conclusion: 'cancelled' }])).toBe('skipped');
+    expect(at(plan, '2026-12-21T19:30:00Z', [{ ...failed, displayTitle: 'routine-tree-weekly-plan (replan)' }])).toBe('dispatched');
+  });
+  it('only rows that ask for it retry after a failure', () => {
+    const failed = { createdAt: '2026-10-06T11:50:00Z', event: 'schedule', conclusion: 'failure' };
+    const { gh, dispatched } = fakeGh({ 'a.yml': [failed] });
+    go(gh, [T[0]]);
+    expect(dispatched()).toEqual([]);
+  });
+  it('a mid-week replan never holds back the next Monday plan', () => {
+    const replan = { createdAt: '2026-12-27T20:00:00Z', event: 'workflow_dispatch', displayTitle: 'routine-tree-weekly-plan (replan)' };
+    expect(at(plan, '2026-12-28T10:01:00Z', [replan])).toBe('dispatched');
+  });
+  it('runs the TikTok test on 2026-12-21 only, once', () => {
+    const w = 'social-tiktok-rehearsal.yml';
+    expect(at(w, '2026-12-21T14:40:00Z')).toBe('skipped');
+    expect(at(w, '2026-12-21T14:42:00Z')).toBe('dispatched');
+    expect(at(w, '2026-12-21T16:00:00Z', [{ createdAt: '2026-12-21T14:45:00Z', event: 'schedule', displayTitle: 'x' }])).toBe('skipped');
+    expect(at(w, '2026-12-22T15:00:00Z')).toBe('skipped');
+  });
+  it('holds the Thursday loop until 2026-12-31 and to Thursdays after 14:07', () => {
+    const w = 'routine-fable-thursday-learning.yml';
+    expect(at(w, '2026-12-24T15:00:00Z')).toBe('skipped');
+    expect(at(w, '2026-12-31T14:00:00Z')).toBe('skipped');
+    expect(at(w, '2026-12-31T14:08:00Z')).toBe('dispatched');
+    expect(at(w, '2027-01-01T15:00:00Z')).toBe('skipped');
+  });
+});
+
 describe('clock-table.json', () => {
   const root = path.resolve(__dirname, '../..');
   it('names only real, dispatchable workflows', () => {
     expect(TABLE.map((e: { workflow: string }) => e.workflow)).toEqual([
       'bot-failure-triage.yml', 'watchdog.yml', 'routine-marjorie-ops.yml', 'news-worker.yml',
       'routine-news-triage.yml', 'routine-tree-daily-draft.yml', 'routine-vault-run.yml', 'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
-      'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'concert-photo-sourcing.yml',
+      'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'social-event-dispatch.yml', 'social-reply-notifier.yml', 'concert-photo-sourcing.yml',
       'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml', 'social-reel-planner.yml', 'social-format-planner.yml', 'social-format-planner.yml', 'social-series-drafts.yml',
+      'routine-tree-weekly-plan.yml', 'growth-snapshot.yml', 'social-new-on-site.yml', 'routine-fable-thursday-learning.yml', 'social-tiktok-rehearsal.yml',
     ]);
     for (const e of TABLE) {
       const f = path.join(root, '.github/workflows', e.workflow);

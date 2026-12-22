@@ -63,14 +63,12 @@ export function ownerApproved(record, key) {
 /**
  * Null when Tree may approve a piece of this `kind` now, else `{ reason, wait }`; `wait` = nothing is wrong, it is
  * the owner's turn. `posted` are the records of social/posted on main. A piece on three platforms counts once, and only for its own format.
- * `peerReviewed`: the stamp will be a peer-review one (docs/decisions.md 2026-12-17), which replaces the owner's first approvals;
- * a claim and a hand-made exception still wait for him.
+ * `peerReviewed`: the stamp will be a peer-review one (docs/decisions.md 2026-12-17), which replaces the owner's first approvals.
+ * A claim and a hand-made exception no longer wait for him either (2026-12-21); the peer review holds them to the strict bar instead.
  */
-export function treeReelRefusal({ kind = 'reel', claims = false, ownerOnly = false, posted, key, judgeKey, peerReviewed = false }) {
+export function treeReelRefusal({ kind = 'reel', posted, key, judgeKey, peerReviewed = false }) {
   if (!REEL_PLAN_ACCEPTED) return { wait: false, reason: `a ${kind} is not approved by this workflow; nobody has decided yet that it may be` };
   if (!judgeKey) return { wait: false, reason: `a ${kind} needs the independent judge, and SOCIAL_JUDGE_KEY is missing` };
-  if (claims) return { wait: true, reason: 'waiting for the owner: it backs a big claim with quotes, and only he may approve that' };
-  if (ownerOnly) return { wait: true, reason: `waiting for the owner: this ${kind} was made by hand under an exception, and only he may approve it` };
   if (peerReviewed) return null;
   // His yes to a hand-made exception says nothing about what the planner makes, so it does not bring Tree's turn closer.
   const pieces = new Set(posted.filter((r) => r.mediaKind === kind && !ownerOnlyReel(r) && ownerApproved(r, key)).map(FORMATS[kind].idOf));

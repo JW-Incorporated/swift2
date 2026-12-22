@@ -175,6 +175,10 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
   const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, earlier: [], world })) as { slots: Slot[] };
   const item: Loose = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose);
   expect(item).toMatchObject({ mediaKind: 'reel', format: 'on-this-day', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook', 'tiktok'], media: [`/social/library/reels/${item.reelId}.jpg`] });
+  // YouTube only with its switch on at planning time (lib/youtube-rollout.mjs), before TikTok so that opening the draft keeps the order.
+  const piece = slots.find((s) => s.kind === 'on-this-day')!.piece;
+  expect((queueItem(piece, item.video, { YOUTUBE_ENABLED: 'true' }) as Loose).targets).toEqual(['instagram', 'facebook', 'youtube', 'tiktok']);
+  expect((queueItem(piece, item.video, { YOUTUBE_ENABLED: 'yes' }) as Loose).targets).toEqual(['instagram', 'facebook', 'tiktok']);
   expect(item.reelId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   expect(item.onScreenText.slice(0, 2)).toEqual(['her first No. 1', '19 years ago today']);
   for (const field of ['approval', 'platform', 'critique']) expect(item).not.toHaveProperty(field);

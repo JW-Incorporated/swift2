@@ -8,6 +8,10 @@
 //                judge's `specific` >= JUDGE_MIN_SCORE.
 //   voice      - a real fan, never a brand, an AI or Taylor herself. model score >= VOICE_MIN, no
 //                speaking as Taylor, and the judge's `onVoice` >= JUDGE_MIN_SCORE.
+// A piece that backs a claim with quotes, or was made by hand under an exception (strictReview in lib/reel-item.mjs), has
+// no person tick it (docs/decisions.md 2026-12-21), so it must also clear a stricter bar: the judge confirmed every
+//   facts      - every date, name, duration and quote it shows is backed by the sources it was given (`review.facts`),
+//                with nothing unsupported listed, and the judge's `specific` is at least STRICT_SPECIFIC_MIN. No facts record = held.
 // The record (`critique.judge.review`) holds the raw facts; whether it passes is always computed
 // here from those facts and the thresholds below, never read from a stored flag. It sits inside
 // the judge record, so the judge's HMAC signs it and a body change voids it with the scores.
@@ -23,6 +27,8 @@ export const ENGAGING_MIN = 4;
 export const VOICE_MIN = 4;
 const JUDGE_FLOOR = 4; // JUDGE_MIN_SCORE in judge-rubric.mjs; duplicated to keep this file import-free (pinned by a test)
 export const PEER_CHECKS = ['duplicate', 'engaging', 'voice'];
+/** The strict bar's `specific` score: above the normal JUDGE_FLOOR, since nobody else looks at the facts. */
+export const STRICT_SPECIFIC_MIN = 5;
 // Every note and duplicate reason ends up in a public PR comment and the channel: short, and no campaign names.
 const NOTE_MAX = 120;
 
@@ -147,11 +153,12 @@ export const PEER_REVIEW_SCHEMA = {
 
 const stripTags = (v) => String(v ?? '').replace(/<\/?(?:caption|past|post)>/gi, '');
 
-export function buildPeerReviewUserMessage({ platform, body, nearest = [], now = new Date() }) {
+/** `piece` says what the words are when they are not a caption (a story: lib/story-rubric.mjs); it is our own text, never the draft's. */
+export function buildPeerReviewUserMessage({ platform, body, nearest = [], now = new Date(), piece = '' }) {
   const past = nearest.length
     ? nearest.map((p, i) => `<post>\n${i + 1}. ${p.platform ?? ''} ${String(p.postedAt ?? '').slice(0, 10)}\n${stripTags(p.body)}\n</post>`).join('\n')
     : '(no posts in the last 60 days)';
-  return [`TODAY (UTC): ${new Date(now).toISOString().slice(0, 10)}`, `PLATFORM: ${platform}`, '<caption>', stripTags(body), '</caption>', '<past>', past, '</past>'].join('\n');
+  return [`TODAY (UTC): ${new Date(now).toISOString().slice(0, 10)}`, `PLATFORM: ${platform}`, ...(piece ? [`PIECE: ${piece}`] : []), '<caption>', stripTags(body), '</caption>', '<past>', past, '</past>'].join('\n');
 }
 
 /** The model's answer, or null when it is not exactly the schema's shape. */
@@ -165,17 +172,20 @@ export function parsePeerReview(data) {
     voice: v.swiftieVoice,
     speaksAsTaylor: v.speaksAsTaylor,
     notes: { duplicate: oneLine(v.sameAsPast_reason), engaging: oneLine(v.engaging_reason), voice: oneLine(v.swiftieVoice_reason) },
+    // In full, for this run's rewrite pass only (lib/rewrite-reasons.mjs); buildReviewRecord keeps the short notes.
+    reasons: { duplicate: String(v.sameAsPast_reason ?? ''), engaging: String(v.engaging_reason ?? ''), voice: String(v.swiftieVoice_reason ?? '') },
   };
 }
 
 /** `critique.judge.review`. `hit` = the deterministic duplicate reason (then `model` is null: it was not asked). */
-export function buildReviewRecord({ hit = null, model = null }) {
-  if (hit) return { v: PEER_REVIEW_VERSION, duplicateHit: oneLine(hit), sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null, notes: {} };
-  return { v: PEER_REVIEW_VERSION, duplicateHit: null, sameAsPast: model.sameAsPast, engaging: model.engaging, voice: model.voice, speaksAsTaylor: model.speaksAsTaylor, notes: model.notes };
+export function buildReviewRecord({ hit = null, model = null, facts = null }) {
+  const withFacts = facts ? { facts: { supported: facts.supported === true, unsupported: oneLine(facts.unsupported) } } : {};
+  if (hit) return { v: PEER_REVIEW_VERSION, duplicateHit: oneLine(hit), sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null, notes: {}, ...withFacts };
+  return { v: PEER_REVIEW_VERSION, duplicateHit: null, sameAsPast: model.sameAsPast, engaging: model.engaging, voice: model.voice, speaksAsTaylor: model.speaksAsTaylor, notes: model.notes, ...withFacts };
 }
 
-/** `[{ check, why }]` for every peer check this judge record fails; empty = all three pass. */
-export function failedPeerChecks(judge) {
+/** `[{ check, why }]` for every peer check this judge record fails; empty = all pass. `strict` adds the facts check (see the top of this file). */
+export function failedPeerChecks(judge, { strict = false } = {}) {
   const r = judge?.review;
   if (!r || typeof r !== 'object' || Array.isArray(r) || r.v !== PEER_REVIEW_VERSION) return PEER_CHECKS.map((check) => ({ check, why: 'no peer review on record' }));
   const scores = judge.scores ?? {};
@@ -188,14 +198,19 @@ export function failedPeerChecks(judge) {
   if (r.speaksAsTaylor !== false) out.push({ check: 'voice', why: r.speaksAsTaylor === true ? 'it speaks as Taylor' : 'not reviewed' });
   else if (!(Number.isInteger(r.voice) && r.voice >= VOICE_MIN)) out.push({ check: 'voice', why: `${r.voice}/5, needs ${VOICE_MIN}${notes.voice ? ` (${notes.voice})` : ''}` });
   else if (!(scores.onVoice >= JUDGE_FLOOR)) out.push({ check: 'voice', why: `judge onVoice ${scores.onVoice}/5, needs ${JUDGE_FLOOR}` });
+  if (strict) {
+    const f = r.facts;
+    if (!f || typeof f !== 'object' || f.supported !== true) out.push({ check: 'facts', why: f?.supported === false ? `unsupported: ${f.unsupported || 'a fact is not backed by the sources'}` : 'the facts were not checked against the sources' });
+    else if (!(scores.specific >= STRICT_SPECIFIC_MIN)) out.push({ check: 'facts', why: `judge specific ${scores.specific}/5, needs ${STRICT_SPECIFIC_MIN} for a piece nobody else ticks` });
+  }
   return out;
 }
 
-export const peerReviewPassed = (judge) => failedPeerChecks(judge).length === 0;
+export const peerReviewPassed = (judge, opts) => failedPeerChecks(judge, opts).length === 0;
 
 /** The one-line "held back" notice for a draft that failed: the first failing check and why. */
-export function heldBackLine(judge) {
-  const [first] = failedPeerChecks(judge);
+export function heldBackLine(judge, opts) {
+  const [first] = failedPeerChecks(judge, opts);
   return first ? oneLine(`held back: ${first.check}, ${first.why}`) : null;
 }
 

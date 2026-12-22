@@ -127,8 +127,10 @@ describe('rewrite gate parity with checkDraft', () => {
   // Caption-dependent, covered by the gate's own narrower check, not by the real function:
   // checkCrossPostCopy by the sibling-similarity check (this run's targets only, same threshold;
   // a sibling outside the run is not compared, #7459), checkLength by the PLATFORM_RULES limit,
-  // checkStoryLink by the link-set lock (a rewrite keeps exactly the links the draft passed with).
-  const APPROXIMATED = ['checkCrossPostCopy', 'checkLength', 'checkStoryLink'];
+  // checkStoryLink and checkUtmCampaign by the link-set lock (a rewrite keeps exactly the links
+  // the draft passed with, query string and all, and never touches `campaign` — so a rewrite can
+  // neither introduce nor repair a Rule 6a utm_campaign mismatch).
+  const APPROXIMATED = ['checkCrossPostCopy', 'checkLength', 'checkStoryLink', 'checkUtmCampaign'];
   const NOT_CAPTION_DEPENDENT = [
     'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkFastLaneDisplacement',
     'checkNewsExtra', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',

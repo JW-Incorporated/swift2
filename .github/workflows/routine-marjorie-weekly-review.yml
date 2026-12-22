@@ -94,6 +94,7 @@ jobs:
     needs: collect
     uses: ./.github/workflows/routine-template.yml
     with:
+      allowed_bots: github-actions # a run another workflow starts on GITHUB_TOKEN (home clock, retry) is the bot; claude-code-action refuses it otherwise
       routine_name: "Marjorie — weekly growth review"
       prompt_file: docs/agents/runner-prompts/marjorie-weekly-review.md
       model: claude-opus-5-5

@@ -6929,6 +6929,22 @@
       "sha256": "88c6906018466764499dd78e0b01b92bd08b7cc21e5ed70251a0f8b4650aa746"
     },
     {
+      "id": "wikimedia-135977370",
+      "mediaPath": "/social/library/photos/wikimedia-135977370.jpg",
+      "credit": "Paolo V (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_(53109971784).jpg",
+      "alt": "American singer-songwriter Taylor Swift on the Eras Tour concert at Sofi Stadium in Inglewood, CA, Aug 9 2023",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "red"
+      ],
+      "width": 1435,
+      "height": 2048,
+      "bytes": 192569,
+      "sha256": "17372f367bae49d58ac8bf6cf7d1a97c18438bcd6de7adc952ca617458d221b8"
+    },
+    {
       "id": "wikimedia-135977642",
       "mediaPath": "/social/library/photos/wikimedia-135977642.jpg",
       "credit": "Paolo V (CC BY 2.0), via Wikimedia Commons",

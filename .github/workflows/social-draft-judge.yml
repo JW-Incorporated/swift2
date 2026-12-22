@@ -68,6 +68,9 @@
 # checks reported on the branch", and the run reverted the stamp and closed
 # the draft. Skipping writes no judge record, so it can never let an unjudged
 # caption through: it only declines to move a head that approval has pinned.
+# The revert of a failed approval stamp is one of those commits too (PR #7964, 2026-12-22): nothing is judged
+# on it, and scripts/social/approve-retry.mjs sends approval again a bounded number of times. That makes this
+# run the only thing that moves such a draft, so the sweep starts it again when it was cancelled or never ran.
 #
 # Peer review (docs/decisions.md 2026-12-17): the same judge run also gives every draft the three
 # peer checks of scripts/social/lib/peer-review.mjs (not a duplicate, engaging, Swiftie voice), the
@@ -143,6 +146,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       refused: ${{ steps.verdict.outputs.refused }}
+      dropped: ${{ steps.dropcommit.outputs.pushed }}
       pr: ${{ needs.resolve.outputs.pr }}
     # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
@@ -200,14 +204,40 @@ jobs:
           # out from under its build wait and kills the draft.
           HEAD_AUTHOR=$(git log -1 --format=%ae "$HEAD_SHA")
           HEAD_SUBJECT=$(git log -1 --format=%s "$HEAD_SHA")
+          # A failed social-tree-approve run takes its stamp back with a revert. The judge record under it is still
+          # the signed one for this body, so it is never judged again: judging it again passed it again and sent
+          # approval again, with no bound (PR #7964, 2026-12-22). The steps below send approval again, bounded.
+          if [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] && [[ "$HEAD_SUBJECT" =~ ^Revert\ \"social:\ tree-auto\ approval\ stamp\  ]]; then
+            echo "head commit $HEAD_SHA takes back a failed approval stamp; not judging again."
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            echo "stamp_reverted=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # The poll's ✅ stamp commits as the plainer bot address; judging on it voids the stamp (PR #7853).
           if { [ "$HEAD_AUTHOR" = "41898282+github-actions[bot]@users.noreply.github.com" ] \
             && [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite|tree-auto\ approval\ stamp)\  ]]; } \
             || { [ "$HEAD_AUTHOR" = "github-actions[bot]@users.noreply.github.com" ] \
             && [[ "$HEAD_SUBJECT" =~ ^social-approval:\ stamp\  ]]; }; then
-            echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
-            echo "count=0" >> "$GITHUB_OUTPUT"
-            exit 0
+            # The one exception (docs/decisions.md 2026-12-21): a claim or hand-made piece judged before the strict facts check
+            # existed has no `review.facts`, so it is judged again even on top of our own judge commit. Once the judge has
+            # written its facts record this is false, so it cannot loop. The files are read as data only.
+            # Only on our own judge commit, never on a stamp: judging on top of a stamp voids it (PR #7853).
+            [[ "$HEAD_SUBJECT" =~ ^social:\ (independent\ judge\ scores|judge\ rewrite)\  ]] || { echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."; echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; }
+            STALE="$RUNNER_TEMP/stale-check"
+            mkdir -p "$STALE"
+            gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status != "removed") | .filename' | while IFS= read -r f; do
+              [[ "$f" =~ ^social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json$ ]] || continue
+              git show "$HEAD_SHA:$f" > "$STALE/$(basename "$f")" || true
+            done
+            shopt -s nullglob
+            STALE_FILES=("$STALE"/*.json)
+            NEEDS="$(node scripts/social/judge-target.mjs needs-facts --repo "$REPO" "${STALE_FILES[@]}")"
+            if ! grep -q '^needs-facts=true$' <<<"$NEEDS"; then
+              echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
+              echo "count=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "head commit $HEAD_SHA is ours, but a strict piece has no facts check yet; judging it again."
           fi
           # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
           if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
@@ -224,6 +254,22 @@ jobs:
           done
           echo "count=$(wc -l < "$RUNNER_TEMP/files.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
 
+      # After a stamp revert: approval is sent again without judging again, at most MAX_APPROVE_ATTEMPTS times in a
+      # row (scripts/social/approve-retry.mjs counts the reverts at the tip of the branch). Past that the draft is
+      # held and the approval channel gets one line; a line that cannot be sent fails this step.
+      - name: Decide whether approval is sent again after a failed attempt
+        id: reapprove
+        if: steps.pin.outputs.stamp_reverted == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: node scripts/social/approve-retry.mjs --pr "$PR" --repo "$REPO" --notify
+      - name: Send approval again (bounded)
+        if: steps.reapprove.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
+
       # What the peer review's duplicate check compares against (lib/peer-review.mjs): the poster's newest
       # posted records over main's, and the drafts of every other open draft PR. Data only.
       - name: Gather posted history and the other open drafts for the duplicate check
@@ -236,14 +282,28 @@ jobs:
           node scripts/social/judge-target.mjs others --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/others.json"
 
       # Only a reel needs these: the judge looks at frames of the video (lib/reel-judge.mjs).
+      # Bounded: on PR #7964 (run 50962684620) the install sat here for 19 minutes, the job's 20 ran out and the run
+      # was cancelled. Now it gives up in minutes and the run is red, which the sweep retries once.
+      # `sudo timeout`, never `timeout sudo`: only root may signal the root process.
       - name: ffmpeg and ffprobe, when a reel is in the draft
         if: steps.pin.outputs.count != '0'
+        timeout-minutes: 9
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           if grep -Eq '"mediaKind": *"reel"' "${FILES[@]}" && ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+            for attempt in 1 2; do
+              if sudo timeout --kill-after=10 60 apt-get update -qq \
+                && sudo timeout --kill-after=10 170 apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; then
+                break
+              fi
+              if [ "$attempt" -eq 2 ]; then
+                echo "::error::ffmpeg could not be installed in 2 bounded attempts" >&2
+                exit 1
+              fi
+              echo "::warning::the ffmpeg install stalled or failed (attempt $attempt); trying once more"
+              sleep 5
+            done
           fi
 
       - name: Judge the captions
@@ -285,7 +345,7 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           node scripts/social/judge-drafts.mjs --pass 2 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary-2.md" \
-            --judged-out "$RUNNER_TEMP/judged2.json" --already "$RUNNER_TEMP/judged.json" "${FILES[@]}"
+            --judged-out "$RUNNER_TEMP/judged2.json" --already "$RUNNER_TEMP/judged.json" --carry "$RUNNER_TEMP/judge-summary.md" "${FILES[@]}"
 
       # Separate step: ONLY SOCIAL_JUDGE_KEY is in its env (no Claude token, never SOCIAL_APPROVAL_KEY).
       # Signs exactly the records the judge step wrote this run. Without the key the records stay
@@ -341,25 +401,15 @@ jobs:
             [ -s "$RUNNER_TEMP/$f" ] && { cat "$RUNNER_TEMP/$f" >> "$RUNNER_TEMP/judge-comment.md"; echo >> "$RUNNER_TEMP/judge-comment.md"; }
           done
           if [ -s "$RUNNER_TEMP/judge-comment.md" ]; then
-            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
+            # This comment is the only lasting record of a hold (the PR closes unmerged) and what the daily pass-rate
+            # alarm counts, so try twice and say so when it is lost. Never fail here: the approval dispatch comes next.
+            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" \
+              || { sleep 10; gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md"; } \
+              || echo "::warning::The judge's verdict could not be written to PR #$PR. Its reasons are in this run's log only, and the pass-rate alarm will not count this run."
           fi
 
-      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Only a
-      # piece that still waits for the owner himself (a claim, a hand-made exception reel) gets his approval
-      # message here, for this commit, because the approval run stamps nothing for it.
-      - name: Send the owner the message of a piece only he may approve
-        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
-        env:
-          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: |
-          set -euo pipefail
-          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          # Capture first: a crash must fail this step, never read as "nothing waits for the owner".
-          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
-          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
-            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
-          fi
-
+      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Nothing waits
+      # for the owner's tick any more, not even a claim or a hand-made reel (docs/decisions.md 2026-12-21).
       - name: Dispatch social-tree-approve once every score and the peer review clear
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
         env:
@@ -389,6 +439,45 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" --held "${FILES[@]}"
+      # One refused pair must not strand the pairs that cleared (2026-12-21, #7897). Only after the final
+      # verdict refused something AND at least one pair cleared every judge and peer-review check: the refused
+      # pairs' files leave this PR (scripts/social/drop-refused-pairs.mjs; kept files are untouched, still carrying
+      # their own signed judge records) and the remainder goes to approval exactly like a clean sweep. Nothing is
+      # merged, stamped or approved here, and a draft with no cleared pair is left to the rescue as before.
+      - name: Drop the refused pairs so the cleared ones can still post
+        id: drop
+        if: steps.verdict.outputs.refused == 'true'
+        # A crash here must never cost the same-day rescue: the job's `dropped` output (what skips the rescue) is the push.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          node scripts/social/drop-refused-pairs.mjs --summary "$RUNNER_TEMP/drop-summary.md" "${FILES[@]}"
+      - name: Commit the removal of the refused pairs to the PR branch
+        id: dropcommit
+        if: steps.drop.outputs.dropped == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pr"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- social/queue apps/web/public/social
+          git diff --cached --name-status | grep -Ev '^D\s+(social/queue/[A-Za-z0-9][A-Za-z0-9._-]*\.json|apps/web/public/social/[A-Za-z0-9._/-]+\.(png|jpg|jpeg|json))$' && { echo "::error::the drop commit holds something other than removed queue files and their pictures" >&2; exit 1; } || true
+          git diff --cached --quiet && { echo "::error::nothing staged after the drop" >&2; exit 1; } || true
+          git commit -m "social: independent judge scores (refused pairs dropped, PR #$PR)"
+          git push origin "HEAD:refs/heads/$HEAD_REF"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Comment which pairs were dropped
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/drop-summary.md" || true
+      - name: Dispatch social-tree-approve for the pairs that cleared
+        if: steps.dropcommit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
       - name: Upload the judge summaries for the rescue job
         if: steps.verdict.outputs.refused == 'true'
         uses: actions/upload-artifact@v7
@@ -404,7 +493,7 @@ jobs:
   # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
   rescue:
     needs: judge
-    if: needs.judge.outputs.refused == 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
+    if: needs.judge.outputs.refused == 'true' && needs.judge.outputs.dropped != 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

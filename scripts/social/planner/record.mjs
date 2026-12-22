@@ -5,8 +5,9 @@ import { addDays } from './due.mjs';
 import { filmBeats } from './film-beats.mjs';
 import { madeWith, reelIdOf } from './memory.mjs';
 import { plannedTargets } from '../lib/tiktok-rollout.mjs';
+import { withYouTube } from '../lib/youtube-rollout.mjs';
 
-/** Every piece goes here. TikTok joins by date (lib/tiktok-rollout.mjs). */
+/** Every piece goes here. TikTok joins by date (lib/tiktok-rollout.mjs), YouTube by its switch (lib/youtube-rollout.mjs). */
 export const TARGETS = ['instagram', 'facebook'];
 /** First moment a piece may go out, UTC: late morning in New York for a dated one, so "today" is true everywhere in the States. */
 const HOUR = { week: 'T17:00:00Z', 'on-this-day': 'T15:00:00Z', clue: 'T20:00:00Z', 'site-cut': 'T20:00:00Z' };
@@ -23,7 +24,7 @@ const printed = ({ scene, label, credit, start, end, lines = [] } = {}) => (scen
 const wordsShown = ({ text, shots, scenes }) => [...text, ...shots.flatMap(({ at, scene }) => printed(scenes[scene]).map((lines) => ({ at, lines })))]
   .sort((a, b) => a.at - b.at).map(({ lines }) => lines.join(' ').replaceAll('*', ''));
 
-export function queueItem({ candidate, choice, reel, facts, caption, opening }, video) {
+export function queueItem({ candidate, choice, reel, facts, caption, opening }, video, env = process.env) {
   const reelId = reelIdOf(reel.id);
   const scheduledAt = candidate.date + HOUR[candidate.kind];
   return {
@@ -31,7 +32,7 @@ export function queueItem({ candidate, choice, reel, facts, caption, opening }, 
     reelId,
     // Without it the piece is measured but teaches the weekly mix nothing (docs/social/results.md).
     format: FORMAT_NAMES[candidate.kind],
-    targets: plannedTargets(TARGETS, scheduledAt),
+    targets: plannedTargets(withYouTube(TARGETS, env), scheduledAt),
     timing: candidate.timing,
     scheduledAt,
     ...(candidate.timing === 'dated' ? { expiresAt: endOf(candidate) } : {}),
@@ -42,7 +43,8 @@ export function queueItem({ candidate, choice, reel, facts, caption, opening }, 
     onScreenText: wordsShown(reel),
     // Shot by shot what the viewer sees, for the caption writer (captions/brief.mjs). The judge does not read it.
     film: filmBeats(reel, facts.stories),
-    sources: [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
+    // What is on screen and nothing else. `facts.shown` is a film that shows no story at all (a run through the Clue Web).
+    sources: facts.shown ?? [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
     campaign: `reel:${candidate.kind}`,
     why: `Made by the reel planner: ${candidate.kind}, told as "${choice.structure}${choice.order ? `: ${choice.order}` : ''}".`,
     // What memory.mjs reads back, so the next pieces sound, look and begin another way.

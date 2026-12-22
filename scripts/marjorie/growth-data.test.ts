@@ -9,7 +9,7 @@ import { followerDeltas, postsSummary, weekWindow, trafficSection, contentSummar
 // @ts-expect-error — plain .mjs module, no type declarations
 import { keywordsOf, referencesIssue, textMatches, timeSensitiveCoverage, treeAsksSummary } from './lib/growth-coverage.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { fetchTraffic, NO_TOKEN_NOTE } from './lib/growth-traffic.mjs';
+import { BREAKDOWN_LIMIT, fetchTraffic, NO_TOKEN_NOTE, searchEngineOf, summarizePaths, summarizeSearch } from './lib/growth-traffic.mjs';
 
 const NOW = Date.parse('2026-09-30T12:00:00Z');
 const win = weekWindow(undefined, NOW);
@@ -292,5 +292,130 @@ describe('social.byCampaign (S3)', () => {
     expect(degraded.traffic).toMatchObject({ visitors: 4, topCampaigns: null });
     expect(degraded.traffic.campaignNote).toMatch(/HTTP 403/);
     expect(JSON.stringify(degraded)).not.toContain('tok_SECRET');
+  });
+});
+
+describe('search and findable traffic (#7747)', () => {
+  const ctx = { token: 'tok_SECRET', projectId: 'prj_1', win };
+  const ok = (data: unknown) => ({ ok: true, status: 200, json: async () => ({ data }) });
+  /** The module's top-10 row count, which marks a call as narrow rather than wide. */
+  const TOP_N = 10;
+  // 12 era/story rows, so the sums can only be right if every row is counted, not the top 10.
+  const paths = [
+    ...Array.from({ length: 7 }, (_, i) => ({ requestPath: `/story/s${i}`, pageviews: 2, visitors: 2 })),
+    { requestPath: '/story/with-query?utm_source=x', pageviews: 3, visitors: 3 },
+    { requestPath: '/era/folklore', pageviews: 4, visitors: 4 },
+    { requestPath: '/era/1989/songs', pageviews: 1, visitors: 1 },
+    { requestPath: '/privacy', pageviews: 6, visitors: 6 },
+    { requestPath: '/support/app', pageviews: 2, visitors: 2 },
+    { requestPath: '/', pageviews: 30, visitors: 25 },
+    { requestPath: 'Others', pageviews: 9, visitors: 9 },
+  ];
+  const referrers = [
+    { referrerHostname: 'www.google.com', pageviews: 5, visitors: 4 },
+    { referrerHostname: 'com.google.android.googlequicksearchbox', pageviews: 1, visitors: 1 },
+    { referrerHostname: 'search.yahoo.co.jp', pageviews: 2, visitors: 2 },
+    { referrerHostname: 'duckduckgo.com', pageviews: 3, visitors: 3 },
+    { referrerHostname: 't.co', pageviews: 40, visitors: 30 },
+    { referrerHostname: '', pageviews: 11, visitors: 9 },
+  ];
+  const api = (breakdownFails = false) => async (url: URL) => {
+    const u = new URL(String(url));
+    if (u.pathname.endsWith('/count')) return ok({ pageviews: 50, visitors: 39 });
+    const by = u.searchParams.get('by');
+    const wide = Number(u.searchParams.get('limit')) > 10;
+    if (by === 'utmCampaign') return ok([]);
+    if (wide && breakdownFails) return { ok: false, status: 402, json: async () => ({}) };
+    return ok(by === 'requestPath' ? paths : referrers);
+  };
+
+  it('matches the search engines by referrer hostname, and nothing else', () => {
+    for (const host of ['google.com', 'www.google.com', 'google.co.uk', 'com.google.android.googlequicksearchbox', 'android-app://com.google.android.googlequicksearchbox']) {
+      expect(searchEngineOf(host)).toBe('google');
+    }
+    expect(searchEngineOf('www.bing.com')).toBe('bing');
+    expect(searchEngineOf('duckduckgo.com')).toBe('duckduckgo');
+    expect(searchEngineOf('search.yahoo.co.jp')).toBe('yahoo');
+    expect(searchEngineOf('www.ecosia.org')).toBe('ecosia');
+    expect(searchEngineOf('yandex.ru')).toBe('yandex');
+    for (const host of ['t.co', '', null, undefined, 'notgoogle.com', 'google.com.evil.example', 'instagram.com', 'longlivets.com']) {
+      expect(searchEngineOf(host)).toBeNull();
+    }
+    expect(summarizeSearch(referrers)).toEqual({
+      pageviews: 11,
+      visitors: 10,
+      byEngine: { google: { pageviews: 6, visitors: 5 }, yahoo: { pageviews: 2, visitors: 2 }, duckduckgo: { pageviews: 3, visitors: 3 } },
+    });
+  });
+
+  it('sums every /era/ and /story/ path, and the app-review pages apart from them', () => {
+    expect(summarizePaths(paths)).toEqual({ eraPageviews: 5, storyPageviews: 17, appReviewPageviews: 8 });
+    expect(summarizePaths([])).toEqual({ eraPageviews: 0, storyPageviews: 0, appReviewPageviews: 0 });
+    expect(summarizePaths([{ requestPath: '/eras/folklore', pageviews: 4 }, { requestPath: '/supporting-cast', pageviews: 9 }, { pageviews: 3 }]))
+      .toEqual({ eraPageviews: 0, storyPageviews: 0, appReviewPageviews: 0 });
+  });
+
+  it('reports search, findable and app-review pageviews for this week and the previous week', async () => {
+    const out = await fetchTraffic({ ...ctx, fetchImpl: api() as never });
+    expect(out.traffic.search).toEqual({ pageviews: 11, visitors: 10, byEngine: { google: { pageviews: 6, visitors: 5 }, yahoo: { pageviews: 2, visitors: 2 }, duckduckgo: { pageviews: 3, visitors: 3 } } });
+    expect(out.traffic.findable).toEqual({ eraPageviews: 5, storyPageviews: 17 });
+    expect(out.traffic.appReviewPageviews).toBe(8);
+    expect(out.traffic.previousWeek).toMatchObject({ findable: { eraPageviews: 5, storyPageviews: 17 }, appReviewPageviews: 8 });
+    expect(out.traffic.previousWeek.search.pageviews).toBe(11);
+    expect(out.traffic.breakdownNote).toBeNull();
+  });
+
+  it('leaves the breakdown null with a note — never 0 — when Vercel will not return it', async () => {
+    const out = await fetchTraffic({ ...ctx, fetchImpl: api(true) as never });
+    expect(out.traffic).toMatchObject({ visitors: 39, search: null, findable: null, appReviewPageviews: null });
+    expect(out.traffic.previousWeek).toMatchObject({ visitors: 39, search: null, findable: null, appReviewPageviews: null });
+    expect(out.traffic.breakdownNote).toMatch(/HTTP 402/);
+    expect(out.traffic.topPaths.length).toBeGreaterThan(0);
+    expect(JSON.stringify(out)).not.toContain('tok_SECRET');
+  });
+  // #7938: the aggregate endpoint documents `limit` as min 1, max 100, default 10,
+  // and answers HTTP 400 above it. A limit of 500 emptied all three counters.
+  const VERCEL_MAX_LIMIT = 100;
+  /** Mimics the real API: rejects any `limit` over the documented maximum. */
+  const strictApi = () => async (url: URL) => {
+    const u = new URL(String(url));
+    if (u.pathname.endsWith('/count')) return ok({ pageviews: 50, visitors: 39 });
+    if (Number(u.searchParams.get('limit')) > VERCEL_MAX_LIMIT) {
+      return { ok: false, status: 400, json: async () => ({ error: { code: 'bad_request' } }) };
+    }
+    const by = u.searchParams.get('by');
+    if (by === 'utmCampaign') return ok([]);
+    return ok(by === 'requestPath' ? paths : referrers);
+  };
+
+  it('asks for no more rows than the aggregate endpoint allows, so the breakdown is not a 400', async () => {
+    expect(BREAKDOWN_LIMIT).toBeGreaterThan(TOP_N);
+    expect(BREAKDOWN_LIMIT).toBeLessThanOrEqual(VERCEL_MAX_LIMIT);
+    const urls: string[] = [];
+    const fetchImpl = async (url: URL) => { urls.push(String(url)); return strictApi()(url); };
+    const out = await fetchTraffic({ ...ctx, fetchImpl: fetchImpl as never });
+    const wide = urls.filter((u) => u.includes('/aggregate?') && Number(new URL(u).searchParams.get('limit')) > TOP_N);
+    expect(wide.length).toBe(4); // referrers + paths, this week and the previous one
+    for (const u of wide) expect(Number(new URL(u).searchParams.get('limit'))).toBe(BREAKDOWN_LIMIT);
+    expect(out.traffic.breakdownNote).toBeNull();
+    expect(out.traffic.search.pageviews).toBe(11);
+    expect(out.traffic.findable).toEqual({ eraPageviews: 5, storyPageviews: 17 });
+    expect(out.traffic.appReviewPageviews).toBe(8);
+    expect(out.traffic.previousWeek.search.pageviews).toBe(11);
+  });
+
+  it('calls the sums a floor when the row cap is hit, and still reports them', async () => {
+    const full = Array.from({ length: BREAKDOWN_LIMIT }, (_, i) => ({ requestPath: `/story/s${i}`, pageviews: 1, visitors: 1 }));
+    const capped = async (url: URL) => {
+      const u = new URL(String(url));
+      if (u.pathname.endsWith('/count')) return ok({ pageviews: 50, visitors: 39 });
+      const by = u.searchParams.get('by');
+      if (by === 'utmCampaign') return ok([]);
+      if (Number(u.searchParams.get('limit')) <= TOP_N) return ok(by === 'requestPath' ? paths : referrers);
+      return ok(by === 'requestPath' ? full : referrers);
+    };
+    const out = await fetchTraffic({ ...ctx, fetchImpl: capped as never });
+    expect(out.traffic.findable).toEqual({ eraPageviews: 0, storyPageviews: BREAKDOWN_LIMIT });
+    expect(out.traffic.breakdownNote).toBe(`Breakdown truncated at ${BREAKDOWN_LIMIT} rows, so search/findable are a floor, not the full total.`);
   });
 });

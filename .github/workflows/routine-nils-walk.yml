@@ -26,6 +26,7 @@ jobs:
   run:
     uses: ./.github/workflows/routine-template.yml
     with:
+      allowed_bots: github-actions # a run another workflow starts on GITHUB_TOKEN (home clock, retry) is the bot; claude-code-action refuses it otherwise
       routine_name: "Nils — daily site walk"
       prompt_file: docs/agents/runner-prompts/nils-walk.md
       model: claude-sonnet-5-5

@@ -14,6 +14,7 @@ import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-led
 import { refusedToday } from './rescue-marker.mjs';
 import { isStoryItem } from './story-item.mjs';
 import { scheduledFromPlan } from './event-plan.mjs';
+import { liveItems } from './live-drafts.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -283,7 +284,8 @@ export function buildDraftInputs(d) {
   const today = utcDay(nowMs);
   const days = [today, utcDay(nowMs + DAY_MS)];
   const ledger = buildPhotoLedger(d.library, { posted: d.posted, queue: d.queue, openDrafts: d.openDrafts }, { igUsable: d.igUsable ?? null, samePictureAsPosted: d.samePictureAsPosted ?? null });
-  const held = [...d.queue, ...d.openDrafts];
+  // Only what can still post counts as held: expired, failed, unmergeable and judge-refused drafts do not (live-drafts.mjs).
+  const held = liveItems([...d.queue, ...d.openDrafts], nowMs);
   const hints = parsePhotoHints(d.calendarMd);
   const beats = parseCalendarBeats(d.calendarMd, days).map((b) => {
     const filled = filledBeats(held, b.date);
@@ -326,6 +328,8 @@ export function buildDraftInputs(d) {
     },
     ...(hiddenClues ? { lenses: { 'hidden-clues': hiddenClues } } : {}),
     rules: activeRules(d.lessonsMd),
+    // Last week's best and worst pieces with their numbers (piece-results.mjs); null = not read, never an empty guess.
+    results: d.results ?? null,
     rejections: recentRejections(d.closedPrs, nowMs),
     refusedToday: refusedToday(d.closedPrs, nowMs),
     events: { status: d.eventStatus ?? null, ...uncoveredEvents(d.intakeIssues, social, nowMs, { scheduled: withPlanned(parseScheduledEvents(d.calendarMd)) }) },
@@ -352,6 +356,7 @@ export function summarizeInputs(inputs) {
       ? [`  hidden-clues lens: ${inputs.lenses['hidden-clues'].clues} clues (${inputs.lenses['hidden-clues'].confirmed} confirmed), earliest plant ${inputs.lenses['hidden-clues'].earliestPlant}, densest era ${inputs.lenses['hidden-clues'].densestEra.eraId} (${inputs.lenses['hidden-clues'].densestEra.clues}) — from ${inputs.lenses['hidden-clues'].sources.join(', ')}`]
       : ['  hidden-clues lens: not counted (seed unread) — do not assert a count']),
     `  rules: ${inputs.rules.map((r) => r.id).join(', ') || 'none'} · recent rejections: ${inputs.rejections.length} · uncovered events: ${inputs.events.uncovered.length} · open intents: ${inputs.inbox.length}`,
+    `  results: ${inputs.results ? `${inputs.results.best.length} best, ${inputs.results.worst.length} worst of ${inputs.results.measured} measured piece(s)${inputs.results.note ? ` · ${inputs.results.note}` : ''}` : 'not read'}`,
     ...inputs.warnings.map((w) => `  ! ${w}`),
   ].join('\n');
 }

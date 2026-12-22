@@ -122,6 +122,11 @@ describe('isFounderFacing', () => {
       'lane-quiet',
       'format-planner',
       'reel-planner',
+      'social-silence',
+      'content-prs-stuck',
+      'judge-pass-rate',
+      'main-red',
+      'watchdog-down',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();
     expect(HANDLER_CLASS.size).toBe(keys.length);
@@ -254,6 +259,10 @@ describe('wiring', () => {
         'Watchdog: news-worker knowledge-extract degraded for 24h',
         // A founder decision was changed in the code: for a founder to look at.
         'Watchdog: who may approve a social post was changed',
+        // Written stories that are not on the site after 12 hours (#7857, #7886).
+        'Watchdog: content update(s) stuck for 12 hours',
+        // `escalate`: the judge holds back most drafts, so the account goes quiet within days.
+        'Watchdog: the social judge passes fewer than 60% of drafts',
       ].sort(),
     );
   });

@@ -14,7 +14,7 @@
 //   --proof <n>         no video: n frames a second on one contact sheet, <id>-proof.png
 //   --workers <n>       pages drawing side by side, 1 to 4 (default 2)
 //   --base-url <url>    https://www.longlivets.com (default) or a build on localhost
-//   --by-hand <id>      the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it.
+//   --by-hand <id>      the hand-made reel of that id (lib/owner-only-reels.mjs); the peer review clears it at a strict bar (docs/decisions.md 2026-12-21).
 //                       It needs --reel only when it is not in lib/blank-spaces-series.mjs
 //
 // Needs `npm run sync:content` once, Playwright's chromium, and ffmpeg and ffprobe on PATH.

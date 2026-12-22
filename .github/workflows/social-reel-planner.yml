@@ -81,6 +81,8 @@ jobs:
       # Who takes a finished reel: without both, nothing is filmed.
       SOCIAL_FORMAT_PLANNER_ENABLED: ${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
       SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+      # A piece planned while it is true also goes to YouTube Shorts (lib/youtube-rollout.mjs).
+      YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-repo
@@ -100,6 +102,15 @@ jobs:
         run: |
           npm ci --silent
           npm run sync:content --silent
+
+      # What the peer review would call a repeat of another piece (scripts/social/planner/taken.mjs): read
+      # with the review's own pool builder and left in the memory file for the two steps below. After the
+      # install, because those readers are more than due.mjs may load. It never fails the run.
+      - name: What other pieces already show
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/social/planner/taken.mjs --memory "$RUNNER_TEMP/memory.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Is something due?
         id: look

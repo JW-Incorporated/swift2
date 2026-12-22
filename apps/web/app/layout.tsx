@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
-import { Analytics } from '@vercel/analytics/next';
+import { SiteAnalytics } from '@/components/SiteAnalytics';
 import fontManifest from '@swift2/ui/fonts/fonts.manifest.json';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/longlive/home-meta';
 import { inAppPlatformFromUserAgent } from '@/lib/longlive/in-app';
@@ -116,7 +116,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           }}
         />
         <WebHostProvider>{children}</WebHostProvider>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

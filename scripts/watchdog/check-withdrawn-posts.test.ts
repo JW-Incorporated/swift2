@@ -28,6 +28,19 @@ describe('stories withdrawn or corrected after we posted', () => {
     for (const text of ['https://instagram/c', 'https://facebook/c', 'https://ig/r', 'https://ig/p', 'https://www.facebook.com/page_9', 'withdrawn on 2026-12-20: it was wrong']) expect(body).toContain(text);
   });
 
+  it('knows a clue reel by its clue, and still names a clue that left the site', () => {
+    const clueReel = { file: 'clue--instagram.json', data: { mediaKind: 'reel', platform: 'instagram', body: 'x', sources: ['clue-a', 'vault-a'], url: 'https://ig/clue' } };
+    const ledger = { aliases: {}, gone: {} };
+    const stories = archive();
+    const names = { resolve: (n: string) => stories.find((s) => s.id === n) ?? null };
+    const check = (clues: Set<string>) => evaluate({ records: [clueReel], names, ledger, stories, clues } as never);
+    expect(check(new Set(['clue-a']))).toMatchObject({ exitCode: 0 });
+    const { exitCode, body } = check(new Set(['clue-b']));
+    expect(exitCode).toBe(1);
+    expect(body).toContain('### `clue-a`\nno longer on the site');
+    expect(body).not.toContain('`vault-a`');
+  });
+
   it('notices a correction on a carousel, once for each record', () => {
     const changed = archive();
     changed[2].title = 'The Red Tour opens in Dallas';

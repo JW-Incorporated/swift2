@@ -134,7 +134,7 @@ uploads the film, and writes the two files, which go to main through an ordinary
 `true`, never under `SOCIAL_FREEZE`) opens each one **30 hours before its `scheduledAt`**,
 through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`, as one
 `tree/draft/reel-<id>` PR created with the label `social-draft`. From there it is a
-hand-opened draft: the judge, the message, and only the owner's own tick.
+hand-opened draft: the judge, the peer review at the strict bar (decisions 2026-12-21), and the heads-up with its veto.
 
 It never opens one that had a draft before, open, merged or closed, or that is queued,
 posted or failed, so nothing goes red after the series. A run that pushed the branch and
@@ -151,6 +151,6 @@ stay among the channel's last 100. So the owner has a day before the slot, and 1
 after it, to tick.
 
 The reel planner counts the waiting reels in `social/scheduled/` as taken days in its
-memory (`readScheduledItems`), so with three series reels a week it plans at most one
-reel of its own there, on another day. Delete `social/scheduled/` when the series is over,
+memory (`readScheduledItems`), so with three series reels a week it plans at most four
+reels of its own there (seven a week since 2026-12-21, one a day), on the other days. Delete `social/scheduled/` when the series is over,
 so that `store-reel.mjs prune` can remove the films.

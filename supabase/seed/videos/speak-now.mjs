@@ -113,7 +113,7 @@ export default {
       sources: [
         wiki('The_Story_of_Us_(song)', 'The Story of Us (song)'),
         press(
-          'https://tasteofcountry.com/taylor-swift-story-of-us-video/',
+          'https://tasteofcountry.com/taylor-swift-the-story-of-us-video/',
           "Taylor Swift Tells 'The Story of Us' in New Video",
           'Taste of Country',
           'supports the library-set music-video premise and premiere coverage',

@@ -22,6 +22,7 @@ import { tagCaptionLinks } from './caption-links.mjs';
 import { captionMatches } from './reel-item.mjs';
 import { downloadReel, reelDirectUrl, withReelFile } from './reel-store.mjs';
 import { makeGraph, scrub } from './reply-sources.mjs';
+import { youtubeAdapter } from './platforms-youtube.mjs';
 
 const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
 const TIKTOK_MODULE = new URL('./platforms-tiktok.mjs', import.meta.url);
@@ -269,4 +270,4 @@ export function tiktokAdapter(load = tiktokModule) {
   };
 }
 
-export const reelAdapters = () => ({ instagram, facebook, tiktok: tiktokAdapter() });
+export const reelAdapters = () => ({ instagram, facebook, tiktok: tiktokAdapter(), youtube: youtubeAdapter() });

@@ -102,6 +102,9 @@ const EXACT_TITLES = new Map([
   // Same handling: read the failed run, re-dispatch the workflow once.
   ['Watchdog: Tidewatch collector not running or failing', 'scheduled-workflows-not-succeeding'],
   ['Watchdog: PR(s) stuck on a failing or missing check', 'prs-stuck'],
+  // scripts/watchdog/check-content-prs.mjs (watchdog.yml "Content PRs stuck for 12 hours").
+  ['Watchdog: content update(s) stuck for 12 hours', 'content-prs-stuck'],
+  ['Watchdog: the stuck content PR check itself fails', 'content-prs-stuck'],
   ['Watchdog: Karen scanned but filed no tickets', 'karen-no-tickets'],
   ['Watchdog: routine-vault-run scheduled cadence', 'vault-run-cadence'],
   ['Watchdog: an OPEN [BLOCKING] human action is aging silently', 'blocking-human-action-aging'],
@@ -121,7 +124,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: nobody knows when the Instagram and Facebook access key ends', 'reel-engine'],
   ['Watchdog: the numbers of our reels are not being read', 'reel-engine'],
   ['Watchdog: the file with the reel mix is damaged', 'reel-engine'],
-  ...['Instagram', 'Facebook', 'TikTok'].flatMap((name) => [
+  ...['Instagram', 'Facebook', 'TikTok', 'YouTube'].flatMap((name) => [
     [`Watchdog: reels keep failing on ${name}`, 'reel-engine'],
     [`Watchdog: the last 5 reels on ${name} reached nobody`, 'reel-engine'],
   ]),
@@ -129,6 +132,24 @@ const EXACT_TITLES = new Map([
   ['Watchdog: the check for withdrawn stories itself fails', 'withdrawn-story-posted'],
   ['Watchdog: the format planner needs a look', 'format-planner'],
   ['Watchdog: the format planner check itself fails', 'format-planner'],
+  // scripts/watchdog/check-social-silence.mjs TITLES; its test fails when one has no row here.
+  ['Watchdog: nothing posted to Instagram, X or Facebook in over 40h', 'social-silence'],
+  ['Watchdog: Tree ran two days in a row and drafted nothing', 'social-silence'],
+  ['Watchdog: the social silence check itself fails', 'social-silence'],
+  // scripts/watchdog/check-judge-pass-rate.mjs TITLES; its test fails when one has no row here.
+  ['Watchdog: the social judge passes fewer than 60% of drafts', 'judge-pass-rate'],
+  ['Watchdog: the judge pass-rate check itself fails', 'judge-pass-rate'],
+  // scripts/watchdog/check-format-output.mjs TITLES, one per format; its test fails when one has no row here.
+  ['Watchdog: photo posts stopped coming out', 'social-silence'],
+  ['Watchdog: news posts stopped coming out', 'social-silence'],
+  ['Watchdog: reels stopped coming out', 'social-silence'],
+  ['Watchdog: swipe posts stopped coming out', 'social-silence'],
+  ['Watchdog: stories stopped coming out', 'social-silence'],
+  ['Watchdog: the format output check itself fails', 'social-silence'],
+  // scripts/watchdog/check-main-red.mjs TITLE and check-cadence.mjs SELF_TITLE; their tests fail
+  // when either has no row here. Both page the owner at once (class `escalate`).
+  ['Watchdog: main is red', 'main-red'],
+  ['Watchdog: the watchdog itself is not running', 'watchdog-down'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

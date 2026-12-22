@@ -41,6 +41,12 @@ describe('erasTouched', () => {
     expect(unmapped).toEqual(['apps/web/lib/longlive/content-vault.generated.ts']);
   });
 
+  it('maps a story file to its era (a new story is its own file beside the era file)', () => {
+    const { eras, unmapped } = erasTouched(['supabase/seed/content/red.2026-12-22-a-new-story.mjs', 'supabase/seed/content/red.mjs']);
+    expect(eras).toEqual(['red']);
+    expect(unmapped).toEqual([]);
+  });
+
   it('never fabricates an era link for a path it cannot map', () => {
     const { eras, unmapped } = erasTouched(['scripts/content-engine/run.mjs']);
     expect(eras).toEqual([]);

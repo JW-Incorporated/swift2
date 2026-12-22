@@ -122,9 +122,11 @@ export type HostWebPush = {
   getDeviceId(): string;
   subscribe(vapidPublicKey: string | null): Promise<WebPushSubscribeResult>;
   unsubscribe(): Promise<{ ok: true } | { ok: false; error: string }>;
-  /** GET /api/devices/:id/prefs; resolves to the parsed body, rejects on HTTP error. */
+  /** True when this browser holds a live push subscription. A granted permission alone is not one (fresh profile, or after turn-off). Absent = trust the permission. */
+  hasSubscription?(): Promise<boolean>;
+  /** GET /api/devices/:id/prefs; resolves to the parsed body, rejects on HTTP error with the HTTP code on `status`. */
   loadPrefs(deviceId: string): Promise<unknown>;
-  /** PUT /api/devices/:id/prefs; resolves to the parsed body, rejects on HTTP error. */
+  /** PUT /api/devices/:id/prefs; resolves to the parsed body, rejects on HTTP error with the HTTP code on `status`. */
   savePrefs(deviceId: string, body: { settings?: object; prefs?: object[] }): Promise<unknown>;
 };
 

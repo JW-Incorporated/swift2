@@ -2,7 +2,7 @@
 // (docs/decisions.md 2026-12-17; review round 1, blocker 1).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { ownerWaits, runCli, sendHeadsUp } from './peer-heads-up.mjs';
+import { runCli, sendHeadsUp } from './peer-heads-up.mjs';
 
 const SHA = 'a'.repeat(40);
 const PASS = { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {} };
@@ -54,9 +54,8 @@ describe('sendHeadsUp', () => {
     expect(errors[0]).toMatch(/^::error::peer-heads-up: no heads-up/);
   });
 
-  it('says which pieces still wait for the owner himself', () => {
-    expect(ownerWaits([{ mediaKind: 'reel', claims: [] }])).toBe(true);
-    expect(ownerWaits([{ mediaKind: 'reel', reelId: 'not-an-exception' }, { platform: 'x', claims: [] }])).toBe(false);
+  it('has no owner-waits mode any more: nothing waits for his tick', () => {
+    expect(readFileSync('scripts/social/peer-heads-up.mjs', 'utf8')).not.toMatch(/owner-waits|ownerWaits/);
   });
 });
 
@@ -75,6 +74,6 @@ describe('social-tree-approve.yml: no heads-up, no merge', () => {
   });
 
   it('a failed heads-up removes the stamp instead of merging', () => {
-    expect(step('Remove the stamp if the run failed after pushing it')).toContain("if: failure() && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
+    expect(step('Remove the stamp if the run failed after pushing it')).toContain("if: (failure() || cancelled()) && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
   });
 });
