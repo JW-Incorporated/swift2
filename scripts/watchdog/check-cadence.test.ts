@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FIRST_RUN_GRACE_H, SELF_TITLE, TITLE, alertBody, collect, fetchLastSuccess, hasNewMember, labelOf, loadRegistry, main, staleness } from './check-cadence.mjs';
+import { FIRST_RUN_GRACE_H, SELF_TITLE, TITLE, alertBody, collect, fetchLastSuccess, fetchRecentSuccesses, hasNewMember, labelOf, lastSuccessFrom, loadRegistry, main, staleness } from './check-cadence.mjs';
 import { cronIntervalHours, extractScheduleCrons } from './cron-maxage-hours.mjs';
 import { EXCLUDE, clockWorkflows, listScheduledWorkflows } from './scheduled-failures.mjs';
 
@@ -138,8 +138,40 @@ describe('fetchLastSuccess', () => {
     };
     // A replan started by an event must not hide a weekly plan that never ran.
     expect(fetchLastSuccess({ workflow: 'routine-tree-weekly-plan.yml', runName: 'routine-tree-weekly-plan (plan)' }, { run, repo: 'o/r' })).toBe(Date.parse('2026-12-21T10:05:00Z'));
-    expect(calls[0]).toEqual(['run', 'list', '--repo', 'o/r', '--workflow', 'routine-tree-weekly-plan.yml', '--status', 'success', '--limit', '50', '--json', 'createdAt,displayTitle']);
-    expect(fetchLastSuccess({ workflow: 'x.yml' }, { run: () => '[]' })).toBeNull();
+    expect(calls[0]).toEqual(['api', 'repos/o/r/actions/workflows/routine-tree-weekly-plan.yml/runs?status=success&per_page=50', '--jq', '[.workflow_runs[] | {createdAt: .created_at, displayTitle: .display_title}]']);
+    expect(fetchLastSuccess({ workflow: 'x.yml' }, { run: (args: string[]) => (calls.push(args), '[]') })).toBeNull();
+    // One run is enough without a run name; with no repo given, gh fills in the current one.
+    expect(calls[1][1]).toBe('repos/{owner}/{repo}/actions/workflows/x.yml/runs?status=success&per_page=1');
+  });
+});
+
+describe('one listing in place of a question per job', () => {
+  const listing = ['.github/workflows/a.yml\t2026-12-21T11:30:00Z\ta', '.github/workflows/plan.yml\t2026-12-21T11:00:00Z\tplan (replan)', '.github/workflows/a.yml\t2026-12-21T10:30:00Z\ta', '.github/workflows/plan.yml\t2026-12-21T02:00:00Z\tplan (plan)', ''].join('\n');
+  const at = Date.parse('2026-12-21T12:00:00Z');
+
+  it('reads the listing in one paged call', () => {
+    const calls: string[][] = [];
+    const recent = fetchRecentSuccesses({ run: (args: string[]) => (calls.push(args), listing), repo: 'o/r' });
+    expect(calls).toEqual([['api', '--paginate', 'repos/o/r/actions/runs?status=success&per_page=100', '--jq', '.workflow_runs[] | [.path, .created_at, .display_title] | @tsv']]);
+    expect(recent[0]).toEqual({ workflow: 'a.yml', at: Date.parse('2026-12-21T11:30:00Z'), title: 'a' });
+    expect(recent).toHaveLength(4);
+  });
+
+  it('answers from the listing only what the listing proves: a success within the job\'s own limit', () => {
+    const asked: string[] = [];
+    const direct = (entry: { workflow: string; runName?: string }) => (asked.push(entry.runName ?? entry.workflow), 42);
+    const lookup = lastSuccessFrom(fetchRecentSuccesses({ run: () => listing }), { now: new Date(at), direct });
+    // Fresh in the listing: no question.
+    expect(lookup({ workflow: 'a.yml', maxAgeHours: 3 })).toBe(Date.parse('2026-12-21T11:30:00Z'));
+    // By run name: the replan at 11:00 does not answer for the weekly plan; its own run at 02:00 does.
+    expect(lookup({ workflow: 'plan.yml', runName: 'plan (plan)', maxAgeHours: 192 })).toBe(Date.parse('2026-12-21T02:00:00Z'));
+    expect(asked).toEqual([]);
+    // In the listing but too old for this job, or not in it at all: the direct question decides.
+    expect(lookup({ workflow: 'plan.yml', runName: 'plan (plan)', maxAgeHours: 3 })).toBe(42);
+    expect(lookup({ workflow: 'weekly.yml', maxAgeHours: 192 })).toBe(42);
+    expect(asked).toEqual(['plan (plan)', 'weekly.yml']);
+    // No listing (it failed): every job is asked, as before.
+    expect(lastSuccessFrom(null, { now: new Date(at), direct })({ workflow: 'a.yml', maxAgeHours: 3 })).toBe(42);
   });
 });
 
@@ -147,10 +179,15 @@ describe('main', () => {
   const gh = (successAgeH: number, openText = '') => (args: string[]) => {
     if (args[0] === 'workflow') return JSON.stringify(registry.map((e) => ({ path: `.github/workflows/${e.workflow}`, state: 'active' })));
     if (args[0] === 'issue') return JSON.stringify(openText ? [{ title: TITLE, body: openText, comments: [] }] : []);
-    const createdAt = new Date(hoursAgo(args.includes('social-poster.yml') ? successAgeH : 0.5)).toISOString();
-    const names = registry.filter((e) => args.includes(e.workflow)).map((e) => e.runName ?? '');
-    return JSON.stringify(names.map((displayTitle) => ({ createdAt, displayTitle })));
+    const createdAt = (workflow: string) => new Date(hoursAgo(workflow === 'social-poster.yml' ? successAgeH : 0.5)).toISOString();
+    // The one paged listing: a line per job.
+    if (args[1] === '--paginate') return registry.filter((e) => !e.unwatched).map((e) => `.github/workflows/${e.workflow}\t${createdAt(e.workflow)}\t${e.runName ?? ''}`).join('\n');
+    // The direct question about one job.
+    const workflow = /\/workflows\/([^/]+)\/runs\?/.exec(args[1])?.[1] ?? '';
+    const names = registry.filter((e) => e.workflow === workflow).map((e) => e.runName ?? '');
+    return JSON.stringify(names.map((displayTitle) => ({ createdAt: createdAt(workflow), displayTitle })));
   };
+  const direct = (args: string[]) => args[0] === 'api' && args[1] !== '--paginate';
   const runMain = (run: (a: string[]) => string, env: Record<string, string> = {}, argv = ['--alerts']) => {
     const calls: [string, string, string | undefined, string][] = [];
     const code = main({ root, env: { REPO: 'o/r', ...env }, argv, now: NOW, run, log: () => {}, upsert: (action: string, title: string, file: string, e: Record<string, string>) => (calls.push([action, title, e.ALERT_IF_OPEN, readFileSync(file, 'utf8')]), 0) });
@@ -180,14 +217,39 @@ describe('main', () => {
 
   it('leaves the alert alone when a lookup failed and nothing else is stale', () => {
     const failing = (args: string[]) => {
-      if (args[0] === 'run' && args.includes('social-poster.yml')) throw new Error('HTTP 502');
-      return gh(0.5)(args);
+      if (direct(args) && args[1].includes('/workflows/social-poster.yml/')) throw new Error('HTTP 502');
+      return gh(9)(args);
     };
     expect(runMain(failing).calls).toEqual([]);
   });
 
+  it('asks GitHub once for the whole pass when every job is fresh, and directly only about the stale one', () => {
+    const count = (successAgeH: number) => {
+      const asked: string[] = [];
+      runMain((args: string[]) => (args[0] === 'api' && asked.push(args[1] === '--paginate' ? 'listing' : args[1].split('/workflows/')[1].split('/')[0]), gh(successAgeH)(args)));
+      return asked;
+    };
+    expect(count(0.5)).toEqual(['listing']);
+    expect(count(9)).toEqual(['listing', 'social-poster.yml']);
+  });
+
+  it('gives the same verdict when the listing fails: every job is then asked directly', () => {
+    let asked = 0;
+    const noListing = (args: string[]) => {
+      if (args[1] === '--paginate') throw new Error('HTTP 502');
+      if (direct(args)) asked += 1;
+      return gh(9)(args);
+    };
+    const { calls } = runMain(noListing);
+    expect(calls[0][3]).toContain('- `social-poster.yml`: last success 9h ago (expected within 3h)');
+    expect(asked).toBeGreaterThan(60);
+  });
+
   it('checks the watchdog alone under its own title, from outside the watchdog', () => {
-    const stale = (args: string[]) => (args[0] === 'run' ? JSON.stringify([{ createdAt: new Date(hoursAgo(7)).toISOString(), displayTitle: 'watchdog' }]) : gh(0.5)(args));
+    const stale = (args: string[]) => {
+      expect(args[1]).not.toBe('--paginate'); // one job: no listing
+      return direct(args) ? JSON.stringify([{ createdAt: new Date(hoursAgo(7)).toISOString(), displayTitle: 'watchdog' }]) : gh(0.5)(args);
+    };
     const { calls } = runMain(stale, {}, ['--only', 'watchdog.yml', '--alerts']);
     expect(calls.map(([a, t, ifOpen]) => `${a}:${t}:${ifOpen}`)).toEqual([`open:${SELF_TITLE}:skip`]);
     expect(runMain(gh(0.5), {}, ['--only', 'watchdog.yml', '--alerts']).calls.map(([a, t]) => `${a}:${t}`)).toEqual([`close:${SELF_TITLE}`]);

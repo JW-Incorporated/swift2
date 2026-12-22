@@ -56,11 +56,40 @@ export function staleness(entry, lastSuccessMs, now) {
   return age > entry.maxAgeHours ? `last success ${age}h ago (expected within ${entry.maxAgeHours}h)` : null;
 }
 
-/** Start time (ms) of the entry's newest successful run, or null. Throws when the lookup fails. */
+const apiRepo = (repo) => repo || '{owner}/{repo}';
+
+/** Start time (ms) of the entry's newest successful run, or null. One API call. Throws when the lookup fails. */
 export function fetchLastSuccess(entry, { run = gh, repo } = {}) {
-  const args = ['run', 'list', ...(repo ? ['--repo', repo] : []), '--workflow', entry.workflow, '--status', 'success', '--limit', entry.runName ? '50' : '1', '--json', 'createdAt,displayTitle'];
+  const args = ['api', `repos/${apiRepo(repo)}/actions/workflows/${entry.workflow}/runs?status=success&per_page=${entry.runName ? 50 : 1}`, '--jq', '[.workflow_runs[] | {createdAt: .created_at, displayTitle: .display_title}]'];
   const runs = JSON.parse(run(args)).filter((r) => !entry.runName || r.displayTitle === entry.runName);
   return runs.length ? Date.parse(runs[0].createdAt) : null;
+}
+
+/**
+ * The newest successful runs of the whole repo, newest first, in ONE paged listing:
+ * [{ workflow, title, at }]. GitHub ends a filtered listing at 1,000 runs (10 pages), which is
+ * most of a day here. Asking each of ~78 jobs for its own newest run cost two API calls apiece,
+ * every hour, out of a budget every workflow in the repo shares. Throws when the listing fails.
+ */
+export function fetchRecentSuccesses({ run = gh, repo } = {}) {
+  const out = run(['api', '--paginate', `repos/${apiRepo(repo)}/actions/runs?status=success&per_page=100`, '--jq', '.workflow_runs[] | [.path, .created_at, .display_title] | @tsv']);
+  return out.split('\n').filter(Boolean).map((line) => {
+    const [file, at, ...title] = line.split('\t');
+    return { workflow: path.posix.basename(file.split('@')[0]), at: Date.parse(at), title: title.join('\t') };
+  });
+}
+
+/**
+ * The lookup `collect` uses. The listing answers for a job only when it PROVES the job fresh: a
+ * success of that job (and run name) no older than its maxAgeHours. Everything else (a job with no
+ * run in the listing, or only an old one) is asked directly, so the verdict and the "last success
+ * Nh ago" of a stale job are exactly what the direct question gives.
+ */
+export function lastSuccessFrom(recent, { now, direct }) {
+  return (entry) => {
+    const hit = (recent ?? []).find((r) => r.workflow === entry.workflow && (!entry.runName || r.title === entry.runName));
+    return hit && now.getTime() - hit.at <= entry.maxAgeHours * HOUR_MS ? hit.at : direct(entry);
+  };
 }
 
 /**
@@ -134,7 +163,17 @@ export function main({ root = ROOT, env = process.env, argv = process.argv.slice
   } catch (error) {
     log(`::warning::check-cadence: could not list workflows (${error.message}); checking every entry`);
   }
-  const { broken, unknown, skipped } = collect({ entries, now, paused: listPaused({ dir: path.join(root, '.github', 'workflows') }), active, lastSuccess: (entry) => fetchLastSuccess(entry, { run, repo }) });
+  // One listing for the full pass; the heartbeat asks about one job, so it asks directly.
+  let recent = null;
+  if (!only) {
+    try {
+      recent = fetchRecentSuccesses({ run, repo });
+    } catch (error) {
+      log(`::warning::check-cadence: could not list recent runs (${error.message}); asking each job`);
+    }
+  }
+  const lastSuccess = lastSuccessFrom(recent, { now, direct: (entry) => fetchLastSuccess(entry, { run, repo }) });
+  const { broken, unknown, skipped } = collect({ entries, now, paused: listPaused({ dir: path.join(root, '.github', 'workflows') }), active, lastSuccess });
   for (const b of broken) log(`check-cadence: ${b.label}: ${b.why}`);
   for (const u of unknown) log(`::warning::check-cadence: lookup failed for ${u}`);
   log(`check-cadence: ${entries.filter((e) => !e.unwatched).length} job(s) checked, ${broken.length} stale, ${unknown.length} unknown, ${skipped.length} skipped`);
