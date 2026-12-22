@@ -1,19 +1,27 @@
 // The counts of one day of group comments, the only thing about the groups that goes into the
 // public repo: social/metrics/groups/<YYYY-MM-DD>.json, read by scripts/social/learning/collect.mjs
 // (groupsBlock). Numbers and a date, never a name, a text or an address: countsOnly builds the file
-// from those five keys alone and refuses anything else in them. A day without a file is "no data".
+// from those five keys, and the four of VALUE_KEYS when a day has them, and refuses anything else in
+// them. A day without a file is "no data".
 import { execFile } from 'node:child_process';
 import { localDate } from '../../../knowledge/fb-export-helpers.mjs';
 
 export const REPO = 'JW-Incorporated/swift2';
 export const COUNT_KEYS = ['date', 'offered', 'pressed', 'removals', 'warnings'];
+/**
+ * What the comments Quen posted that day were worth (quen-days.mjs), on days that have it. `readBack`
+ * is how many Quen says it found again after a reload: its own second look, not a proof by code,
+ * like `pressed` is its word. The look of the next days is the later, separate check: how many were
+ * still up then, and the reactions and replies on those.
+ */
+export const VALUE_KEYS = ['readBack', 'stillUp', 'reactions', 'replies'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Exactly the five keys, a real date and whole numbers from 0 up. Anything else throws. */
+/** Exactly the five keys, the value keys that are there, a real date and whole numbers from 0 up. Anything else throws. */
 export function countsOnly(value) {
   if (typeof value?.date !== 'string' || !DATE.test(value.date)) throw new Error('the counts need a date like 2026-12-31');
   const out = { date: value.date };
-  for (const key of COUNT_KEYS.slice(1)) {
+  for (const key of [...COUNT_KEYS.slice(1), ...VALUE_KEYS.filter((name) => value[name] !== undefined)]) {
     if (!Number.isSafeInteger(value[key]) || value[key] < 0) throw new Error(`the count "${key}" is not a whole number`);
     out[key] = value[key];
   }
@@ -23,10 +31,10 @@ export function countsOnly(value) {
 export const countPath = (date) => `social/metrics/groups/${countsOnly({ date, offered: 0, pressed: 0, removals: 0, warnings: 0 }).date}.json`;
 export const countText = (counts) => `${JSON.stringify(countsOnly(counts), null, 2)}\n`;
 
-/** `marks` holds what the owner marked on each card of the day: 'posted', 'skipped' or null. */
-export function dayCounts({ date, marks, events }) {
+/** `marks` holds what the owner marked on each card of the day: 'posted', 'skipped' or null. `value` is the day's VALUE_KEYS, when Quen posted. */
+export function dayCounts({ date, marks, events, value = {} }) {
   const on = (name) => events.filter(({ event, at }) => event === name && localDate(new Date(at)) === date).length;
-  return countsOnly({ date, offered: marks.length, pressed: marks.filter((mark) => mark === 'posted').length, removals: on('removed'), warnings: on('warning') });
+  return countsOnly({ date, offered: marks.length, pressed: marks.filter((mark) => mark === 'posted').length, removals: on('removed'), warnings: on('warning'), ...Object.fromEntries(VALUE_KEYS.filter((key) => value?.[key] !== undefined).map((key) => [key, value[key]])) });
 }
 
 const runGh = (args) => new Promise((resolve, reject) => {
