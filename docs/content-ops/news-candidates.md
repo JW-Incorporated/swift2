@@ -27,6 +27,22 @@ so far".
 
 Stories: 75
 
+## Taylor Swift Discussed in Context of Modern Marriage Norms
+
+- first seen: 2026-12-22 04:32 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from The Daily Wire examines Taylor Swift's actions in relation to contemporary marriage expectations, referring to a notable 'sin' associated with modern relationships.
+- sources:
+  - [unverified] The Daily Wire — https://www.dailywire.com/news/best-of-upstream-taylor-swift-apparently-committed-the-ultimate-modern-marriage-sin
+
+## Taylor Swift Wears Red Pea Coat at Chiefs Game
+
+- first seen: 2026-12-22 04:32 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted wearing a bright red pea coat at a Chiefs game, showcasing her festive spirit. The stylish choice adds to her reputation for fashionable appearances.
+- sources:
+  - [established] People — https://people.com/taylor-swift-gets-into-the-holiday-spirit-in-bright-red-pea-coat-at-chiefs-game-12367366
+
 ## Taylor Swift Supports Travis Kelce in Chiefs Red at NFL Game
 
 - first seen: 2026-12-22 03:39 UTC | category: fashion | importance: 6
@@ -46,9 +62,10 @@ Stories: 75
 ## Taylor Swift Seen at Arrowhead Stadium Supporting Travis Kelce
 
 - first seen: 2026-12-22 02:39 UTC | category: sighting | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift made an appearance at Arrowhead Stadium to cheer for her husband, Travis Kelce, during the Chiefs vs. Patriots game. The event gained significant attention as she was spotted during the game's highlights.
 - sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66163778/?ref_=nwc_art_perm
   - [established] People — https://people.com/taylor-swift-cheers-husband-travis-kelce-as-chiefs-play-patriots-12368713
 
 ## Taylor Swift Sports Chiefs Red During Monday Night Football Appearance
@@ -78,14 +95,16 @@ Stories: 75
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 6
+- verification_status: corroborated | source_count: 8
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
   - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
+  - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
+  - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-stuns-chiefs-red-021155917.html
 
 ## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
@@ -625,19 +644,3 @@ Stories: 75
 - summary: Taylor Swift and Travis Kelce surprised workers of the Kansas City Chiefs by giving them generous Christmas gifts. The act of kindness highlights their relationship and goodwill towards others.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-gave-cash-chiefs-workers-christmas-gifts-12356831
-
-## Brittany Mahomes Shows New Hair Transformation at Party with Taylor Swift
-
-- first seen: 2026-12-19 04:16 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Brittany Mahomes showcased a dramatic hair transformation during a party attended by Taylor Swift. The event drew attention to Mahomes' new look as she celebrated with the singer.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/style/2026/12/18/brittany-mahomes-hair-transformation-taylor-swift-christmas-party/93302690007/
-
-## Taylor Swift Enforces Policy on Pregnancy Rumors Amid Kelce Speculation
-
-- first seen: 2026-12-19 04:16 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reportedly implemented a strict policy regarding rumors about her pregnancy. The article questions whether Travis Kelce has violated this policy.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-travis-kelce/
