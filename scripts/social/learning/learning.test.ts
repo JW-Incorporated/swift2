@@ -230,6 +230,9 @@ describe('collect', () => {
     const text = renderScorecard(weekly);
     expect(text).toContain('Site visits from social: **not measured**');
     expect(text).toContain('Groups: no data');
+    const worth = renderScorecard(buildWeekly({ nowMs: Date.parse('2026-12-31T14:07:00Z'), growth: null, visits: null, records: [], posted: [], pipeline: null, groups: [{ date: '2026-12-26', offered: 3, pressed: 3, removals: 0, warnings: 0, confirmed: 2, stillUp: 2, reactions: 5, replies: 1 }] }));
+    expect(worth).toContain('3 used, 0 removals, 0 warnings (1 days reported); 2 read back on the page, 2 still up a day later with 5 reactions and 1 replies');
+    expect(renderScorecard(buildWeekly({ nowMs: Date.parse('2026-12-31T14:07:00Z'), growth: null, visits: null, records: [], posted: [], pipeline: null, groups: [{ date: '2026-12-26', offered: 3, pressed: 0, removals: 0, warnings: 0 }] }))).toMatch(/\(1 days reported\)\n/);
     expect(renderBestWorst(weekly)).toBe('');
   });
 });

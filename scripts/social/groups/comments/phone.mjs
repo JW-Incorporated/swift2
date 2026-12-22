@@ -116,7 +116,7 @@ export async function countDay(dir, date, { hook, events }) {
   if (day.cards.some((card) => !card.quen) && !hook) return null;
   const marks = [];
   for (const card of day.cards) marks.push(card.quen ? quenMark(card.quen) : markOf(await hook.marks(card.messages[0])));
-  writeDay(dir, { date, cards: [], counts: dayCounts({ date, marks, events }), pushed: false });
+  writeDay(dir, { date, cards: [], counts: dayCounts({ date, marks, events, value: day.value }), pushed: false });
   return readDay(dir, date).counts;
 }
 
