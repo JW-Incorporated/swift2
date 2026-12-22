@@ -14,22 +14,38 @@
 //       the alert body's sentence for an `alert` verdict (empty when `ok`)
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { extractScheduleCrons } from './cron-maxage-hours.mjs';
+
+const CLOCK_TABLE = fileURLToPath(new URL('../ops/clock-table.json', import.meta.url));
 
 // Each entry: file name -> why a failure there must NOT raise this alert.
 export const EXCLUDE = {
   'mobile-parity.yml':
     'fails on purpose when iOS/Android diverge and raises its own "Mobile parity: ... diverged" issue',
+  'tidewatch.yml':
+    'has its own alert on every trigger: "Watchdog: Tidewatch collector not running or failing" (tidewatch-check.mjs)',
 };
 
 export function hasSchedule(yamlText) {
   return extractScheduleCrons(yamlText).length > 0 || /^\s*schedule:\s*$/m.test(yamlText);
 }
 
-export function listScheduledWorkflows(dir = '.github/workflows', exclude = EXCLUDE) {
+/** Workflows the home clock starts (scripts/ops/clock-table.json), disabled rows left out. */
+export function clockWorkflows(tableFile = CLOCK_TABLE) {
+  try {
+    return [...new Set(JSON.parse(readFileSync(tableFile, 'utf8')).filter((row) => !row.disabled).map((row) => row.workflow))];
+  } catch {
+    return [];
+  }
+}
+
+// A workflow only the home clock starts has no `schedule:` block (the judge sweep, the news triage,
+// Tree's daily draft): it was on no list here, so its failures raised nothing. Clock rows count too.
+export function listScheduledWorkflows(dir = '.github/workflows', exclude = EXCLUDE, onClock = clockWorkflows()) {
   return readdirSync(dir)
     .filter((f) => /\.ya?ml$/.test(f) && !(f in exclude))
-    .filter((f) => hasSchedule(readFileSync(join(dir, f), 'utf8')))
+    .filter((f) => onClock.includes(f) || hasSchedule(readFileSync(join(dir, f), 'utf8')))
     .sort();
 }
 

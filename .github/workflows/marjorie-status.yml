@@ -84,6 +84,20 @@ jobs:
           CONTENT_AUTOMERGE_FREEZE: ${{ vars.CONTENT_AUTOMERGE_FREEZE }}
           ROUTINES_PAUSED: ${{ vars.ROUTINES_PAUSED }}
         run: node scripts/ops/pipeline-health.mjs --apply ${{ inputs.health_force && '--force' || '' }}
+      # Who watches the watchdog: watchdog.yml checks every other job's cadence, so its own is checked
+      # here, from a workflow it does not start. Same registry and script; its own alert title.
+      # The mail pair is the fallback when Discord cannot be reached, as in watchdog.yml.
+      - name: The watchdog itself still runs
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+        run: node scripts/watchdog/check-cadence.mjs --only watchdog.yml --alerts
       # The only step that sees VERCEL_TOKEN. It calls Vercel at most once a day
       # (the answer is cached in the status issue) and never prints the token.
       - name: Cache the daily site-usage numbers

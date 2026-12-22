@@ -125,6 +125,8 @@ describe('isFounderFacing', () => {
       'social-silence',
       'content-prs-stuck',
       'judge-pass-rate',
+      'main-red',
+      'watchdog-down',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();
     expect(HANDLER_CLASS.size).toBe(keys.length);

@@ -107,7 +107,8 @@ export function alertBody(stuck, afterHours = STUCK_AFTER_HOURS) {
   ].join('\n');
 }
 
-function main() {
+/** `nowMs`: the time the ages are counted to; a caller (a test) may hand it one. */
+export function main({ nowMs = Date.now() } = {}) {
   const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
   const finish = (code, text) => { console.log(text); if (arg('--alert-body')) writeFileSync(arg('--alert-body'), `${text}\n`); return code; };
   try {
@@ -118,7 +119,7 @@ function main() {
         : execFileSync('gh', ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', PR_FIELDS], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }),
     );
     if (!Array.isArray(prs)) throw new Error('the PR list is not an array');
-    const stuck = stuckContentPrs(prs, Date.now());
+    const stuck = stuckContentPrs(prs, nowMs);
     return stuck.length ? finish(1, alertBody(stuck)) : finish(0, `No content PR has been stuck for more than ${STUCK_AFTER_HOURS} hours.`);
   } catch (err) {
     console.error(`check-content-prs could not run: ${err.message}`);

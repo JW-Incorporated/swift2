@@ -146,6 +146,10 @@ const EXACT_TITLES = new Map([
   ['Watchdog: swipe posts stopped coming out', 'social-silence'],
   ['Watchdog: stories stopped coming out', 'social-silence'],
   ['Watchdog: the format output check itself fails', 'social-silence'],
+  // scripts/watchdog/check-main-red.mjs TITLE and check-cadence.mjs SELF_TITLE; their tests fail
+  // when either has no row here. Both page the owner at once (class `escalate`).
+  ['Watchdog: main is red', 'main-red'],
+  ['Watchdog: the watchdog itself is not running', 'watchdog-down'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

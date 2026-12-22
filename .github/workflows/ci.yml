@@ -63,10 +63,16 @@ jobs:
   # Full suite: runs on every push to main (the deploy gate), and on any PR
   # that touches code outside supabase/seed/**, social/**, docs/**, and
   # *.generated.ts.
+  # `!cancelled()`, never `always()` (2026-12-22): the status function is here only because `changes` is
+  # skipped on a push, and a job whose need was skipped is skipped too without one. `always()` did that
+  # job, and also made this job IMMUNE to cancellation: a superseded PR run kept its ~10 minutes of
+  # build, and the next push to the branch waited in the concurrency group until it ended. A draft PR
+  # that gets three pushes in a row (revert, scores, stamp) so saw its `build` check 14+ minutes late,
+  # the stamp gave up at 10, reverted, and pushed again (PR #7964, runs 50951926947 -> 50952518257).
   build-full:
     needs: [changes]
     if: |
-      always() &&
+      !cancelled() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.non_content == 'true')
     runs-on: ubuntu-latest
     steps:

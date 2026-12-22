@@ -15,6 +15,8 @@
   { "workflow": "community-reaction-poll.yml", "minGapMinutes": 14 },
   { "workflow": "social-poster.yml", "minGapMinutes": 28 },
   { "workflow": "social-event-status.yml", "minGapMinutes": 235 },
+  { "workflow": "social-event-dispatch.yml", "minGapMinutes": 115 },
+  { "workflow": "social-reply-notifier.yml", "minGapMinutes": 55 },
   { "workflow": "concert-photo-sourcing.yml", "minGapMinutes": 1380 },
   { "workflow": "tidewatch-shadow-report.yml", "minGapMinutes": 55, "runName": "tidewatch-shadow-report (alert)", "inputs": { "alert": "true" } },
   { "workflow": "tidewatch-shadow-report.yml", "minGapMinutes": 1380, "notBeforeUtc": "15:07", "runName": "tidewatch-shadow-report (full)", "inputs": { "alert": "false" } },

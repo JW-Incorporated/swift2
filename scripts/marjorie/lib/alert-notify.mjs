@@ -71,6 +71,9 @@ export const HANDLER_CLASS = new Map([
   ['content-prs-stuck', 'escalate'],
   // The judge holds back most drafts: the account goes quiet within days, and whether to fix the drafts or the judge is a call.
   ['judge-pass-rate', 'escalate'],
+  // Every pull request is blocked, or nothing is watching at all: the owner hears of it the same hour.
+  ['main-red', 'escalate'],
+  ['watchdog-down', 'escalate'],
 ]);
 
 /** Handler classes that end at a founder either way. */

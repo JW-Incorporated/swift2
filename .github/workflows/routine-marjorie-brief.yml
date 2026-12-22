@@ -69,6 +69,7 @@ jobs:
     if: needs.guard.outputs.proceed == 'true'
     uses: ./.github/workflows/routine-template.yml
     with:
+      allowed_bots: github-actions # a run another workflow starts on GITHUB_TOKEN (home clock, retry) is the bot; claude-code-action refuses it otherwise
       routine_name: "Marjorie — 6 AM Founders' Brief"
       prompt_file: docs/agents/runner-prompts/marjorie-brief.md
       model: claude-opus-4-8

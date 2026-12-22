@@ -25,6 +25,7 @@ import { branchOf } from './formats/history.mjs';
 import { SERIES_ORDER } from './lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS, ownerOnlyReel } from './lib/owner-only-reels.mjs';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
+import { isLfsPointerBuffer, readLfsFile } from './lib/lfs-pointer.mjs';
 import { readItems } from './lib/piece-memory.mjs';
 import { REEL_ID_RE, isReelItem, reelPosterPath, validateReelItem } from './lib/reel-item.mjs';
 import { REEL_REPO } from './lib/reel-store.mjs';
@@ -64,8 +65,10 @@ export function seriesFault(item, file) {
 export function posterFault(file) {
   if (!existsSync(file)) return `${path.basename(file)} is missing`;
   if (statSync(file).size > MAX_MEDIA_BYTES) return `${path.basename(file)} is over ${MAX_MEDIA_BYTES} bytes`;
-  const head = readFileSync(file).subarray(0, 3);
-  return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff ? null : `${path.basename(file)} is not a JPEG (an LFS pointer that was not pulled?)`;
+  const head = readFileSync(file).subarray(0, 64);
+  // A pointer is the job's fault (no `git lfs pull`), not the poster's: say so, it was read as "broken" for 26 hours (#7945).
+  if (isLfsPointerBuffer(head)) return `${path.basename(file)} is not a JPEG but its Git LFS pointer: this job has not pulled the posters (git lfs pull)`;
+  return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff ? null : `${path.basename(file)} is not a JPEG`;
 }
 
 /** The waiting series reels, each with its fault. */
@@ -187,7 +190,7 @@ function sameBranch({ root, id, ref, gh = runGh, git = (args) => execFileSync('g
   if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
   const item = openedItem(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')));
   const compare = JSON.parse(gh(['api', `repos/${process.env.GITHUB_REPOSITORY || REEL_REPO}/compare/main...${branchOf(item)}`]));
-  const posterSha = createHash('sha256').update(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.jpg`))).digest('hex');
+  const posterSha = createHash('sha256').update(readLfsFile(path.join(root, SCHEDULED_DIR, `${id}.jpg`))).digest('hex');
   const show = (file) => { try { return git(['show', `${ref}:${file}`]); } catch { return ''; } };
   const fault = branchFault({ id, item, posterSha, compare, queueText: show(`social/queue/${id}.json`), posterText: show(`apps/web/public${reelPosterPath(id)}`) });
   if (fault) throw new Error(`${id}: ${fault}. Delete the branch, and the next run opens the draft again.`);

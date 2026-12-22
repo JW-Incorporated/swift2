@@ -36,6 +36,7 @@ jobs:
     if: vars.COMMUNITY_REPLIES_ENABLED == 'true'
     uses: ./.github/workflows/routine-template.yml
     with:
+      allowed_bots: github-actions # a run another workflow starts on GITHUB_TOKEN (home clock, retry) is the bot; claude-code-action refuses it otherwise
       routine_name: "Community Answerer — engagement drafts"
       prompt_file: docs/agents/runner-prompts/community-answerer.md
       model: claude-sonnet-5 # plan §8-Q4=a

@@ -322,26 +322,20 @@ jobs:
       # success(), so a live prod outage was silently skipping this detection
       # step too — the same idiom the "PRs stuck" step below already uses,
       # applied here for the same reason.
-      # WATCHED list dynamic since tree-overhaul epic #4117 task A1
-      # (2026-09-11): the old hand-maintained `news-worker.yml:10
-      # social-poster.yml:6 marjorie-inbox.yml:6` list only ever covered
-      # three workflows and rotted silently as `routine-*.yml` files were
-      # added — nothing forced it to stay in sync with the repo. WATCHED is
-      # now built from every `routine-*.yml` file (excluding the reusable
-      # `routine-template.yml` caller template, which has no schedule of its
-      # own) plus explicitly `output-sampling.yml`, `plan-recheck.yml`,
-      # `fleet-telemetry-snapshot.yml`, `bot-chat-poll.yml` (M5, 2026-09-13 —
-      # a poll that dies silently leaves founder messages unanswered), and (issue #4131 fold-in, 2026-09-12
-      # — dropped by the rebuild above since none match `routine-*.yml`)
-      # `news-worker.yml`, `social-poster.yml`, `marjorie-inbox.yml`.
-      # Per-workflow maxage-hours is derived
-      # straight from each file's own cron via
-      # scripts/watchdog/cron-maxage-hours.mjs (same "~2x the schedule"
-      # principle the old hand-tuned windows used, with a bit more slack —
-      # see that script's header). A workflow with no `schedule:` trigger at
-      # all is skipped, same as the old per-entry `gh workflow view` guard.
+      # ONE REGISTRY since 2026-12-21: the watched list was built here from every
+      # `routine-*.yml` plus eight named files, once a day, so the hourly Blank
+      # Spaces job, both planners, the judge sweep, the approval poll, the daily
+      # numbers and the new-on-site list were never checked for "did it run".
+      # Every scheduled workflow and every home-clock row now declares
+      # `maxAgeHours` (how old its newest successful run may be) in
+      # scripts/watchdog/cadence-registry.json; check-cadence.test.ts fails CI
+      # when one has no entry. Runs on EVERY trigger: the daily run re-comments a
+      # standing alert, an hourly run comments only when a job joins it. Paused
+      # lanes (scripts/ops/lane-pause.mjs) and disabled workflows are named, not
+      # checked. A failed lookup neither opens nor closes.
       - name: Scheduled workflows healthy (cadence view)
-        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        if: (!cancelled())
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -357,73 +351,23 @@ jobs:
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
             SOCIAL_REEL_PLANNER_ENABLED=${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
-        run: |
-          set -euo pipefail
-          # Lanes paused by their switch (scripts/ops/lane-pause.mjs) are not checked:
-          # no alert, and named as paused so they never read as healthy.
-          PAUSED=$(node scripts/ops/lane-pause.mjs list) || PAUSED=""
-          PAUSED_NOTE=""
-          if [ -n "$PAUSED" ]; then
-            PAUSED_NOTE=$(echo "Paused on purpose, not checked (docs/AUTOMATION.md, Paused lanes):"; printf '%s\n' "$PAUSED" | sed 's/^/- /')
-            printf '%s\n' "$PAUSED_NOTE" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          WATCHED=""
-          for F in .github/workflows/routine-*.yml \
-                   .github/workflows/output-sampling.yml \
-                   .github/workflows/plan-recheck.yml \
-                   .github/workflows/plan-recheck-marjorie.yml \
-                   .github/workflows/fleet-telemetry-snapshot.yml \
-                   .github/workflows/bot-chat-poll.yml \
-                   .github/workflows/news-worker.yml \
-                   .github/workflows/social-poster.yml \
-                   .github/workflows/tidewatch-shadow-report.yml; do
-            [ -f "$F" ] || continue
-            WF=$(basename "$F")
-            [ "$WF" = "routine-template.yml" ] && continue
-            if printf '%s\n' "$PAUSED" | cut -d' ' -f1 | grep -qxF "$WF"; then continue; fi
-            MAXAGE=$(node scripts/watchdog/cron-maxage-hours.mjs "$F" 2>/dev/null) || {
-              # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor; daily news triage and daily Tree draft, 30h.
-              if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; elif [ "$WF" = "routine-news-triage.yml" ] || [ "$WF" = "routine-tree-daily-draft.yml" ]; then MAXAGE=30; else continue; fi
-            }
-            [ -z "$MAXAGE" ] && continue
-            # Skip a workflow that isn't in this repo (keeps the list portable).
-            gh workflow view "$WF" --repo "$REPO" >/dev/null 2>&1 || continue
-            WATCHED="${WATCHED} ${WF}:${MAXAGE}"
-          done
+          IS_DAILY: ${{ ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *') && '1' || '0' }}
+        run: node scripts/watchdog/check-cadence.mjs --alerts
 
-          BROKEN=""
-          for ENTRY in $WATCHED; do
-            WF="${ENTRY%%:*}"; MAXAGE="${ENTRY##*:}"
-            LAST_OK=$(gh run list --repo "$REPO" --workflow "$WF" --status success \
-              --limit 1 --json createdAt --jq '.[0].createdAt // empty')
-            if [ -z "$LAST_OK" ]; then
-              BROKEN="${BROKEN}- \`${WF}\`: **no successful run on record**\n"
-              continue
-            fi
-            AGE_H=$(( ( $(date -u +%s) - $(date -u -d "$LAST_OK" +%s) ) / 3600 ))
-            if [ "$AGE_H" -gt "$MAXAGE" ]; then
-              BROKEN="${BROKEN}- \`${WF}\`: last success ${AGE_H}h ago (expected within ${MAXAGE}h)\n"
-            fi
-          done
-
-          ALERT_TITLE="Watchdog: scheduled workflow(s) not succeeding"
-
-          if [ -z "$BROKEN" ]; then
-            echo "All watched workflows are succeeding as of $(date -u +'%H:%M UTC')." > /tmp/alert-body.md
-            if [ -n "$PAUSED_NOTE" ]; then printf '\n%s\n' "$PAUSED_NOTE" >> /tmp/alert-body.md; fi
-            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/alert-body.md
-            echo "cadence OK"
-          else
-            {
-              echo "@sffan15-sys — a scheduled workflow is running but never succeeding, which is silent by nature (a failing job produces no output to miss)."
-              echo ""
-              printf "%b" "$BROKEN"
-              echo "Check the run logs: https://github.com/${REPO}/actions"
-              echo ""
-              echo "Most common cause: a required repo secret is unset or misnamed. Note that **Vercel environment variables are NOT GitHub Actions secrets** — a routine reads repo-level Actions secrets (Settings → Secrets and variables → Actions), not Vercel's env store, and not *Environment*-scoped secrets."
-            } > /tmp/alert-body.md
-            scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/alert-body.md
-          fi
+      # Red main (2026-12-21: red for seven hours, every PR blocked, nobody told). On EVERY trigger:
+      # the newest finished CI run (ci.yml, the whole run) of a push to main failed -> one alert,
+      # the owner paged when it opens; closes on the first green run. Logic: scripts/watchdog/check-main-red.mjs.
+      - name: Main is red
+        if: (!cancelled())
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/watchdog/check-main-red.mjs --alerts
 
       # Tidewatch's collector is dispatch-only, so neither the cadence view above nor
       # the per-workflow view below sees it, and its own alarm
@@ -462,11 +406,12 @@ jobs:
       # 2026-10-06). Targets are EVERY workflow file with a `schedule:`
       # trigger (scripts/watchdog/scheduled-failures.mjs, minus its EXCLUDE
       # list) — link-sweep and merch-awin-sync were red every daily run
-      # 10-02..06 unnoticed under the old hand-kept list. Runs on EVERY
-      # trigger (incl. the hourly clock dispatch) so a recovered workflow's
-      # alert closes within the hour instead of waiting for the 14:35 daily
-      # pass; OPENING (which comments on an existing issue) stays daily-only
-      # so a standing alert is not re-commented hourly. The latest settled
+      # 10-02..06 unnoticed under the old hand-kept list. Since 2026-12-21 the
+      # home clock's rows count too (a workflow only the clock starts has no
+      # `schedule:` block and was on no list). Runs on EVERY trigger (incl. the
+      # hourly clock dispatch): a recovered workflow's alert closes within the
+      # hour and a NEW one opens within the hour; only the daily pass comments
+      # on an alert that is already open. The latest settled
       # schedule/workflow_dispatch runs count, so a clock-dispatched success
       # closes it too.
       #
@@ -531,7 +476,10 @@ jobs:
             VERDICT=$(printf '%s' "$RUNS" | node scripts/watchdog/scheduled-failures.mjs verdict) \
               || { echo "::warning::verdict failed for ${WF}; skipping"; continue; }
             if [ "$VERDICT" = "alert" ]; then
-              if [ "$IS_DAILY" = "1" ]; then
+              # Opened on ANY trigger (2026-12-21: the hourly series job was red from 14:15 and
+              # its alert waited for the daily pass at 18:47). A standing one is re-commented
+              # by the daily run only.
+              if [ "$IS_DAILY" = "1" ] || ! printf '%s\n' "$OPEN_TITLES" | grep -qxF "$ALERT_TITLE"; then
                 REASON=$(printf '%s' "$RUNS" | node scripts/watchdog/scheduled-failures.mjs reason) \
                   || REASON="its last 2 scheduled runs both failed"
                 echo "@sffan15-sys — \`${WF}\`: ${REASON}. Check https://github.com/${REPO}/actions/workflows/${WF}" > /tmp/alert-body.md
