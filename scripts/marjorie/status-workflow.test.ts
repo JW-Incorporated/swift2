@@ -18,8 +18,13 @@ describe('marjorie-status.yml', () => {
     const render = job(status, 'render', 'heal');
     // actions: read lets the pipeline-health verdict list workflow runs for its W1 (workflows start) check.
     expect(render).toMatch(/permissions:\n {6}actions: read\n {6}contents: read\n {6}issues: write\n {6}pull-requests: read/);
-    // Two secrets, each visible to exactly one step: the daily traffic cache and the change ping.
-    expect(render.match(/secrets\.[A-Z_]+/g)).toEqual(['secrets.VERCEL_TOKEN', 'secrets.DISCORD_MARJORIE_WEBHOOK_URL']);
+    // Two secrets. The traffic token is visible to one step; the channel webhook to the two that post:
+    // the watchdog heartbeat (check-cadence.mjs --only watchdog.yml) and the change ping.
+    expect(render.match(/secrets\.[A-Z_]+/g)).toEqual(['secrets.DISCORD_MARJORIE_WEBHOOK_URL', 'secrets.VERCEL_TOKEN', 'secrets.DISCORD_MARJORIE_WEBHOOK_URL']);
+    const heartbeat = render.split('      - name: ').find((step) => step.startsWith('The watchdog itself still runs'));
+    expect(heartbeat).toContain('check-cadence.mjs --only watchdog.yml --alerts');
+    expect(heartbeat).toContain('continue-on-error: true');
+    expect(heartbeat).not.toContain('VERCEL');
     const [traffic, rewrite] = render.split('      - name: ').slice(-2);
     expect(traffic).toContain('status-traffic.mjs');
     expect(traffic).toContain('VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}');
