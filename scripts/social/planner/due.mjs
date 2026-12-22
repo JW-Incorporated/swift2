@@ -45,11 +45,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   let why = values.always ? null : noReceiver();
   if (!why) {
     const found = readMemory({ today });
-    // With it, what every other lane already shows: make.mjs has no way to GitHub of its own (taken.mjs).
-    const { takenOrNone } = await import('./taken.mjs');
-    const taken = takenOrNone();
-    writeFileSync(values.memory, JSON.stringify({ ...found, taken }));
-    console.log(`${Object.keys(taken).length} sources are shown by other pieces already and are left alone.`);
+    writeFileSync(values.memory, JSON.stringify(found));
     why = values.always ? null : nothingDue(found, { today, ...limits() });
     console.log(`${found.entries.length} earlier reels read.`);
   }

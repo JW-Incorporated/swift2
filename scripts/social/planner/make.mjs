@@ -154,7 +154,7 @@ export function earlierFrom(source, today, read = readMemory) {
   return entries;
 }
 
-/** What other pieces already show (taken.mjs), from the file due.mjs left; nothing when it left none. */
+/** What other pieces already show, from the memory file (taken.mjs adds it in a step of its own); nothing when it is not there. */
 export function takenFrom(source, read = (file) => JSON.parse(readFileSync(file, 'utf8'))) {
   const taken = source && source !== 'none' ? read(source).taken : null;
   return taken && typeof taken === 'object' && !Array.isArray(taken) ? taken : {};

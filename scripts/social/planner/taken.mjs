@@ -1,41 +1,48 @@
 // What the peer review would call a repeat (lib/peer-review.mjs findDuplicate): a piece that shares one source with a
 // post of the last 60 days, with the queue, or with another open draft is held back, whatever lane that other piece is
 // from. The planner's own memory knows reels only, so on 2026-12-20 it made a site cut with a story a waiting swipe
-// post already had (#7916): a day's film for a draft that could never be cleared. The rule itself is not copied here:
-// its window and its reading of a piece's sources are imported, and the planner only asks before it makes a film.
-import { existsSync } from 'node:fs';
+// post already had (#7916): a day's film for a draft that could never be cleared.
+//
+// Nothing of the rule is kept here. The pool is the review's own (peerContext in judge-drafts.mjs, fed by otherDrafts
+// in judge-target.mjs), and its window and its reading of a piece's sources are imported. So what the review leaves
+// out of its pool, the planner stops avoiding in the same change: a draft that can no longer post, for one.
+//
+//   node scripts/social/planner/taken.mjs --memory <file>   adds the list to the file due.mjs left, for make.mjs
+// A step of its own in social-reel-planner.yml, after the install: the review's readers are too many files for
+// due.mjs, which has to answer before anything is installed. It never fails the run (takenOrNone).
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { listOpenDraftPrs, readPrQueueItems } from '../lib/draft-prs.mjs';
+import { parseArgs } from 'node:util';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { peerContext } from '../judge-drafts.mjs';
+import { otherDrafts } from '../judge-target.mjs';
 import { DUPLICATE_LOOKBACK_DAYS, sourceIds } from '../lib/peer-review.mjs';
-import { readItems, runGh } from '../lib/piece-memory.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DAY_MS = 86_400_000;
 
 /**
- * `{ sourceId: where }` for every source that is taken. `posted` are records of social/posted, `queued` the items of
- * social/queue, `drafts` `{ ref, data }` of the open draft PRs. A record without a readable `postedAt` counts: when in
+ * `{ sourceId: where }` for every source that is taken, from the review's pool: `posted` are records of social/posted,
+ * `queued` `{ name, item }` of the queue and of the open drafts. A record without a readable `postedAt` counts: when in
  * doubt a story is left alone.
  */
-export function takenSources({ posted = [], queued = [], drafts = [], now }) {
+export function takenSources({ posted = [], queued = [], now }) {
   const since = now - DUPLICATE_LOOKBACK_DAYS * DAY_MS;
   const taken = {};
   const take = (item, where) => { for (const id of sourceIds(item)) taken[id] ??= where; };
   for (const record of posted) if (!(Date.parse(record?.postedAt ?? '') < since)) take(record, `a post of ${String(record?.postedAt ?? 'an unknown day').slice(0, 10)}`);
-  for (const item of queued) take(item, 'a piece in the queue');
-  for (const { ref, data } of drafts) if (data) take(data, `the open draft ${String(ref).split(' ').slice(0, 2).join(' ')}`);
+  for (const { name, item } of queued) if (item) take(item, `the waiting piece ${name}`);
   return taken;
 }
 
-/** The same, from the checkout and GitHub. Throws when either cannot be read; `takenOrNone` is for who must go on. */
-export function readTaken({ root = ROOT, repo = process.env.GITHUB_REPOSITORY, gh = runGh, now = Date.now() } = {}) {
-  const dir = path.resolve(root);
-  if (!existsSync(path.join(dir, 'social', 'posted'))) throw new Error('social/posted is missing');
-  const { queue, posted } = readItems(dir);
-  const name = repo || JSON.parse(gh(['repo', 'view', '--json', 'nameWithOwner'])).nameWithOwner;
-  const drafts = listOpenDraftPrs(gh).flatMap((pr) => readPrQueueItems(gh, name, pr));
-  return takenSources({ posted: posted.map(({ data }) => data), queued: queue.map(({ data }) => data), drafts, now });
+/**
+ * The same, from the checkout and GitHub, through the review's own readers. No draft is the planner's own, so every
+ * open draft is "another" one (`pr: 0`). Throws when either cannot be read; `takenOrNone` is for who must go on.
+ */
+export function readTaken({ root = ROOT, repo = process.env.GITHUB_REPOSITORY, now = Date.now(), pool = peerContext, drafts = otherDrafts, ghApi } = {}) {
+  if (!repo) throw new Error('no repository is named (GITHUB_REPOSITORY)');
+  const others = drafts({ repo, pr: 0, ...(ghApi ? { ghApi } : {}) });
+  return takenSources({ ...pool({ root: path.resolve(root), others, now }), now });
 }
 
 /**
@@ -55,4 +62,24 @@ export function takenOrNone(read = readTaken, warn = console.warn) {
 export function takenAmong(ids, taken = {}) {
   const id = ids.find((one) => Object.hasOwn(taken, one));
   return id ? { id, where: taken[id] } : null;
+}
+
+/** Adds `taken` to the memory file. `{ count }`; a file that cannot be read or written throws, the list itself never does. */
+export function addTaken(file, { read = readTaken, warn = console.warn } = {}) {
+  const memory = JSON.parse(readFileSync(file, 'utf8'));
+  const taken = takenOrNone(read, warn);
+  writeFileSync(file, JSON.stringify({ ...memory, taken }));
+  return { count: Object.keys(taken).length };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const { values } = parseArgs({ options: { memory: { type: 'string' } } });
+  if (!values.memory) throw new Error('--memory <file> is required');
+  try {
+    const { count } = addTaken(values.memory);
+    console.log(`${count} sources are shown by other pieces already and are left alone.`);
+  } catch (err) {
+    // The plan goes on without the list; a memory file that is really gone stops make.mjs with its own words.
+    console.warn(`::warning::reel planner: the list of what other pieces show was not added (${err.message})`);
+  }
 }
