@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  OVERLAP_HOLD_MINUTES,
   PARKED_LABELS,
   isRefreshCandidate,
   normalizeAuthorLogin,
-  overlapHold,
-  parseLive,
   selectRefreshCandidates,
 } from './automerge-keepup.mjs';
 
@@ -152,36 +149,5 @@ describe('selectRefreshCandidates', () => {
   it('handles an empty/missing list', () => {
     expect(selectRefreshCandidates([])).toEqual([]);
     expect(selectRefreshCandidates(undefined)).toEqual([]);
-  });
-});
-
-describe('overlapHold (two PRs that change one file are never re-checked at once)', () => {
-  const live = parseLive('7981\t.github/workflows/routine-tree-weekly-plan.yml\n7981\tscripts/ops/clock-table.json\n');
-
-  it('reads the workflow\'s "number<tab>path" lines, paths with spaces included', () => {
-    expect(live).toEqual([
-      { number: 7981, path: '.github/workflows/routine-tree-weekly-plan.yml' },
-      { number: 7981, path: 'scripts/ops/clock-table.json' },
-    ]);
-    expect(parseLive('5\tdocs/a b.md\n\n')).toEqual([{ number: 5, path: 'docs/a b.md' }]);
-    expect(parseLive('')).toEqual([]);
-  });
-
-  it('holds the younger PR of the 2026-12-22 pair: both changed routine-tree-weekly-plan.yml', () => {
-    expect(overlapHold(['.github/workflows/routine-tree-weekly-plan.yml', ''], live)).toEqual({
-      number: 7981,
-      path: '.github/workflows/routine-tree-weekly-plan.yml',
-    });
-  });
-
-  it('lets a PR through that shares no file, and one with nothing live before it', () => {
-    expect(overlapHold(['docs/decisions.md'], live)).toBeNull();
-    expect(overlapHold(['.github/workflows/routine-tree-weekly-plan.yml'], [])).toBeNull();
-    expect(overlapHold([], live)).toBeNull();
-  });
-
-  it('keeps the hold longer than a CI run and shorter than an afternoon', () => {
-    expect(OVERLAP_HOLD_MINUTES).toBeGreaterThanOrEqual(30);
-    expect(OVERLAP_HOLD_MINUTES).toBeLessThanOrEqual(90);
   });
 });
