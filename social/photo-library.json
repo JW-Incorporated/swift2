@@ -7312,6 +7312,22 @@
       "sha256": "324af7076d300fc1edbc85d54edb58a9684209864808a777d568bba5febb5605"
     },
     {
+      "id": "wikimedia-17623464",
+      "mediaPath": "/social/library/photos/wikimedia-17623464.jpg",
+      "credit": "Ronald Woan from Redmond, WA, USA (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Speak_Now_Tour_2011.jpg",
+      "alt": "Taylor Swift performing live on Speak Now tour in July 2011 at Heinz Field, Pittsburgh",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "speak-now"
+      ],
+      "width": 1322,
+      "height": 2048,
+      "bytes": 243114,
+      "sha256": "5f49ea925e6388fa03c7ce9c63ecccfa545da9c6c1797c7876f5a0dc5b41b30a"
+    },
+    {
       "id": "wikimedia-17623612",
       "mediaPath": "/social/library/photos/wikimedia-17623612.jpg",
       "credit": "Ronald Woan from Redmond, WA, USA (CC BY 2.0), via Wikimedia Commons",
