@@ -32,6 +32,12 @@
 # `social-draft` PRs. The ancestry check below keeps an already-current,
 # genuinely-red PR from being "refreshed" on every tick.
 #
+# SAME-FILE HOLD (2026-12-22). Refreshing two PRs that change one file in the same
+# tick lets each go green against a main that lacks the other, and both auto-merge
+# (#7981 + #7982: one `with:` key twice, main red). A candidate that shares a changed
+# file with an older candidate refreshed this tick, or pushed in the last 45 minutes,
+# waits; it is refreshed after the older one merged, so its CI sees both changes.
+#
 # A genuine merge conflict is left completely alone (git merge --no-commit
 # --no-ff dry-run first; abort and skip on any conflict) — that PR needs a
 # human or the next scheduled run of its own agent, unchanged from today.
@@ -121,6 +127,13 @@ jobs:
           REFRESHED=0
           CONFLICTED=0
           NOOP=0
+          HELD=0
+          # Same-file hold (2026-12-22, scripts/automerge-keepup.mjs overlapHold): candidates come
+          # oldest first; one that changes a file an older, about-to-land candidate also changes
+          # waits for a later tick, so the two are never checked against the same main at once.
+          LIVE=/tmp/keepup-live.tsv
+          : > "$LIVE"
+          HOLD_MINUTES=$(node -e "import('./scripts/automerge-keepup.mjs').then((m) => console.log(m.OVERLAP_HOLD_MINUTES))")
 
           while IFS=$'\t' read -r NUM BRANCH; do
             [ -z "$NUM" ] && continue
@@ -130,6 +143,15 @@ jobs:
             fi
             echo "── PR #$NUM ($BRANCH) ──"
             git fetch origin "$BRANCH" main --quiet
+
+            git diff --name-only "origin/main...origin/$BRANCH" > /tmp/keepup-files.txt 2>/dev/null || : > /tmp/keepup-files.txt
+            SHARED=$(node scripts/automerge-keepup.mjs --overlap --files /tmp/keepup-files.txt --live "$LIVE") || SHARED=""
+            if [ -n "$SHARED" ]; then
+              echo "::notice::#$NUM ($BRANCH) waits a tick: it changes a file that older PR $SHARED also changes; refreshed once that one has merged or gone quiet"
+              HELD=$((HELD + 1))
+              continue
+            fi
+            HEAD_AGE_MIN=$(( ( $(date -u +%s) - $(git log -1 --format=%ct "origin/$BRANCH") ) / 60 ))
 
             # Ancestry check BEFORE attempting a merge: a BLOCKED PR (new
             # eligibility, see automerge-keepup.mjs) can already contain
@@ -144,6 +166,8 @@ jobs:
             if git merge-base --is-ancestor origin/main "origin/$BRANCH"; then
               echo "no-op for #$NUM ($BRANCH) — already contains all of main, blocked for another reason"
               NOOP=$((NOOP + 1))
+              # Pushed a short while ago: its checks may be running, it can land any minute.
+              if [ "$HEAD_AGE_MIN" -lt "$HOLD_MINUTES" ]; then sed "s/^/$NUM\t/" /tmp/keepup-files.txt >> "$LIVE"; fi
               continue
             fi
 
@@ -156,6 +180,7 @@ jobs:
               if git push origin "HEAD:${BRANCH}" --quiet; then
                 echo "refreshed #$NUM"
                 REFRESHED=$((REFRESHED + 1))
+                sed "s/^/$NUM\t/" /tmp/keepup-files.txt >> "$LIVE"
               else
                 echo "::warning::push failed for #$NUM ($BRANCH) — leaving as-is, will retry next tick"
               fi
@@ -168,4 +193,4 @@ jobs:
             git branch -D "keepup/$BRANCH" --quiet 2>/dev/null || true
           done < <(jq -r '.[] | [.number, .headRefName] | @tsv' /tmp/candidates.json)
 
-          echo "auto-merge-keepup: refreshed ${REFRESHED}, conflicted ${CONFLICTED}, no-op ${NOOP} (left for a human)."
+          echo "auto-merge-keepup: refreshed ${REFRESHED}, conflicted ${CONFLICTED} (left for a human), no-op ${NOOP}, held for a same-file PR ${HELD}."

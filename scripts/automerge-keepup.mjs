@@ -45,6 +45,8 @@
 //
 // Usage (from the workflow, which owns the actual `git`/`gh` calls):
 //   node scripts/automerge-keepup.mjs --prs-json /tmp/prs.json [--max 8]
+//   node scripts/automerge-keepup.mjs --overlap --files <paths file> --live <"number\tpath" file>
+//     prints "#N <path>" when an older PR that is about to land changes a file this PR changes too
 // prs-json is the JSON array from:
 //   gh pr list --state open --json number,headRefName,baseRefName,isDraft,\
 //     mergeStateStatus,labels,createdAt,author,autoMergeRequest --limit 100
@@ -131,6 +133,39 @@ export function selectRefreshCandidates(prs, { maxCount = 8 } = {}) {
     .map((pr) => ({ number: pr.number, headRefName: pr.headRefName }));
 }
 
+/**
+ * How long an older PR counts as "about to land" after its last push: its CI
+ * run plus the auto-merge that follows. While it does, a younger PR that
+ * changes one of the same files is not refreshed.
+ */
+export const OVERLAP_HOLD_MINUTES = 45;
+
+/**
+ * Two PRs that change the same file must not be re-checked against the same
+ * `main` at the same moment: each goes green without the other's change, both
+ * auto-merge, and the result was never tested. On 2026-12-22 one tick refreshed
+ * #7981 and #7982 two seconds apart; each added `allowed_bots:` to one `with:`
+ * map, both went green and merged 51s apart, and `main` held the key twice.
+ *
+ * `files`: paths this PR changes. `live`: [{ number, path }] for every OLDER
+ * candidate refreshed this tick or pushed in the last OVERLAP_HOLD_MINUTES.
+ * Returns the first shared { number, path }, or null. The held PR is refreshed
+ * on a later tick, after the older one merged (its change is then in the merge
+ * and CI sees both) or went quiet.
+ */
+export function overlapHold(files, live) {
+  const mine = new Set((files || []).filter(Boolean));
+  return (live || []).find((entry) => mine.has(entry.path)) ?? null;
+}
+
+/** `<number>\t<path>` lines, as the workflow appends them. */
+export function parseLive(text) {
+  return String(text ?? '').split('\n').filter((line) => line.includes('\t')).map((line) => {
+    const i = line.indexOf('\t');
+    return { number: Number(line.slice(0, i)), path: line.slice(i + 1) };
+  });
+}
+
 function parseArg(argv, name) {
   const i = argv.indexOf(name);
   return i === -1 ? undefined : argv[i + 1];
@@ -138,6 +173,13 @@ function parseArg(argv, name) {
 
 function cliMain() {
   const argv = process.argv.slice(2);
+  if (argv.includes('--overlap')) {
+    // Prints "#N <path>" when an older live PR changes one of this PR's files; prints nothing otherwise.
+    const files = readFileSync(parseArg(argv, '--files'), 'utf8').split('\n');
+    const held = overlapHold(files, parseLive(readFileSync(parseArg(argv, '--live'), 'utf8')));
+    if (held) console.log(`#${held.number} ${held.path}`);
+    return 0;
+  }
   const prsPath = parseArg(argv, '--prs-json');
   // NOTE on --max: this bounds how many PRs we SCAN, not how many actually
   // get refreshed — the workflow enforces its own separate REFRESH_BUDGET
