@@ -120,14 +120,15 @@ export function renderJson(value) {
  * is fresh off supabase/seed/**. Unlike check-generated-in-sync.mjs, this
  * deliberately excludes generators that read the published bundle itself:
  * they run after publish, not while constructing its first version. */
-function resyncGeneratedIntermediates() {
-  for (const s of PRE_BUNDLE_SYNCS) {
-    execFileSync(process.execPath, [path.join(ROOT, s)], { stdio: ['ignore', 'ignore', 'inherit'] });
-  }
-  for (const { sync } of OTHER_SYNC_TARGETS) {
-    execFileSync(process.execPath, [path.join(ROOT, sync)], { stdio: ['ignore', 'ignore', 'inherit'] });
+export function resyncGeneratedIntermediates() {
+  for (const script of RESYNC_SCRIPTS) {
+    execFileSync(process.execPath, [path.join(ROOT, script)], { stdio: ['ignore', 'ignore', 'inherit'] });
   }
 }
+
+/** What a resync runs, in order. None of these may read the published bundle:
+ * scripts/publish-content-bundle.test.ts holds the list to that. */
+export const RESYNC_SCRIPTS = [...PRE_BUNDLE_SYNCS, ...OTHER_SYNC_TARGETS.map((t) => t.sync)];
 
 /**
  * Loads every longlive TS module this bundle needs via a `tsx`-run child
@@ -294,11 +295,14 @@ export async function writeBundle({
   generatedAt = new Date().toISOString(),
   resync = true,
   seedDir = path.join(ROOT, 'supabase', 'seed'),
+  // Injectable so a test can watch the resync without running every generator
+  // over the checkout that the other test files are reading (#7948).
+  resyncWith = resyncGeneratedIntermediates,
 } = {}) {
   // This sits before resync and every mkdir/write: both Vercel's prebuild and
   // content-publish must fail before a new bundle or current pointer exists.
   await assertSeedMomentMedia(seedDir);
-  if (resync) resyncGeneratedIntermediates();
+  if (resync) resyncWith();
   const sources = await loadSources();
   const entries = assembleBundleEntries(sources);
   validateBundleEntries(entries, sources.schema);

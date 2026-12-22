@@ -18,7 +18,15 @@
 //   node scripts/test-corpus.mjs           run the tests
 //   node scripts/test-corpus.mjs --roots   print the discovered roots only
 //   node scripts/test-corpus.mjs -- <args> extra vitest args (e.g. --reporter)
-import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+//   node scripts/test-corpus.mjs --base <ref>   CI only: say whose fault a failure is
+//
+// A content PR must be stopped by its own content and by nothing else. From
+// 2026-12-15 to 12-20 one test that only failed beside another test kept every
+// daily content PR red (#7821, #7948). So a failed run is looked at twice more:
+// the failed files run again on their own, and if they still fail and --base is
+// given, once more on the base commit's files. Only a test that passes there and
+// fails here blocks. --base rewrites the working tree, so it runs in CI alone.
+import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -99,13 +107,92 @@ function main(argv) {
     cwd: ROOT,
     stdio: 'inherit',
   });
-  if (res.status !== 0) return res.status ?? 1;
+  if (res.status !== 0) return afterFailure(res.status ?? 1, reportFile, own, vitest);
   const problem = checkReport(existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : null);
   if (problem) {
     console.error(problem);
     return 1;
   }
   return 0;
+}
+
+/** The test files vitest's JSON report marks as failed. */
+export function failedFiles(report) {
+  return (report?.testResults ?? []).filter((r) => r.status === 'failed').map((r) => r.name);
+}
+
+/**
+ * Whose fault is a failed corpus run? Judged file by file, so one test that is red on main cannot hide
+ * another that this content breaks. `failed` failed in the full run, `stillFailing` fail on their own
+ * too, `failingOnBase` fail with the base commit's files (undefined: there was no base to ask).
+ *   'unknown'          no failed file was reported (vitest itself broke): blocks.
+ *   'flaky'            every failed file passes on its own: tests that fail only beside others. Does not block.
+ *   'not-this-content' every file that still fails is red on the base too: main is red, with or without this PR. Does not block.
+ *   'this-content'     a file passes on the base and fails here, or there was no base to ask: blocks, naming `blockers`.
+ */
+export function blame({ failed, stillFailing, failingOnBase }) {
+  if (!failed.length) return { verdict: 'unknown', blockers: [] };
+  if (!stillFailing.length) return { verdict: 'flaky', blockers: [] };
+  const blockers = failingOnBase ? stillFailing.filter((file) => !failingOnBase.includes(file)) : stillFailing;
+  return { verdict: blockers.length ? 'this-content' : 'not-this-content', blockers };
+}
+
+const shown = (files) => files.map((f) => relative(ROOT, f).split('\\').join('/')).join(', ');
+
+/** One line for the log and the job summary. */
+export function verdictLine({ verdict, blockers }, failed) {
+  if (verdict === 'flaky') return `::warning title=Corpus tests flaky::Passed when run on their own, so this content is not the cause: ${shown(failed)}. A test that fails only beside other tests shares something with them; file it.`;
+  if (verdict === 'not-this-content') return `::warning title=Corpus tests red on main too::Each of these either passes on its own or fails with the base commit's files as well, so this content is not the cause and is not blocked: ${shown(failed)}. Main needs the fix.`;
+  if (verdict === 'this-content') return `::error title=This content breaks a test::${shown(blockers)}`;
+  return '::error title=Corpus tests did not finish::vitest failed without naming a failed test file.';
+}
+
+/** Runs these test files on their own, one after another. Returns the ones that fail; all of them when vitest names none. */
+function failingAlone(vitest, files) {
+  if (!files.length) return [];
+  const reportFile = join(mkdtempSync(join(tmpdir(), 'test-corpus-')), 'report.json');
+  const args = [vitest, 'run', '--no-file-parallelism', '--reporter=default', '--reporter=json', `--outputFile.json=${reportFile}`, ...files];
+  if (spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit' }).status === 0) return [];
+  const named = failedFiles(existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : null);
+  const key = (file) => (process.platform === 'win32' ? resolve(file).toLowerCase() : resolve(file));
+  const same = (a, b) => key(a) === key(b);
+  const failing = files.filter((file) => named.some((name) => same(name, file)));
+  return failing.length ? failing : files;
+}
+
+function afterFailure(status, reportFile, own, vitest) {
+  const failed = failedFiles(existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : null);
+  const stillFailing = failingAlone(vitest, failed);
+  const at = own.indexOf('--base');
+  let failingOnBase;
+  if (stillFailing.length && at > -1) {
+    if (process.env.CI !== 'true') console.error('test-corpus: --base rewrites the working tree and only runs in CI; ignored here.');
+    // A test file the base does not have cannot be red on main: it is never asked there, so it stays a blocker.
+    else failingOnBase = onBaseFiles(own[at + 1], () => failingAlone(vitest, stillFailing.filter((file) => existsSync(file))));
+  }
+  const result = blame({ failed, stillFailing, failingOnBase });
+  const line = verdictLine(result, failed);
+  console.log(line);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line.replace(/^::\w+ title=([^:]*)::/, '**$1.** ')}\n`);
+  return result.verdict === 'flaky' || result.verdict === 'not-this-content' ? 0 : status;
+}
+
+/** Runs `fn` with every tracked file as it is at `base`, then puts this commit's files back. undefined = could not tell. */
+function onBaseFiles(base, fn) {
+  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  // Forced: `sync:content` has rewritten a few tracked reports, and the same sync writes them again afterwards.
+  const goTo = (commit) => spawnSync('git', ['checkout', '--force', '--detach', commit], { cwd: ROOT, stdio: 'inherit' }).status === 0;
+  const sync = () => spawnSync('npm', ['run', 'sync:content', '--silent'], { cwd: ROOT, stdio: 'ignore', shell: true }).status === 0;
+  if (!head) return undefined;
+  let result;
+  let back;
+  try {
+    result = goTo(base) && sync() ? fn() : undefined;
+  } finally {
+    back = goTo(head) && sync();
+  }
+  if (!back) throw new Error("test-corpus: could not put this commit's files back after the base run");
+  return result;
 }
 
 export function vitestArgs(roots, extra, reportFile) {
