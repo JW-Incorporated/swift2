@@ -114,7 +114,7 @@ async function main() {
   const workDir = path.resolve(values.work ?? path.join(os.tmpdir(), 'reel-planner'));
   const earlier = earlierFrom(values.memory, today);
   const { live } = await newsOrNone(() => (values.feed ? JSON.parse(readFileSync(values.feed, 'utf8')).items : readFeed()));
-  const world = await loadWorld({ live, now: new Date(), cacheDir: path.join(workDir, 'looks') });
+  const world = { ...(await loadWorld({ live, now: new Date(), cacheDir: path.join(workDir, 'looks') })), taken: takenFrom(values.memory) };
   const { perDay, perWeek } = limits();
   const { week } = await readMix({ total: perWeek });
   const plan = (exclude) => makePlan({ from: today, today, days: 14, perDay, week, earlier, world, exclude });
@@ -152,6 +152,12 @@ export function earlierFrom(source, today, read = readMemory) {
   const { entries } = source ? JSON.parse(readFileSync(source, 'utf8')) : read({ today });
   if (!Array.isArray(entries)) throw new Error(`${source} holds no earlier pieces`);
   return entries;
+}
+
+/** What other pieces already show, from the memory file (taken.mjs adds it in a step of its own); nothing when it is not there. */
+export function takenFrom(source, read = (file) => JSON.parse(readFileSync(file, 'utf8'))) {
+  const taken = source && source !== 'none' ? read(source).taken : null;
+  return taken && typeof taken === 'object' && !Array.isArray(taken) ? taken : {};
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

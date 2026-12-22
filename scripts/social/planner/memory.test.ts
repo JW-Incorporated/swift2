@@ -1,4 +1,7 @@
 // What the planner remembers, from where, and what that keeps it from doing twice.
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { dayFrom, limits, nothingDue, weekOf } from './due.mjs';
 import { makeWorld } from './fixture';
@@ -134,7 +137,11 @@ describe('a day at a time', () => {
   });
 
   it('takes four a week when nobody set a number, and any number somebody set', async () => {
-    expect(limits()).toEqual({ perWeek: 4, perDay: 1 });
+    const dir = mkdtempSync(path.join(tmpdir(), 'limits-'));
+    const file = (reels: object | undefined) => { const at = path.join(dir, 'p.json'); writeFileSync(at, JSON.stringify({ reels })); return at; };
+    expect([limits(file(undefined)), limits(file({ maxPerPlatformPerWeek: 7, maxPerPlatformPerDay: 1 })), limits(file({ maxPerPlatformPerWeek: 6, maxPerPlatformPerDay: 5 }))]).toEqual([{ perWeek: 4, perDay: 1 }, { perWeek: 7, perDay: 1 }, { perWeek: 6, perDay: 2 }]);
+    // The file as it is: the number the poster holds to as well.
+    expect(limits().perWeek).toBe(JSON.parse(readFileSync(path.join(__dirname, '..', '..', '..', 'social', 'strategy-params.json'), 'utf8')).reels.maxPerPlatformPerWeek);
     const { week } = await readMix({ total: 2, load: async () => { throw new Error('none'); } } as Loose);
     const { slots } = await makePlan({ from: FROM, today: FROM, days: 7, week, world: makeWorld() });
     expect(slots.length).toBe(2);

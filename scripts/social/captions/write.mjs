@@ -69,7 +69,7 @@ const option = {
 };
 export const WRITER_SCHEMA = { type: 'object', properties: { captions: { type: 'array', items: option } }, required: ['captions'], additionalProperties: false };
 
-const strip = (text) => String(text ?? '').replace(/<\/?(?:story|film|screen|recent|refused|judge)\b[^>]*>/gi, '');
+const strip = (text) => String(text ?? '').replace(/<\/?(?:story|film|screen|recent|results|refused|judge)\b[^>]*>/gi, '');
 const short = (text, most = SOURCE_CHARS) => (text.length <= most ? text : `${text.slice(0, text.lastIndexOf(' ', most))} ...`);
 
 /** The film for the writer: shot by shot when the item keeps its shots, else its opening words and headlines in order. */
@@ -82,13 +82,18 @@ function filmBlock({ film, beats, seen, screen, sources }) {
   return `<film>\n${eras}Opening words: ${strip(screen[0] ?? '')}\nHeadlines shown, in order:\n${film.headlines.map((h) => `- ${strip(h)}`).join('\n')}${lead}\n</film>`;
 }
 
-export function writerMessage(brief, { recent = [], refused = [], judged = null } = {}) {
+/**
+ * `results` is the text of lib/piece-results.mjs renderResults: last week's best and worst pieces with their real numbers.
+ * It is for choosing what to open on, so the block says twice that no number of it may reach a caption.
+ */
+export function writerMessage(brief, { recent = [], refused = [], judged = null, results = '' } = {}) {
   return [
     `THE POST: ${brief.shown}.`,
     ...brief.sources.map(({ id, text, reported }) => { const support = brief.seen && !brief.seen.lead.includes(id); return `<story id="${id}"${reported ? ' status="only reported"' : ''}${support ? ' role="support"' : ''}>\n${strip(short(text, support ? SUPPORT_CHARS : SOURCE_CHARS))}\n</story>`; }),
     filmBlock(brief),
     `<screen>\nWords the viewer reads in the post; do not repeat them:\n${strip(brief.screen.join('\n'))}\n</screen>`,
     recent.length ? `<recent>\nRecent captions. Do not open, close or joke like these:\n${recent.slice(0, RECENT).map((body) => `- ${strip(body).replace(/\s*\n\s*/g, ' / ')}`).join('\n')}\n</recent>` : '',
+    results ? `<results>\nHow our last posts really did. This is for you, to see what makes somebody stop and what gets scrolled past; none of these numbers and none of these words go into a caption:\n${strip(results)}\nOpen the way the best ones opened (the kind of detail, the kind of first line), not the way the worst ones did, and never with their words.\n</results>` : '',
     iIsSpent(recent) ? `One of the last ${I_EVERY - 1} captions began with "i", so none of yours may begin with "i", "i'd", "i'm" or the like.` : '',
     andIIsSpent(recent) ? `One of the last ${I_EVERY - 1} captions said "i'm" or "and i" ("and i'm framing that"), so none of yours may have "i'm" or "and i" anywhere. Let the thing itself be the joke.` : '',
     judged ? `<judge>\nAn independent judge refused this caption for the same post:\n"${strip(judged.body)}"\nWhy: ${strip(judged.reasons.join(' | '))}\nWrite new ones that do not have these faults. The film itself cannot change.\n</judge>` : '',
@@ -107,7 +112,7 @@ export const budgetOf = (before, most = MAX_CALLS_PER_DAY) => ({ used: 0, left()
  * whole draft with that caption, for rules only its own lane has. `judged` is `{ body, reasons }` of a caption the judge
  * refused. `onCall()` runs before each call, `onAnswer()` when the model said anything at all.
  */
-export async function writeCaption(brief, { budget, claude = callClaude, model = WRITER_MODEL, tries = MAX_TRIES, judged = null, recent = [], check = async () => [], onCall = () => {}, onAnswer = () => {}, ...rules }) {
+export async function writeCaption(brief, { budget, claude = callClaude, model = WRITER_MODEL, tries = MAX_TRIES, judged = null, recent = [], results = '', check = async () => [], onCall = () => {}, onAnswer = () => {}, ...rules }) {
   let refused = [];
   let calls = 0;
   const waits = (why) => ({ status: 'waits', why, calls });
@@ -116,7 +121,7 @@ export async function writeCaption(brief, { budget, claude = callClaude, model =
     budget.spend();
     calls += 1;
     onCall();
-    const answer = await claude({ caller: CALLER, priority: 'P1', model, system: WRITER_SYSTEM, user: writerMessage(brief, { recent, refused, judged }), schema: WRITER_SCHEMA, maxInputTokens: MAX_INPUT_TOKENS });
+    const answer = await claude({ caller: CALLER, priority: 'P1', model, system: WRITER_SYSTEM, user: writerMessage(brief, { recent, refused, judged, results }), schema: WRITER_SCHEMA, maxInputTokens: MAX_INPUT_TOKENS });
     if (answer.status === 'ok' || answer.status === 'invalid') onAnswer();
     if (answer.status !== 'ok') {
       // A schema slip is worth another try. A limit, a missing key or too long a piece would meet the same again.

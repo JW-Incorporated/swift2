@@ -8,6 +8,7 @@ import { ERA_IDS, lookOf } from '../material.mjs';
 import { happy } from '../topics.mjs';
 import { viewsFor } from '../views.mjs';
 import { CLUE_SCRIPTS } from '../written/clues.mjs';
+import { webSourceIds } from '../../lib/clue-source.mjs';
 
 export const KIND = 'site-cut';
 /** Pairs people really argue over. No era is in more than four of them. */
@@ -263,6 +264,9 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
   // Only what is really on screen counts as a source, and as used; in the order it is shown, for the caption.
   const shown = [...new Set(Object.values(cut.reel.scenes).map(({ item }) => item))];
   if (structure !== 'web') facts.stories = shown.flatMap((id) => stories.find((s) => s.id === id) ?? []);
+  // A run through the web shows clues and dots, and no page of a story: those are its sources (record.mjs), so the
+  // caption is written about them and the judge is given a text for every fact on screen (#7975).
+  else facts.shown = webSourceIds(web);
   return { ...cut.done({ beat: 1.6 }), facts };
 }
 
