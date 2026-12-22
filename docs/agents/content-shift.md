@@ -282,9 +282,10 @@ than steps 2-3 above, not the same research-then-write loop:**
    its headline. The publish job's stamper (`scripts/stamp-moments.mjs`)
    writes one for a row that lacks it, dates a new row that has no
    `publishedOn`, and records the old link when a headline changes.
-5. **Add the item to the review list**, in the same commit: one line in
-   `supabase/seed/live-items-reviewed/<today, UTC>.txt` (create the file; one file per
-   day, so two open PRs never add at the same line), `<id> promoted <UTC date> <title>`.
+5. **Add the item to the review list**, in the same commit: a new file
+   `supabase/seed/live-items-reviewed/<UTC date>-<first 8 characters of the item id>.txt`
+   (`2026-12-22-5278aa05.txt`) holding one line, `<id> promoted <UTC date> <title>`. One file
+   per item, so two open PRs never write the same file, not even on the same day.
    Never add to `live-items-reviewed.txt`; it is the record up to 2026-12-21.
    That line is the only thing that stops the script offering it again. Do not try to set `promoted_to`; it needs a database write
    this run does not have, so the live card stays beside the vault entry until

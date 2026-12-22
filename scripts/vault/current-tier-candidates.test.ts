@@ -50,14 +50,14 @@ describe('selectCandidates', () => {
     }
   });
 
-  it('reads the old list and every day file of the folder, so a new day is a new file', () => {
+  it('reads the old list and every file of the folder, so a new line is a new file', () => {
     const dir = mkdtempSync(join(tmpdir(), 'reviewed-'));
     try {
       const [x, y, z] = ['1', '2', '3'].map((n) => n.repeat(8) + '-0000-4000-8000-000000000000') as [string, string, string];
       writeFileSync(join(dir, 'old.txt'), `${x} covered 2026-12-12 a`);
       mkdirSync(join(dir, 'days'));
-      writeFileSync(join(dir, 'days', '2026-12-22.txt'), `${y} promoted 2026-12-22 b\n`);
-      writeFileSync(join(dir, 'days', '2026-12-23.txt'), `${z} rejected 2026-12-23 c\n`);
+      writeFileSync(join(dir, 'days', '2026-12-22-22222222.txt'), `${y} promoted 2026-12-22 b\n`);
+      writeFileSync(join(dir, 'days', '2026-12-22-33333333.txt'), `${z} rejected 2026-12-23 c\n`);
       expect([...reviewedIds(reviewedText(join(dir, 'old.txt'), join(dir, 'days')))]).toEqual([x, y, z]);
       expect([...reviewedIds(reviewedText(join(dir, 'old.txt'), join(dir, 'none')))]).toEqual([x]);
     } finally {
