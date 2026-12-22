@@ -47,6 +47,11 @@ event. The cause is a real founder call: leave the label, and say in the alert w
 "auto-merge is off" with no such label: arm it, `gh pr merge <n> --squash --auto`; it still merges only when
 `build` is green.
 
+This is by design, not a false alarm: a `vault/*` PR that someone left unarmed on purpose (to look at it
+first, say) is reported after 12 hours like any other. A content PR has no way to land but auto-merge, so one
+that is held open by hand needs a person to come back to it, and the alert is what brings them. Arm it, close
+it, or say on the alert what it waits for.
+
 ## "`build` is red" (Marjorie comments the failing step; a session fixes the content)
 
 Open the failed step. `build-content` runs only what a content PR can break. Its corpus tests block only when

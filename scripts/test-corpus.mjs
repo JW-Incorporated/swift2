@@ -125,13 +125,21 @@ const WHOLE_FILE = '(the whole file)';
 const shortPath = (name) => relative(ROOT, name).split('\\').join('/');
 
 /**
- * One id per test of a vitest JSON report with this status: `<file> > <full test name>`. A file that failed
- * with no failed test in it (it did not load) counts once, as a whole; so does a file that passed.
+ * One id per test of a vitest JSON report with this status: `<file> > <full test name>`. Tests of one file
+ * that share a name get their place among them added (`… (2)`), so no two tests share an id and one of them
+ * failing on the base cannot excuse the other. A file that failed with no failed test in it (it did not load)
+ * counts once, as a whole; so does a file that passed.
  */
 export function testsWith(report, status) {
   const ids = [];
   for (const file of report?.testResults ?? []) {
-    const own = (file.assertionResults ?? []).filter((t) => t.status === status).map((t) => `${shortPath(file.name)} > ${t.fullName}`);
+    const seen = new Map();
+    const own = [];
+    for (const t of file.assertionResults ?? []) {
+      const nth = (seen.get(t.fullName) ?? 0) + 1;
+      seen.set(t.fullName, nth);
+      if (t.status === status) own.push(`${shortPath(file.name)} > ${t.fullName}${nth > 1 ? ` (${nth})` : ''}`);
+    }
     ids.push(...own);
     if (status === 'failed' ? file.status === 'failed' && !own.length : file.status === status) ids.push(`${shortPath(file.name)} > ${WHOLE_FILE}`);
   }

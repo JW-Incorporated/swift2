@@ -79,6 +79,15 @@ describe('test-corpus blame', () => {
     expect(failedFiles(report)).toHaveLength(2);
   });
 
+  it('keeps two tests with one name apart, by their place in the file', () => {
+    const twice = (first: string, second: string) => ({ testResults: [file('scripts/a.test.ts', 'failed', [test('one', first), test('one', second)])] });
+    expect(testsWith(twice('passed', 'failed'), 'failed')).toEqual(['scripts/a.test.ts > one (2)']);
+    expect(testsWith(twice('failed', 'passed'), 'failed')).toEqual([A1]);
+    // The first is red on main, the second is broken by the content: the second still blocks.
+    const onBase = failuresOnBase(1, twice('failed', 'passed'));
+    expect(blame({ failed: testsWith(twice('failed', 'failed'), 'failed'), stillFailing: testsWith(twice('failed', 'failed'), 'failed'), failingOnBase: onBase }).blockers).toEqual(['scripts/a.test.ts > one (2)']);
+  });
+
   it('a test passes on its own only when the rerun shows it passing', () => {
     const rerun = { testResults: [file('scripts/a.test.ts', 'failed', [test('one', 'passed'), test('two', 'failed')])] };
     expect(stillFailingAfter([A1, A2], rerun)).toEqual([A2]);
