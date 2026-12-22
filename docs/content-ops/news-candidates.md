@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 77
+
+## Eras Tour choreographer comments on Taylor Swift pregnancy speculation
+
+- first seen: 2026-12-22 12:17 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift’s Eras Tour choreographer shared thoughts on recent rumors regarding her potential pregnancy, saying, 'Good for her if it is.' The comments come amid ongoing public interest in Swift's personal life.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/good-her-taylor-swift-eras-113033036.html
 
 ## Taylor Swift's Christmas Gift Reportedly Stolen at Party
 
