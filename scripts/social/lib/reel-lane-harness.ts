@@ -38,7 +38,9 @@ export type Outcome = { kind: string; file: string; platform: string; error?: st
 export async function run(options: Record<string, unknown> = {}) {
   const outcomes: Outcome[] = [];
   const queued = await Promise.all((await names('queue')).map(async (f) => ({ full: path.join(dir('queue'), f), data: await read('queue', f) })));
-  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, tiktokMay: () => true, log: () => {}, ...options } as never);
+  // The run's own clock stands still at its `now`: a fixed date in the past must not look like a run that took too long.
+  const clock = options.now instanceof Date ? () => (options.now as Date).getTime() : undefined;
+  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, tiktokMay: () => true, log: () => {}, ...(clock ? { clock } : {}), ...options } as never);
   return outcomes;
 }
 /** Two runs: TikTok has one of its own. */
