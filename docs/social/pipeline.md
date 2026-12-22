@@ -374,6 +374,15 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    the merge the workflow sends the heads-up (`peer-heads-up.mjs`: "passed peer review, posts at <time>; reply or ❌
    to stop it", bound to the stamp commit) and merges only when Discord took every message; anything else fails the
    run, and the stamp is removed.
+   **A failed approval is tried again, bounded, and never judged again** (2026-12-22, PR #7964). The run waits up
+   to 30 minutes for CI's `build` check to appear on the stamp commit: `build` is CI's last job, and a draft with a
+   picture under `apps/web/public/social/` takes the `build-full` path (7.7 to 12.5 minutes over 47 green runs on
+   2026-12-21/22; the old 10-minute wait failed about half of them). When a run fails after stamping it reverts the
+   stamp; the judge workflow sees that revert as its own commit, judges nothing (the signed record under it is
+   still the one for this body), and `approve-retry.mjs` sends approval again while fewer than
+   `MAX_APPROVE_ATTEMPTS` (3) attempts in a row have failed. At the bound the draft is held and the approval
+   channel gets one line ("Not posted: PR #N passed the review, but approving it failed 3 times in a row"); if
+   that line cannot be sent the judge run goes red.
 4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
    judge record on the item, and that its review passes. It also holds a peer-review item until
    `PEER_REVIEW_HOLD_MINUTES` (60) after the signed `approval.at`, whatever its `scheduledAt`: the veto window. The poll

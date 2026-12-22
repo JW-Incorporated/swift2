@@ -44,9 +44,12 @@ export const MACHINERY_SUBJECT_RE = /^social: (independent judge scores|judge re
 // signed, so the poster refused the item as edited after approval). That script commits as this plainer address.
 export const POLL_STAMP_EMAIL = 'github-actions[bot]@users.noreply.github.com';
 export const POLL_STAMP_SUBJECT_RE = /^social-approval: stamp /;
+// social-tree-approve.yml's `git revert` of its own stamp after a failed run. The judge record under it is still the
+// signed one, so it is never judged again (PR #7964 looped on it); approve-retry.mjs bounds the approval re-sends.
+export const STAMP_REVERT_SUBJECT_RE = /^Revert "social: tree-auto approval stamp /;
 export function isMachineryCommit({ email, subject }) {
   const s = String(subject ?? '');
-  return (email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(s)) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
+  return (email === MACHINERY_EMAIL && (MACHINERY_SUBJECT_RE.test(s) || STAMP_REVERT_SUBJECT_RE.test(s))) || (email === POLL_STAMP_EMAIL && POLL_STAMP_SUBJECT_RE.test(s));
 }
 
 export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
