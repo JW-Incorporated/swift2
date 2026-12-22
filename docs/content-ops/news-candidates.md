@@ -27,13 +27,29 @@ so far".
 
 Stories: 74
 
-## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
+## Taylor Swift Seen at Chiefs vs Patriots Game
 
-- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
+- first seen: 2026-12-22 02:39 UTC | category: sighting | importance: 6
 - verification_status: rumor | source_count: 1
-- summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
+- summary: Taylor Swift was recently seen attending the football game between the Chiefs and the Patriots. This sighting drew attention from fans and media alike.
 - sources:
-  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759745/taylor-swift-chiefs-patriots-game/
+
+## Taylor Swift Seen at Arrowhead Stadium Supporting Travis Kelce
+
+- first seen: 2026-12-22 02:39 UTC | category: sighting | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift made an appearance at Arrowhead Stadium to cheer for her husband, Travis Kelce, during the Chiefs vs. Patriots game. The event gained significant attention as she was spotted during the game's highlights.
+- sources:
+  - [established] People — https://people.com/taylor-swift-cheers-husband-travis-kelce-as-chiefs-play-patriots-12368713
+
+## Taylor Swift Sports Chiefs Red During Monday Night Football Appearance
+
+- first seen: 2026-12-22 02:39 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted wearing Chiefs red during an enthusiastic moment at 'Monday Night Football.' Her appearance drew attention as she showcased team spirit.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/21/sports/taylor-swift-shows-off-her-chiefs-red-in-amped-up-mnf-moment/
 
 ## Taylor Swift Advocates for New Manicure Trend
 
@@ -50,6 +66,17 @@ Stories: 74
 - summary: Taylor Swift was seen at the Chiefs vs Patriots game, raising questions about her attendance. News outlets have reported on her appearance just hours before the event.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-news-emerges-just-000740248.html
+
+## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
+
+- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
+- verification_status: corroborated | source_count: 4
+- summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
+- sources:
+  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
+  - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
 
 ## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
 
@@ -604,27 +631,3 @@ Stories: 74
 - summary: Taylor Swift has reportedly implemented a strict policy regarding rumors about her pregnancy. The article questions whether Travis Kelce has violated this policy.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-travis-kelce/
-
-## Taylor Swift Among Most-Searched Songs in Canada for 2026
-
-- first seen: 2026-12-19 02:22 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift ranks alongside Bad Bunny and Drake as the most-searched songs on Google in Canada for 2026, according to Billboard.
-- sources:
-  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-canada-google-2026-song-searches-news/
-
-## Taylor Swift's Reported Rule for Travis Kelce Amid Pregnancy Rumors
-
-- first seen: 2026-12-19 02:22 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report discusses a specific rule that Taylor Swift has established for Travis Kelce as rumors regarding a potential pregnancy circulate. The details of the rule and its implications are currently unclear.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-reportedly-has-one-strict-rule-for-travis-kelce-as-pregnancy-rumors-continue-to-grow-12485451
-
-## Stars Including Taylor Swift Showcase New Looks in 2026
-
-- first seen: 2026-12-19 02:22 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article from USA Today highlights various celebrities, including Taylor Swift, who have undergone significant style transformations in 2026. It explores the evolving fashion choices of these stars.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/18/celebrity-transformations-2026/93282233007/
