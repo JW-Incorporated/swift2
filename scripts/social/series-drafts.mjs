@@ -191,9 +191,9 @@ export function branchFault({ id, item, posterSha, compare, queueText, posterTex
 }
 
 /** Reads what branchFault needs from GitHub and git, and throws with its answer. */
-function sameBranch({ root, id, ref, gh = runGh, git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }) }) {
+function sameBranch({ root, id, ref, env = process.env, gh = runGh, git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }) }) {
   if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
-  const item = openedItem(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')));
+  const item = openedItem(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')), env);
   const compare = JSON.parse(gh(['api', `repos/${process.env.GITHUB_REPOSITORY || REEL_REPO}/compare/main...${branchOf(item)}`]));
   const posterSha = createHash('sha256').update(readLfsFile(path.join(root, SCHEDULED_DIR, `${id}.jpg`))).digest('hex');
   const show = (file) => { try { return git(['show', `${ref}:${file}`]); } catch { return ''; } };

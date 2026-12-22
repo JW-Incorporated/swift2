@@ -1,4 +1,5 @@
-// YouTube's start by switch: YOUTUBE_ENABLED, read when a piece is planned, never later.
+// YouTube's start by switch: YOUTUBE_ENABLED, read when a piece is planned, never later. The exception is a Blank Spaces
+// series reel, staged weeks ahead: it gains youtube when its draft opens (series-drafts.mjs openedItem), while the switch is on.
 import { afterEach, describe, expect, it } from 'vitest';
 import { withYouTube, youtubeEnabled } from './youtube-rollout.mjs';
 import { validateReelItem } from './reel-item.mjs';

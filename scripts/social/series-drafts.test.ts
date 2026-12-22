@@ -138,6 +138,16 @@ describe('putDraft', () => {
     // The staged file stays as it was: the rule is applied when the draft opens.
     expect(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')).targets).toEqual(['instagram', 'facebook']);
   });
+  it('with YOUTUBE_ENABLED=true the queue file it writes names youtube; with the switch off it does not', () => {
+    const id = `${SERIES_ID}-2026-12-23`;
+    const item = seriesItem({ reelId: id, media: [`/social/library/reels/${id}.jpg`], scheduledAt: '2026-12-23T20:00:00Z', targets: ['instagram', 'facebook'] });
+    schedule(item);
+    putDraft({ root, id, env: { YOUTUBE_ENABLED: 'true' } });
+    const queueFile = path.join(root, 'social/queue', `${id}.json`);
+    expect(JSON.parse(readFileSync(queueFile, 'utf8')).targets).toEqual(['instagram', 'facebook', 'youtube', 'tiktok']);
+    // The staged file is never rewritten.
+    expect(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')).targets).toEqual(['instagram', 'facebook']);
+  });
   it('refuses under the freeze, an unlisted film and a bad name, writing nothing', () => {
     const item = seriesItem({ video: { ...seriesItem().video, sha256: RETIRED } });
     schedule(item);
