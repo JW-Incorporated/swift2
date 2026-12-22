@@ -8,7 +8,7 @@ export default {
       month: 11,
       day: 2,
       category: 'sighting',
-      title: 'On Late Night, the Christmas tree farm job: picking off praying mantis pods',
+      title: 'Taylor explains her Christmas tree farm job on Late Night with Jimmy Fallon',
       snippet:
         'Nov. 2, 2009: promoting the Fearless Platinum Edition on Late Night with Jimmy Fallon, she explains her childhood job on the family Christmas tree farm.',
       sourceUrl:
@@ -20,7 +20,7 @@ export default {
       },
       moment: {
         context:
-          'Five days before she hosted SNL, Taylor sat down on Late Night with Jimmy Fallon (episode 140, Nov. 2, 2009) to promote the Platinum Edition of Fearless. Fallon brought up the Christmas tree farm she grew up on in Pennsylvania. "Yeah, it\'s very festive, isn\'t it?" she said, and then explained the job nobody pictures.\n\nPraying mantises "lay eggs and they form pods on the Douglas fir Christmas trees," she said. "It\'s their favorite tree to infest." Her task was to "walk around the Christmas trees all day and pick them off," so the bugs wouldn\'t hatch in someone\'s living room. Ten years later the farm got its own song, "Christmas Tree Farm" (2019).',
+          'Five days before she hosted SNL, Taylor sat down on Late Night with Jimmy Fallon (episode 140, Nov. 2, 2009) to promote the Platinum Edition of Fearless, and the talk turned to the Christmas tree farm she grew up on in Pennsylvania. "Yeah, it\'s very festive, isn\'t it?" she said, and then explained the job nobody pictures.\n\nPraying mantises "lay eggs and they form pods on the Douglas fir Christmas trees," she said. "It\'s their favorite tree to infest." Her task was to "walk around the Christmas trees all day and pick them off," she explained, "so people wouldn\'t have bugs in their houses." Ten years later the farm got its own song, "Christmas Tree Farm" (2019).',
         sources: [
           {
             outlet: 'NBC Insider',
@@ -52,7 +52,7 @@ export default {
             accessed_at: '2026-12-22',
             reliability_score: 5,
             notes:
-              'The channel\'s own upload (#FallonFlashback, posted 2026-12-13), the moment\'s `video`. oEmbed-verified 2026-12-22 (HTTP 200, author The Tonight Show Starring Jimmy Fallon).',
+              'The channel\'s own upload (#FallonFlashback; the channel RSS feed dates this upload 2026-12-13, NBC first posted the full clip on its own site in Dec. 2024), the moment\'s `video`. oEmbed-verified 2026-12-22 (HTTP 200, author The Tonight Show Starring Jimmy Fallon).',
           },
         ],
         photos: [
