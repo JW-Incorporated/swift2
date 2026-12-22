@@ -74,6 +74,6 @@ describe('social-tree-approve.yml: no heads-up, no merge', () => {
   });
 
   it('a failed heads-up removes the stamp instead of merging', () => {
-    expect(step('Remove the stamp if the run failed after pushing it')).toContain("if: failure() && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
+    expect(step('Remove the stamp if the run failed after pushing it')).toContain("if: (failure() || cancelled()) && steps.commit.outputs.stamp_sha != '' && steps.merge.conclusion != 'success'");
   });
 });
