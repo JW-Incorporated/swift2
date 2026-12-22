@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 74
+
+## Taylor Swift Wears Special Winter Outfit Connected to Her Wedding
+
+- first seen: 2026-12-22 14:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: InStyle reports on Taylor Swift's latest winter fashion choice, which has a special connection to her wedding with Travis Kelce.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-chiefs-game-red-dior-peacoat-12405898
 
 ## Eras Tour choreographer comments on Taylor Swift pregnancy speculation
 
@@ -630,27 +638,3 @@ Stories: 76
 - summary: A writer for Vanity Fair disclosed that she faced severe harassment linked to Taylor Swift, prompting her to leave her home. This revelation highlights the challenges faced by individuals writing about or associated with the celebrity.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-vanity-fair-writer-142010645.html
-
-## Rumors Surrounding Taylor Swift and Travis Kelce's Baby Speculated by Insider
-
-- first seen: 2026-12-19 13:57 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Insider gossip hints at controversial theories regarding Taylor Swift and Travis Kelce's rumored baby. The speculation adds to the ongoing discourse about their relationship status.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-oscars-theory/
-
-## Vanity Fair Writer Experiences Harassment Following Taylor Swift Article
-
-- first seen: 2026-12-19 13:57 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A writer for Vanity Fair faced harassment from Taylor Swift fans, prompting her to leave her home at night. This incident raises concerns about the impact of celebrity culture on journalists.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/19/entertainment/writer-of-vanity-fairs-taylor-swift-hit-piece-forced-to-evacuate-her-home-over-fan-harassment/
-
-## Taylor Swift Promotes Comfy Platform Shoes Alongside Glenn Close
-
-- first seen: 2026-12-19 13:57 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift and Glenn Close are featured for their endorsement of comfortable platform shoes that maintain a polished look, as reported by People.com.
-- sources:
-  - [established] People.com — https://people.com/glenn-close-taylor-swift-chunky-loafers-amazon-december-2026-12393088
