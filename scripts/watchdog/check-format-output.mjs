@@ -13,8 +13,9 @@
 //
 // A lane owes nothing while it is switched off, while SOCIAL_FREEZE is set, or before it has been on for the whole
 // window (the switch ledger says since when). A freeze that changed inside the window leaves the alert as it is.
-// News is asked of us, not planned: it owes a draft only when the news finder handed Tree a story in the window,
-// and a post only when a news draft was opened in it.
+// News is asked of us, not planned: it owes a draft only when Tree was handed a story in the window and did not
+// decline it (a decline also ends green, and leaves his fixed comment on the intake issue), and a post only when a
+// news draft was opened in it.
 //
 // Usage: node scripts/watchdog/check-format-output.mjs            verdict only, opens nothing
 //        node scripts/watchdog/check-format-output.mjs --alerts   also open/close through upsert-alert.sh
@@ -25,6 +26,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
+import { isDeclineComment, runIssue } from '../social/lib/event-dispatch.mjs';
 import { LANE_SWITCHES, mayOpen } from '../social/lib/made-by.mjs';
 import { loadStrategyParams } from '../social/lib/strategy-params.mjs';
 import { QUIET_DAYS as PLANNER_QUIET_DAYS } from './check-format-planner.mjs';
@@ -36,9 +38,12 @@ const DAY_MS = 86_400_000;
 export const EVENT_WORKFLOW = 'routine-tree-event-draft.yml';
 /** How far back the PRs and the funnel in the alert go. Longer than every window below. */
 export const LOOK_BACK_DAYS = 15;
+/** Exit code: the check could not read what it needs and has said so itself, under TITLES.broken. */
+export const SELF_REPORTED = 3;
 /** A draft this old had its chance to post (the poster's 48h rule). */
 const SETTLE_DAYS = 2;
-const PLANNERS = ['SOCIAL_FORMAT_PLANNER_ENABLED'];
+/** The planner that makes swipe posts and stories. Reels have their own: the series opens reel drafts without this one. */
+const FORMAT_PLANNER = ['SOCIAL_FORMAT_PLANNER_ENABLED'];
 
 /**
  * Per format: its plain name, the branches that are its drafts, and the days after which 0 is a fault.
@@ -49,9 +54,9 @@ const PLANNERS = ['SOCIAL_FORMAT_PLANNER_ENABLED'];
 export const FORMATS = Object.freeze({
   photo: { name: 'photo posts', branch: /^tree\/draft\/\d{4}-\d{2}-\d{2}(?!-event-)(?:-[a-z0-9-]+)?$/, draftDays: 3, postDays: 3, switches: [], runs: 'routine-tree-daily-draft.yml (its "held N/M" log line)' },
   news: { name: 'news posts', branch: /^tree\/draft\/\d{4}-\d{2}-\d{2}-event-\d+$/, draftDays: 7, postDays: 7, switches: [], runs: EVENT_WORKFLOW },
-  reel: { name: 'reels', branch: /^tree\/draft\/reel-/, draftDays: 4, postDays: 7, switches: [...PLANNERS, 'SOCIAL_REEL_PLANNER_ENABLED', LANE_SWITCHES.reel], runs: 'social-reel-planner.yml, then social-format-planner.yml (reels)' },
-  carousel: { name: 'swipe posts', branch: /^tree\/draft\/carousel-/, draftDays: PLANNER_QUIET_DAYS.carousel, postDays: 14, switches: [...PLANNERS, LANE_SWITCHES.carousel], runs: 'social-format-planner.yml' },
-  story: { name: 'stories', branch: /^tree\/draft\/story-/, draftDays: PLANNER_QUIET_DAYS.story, postDays: 7, switches: [...PLANNERS, LANE_SWITCHES.story], runs: 'social-format-planner.yml' },
+  reel: { name: 'reels', branch: /^tree\/draft\/reel-/, draftDays: 4, postDays: 7, switches: ['SOCIAL_REEL_PLANNER_ENABLED', LANE_SWITCHES.reel], runs: 'social-reel-planner.yml, then social-format-planner.yml (reels)' },
+  carousel: { name: 'swipe posts', branch: /^tree\/draft\/carousel-/, draftDays: PLANNER_QUIET_DAYS.carousel, postDays: 14, switches: [...FORMAT_PLANNER, LANE_SWITCHES.carousel], runs: 'social-format-planner.yml' },
+  story: { name: 'stories', branch: /^tree\/draft\/story-/, draftDays: PLANNER_QUIET_DAYS.story, postDays: 7, switches: [...FORMAT_PLANNER, LANE_SWITCHES.story], runs: 'social-format-planner.yml' },
 });
 export const TITLES = Object.freeze({
   ...Object.fromEntries(Object.entries(FORMATS).map(([format, { name }]) => [format, `Watchdog: ${name} stopped coming out`])),
@@ -96,7 +101,7 @@ export function readPosted(dir) {
  *   'clear'    every leg it owes has at least one
  *   'problem'  a leg it owes has 0
  *   'unknown'  the freeze changed inside a window and nothing else is wrong: the alert stays as it is
- * `prs`: [{ headRefName, createdAt, state }], `posted`: [{ format, piece, ms }], `eventRuns`: [{ createdAt, conclusion }].
+ * `prs`: [{ headRefName, createdAt, state }], `posted`: [{ format, piece, ms }], `eventRuns`: [{ createdAt, conclusion, declined }].
  */
 export function formatVerdict(format, { prs, posted, eventRuns = [], env, params, ledger = '', freezeChange = { ms: 0, known: true }, now }) {
   const spec = FORMATS[format];
@@ -115,8 +120,8 @@ export function formatVerdict(format, { prs, posted, eventRuns = [], env, params
     if ((freezeChange.ms || 0) > nowMs - days * DAY_MS) { unsure = true; return; }
     if (count(list, days) === 0) lines.push(`0 ${what} in the last ${days} days. ${where}`);
   };
-  // News is asked of us: a story handed over at least a day ago owes a draft, a draft that had its two days owes a post.
-  const asked = format !== 'news' || eventRuns.some((r) => r.conclusion === 'success' && within(Date.parse(r.createdAt), spec.draftDays) && nowMs - Date.parse(r.createdAt) >= DAY_MS);
+  // News is asked of us: a story handed over at least a day ago and not declined owes a draft, a draft that had its two days owes a post.
+  const asked = format !== 'news' || eventRuns.some((r) => r.conclusion === 'success' && !r.declined && within(Date.parse(r.createdAt), spec.draftDays) && nowMs - Date.parse(r.createdAt) >= DAY_MS);
   const due = format !== 'news' || mine.some((p) => within(p.ms, spec.postDays) && nowMs - p.ms >= SETTLE_DAYS * DAY_MS);
   leg('drafted', spec.draftDays, asked, mine, `Nothing opened a draft: start at the newest run of ${spec.runs}.`);
   leg('published', spec.postDays, due, out, 'Drafts die between the draft and the post: read the judge\'s comment on the newest draft PRs of this kind, then the newest social-tree-approve.yml and social-poster.yml runs.');
@@ -128,12 +133,30 @@ export function formatVerdict(format, { prs, posted, eventRuns = [], env, params
   return { format, state: lines.length ? 'problem' : unsure ? 'unknown' : 'clear', lines, body, funnel };
 }
 
-/** Draft PRs and event-draft runs of the look-back, read through `gh` (three tries, as the silence check). */
-export function fetchState({ run = gh, now = new Date() } = {}) {
+/**
+ * Draft PRs and event-draft runs of the look-back, read through `gh` (three tries, as the silence check). A green
+ * run is `declined` when the intake issue it was for carries Tree's decline comment from after the run began: the
+ * dispatcher's own reading (lib/event-dispatch.mjs). A run without a readable issue number counts as not declined.
+ */
+export function fetchState({ run = gh, now = new Date(), repo = process.env.REPO || process.env.GITHUB_REPOSITORY } = {}) {
   const since = new Date(now.getTime() - LOOK_BACK_DAYS * DAY_MS).toISOString().slice(0, 10);
   const prs = JSON.parse(run(['pr', 'list', '--state', 'all', '--limit', '400', '--search', `head:tree/draft/ created:>=${since}`, '--json', 'headRefName,createdAt,state']));
-  const eventRuns = JSON.parse(run(['run', 'list', '--workflow', EVENT_WORKFLOW, '--limit', '60', '--json', 'createdAt,conclusion']));
-  if (!Array.isArray(prs) || !Array.isArray(eventRuns)) throw new Error('GitHub gave no list');
+  const runs = JSON.parse(run(['run', 'list', '--workflow', EVENT_WORKFLOW, '--limit', '60', '--json', 'createdAt,conclusion,displayTitle']));
+  if (!Array.isArray(prs) || !Array.isArray(runs)) throw new Error('GitHub gave no list');
+  const declines = new Map();
+  const declinesOf = (issue) => {
+    if (!declines.has(issue)) {
+      const comments = JSON.parse(run(['api', `repos/${repo || '{owner}/{repo}'}/issues/${issue}/comments?per_page=100`]));
+      if (!Array.isArray(comments)) throw new Error(`GitHub gave no comments for intake #${issue}`);
+      declines.set(issue, comments.filter(isDeclineComment).map((c) => Date.parse(c.created_at)));
+    }
+    return declines.get(issue);
+  };
+  const eventRuns = runs.map((r) => {
+    const issue = runIssue(r);
+    const asks = r.conclusion === 'success' && issue !== null && now.getTime() - Date.parse(r.createdAt) <= LOOK_BACK_DAYS * DAY_MS;
+    return { createdAt: r.createdAt, conclusion: r.conclusion, declined: asks && declinesOf(issue).some((at) => at >= Date.parse(r.createdAt)) };
+  });
   return { prs, eventRuns };
 }
 
@@ -167,6 +190,7 @@ export function main({ root = ROOT, env = process.env, now = new Date(), alerts 
   }
   for (const v of verdicts) log(`format-output: ${v.format} ${v.state}${v.lines.length ? `: ${v.lines.map((l) => l.split('. ')[0]).join('; ')}` : ''}${v.funnel ? ` | ${v.funnel}` : ''}`);
   let failed = broken ? 1 : 0;
+  let told = false;
   if (alerts) {
     const dir = mkdtempSync(path.join(tmpdir(), 'format-output-'));
     try {
@@ -174,15 +198,18 @@ export function main({ root = ROOT, env = process.env, now = new Date(), alerts 
       const plain = Object.fromEntries(Object.entries(env).filter(([name]) => name !== 'FREEZE_READ_TOKEN')); // the poster's PAT is for the one variables read only
       const send = (open, title, body) => {
         writeFileSync(file, body);
-        if (upsert(open ? 'open' : 'close', title, file, { ...plain, ...(open ? { ALERT_MENTION_FOUNDER: '1' } : {}) }) !== 0) failed += 1;
+        const ok = upsert(open ? 'open' : 'close', title, file, { ...plain, ALERT_IF_OPEN: 'skip', ...(open ? { ALERT_MENTION_FOUNDER: '1' } : {}) }) === 0;
+        if (!ok) failed += 1;
+        return ok;
       };
       for (const v of verdicts.filter((x) => x.state !== 'unknown')) send(v.state === 'problem', TITLES[v.format], v.body || `This no longer holds, checked ${now.toISOString()}.\n`);
-      send(Boolean(broken), TITLES.broken, broken ? `check-format-output.mjs could not read what it needs: ${broken}. See the newest watchdog run. Until it runs again, a format that stops coming out may not be noticed.\n` : `The format output check ran, ${now.toISOString()}.\n`);
+      told = send(Boolean(broken), TITLES.broken, broken ? `check-format-output.mjs could not read what it needs: ${broken}. See the newest watchdog run. Until it runs again, a format that stops coming out may not be noticed.\n` : `The format output check ran, ${now.toISOString()}.\n`);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   }
-  return failed ? 1 : 0;
+  // SELF_REPORTED: its own alert about itself is up already, so the workflow step must not open that title again.
+  return broken && told && failed === 1 ? SELF_REPORTED : failed ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

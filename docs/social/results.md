@@ -141,12 +141,12 @@ The alerts above look at one stage each, and the planners' own alerts go to Marj
 | Format | Drafts are | 0 drafted for | 0 published for |
 |---|---|---|---|
 | Photo posts | `tree/draft/<date>` | 3 days | 3 days |
-| News posts | `tree/draft/<date>-event-<n>` | 7 days in which the news finder handed Tree a story at least a day ago | 7 days in which a news draft was opened at least two days ago |
+| News posts | `tree/draft/<date>-event-<n>` | 7 days in which Tree was handed a story at least a day ago and did not decline it (his `tree: declined for social` comment on the intake issue, read as the dispatcher reads it) | 7 days in which a news draft was opened at least two days ago |
 | Reels | `tree/draft/reel-*` | 4 days (the reel planner's number) | 7 days |
 | Swipe posts | `tree/draft/carousel-*` | 9 days (the format planner's number) | 14 days |
 | Stories | `tree/draft/story-*` | 5 days (the format planner's number) | 7 days |
 
-- One title per format, `Watchdog: <format> stopped coming out`, plus one for the check itself. Each opens once, is commented daily while it holds, and closes itself. The body names the leg and the funnel of the last 15 days (drafted, merged, closed unmerged, open, published).
+- One title per format, `Watchdog: <format> stopped coming out`, plus one for the check itself. Each opens once, stays quiet while it holds (`ALERT_IF_OPEN=skip`, like the silence alarms), and closes itself. The body names the leg and the funnel of the last 15 days (drafted, merged, closed unmerged, open, published).
 - Published means a record in `social/posted/` for Instagram, X or Facebook, on main or on the poster's ledger branch. A piece on several platforms counts once.
-- A format owes nothing while `SOCIAL_FREEZE` is set, while one of its switches is off, or before it has been on for a whole window (the switch ledger says since when). A freeze that changed inside a window leaves the alert as it is.
+- A format owes nothing while `SOCIAL_FREEZE` is set, while one of its switches is off (reels: `SOCIAL_REEL_PLANNER_ENABLED` and `SOCIAL_VIDEO_ENABLED`; swipe posts and stories: `SOCIAL_FORMAT_PLANNER_ENABLED` and their own), or before it has been on for a whole window (the switch ledger says since when). A freeze that changed inside a window leaves the alert as it is.
 - It does not replace the stage alerts: those say why, this says that.

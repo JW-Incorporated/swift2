@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { EVENT_WORKFLOW, FORMATS, LOOK_BACK_DAYS, TITLES, fetchState, formatOfBranch, formatOfRecord, formatVerdict, main, readPosted, switchedOnAt } from './check-format-output.mjs';
+import { EVENT_WORKFLOW, FORMATS, LOOK_BACK_DAYS, SELF_REPORTED, TITLES, fetchState, formatOfBranch, formatOfRecord, formatVerdict, main, readPosted, switchedOnAt } from './check-format-output.mjs';
 import { QUIET_DAYS as FORMAT_PLANNER_QUIET } from './check-format-planner.mjs';
 import { QUIET_DAYS as REEL_PLANNER_QUIET } from './check-reel-planner.mjs';
 // @ts-expect-error plain .mjs module, no type declarations
@@ -21,7 +21,7 @@ const PARAMS = { media: { allowedKinds: ['photo', 'reel', 'carousel', 'story'] }
 const LEDGER = ['SOCIAL_VIDEO_ENABLED', 'SOCIAL_CAROUSEL_ENABLED', 'SOCIAL_STORIES_ENABLED', 'SOCIAL_FORMAT_PLANNER_ENABLED', 'SOCIAL_REEL_PLANNER_ENABLED'].map((name) => `| ${ago(30)} | ${name} | (unset) -> true | owner |`).join('\n');
 const pr = (headRefName: string, days: number, state = 'MERGED') => ({ headRefName, createdAt: ago(days), state });
 const post = (format: string, days: number, piece = `${format}-${days}`) => ({ format, piece, ms: NOW.getTime() - days * DAY });
-type Given = { prs?: ReturnType<typeof pr>[]; posted?: ReturnType<typeof post>[]; eventRuns?: { createdAt: string; conclusion: string }[]; env?: Record<string, string>; ledger?: string; freezeChange?: { ms: number; known: boolean } };
+type Given = { prs?: ReturnType<typeof pr>[]; posted?: ReturnType<typeof post>[]; eventRuns?: { createdAt: string; conclusion: string; declined?: boolean }[]; env?: Record<string, string>; ledger?: string; freezeChange?: { ms: number; known: boolean } };
 const verdict = (format: string, given: Given = {}) => formatVerdict(format, { prs: [], posted: [], eventRuns: [], env: ON, params: PARAMS, ledger: LEDGER, freezeChange: { ms: 0, known: true }, now: NOW, ...given });
 
 describe('which format a branch or a record is', () => {
@@ -97,6 +97,10 @@ describe('formatVerdict', () => {
     expect(verdict('news', { eventRuns: asked }).lines).toEqual([expect.stringContaining('0 drafted in the last 7 days')]);
     expect(verdict('news', { eventRuns: [{ createdAt: ago(0.5), conclusion: 'success' }] }).state).toBe('clear'); // handed over today
     expect(verdict('news', { eventRuns: [{ createdAt: ago(3), conclusion: 'failure' }] }).state).toBe('clear'); // a red run has its own alarm
+    // A week in which Tree declined every story he was handed: each run ended green, and no draft is owed.
+    const declines = [6, 5, 4, 3, 2, 1.5].map((days) => ({ createdAt: ago(days), conclusion: 'success', declined: true }));
+    expect(verdict('news', { eventRuns: declines })).toMatchObject({ state: 'clear', lines: [] });
+    expect(verdict('news', { eventRuns: [...declines, { createdAt: ago(2), conclusion: 'success', declined: false }] }).lines).toEqual([expect.stringContaining('0 drafted in the last 7 days')]);
     const drafted = [pr('tree/draft/2026-12-19-event-7900', 3)];
     expect(verdict('news', { eventRuns: asked, prs: drafted }).lines).toEqual([expect.stringContaining('0 published in the last 7 days')]);
     expect(verdict('news', { eventRuns: asked, prs: drafted, posted: [post('news', 2.9)] }).state).toBe('clear');
@@ -108,6 +112,11 @@ describe('formatVerdict', () => {
     expect(verdict('photo', { env: { ...ON, SOCIAL_FREEZE: 'true' } }).state).toBe('off');
     expect(verdict('story', { env: { ...ON, SOCIAL_STORIES_ENABLED: 'false' } }).state).toBe('off');
     expect(verdict('reel', { env: { ...ON, SOCIAL_REEL_PLANNER_ENABLED: '' } }).state).toBe('off');
+    expect(verdict('reel', { env: { ...ON, SOCIAL_VIDEO_ENABLED: 'false' } }).state).toBe('off');
+    // The planner of swipe posts and stories is not the reels' switch: the series opens reel drafts without it.
+    expect(verdict('reel', { env: { ...ON, SOCIAL_FORMAT_PLANNER_ENABLED: 'false' } }).lines).toHaveLength(2);
+    expect(FORMATS.reel.switches).toEqual(['SOCIAL_REEL_PLANNER_ENABLED', 'SOCIAL_VIDEO_ENABLED']);
+    expect(verdict('story', { env: { ...ON, SOCIAL_FORMAT_PLANNER_ENABLED: 'false' } }).state).toBe('off');
     expect(verdict('carousel', { env: { ...ON, SOCIAL_FORMAT_PLANNER_ENABLED: 'false' } }).state).toBe('off');
     expect(formatVerdict('reel', { prs: [], posted: [], env: ON, params: { media: { allowedKinds: ['photo'] } }, ledger: LEDGER, now: NOW }).state).toBe('off');
     const since = (days: number) => `| ${ago(days)} | SOCIAL_CAROUSEL_ENABLED | false -> true | owner |`;
@@ -142,6 +151,33 @@ describe('switchedOnAt, readPosted, fetchState', () => {
     expect(asked[1]).toEqual(expect.arrayContaining(['--workflow', EVENT_WORKFLOW]));
     expect(() => fetchState({ run: () => '{}', now: NOW })).toThrow('no list');
   });
+  it('tells a run that declined from one that owed a draft, by Tree\'s own comment on the intake issue after the run began', () => {
+    const title = (n: number) => `Tree event draft · intake #${n}`;
+    const runs = [
+      { createdAt: ago(3), conclusion: 'success', displayTitle: title(7900) }, // declined after it began
+      { createdAt: ago(2), conclusion: 'success', displayTitle: title(7901) }, // drafted, or lost: no decline
+      { createdAt: ago(1), conclusion: 'success', displayTitle: title(7902) }, // an old decline, then run again
+      { createdAt: ago(1), conclusion: 'success', displayTitle: title(7903) }, // a stranger wrote the words
+      { createdAt: ago(1), conclusion: 'failure', displayTitle: title(7904) },
+      { createdAt: ago(1), conclusion: 'success', displayTitle: 'Tree event draft' },
+      { createdAt: ago(20), conclusion: 'success', displayTitle: title(7800) }, // before the look-back: not asked about
+    ];
+    const decline = (days: number, association = 'MEMBER') => ({ body: 'tree: declined for social — not about her', created_at: ago(days), user: { login: 'someone' }, author_association: association });
+    const comments: Record<string, object[]> = { 7900: [decline(2.9)], 7901: [{ ...decline(1.9), body: 'looks good' }], 7902: [decline(5)], 7903: [decline(0.9, 'NONE')] };
+    const asked: string[] = [];
+    const run = (args: string[]) => {
+      if (args[0] === 'pr') return '[]';
+      if (args[0] === 'run') return JSON.stringify(runs);
+      const issue = /issues\/(\d+)\/comments/.exec(args[1])![1];
+      asked.push(args[1]);
+      return JSON.stringify(comments[issue] ?? []);
+    };
+    const { eventRuns } = fetchState({ run, now: NOW, repo: 'o/r' });
+    expect(eventRuns.map((r: { declined: boolean }) => r.declined)).toEqual([true, false, false, false, false, false, false]);
+    expect(asked).toEqual([7900, 7901, 7902, 7903].map((n) => `repos/o/r/issues/${n}/comments?per_page=100`));
+    expect(verdict('news', { eventRuns: eventRuns.slice(0, 1) }).state).toBe('clear');
+    expect(() => fetchState({ run: (args: string[]) => (args[0] === 'api' ? '{}' : run(args)), now: NOW, repo: 'o/r' })).toThrow('no comments for intake #7900');
+  });
 });
 
 describe('main', () => {
@@ -173,6 +209,8 @@ describe('main', () => {
     expect(go()).toBe(0);
     expect(calls).toEqual([`close:${TITLES.photo}`, `close:${TITLES.news}`, `close:${TITLES.reel}`, `close:${TITLES.carousel}`, `open:${TITLES.story}`, `close:${TITLES.broken}`]);
     expect(envs[4].ALERT_MENTION_FOUNDER).toBe('1');
+    // A standing alert is not commented again every day, as with the silence alarms.
+    expect(envs.every((e) => e.ALERT_IF_OPEN === 'skip')).toBe(true);
     expect(envs.every((e) => !('FREEZE_READ_TOKEN' in e))).toBe(true);
   });
   it('counts a post that is only on the ledger overlay', () => {
@@ -186,8 +224,13 @@ describe('main', () => {
     expect(readPosted(extra).get('s--instagram.json')).toMatchObject({ format: 'story' });
   });
   it('what it cannot read touches no format alert, opens the one about itself and fails', () => {
-    expect(go({ state: () => { throw new Error('gh down'); } })).toBe(1);
+    // It says so itself and tells the workflow step it did, so that step does not open the same title again.
+    expect(go({ state: () => { throw new Error('gh down'); } })).toBe(SELF_REPORTED);
     expect(calls).toEqual([`open:${TITLES.broken}`]);
+    // When even that alert could not be written, the step has to: an ordinary failure.
+    expect(go({ state: () => { throw new Error('gh down'); }, upsert: () => 1 })).toBe(1);
+    // An alert of a format that could not be written is a failure too, and no word about the check itself.
+    expect(go({ upsert: (action: string, title: string) => (title === TITLES.story ? 1 : 0) })).toBe(1);
   });
   it('a verdict that cannot be made leaves that alert alone, and without --alerts nothing is opened', () => {
     go({ freezeChange: () => ({ ms: NOW.getTime() - DAY, known: true }) });
@@ -211,6 +254,10 @@ describe('the route to the owner', () => {
     expect(step).toContain('node scripts/watchdog/check-format-output.mjs --alerts');
     expect(step).toContain('SILENCE_EXTRA_POSTED="$RUNNER_TEMP/social-silence-ledger/social/posted"');
     expect(step).toContain(`SELF_TITLE="${TITLES.broken}"`);
+    // Exit SELF_REPORTED fails the step without a second alert; anything else opens it once and never comments on a standing one.
+    expect(step).toContain(`if [ "$CODE" -eq ${SELF_REPORTED} ]; then exit 1; fi`);
+    expect(step).toContain('ALERT_IF_OPEN=skip scripts/watchdog/upsert-alert.sh open "$SELF_TITLE"');
+    expect(step.indexOf(`-eq ${SELF_REPORTED} ]`)).toBeLessThan(step.indexOf('upsert-alert.sh open'));
     const switches = new Set(Object.values(FORMATS).flatMap((f) => f.switches));
     for (const name of ['SOCIAL_FREEZE', 'FREEZE_READ_TOKEN', ...switches]) expect(step, name).toContain(`${name}: \${{`);
   });
