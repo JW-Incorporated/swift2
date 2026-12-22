@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 78
+
+## Kelley Curran Prepares for 'Gilded Age' with Taylor Swift's Music
+
+- first seen: 2026-12-22 16:31 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Actress Kelley Curran was reported to have listened to a Taylor Swift song before her performance against Carrie Coon in 'Gilded Age'. This highlights the influence of Swift's music on various artists.
+- sources:
+  - [established] People — https://people.com/kelley-curran-listens-taylor-swift-get-into-character-gilded-age-exclusive-12402975
+
+## Taylor Swift Selects Aquazzura Shoes to Pair with Prada Dress
+
+- first seen: 2026-12-22 16:31 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift chose a high-shine mule heel from Aquazzura that complements her icy blue Prada birthday dress. The stylish selection enhances her overall look for the occasion.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
 
 ## Discussion Continues on Lockout After 21 Days
 
@@ -34,14 +50,6 @@ Stories: 76
 - summary: The ongoing lockout situation reaches its 21st day, with discussions being highlighted in the latest McCovey Chronicles update.
 - sources:
   - [unverified] McCovey Chronicles — https://www.mccoveychronicles.com/san-francisco-giants-discussion/113153/mlb-2026-lockout-talk-day-21
-
-## Taylor Swift Supports Travis Kelce at Chiefs Game in Festive Attire
-
-- first seen: 2026-12-22 15:37 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted at a Chiefs game wearing a matching festive peacoat and lipstick while cheering for her husband, Travis Kelce, during a pre-Christmas match.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-chiefs-game-matching-red-peacoat-lipstick-1239509463/
 
 ## Taylor Swift's Lookalike: Insights on AI from Forbes
 
@@ -58,6 +66,14 @@ Stories: 76
 - summary: Taylor Swift made an appearance at a recent Chiefs game, showing excitement after the team scored a touchdown. Her presence at the event drew attention from fans and media alike.
 - sources:
   - [unverified] TMZ — https://www.tmz.com/2026/12/22/taylor-swift-cheers-on-travis-kelce-at-chiefs-game/
+
+## Taylor Swift Supports Travis Kelce at Chiefs Game in Festive Attire
+
+- first seen: 2026-12-22 15:37 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted at a Chiefs game wearing a matching festive peacoat and lipstick while cheering for her husband, Travis Kelce, during a pre-Christmas match.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-chiefs-game-matching-red-peacoat-lipstick-1239509463/
 
 ## Taylor Swift Wears Special Winter Outfit Connected to Her Wedding
 
@@ -189,6 +205,7 @@ Stories: 76
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
   - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
+  - [unverified] Heavy.com — https://news.google.com/rss/articles/CBMikwFBVV95cUxNM09JOTJ5NGhZSWJTUC0xaU9Jajl6aDljLTRITl83UVBRQk9wMnBmSkVfREtFS0VuV1JHRlVCOUM0QjcxRVFNbzlGLVl4TGc4Ni03UmVoSUE2YzA1Z3BhQm00VTByOHBVYnFmdVdRVjJXQzdVOTd2U1pMNEVvdVJ4M20weWFjenFTcUJ6QmZyamVEY00?oc=5
   - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/
