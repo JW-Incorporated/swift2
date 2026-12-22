@@ -61,7 +61,7 @@
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-22T02:15:57.753Z",
+      "at": "2026-12-22T02:30:16.889Z",
       "bodyHash": "sha256:7d983cd324db82f85432f0cdfbc1d95fd8bcdf84e194b9a390b21900e1ac9928",
       "review": {
         "v": 1,
@@ -71,16 +71,16 @@
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "None of the past posts cover the Jake Gyllenhaal chapter or All Too Well. The other Blank Spaces timeline posts are abo…",
-          "engaging": "Most fans would stop for the contrast between a three-month relationship and a ten-minute No. 1 song. Mentioning The Mo…",
-          "voice": "It's lowercase and warm, with a scarf emoji in-joke and a personal \"i sing the whole thing start to finish\" confession.…"
+          "duplicate": "None of the past posts cover the Jake Gyllenhaal chapter or All Too Well. The Blank Spaces posts were about John Mayer …",
+          "engaging": "All Too Well is a hot topic for fans. The contrast between a short three-month relationship and a ten-minute No. 1 song…",
+          "voice": "It's lowercase and excited ('a TEN minute song!!'), it has the scarf emoji in-joke, and it admits to singing the whole …"
         },
         "facts": {
           "supported": true,
           "unsupported": ""
         }
       },
-      "sig": "972339bd1b971aa9ddc12b84cebb93c249027918e8d0f2ca20f0ffcedbdb8b4f"
+      "sig": "d92fe4eb005ebfe976ef0a9f5b3d0da769c4593d7fa00eb1eecd803c008276d7"
     }
   }
 }
