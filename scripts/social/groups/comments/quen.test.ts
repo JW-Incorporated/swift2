@@ -6,7 +6,7 @@ import { stopReasons } from '../limits.mjs';
 import type { Loose } from '../fixtures.test-helper';
 import { NOW } from './fixtures.test-helper';
 import { phoneDay, readDay, saveCards } from './phone.mjs';
-import { ourSession, stopFile } from './quen.mjs';
+import { OUR_FOLDER, ourSession, stopFile, worstRunMs } from './quen.mjs';
 import { at, cardsOf, DAY, fakeChrome, fakeQuen, honest, ids, iso, makeToday, ME, oneCard, quenHome, start, stateOf, WORD } from './quen-fixtures.test-helper';
 
 const gh = async (args: string[]) => {
@@ -109,17 +109,25 @@ describe('handing the day to Quen, one step at a time', () => {
   });
 
   it('asks only the Quen window of this project, never the one of the watch business', () => {
-    const row = (folder: string, kind = 'quen') => `ab12\t100\tsess\ttitle\t${folder}\t${kind}`;
-    expect(ourSession(row('C:\\Users\\x\\Documents\\Claude\\Projects\\4t-watches'))).toBeNull();
-    expect(ourSession(`${row('C:\\Users\\x\\Projects\\4t-watches')}\n${row('C:\\Users\\x\\Projects\\Swift2').replace('ab12', 'cd34')}\n`)).toBe('cd34');
-    expect(ourSession(row('C:/Users/x/Projects/Swift2', 'claude'))).toBeNull();
-    expect(ourSession(row('C:/Users/x/Projects/Swift2-old'))).toBeNull();
-    expect(ourSession('')).toBeNull();
+    const ours = 'C:\\Users\\x\\Documents\\Claude\\Projects\\Swift2';
+    const row = (folder: string, kind = 'quen', id = 'ab12') => `${id}\t100\tsess\ttitle\t${folder}\t${kind}`;
+    const find = (list: string) => ourSession(list, ours);
+    expect(find(row('C:\\Users\\x\\Documents\\Claude\\Projects\\4t-watches'))).toBeNull();
+    expect(find(`${row('C:\\Users\\x\\Documents\\Claude\\Projects\\4t-watches')}\n${row(ours, 'quen', 'cd34')}\n`)).toBe('cd34');
+    // The same folder, however it is written.
+    expect(find(row('c:/users/x/documents/claude/projects/swift2/'))).toBe('ab12');
+    expect(find(row(ours, 'claude'))).toBeNull();
+    // A folder that only ends in Swift2, or goes on after it, is another folder.
+    for (const other of ['C:\\Users\\x\\Documents\\Claude\\Projects\\4t-watches\\Swift2', 'D:\\Swift2', 'C:\\Users\\x\\Documents\\Claude\\Projects\\Swift2-old', 'C:\\Users\\x\\Documents\\Claude\\Projects\\Swift2\\apps', 'Swift2']) expect(find(row(other)), other).toBeNull();
+    expect(find('')).toBeNull();
+    // The real one is the project's folder under the owner's home, never a name written into the repo.
+    expect(OUR_FOLDER.replace(/\\/g, '/')).toMatch(/\/Documents\/Claude\/Projects\/Swift2$/);
+    expect(ourSession(row(OUR_FOLDER))).toBe('ab12');
   });
 });
 
 describe('what Quen answers', () => {
-  it('counts a posted card as pressed, and one read back on the page as confirmed, in the daily numbers', async () => {
+  it('counts a posted card as pressed, and one Quen found again after the reload as readBack, in the daily numbers', async () => {
     const where = quenHome();
     await makeToday(where);
     const [, second, third] = ids(where);
@@ -129,10 +137,43 @@ describe('what Quen answers', () => {
     const hook = { send: async (text: string) => { sent.push(text); return '1'; }, marks: async () => [], wait: async () => {} };
     expect(await start(where, 0, { bridge: quen.bridge, hook })).toBe('2 of 3 cards posted, 1 read back, 0 of 0 looked at');
     expect(marks(where)).toEqual(['posted', 'posted', 'skipped']);
-    expect(await countsSent(where)).toEqual({ date: DAY, offered: 3, pressed: 2, removals: 0, warnings: 0, confirmed: 1 });
+    expect(await countsSent(where)).toEqual({ date: DAY, offered: 3, pressed: 2, removals: 0, warnings: 0, readBack: 1 });
     // Told once, in one short line with no text of ours.
     await start(where, 0.01, { hook });
-    expect(sent).toEqual([`Quen posted 2 of 3 comments on ${DAY}, 1 read back on the page.`]);
+    expect(sent).toEqual([`Quen posted 2 of 3 comments on ${DAY}, 1 read back by Quen.`]);
+  });
+
+  it('never takes a CAPTCHA, a block, a login page or another account as "skipped": the run ends with a warning in the ledger', async () => {
+    for (const why of ['captcha', 'blocked', 'warning', 'too-fast', 'login', 'wrong-account', 'other', 'stop-file']) {
+      const where = quenHome();
+      await makeToday(where);
+      const [first] = ids(where);
+      const quen = fakeQuen({ quen: (step) => (step.id === first ? { step: step.n, id: first, status: 'skipped', why } : undefined) });
+      expect(await start(where, 0, { bridge: quen.bridge }), why).toBe('0 of 3 cards posted, 0 read back, 0 of 0 looked at, stopped (bad-answer)');
+      expect(quen.posts(), why).toEqual([first]);
+      expect(warnings(where), why).toHaveLength(1);
+      expect(stopReasons(readLedger(where.groupsDir), at(1)).length).toBeGreaterThan(0);
+    }
+    // The two real reasons to skip one card go on to the next.
+    for (const why of ['post-gone', 'comments-off']) {
+      const where = quenHome();
+      await makeToday(where);
+      const [first] = ids(where);
+      expect(await start(where, 0, { bridge: fakeQuen({ quen: (step) => (step.id === first ? { step: step.n, id: first, status: 'skipped', why } : undefined) }).bridge })).toBe('2 of 3 cards posted, 2 read back, 0 of 0 looked at');
+      expect(warnings(where)).toEqual([]);
+    }
+  });
+
+  it('ends the run with a warning for every stop that Facebook or another account causes', async () => {
+    for (const why of ['captcha', 'login', 'wrong-account', 'other', 'post-gone']) {
+      const where = quenHome();
+      await makeToday(where);
+      const [first] = ids(where);
+      const quen = fakeQuen({ quen: (step) => (step.id === first ? { step: step.n, id: first, status: 'stopped', why } : undefined) });
+      expect(await start(where, 0, { bridge: quen.bridge }), why).toMatch(new RegExp(`stopped \\(${why}\\)$`));
+      expect(quen.posts(), why).toHaveLength(1);
+      expect(warnings(where), why).toHaveLength(1);
+    }
   });
 
   it('writes a warning into the ledger when Quen stopped, hands over no further card, and every later start stops', async () => {
@@ -215,7 +256,11 @@ describe('the files', () => {
     expect(text).toMatch(/New-HiddenTaskAction -Execute \$node/);
     expect(text).not.toMatch(/New-ScheduledTaskAction|schtasks/);
     expect(text).toMatch(/-RunLevel Limited/);
-    expect(text).toMatch(/-MultipleInstances IgnoreNew -ExecutionTimeLimit \(New-TimeSpan -Hours 4\)/);
+    // Above the longest a full day can take, with a tenth to spare: the limit must never cut off a card.
+    const hours = Number(/-MultipleInstances IgnoreNew -ExecutionTimeLimit \(New-TimeSpan -Hours (\d+)\)/.exec(text)![1]);
+    expect(hours * 3_600_000).toBeGreaterThanOrEqual(worstRunMs() * 1.1);
+    expect(hours).toBeLessThanOrEqual(12);
+    expect(worstRunMs()).toBe((1 + 15 + 15) * 660_000 + 14 * 480_000 + 300_000);
   });
   it('is the only one that sends: phone.mjs main never sends cards', () => {
     expect(readFileSync(new URL('./phone.mjs', import.meta.url), 'utf8')).toMatch(/cards: false/);

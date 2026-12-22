@@ -97,10 +97,10 @@ export function closeDay(dir, groupsDir, state, date, now, log) {
   }
   sent.read = true;
   sent.posted = posted.length;
-  sent.confirmed = posted.filter((id) => run.cards[id].confirmed).length;
+  sent.readBack = posted.filter((id) => run.cards[id].readBack).length;
   sent.trouble = trouble;
   sent.stop = run.stop ?? (run.inFlight ? 'died' : null);
-  if (!sent.setup && !sent.refused) addValue(dir, date, { confirmed: sent.confirmed });
+  if (!sent.setup && !sent.refused) addValue(dir, date, { readBack: sent.readBack });
   // An answered look is never asked again (so a removal is recorded once); one without an answer is asked again at the next run, alone, until its day is too old.
   const removed = [];
   for (const check of sent.checks ?? []) {
@@ -128,7 +128,7 @@ export function closeDead(dir, groupsDir, state, now, log) {
 
 const lineOf = (date, sent) => (sent.setup ? `Quen only looked at the profile name on ${date}; nothing was posted until quen.json names the profile.`
   : sent.trouble ? `Quen posted ${sent.posted} of ${sent.planned} comments on ${date} and stopped (${sent.stop}). Group comments wait until a person clears the warning.`
-    : `Quen posted ${sent.posted} of ${sent.planned} comments on ${date}, ${sent.confirmed} read back on the page.${sent.stop ? ` It stopped early (${sent.stop}).` : ''}${sent.removed ? ` ${sent.removed} earlier comments were found removed.` : ''}`);
+    : `Quen posted ${sent.posted} of ${sent.planned} comments on ${date}, ${sent.readBack} read back by Quen.${sent.stop ? ` It stopped early (${sent.stop}).` : ''}${sent.removed ? ` ${sent.removed} earlier comments were found removed.` : ''}`);
 
 /** One short line a day for the owner: no card, no ping, nothing to do. A refused day was told when it was refused. */
 export async function tell(dir, state, hook, log) {

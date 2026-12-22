@@ -21,8 +21,8 @@ export const doorText = ({ n, date, file, browser, link, expected }) => `${rules
 ## Step ${n}: which Chrome, and which name
 
 Nothing is posted in this step. Do not type or click in any comment box.
-1. Set up the browser as the rules say. List the open tabs (\`browser.user.openTabs()\`). One has an address that starts with ${browser.url} and a title of "Long Live door" and one more word. That last word is the door word.
-   No such tab means this is the wrong Chrome: answer {"step": ${n}, "door": "none", "why": "other"} and stop.
+1. Set up the browser as the rules say. List the open tabs (\`browser.user.openTabs()\`). One has the title "Long Live door" and one more word. That last word is the door word. Only read the title from the list: never open, reload or go to that tab's address, which would lose the word.
+   No such tab, or no word after "Long Live door", means this is the wrong Chrome: answer {"step": ${n}, "door": "none", "why": "other"} and stop.
 2. Open this link in a new tab of the same Chrome and look at the name next to the comment box under the post:
    Link: ${link}
 3. Answer {"step": ${n}, "door": "<the door word>", "account": "<the exact name next to the comment box>"}

@@ -11,8 +11,7 @@ import { countDay, readDay, saveCards } from './phone.mjs';
 import { dailyCap, expectedProfile, stopFile } from './quen.mjs';
 import { at, cardsOf, DAY, fakeChrome, fakeQuen, honest, iso, makeToday, oneCard, only, quenHome, start, stateOf, WORD } from './quen-fixtures.test-helper';
 
-// The safety measures of decision 2026-12-21, amended twice: ramp cap, a profile of its own, the door,
-// answers that code checks, a stop between two cards, the look of the next day and what it is worth.
+// Decision 2026-12-21, amended twice: ramp cap, own profile, the door, checked answers, a stop between cards, the next-day look and its worth.
 const warnings = (where: Loose) => readLedger(where.groupsDir).filter(({ event }: Loose) => event === 'warning');
 const marks = (where: Loose, date = DAY) => readDay(where.dir, date).cards.map(({ quen }: Loose) => quen);
 const listener = () => { const sent: string[] = []; return { sent, hook: { send: async (text: string) => { sent.push(text); return '1'; }, marks: async () => [], wait: async () => {} } }; };
@@ -82,6 +81,9 @@ describe('a Chrome profile of its own, and the door', () => {
       const chrome = fakeChrome();
       expect(await start(where, door === 'none' ? 0 : door === 'guess' ? 1 : 2, { bridge: quen.bridge, chrome: chrome.chrome, hook })).toBe('refused (wrong-browser)');
       expect(quen.kinds()).toEqual(['door']);
+      // The step never says where the door is: only the Chrome that holds the tab can show it.
+      expect(quen.steps[0].text).not.toMatch(/127\.0\.0\.1|\/door/);
+      expect(quen.steps[0].text).toContain('never open, reload or go to that tab');
       expect(sent).toHaveLength(1);
       expect(chrome.seen).toEqual({ opened: 1, closed: 1 });
       saveCards(where.dir, localDate(new Date(at(door === 'none' ? 1 : 2))), cardsOf(2));
@@ -99,6 +101,15 @@ describe('a Chrome profile of its own, and the door', () => {
     expect(await start(where, 0, { bridge: other.bridge })).toBe('refused (wrong-account)');
     expect(other.kinds()).toEqual(['door']);
     expect(warnings(where)).toHaveLength(1);
+    const said = quenHome();
+    await makeToday(said);
+    expect(await start(said, 0, { bridge: fakeQuen({ quen: (step) => (step.kind === 'door' ? { step: step.n, door: WORD, why: 'wrong-account' } : undefined) }).bridge })).toBe('refused (wrong-account)');
+    expect(warnings(said)).toHaveLength(1);
+    // A CAPTCHA is a warning in whichever Chrome Quen saw it.
+    const check = quenHome();
+    await makeToday(check);
+    expect(await start(check, 0, { bridge: fakeQuen({ quen: (step) => (step.kind === 'door' ? { step: step.n, door: 'none', why: 'captcha' } : undefined) }).bridge })).toBe('refused (door-trouble)');
+    expect(warnings(check)).toHaveLength(1);
     const out = quenHome();
     await makeToday(out);
     expect(await start(out, 0, { bridge: fakeQuen({ quen: (step) => (step.kind === 'door' ? { step: step.n, door: WORD, why: 'login' } : undefined) }).bridge })).toBe('refused (not-signed-in)');
@@ -159,7 +170,7 @@ describe('a stop between two cards', () => {
     expect(quen.posts()).toHaveLength(1);
     expect(marks(where)).toEqual(['posted', 'skipped', 'skipped']);
     expect(warnings(where)).toEqual([]);
-    expect(sent).toEqual([`Quen posted 1 of 3 comments on ${DAY}, 1 read back on the page. It stopped early (frozen-or-warned).`]);
+    expect(sent).toEqual([`Quen posted 1 of 3 comments on ${DAY}, 1 read back by Quen. It stopped early (frozen-or-warned).`]);
     // The two that never went are not burnt.
     expect(stateOf(where).days[DAY].ids).toHaveLength(1);
   });
@@ -209,15 +220,15 @@ describe('answers that code checks', () => {
     }
   });
 
-  it('catches a "posted" that Quen could not read back: it is pressed by its word, and not confirmed', async () => {
+  it('catches a "posted" that Quen could not read back: it is pressed by its word, and not readBack', async () => {
     const where = quenHome();
     await makeToday(where);
     const { sent, hook } = listener();
     // No second look at all, and one that gives the same comment number twice.
     const quen = fakeQuen({ quen: (step) => (step.kind !== 'post' ? undefined : step.n === 2 ? { step: step.n, id: step.id, option: step.option, status: 'posted' } : { ...honest(step), seen: { by: 'Example Person', comment: '5550001' } }) });
     expect(await start(where, 0, { bridge: quen.bridge, hook })).toBe('3 of 3 cards posted, 1 read back, 0 of 0 looked at');
-    expect(sent).toEqual([`Quen posted 3 of 3 comments on ${DAY}, 1 read back on the page.`]);
-    expect(await countDay(where.dir, DAY, { hook: null, events: [] })).toMatchObject({ pressed: 3, confirmed: 1 });
+    expect(sent).toEqual([`Quen posted 3 of 3 comments on ${DAY}, 1 read back by Quen.`]);
+    expect(await countDay(where.dir, DAY, { hook: null, events: [] })).toMatchObject({ pressed: 3, readBack: 1 });
   });
 });
 
@@ -236,7 +247,7 @@ describe('the look of the next day, and what the comments were worth', () => {
     expect(removedThere(where.groups.find(({ id }: Loose) => id === 'open-porch'), where.groups, events)).toBe(true);
     expect(dayCounts({ date: localDate(new Date(at(1))), marks: [], events }).removals).toBe(1);
     // The first day's file now says what its three comments were worth.
-    expect(await countDay(where.dir, DAY, { hook: null, events })).toEqual({ date: DAY, offered: 3, pressed: 3, removals: 0, warnings: 0, confirmed: 3, stillUp: 1, reactions: 4, replies: 2 });
+    expect(await countDay(where.dir, DAY, { hook: null, events })).toEqual({ date: DAY, offered: 3, pressed: 3, removals: 0, warnings: 0, readBack: 3, stillUp: 1, reactions: 4, replies: 2 });
   });
 
   it('asks again only for the looks Quen did not answer, and still asks after a long stop', async () => {

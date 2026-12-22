@@ -9,8 +9,8 @@
 //     sign the export uses), and Google is not signed in. Names of cookies only, never a value.
 // Then it starts plain Chrome there (no debugging port: Quen drives it through its own extension,
 // which the owner loads once in this profile) with a "door" tab from a server on this PC only,
-// whose title ends in a word made for this run. Quen must give that word back (./quen-result.mjs):
-// it can only see it in this Chrome. `--open` shows the profile for the owner's one-time sign-in.
+// whose title ends in a word made for this run, served once. Quen must give that word back
+// (./quen-result.mjs): it can only see it in the tab list of this Chrome. `--open` shows the profile for the owner's one-time sign-in.
 import { execFile } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -70,11 +70,21 @@ export function browserIdOf(dir, { discovery = DISCOVERY, isAlive = alive } = {}
   return null;
 }
 
-/** A page on this PC only, whose title ends in the word of this run. */
+/**
+ * A page on this PC only, whose title ends in the word of this run, for the first one who asks and
+ * for nobody after: that first one is the Chrome we start on the profile, a moment later. Anyone who
+ * opens the address afterwards, in whatever browser, gets the page without the word, so the word
+ * can only be read in the tab that our Chrome opened. A reload of that tab loses it: then the day is
+ * refused, which is the safe side.
+ */
 async function door(word) {
+  let served = false;
   const server = createServer((request, response) => {
+    if (request.method !== 'GET' || request.url !== '/door') { response.writeHead(404); response.end(); return; }
+    const title = served ? 'Long Live door' : `Long Live door ${word}`;
+    served = true;
     response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    response.end(`<!doctype html><title>Long Live door ${word}</title><p>This tab belongs to the Long Live group comments. It closes by itself.</p>`);
+    response.end(`<!doctype html><title>${title}</title><p>This tab belongs to the Long Live group comments. It closes by itself.</p>`);
   });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   return { url: `http://127.0.0.1:${server.address().port}/door`, close: () => new Promise((resolve) => { server.closeAllConnections?.(); server.close(() => resolve()); }) };

@@ -11,6 +11,10 @@ export const CHECK_STATUSES = ['still-up', 'removed', 'unknown'];
 export const WHY = ['post-gone', 'comments-off', 'warning', 'too-fast', 'blocked', 'captcha', 'login', 'wrong-account', 'stop-file', 'other'];
 /** What Facebook shows when it has had enough: these stop everything until a person has looked. */
 export const FACEBOOK_TROUBLE = ['warning', 'too-fast', 'blocked', 'captcha'];
+/** The only reasons to skip one card and go on to the next. */
+export const SKIP_WHY = ['post-gone', 'comments-off'];
+/** A reason from this list ends the run with a warning in the ledger, whatever status came with it. */
+export const TROUBLE_WHY = [...FACEBOOK_TROUBLE, 'wrong-account', 'login'];
 /** An account that is not the owner's personal one. */
 const WRONG_ACCOUNT = /4\s*t\s*watches|watches|\bpage\b/i;
 /** Nothing that could be an address, markup or a second line may be in a name. */
@@ -56,9 +60,9 @@ export function readDoor(text, { step, word, expected = null }) {
 
 /**
  * One comment. `options` are the option ids Quen was handed for this card, `taken` the comment
- * numbers already reported today. Gives { status, why, confirmed, comment, wrongAccount }:
- * `confirmed` only when Quen read the comment back after a reload, under the expected name and with
- * a comment number of its own.
+ * numbers already reported today. Gives { status, why, readBack, comment, wrongAccount }:
+ * `readBack` only when Quen says it found the comment again after a reload, under the expected name
+ * and with a comment number of its own. That is still Quen's word: code checks what it says, not the page.
  */
 export function readPost(text, { step, id, options, expected, taken = new Set() }) {
   const data = shape(text, step, ['step', 'id', 'option', 'status', 'why', 'seen']);
@@ -68,6 +72,8 @@ export function readPost(text, { step, id, options, expected, taken = new Set() 
   if (status === 'posted' ? !options.includes(data.option) : data.option !== undefined && !options.includes(data.option)) refuse('wrong-option');
   if (status === 'posted' && data.why !== undefined) refuse('why-on-a-post');
   const why = status === 'posted' ? null : wordOf(data.why, WHY, 'unknown-why');
+  // A CAPTCHA, a block or another account is never "just skip this one".
+  if (status === 'skipped' && !SKIP_WHY.includes(why)) refuse('not-a-reason-to-skip');
   let seen = null;
   if (data.seen !== undefined) {
     if (status !== 'posted' || !data.seen || typeof data.seen !== 'object' || Array.isArray(data.seen) || Object.keys(data.seen).some((key) => !['by', 'comment'].includes(key))) refuse('bad-seen');
@@ -75,8 +81,8 @@ export function readPost(text, { step, id, options, expected, taken = new Set() 
     seen = { by: nameOf(data.seen.by), comment: data.seen.comment };
   }
   const wrongAccount = Boolean(seen) && otherThan(seen.by, expected);
-  const confirmed = Boolean(seen) && !wrongAccount && !taken.has(seen.comment);
-  return { status, why, confirmed, comment: confirmed ? seen.comment : null, wrongAccount };
+  const readBack = Boolean(seen) && !wrongAccount && !taken.has(seen.comment);
+  return { status, why, readBack, comment: readBack ? seen.comment : null, wrongAccount };
 }
 
 /** One look at a comment of an earlier day. The two numbers only count for one that is still up. */

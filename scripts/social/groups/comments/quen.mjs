@@ -27,9 +27,10 @@ import { dataDir, readLedger } from '../ledger.mjs';
 import { stopReasons } from '../limits.mjs';
 import { OFF, switchReasons } from '../switches.mjs';
 import { discordHook, readHook, readDay, writeDay } from './phone.mjs';
+import { MAX_COMMENTS } from './pick.mjs';
 import { realChrome } from './quen-chrome.mjs';
 import { checksDue, closeDay, closeDead, dailyCap, DEAD_MS, expectedProfile, forget, quenDir, readState, tell, writeState } from './quen-days.mjs';
-import { FACEBOOK_TROUBLE, optionId, readCheck, readDoor, readPost } from './quen-result.mjs';
+import { FACEBOOK_TROUBLE, optionId, readCheck, readDoor, readPost, TROUBLE_WHY } from './quen-result.mjs';
 import { checkText, doorText, postText } from './quen-task.mjs';
 import { commentsDir, writeWhole } from './store.mjs';
 
@@ -46,8 +47,13 @@ const POLL_MS = 15_000;
 const GAP_MS = [4 * 60_000, 8 * 60_000];
 /** Any file here stops the run before the next card: `<groups>/quen.stop`. A person or an agent makes it, and takes it away again. */
 export const stopFile = (groupsDir) => path.join(groupsDir, 'quen.stop');
-/** The Swift2 window only: another project's Quen, like the watch business's, is never asked. */
-const OUR_FOLDER = /[\\/]swift2[\\/]?$/i;
+/** The folder of this project on the owner's PC, where its Quen window is opened: ~/Documents/Claude/Projects/Swift2. Another project's Quen, like the watch business's, is never asked, nor a folder that only ends the same. */
+export const OUR_FOLDER = path.join(homedir(), 'Documents', 'Claude', 'Projects', 'Swift2');
+const folderOf = (text) => String(text ?? '').trim().replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+/** The most looks at earlier comments in one run; the rest are asked the next day. */
+const MAX_LOOKS = MAX_COMMENTS;
+/** The longest a run can last: the door, every look and every card each taking all the time agent-bridge waits, the longest wait between cards, and one answer that never comes. The task's time limit must be above it (../install-quen-task.ps1; a test holds the two together). */
+export const worstRunMs = (cards = MAX_COMMENTS, looks = MAX_LOOKS) => (1 + looks + cards) * (SEND_WAIT_S + 60) * 1000 + (cards - 1) * GAP_MS[1] + ANSWER_MS;
 
 /** Said to the owner when a day is refused before anything was posted. No name, no address. */
 const REFUSALS = {
@@ -79,8 +85,8 @@ export const realBridge = {
   // True when the line may have arrived, false only when it surely did not.
   send: async (id, line) => !NOT_DELIVERED.has((await run(['send', id, line, '--wait', String(SEND_WAIT_S)], (SEND_WAIT_S + 60) * 1000)).code),
 };
-/** From agent-bridge's list (id, pid, session, title, folder, kind): the id of the Quen session whose folder is Swift2, or null. */
-export const ourSession = (list) => list.split(/\r?\n/).map((row) => row.split('\t')).find((cols) => cols[5]?.trim() === 'quen' && OUR_FOLDER.test(cols[4]?.trim() ?? ''))?.[0] ?? null;
+/** From agent-bridge's list (id, pid, session, title, folder, kind): the id of the Quen session whose folder is exactly this project's, or null. */
+export const ourSession = (list, folder = OUR_FOLDER) => list.split(/\r?\n/).map((row) => row.split('\t')).find((cols) => cols[5]?.trim() === 'quen' && folderOf(cols[4]) === folderOf(folder))?.[0] ?? null;
 
 /**
  * One step: writes its file, sends Quen one line, waits for the answer file and has it checked.
@@ -160,8 +166,9 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
       writeState(dir, state);
       return 'not delivered: the next start tries again';
     }
-    const facebook = FACEBOOK_TROUBLE.includes(door.answer?.why);
-    const shut = door.fail ? (door.fail === 'bad-answer' ? 'door-refused' : 'door-failed') : !door.answer.door ? 'wrong-browser' : door.answer.why === 'login' ? 'not-signed-in' : facebook ? 'door-trouble' : door.answer.why ? 'door-failed' : door.answer.wrongAccount ? 'wrong-account' : null;
+    // What Facebook showed comes first: a warning or a check is a warning in the ledger, in whichever Chrome Quen saw it.
+    const said = door.answer?.why;
+    const shut = door.fail ? (door.fail === 'bad-answer' ? 'door-refused' : 'door-failed') : FACEBOOK_TROUBLE.includes(said) ? 'door-trouble' : !door.answer.door ? 'wrong-browser' : said === 'login' ? 'not-signed-in' : said === 'wrong-account' || door.answer.wrongAccount ? 'wrong-account' : said ? 'door-failed' : null;
     if (shut || !expected) {
       // The day is over before a card went out: every look of today is asked again tomorrow, and the cards count as offered, not posted.
       going.checks = {};
@@ -174,7 +181,7 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
       return shut ? refuse(shut) : 'no-expected-profile: Quen was only asked to report the profile name; nothing is posted until quen.json has expectedProfileName';
     }
 
-    for (const check of checked.checks) {
+    for (const check of checked.checks.slice(0, MAX_LOOKS)) {
       const got = await ask(step, going, (n, file) => checkText({ ...common, n, file, check }), (text, n) => readCheck(text, { step: n, id: check.id }));
       // A look types nothing, so an answer that never comes only ends the run; one that code refuses is a warning.
       if (got.fail) { going.stop = got.fail; going.trouble = got.fail === 'bad-answer'; break; }
@@ -199,12 +206,13 @@ export async function quenDay({ groupsDir = dataDir(), now = Date.now, bridge = 
       if (got.fail) { going.trouble = true; going.stop = got.fail; break; }
       going.cards[card.id] = got.answer;
       if (got.answer.comment) taken.add(got.answer.comment);
-      if (got.answer.wrongAccount) { going.trouble = true; going.stop = 'wrong-account'; } else if (got.answer.status === 'stopped') { going.trouble = got.answer.why !== 'stop-file'; going.stop = got.answer.why; }
+      // Whatever status came with it: another account, or anything Facebook shows that is not normal, ends the run with a warning.
+      if (got.answer.wrongAccount || TROUBLE_WHY.includes(got.answer.why)) { going.trouble = true; going.stop = got.answer.wrongAccount ? 'wrong-account' : got.answer.why; } else if (got.answer.status === 'stopped') { going.trouble = got.answer.why !== 'stop-file'; going.stop = got.answer.why; }
     }
     save();
     closeDay(dir, groupsDir, state, today, now(), log);
     await tell(dir, state, hook, log);
-    return `${sent.posted} of ${cards.length} cards posted, ${sent.confirmed} read back, ${Object.keys(going.checks).length} of ${checked.checks.length} looked at${sent.stop ? `, stopped (${sent.stop})` : ''}`;
+    return `${sent.posted} of ${cards.length} cards posted, ${sent.readBack} read back, ${Object.keys(going.checks).length} of ${checked.checks.length} looked at${sent.stop ? `, stopped (${sent.stop})` : ''}`;
   } finally { await browser.close(); }
 }
 

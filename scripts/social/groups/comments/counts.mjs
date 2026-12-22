@@ -9,11 +9,12 @@ import { localDate } from '../../../knowledge/fb-export-helpers.mjs';
 export const REPO = 'JW-Incorporated/swift2';
 export const COUNT_KEYS = ['date', 'offered', 'pressed', 'removals', 'warnings'];
 /**
- * What the comments Quen posted that day were worth (quen-days.mjs), on days that have it: how many
- * it read back on the page right after posting (`pressed` is only its word), and at the look of the
- * next days how many were still up, and the reactions and replies on those.
+ * What the comments Quen posted that day were worth (quen-days.mjs), on days that have it. `readBack`
+ * is how many Quen says it found again after a reload: its own second look, not a proof by code,
+ * like `pressed` is its word. The look of the next days is the later, separate check: how many were
+ * still up then, and the reactions and replies on those.
  */
-export const VALUE_KEYS = ['confirmed', 'stillUp', 'reactions', 'replies'];
+export const VALUE_KEYS = ['readBack', 'stillUp', 'reactions', 'replies'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Exactly the five keys, the value keys that are there, a real date and whole numbers from 0 up. Anything else throws. */

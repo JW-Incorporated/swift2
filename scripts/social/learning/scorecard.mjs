@@ -40,7 +40,7 @@ export function renderScorecard(w) {
     for (const [kind, k] of Object.entries(w.pipeline)) lines.push(`${kind}: ${k.made} made, ${k.passed} passed, ${k.approved} approved, ${k.posted.length} posted`);
   } else lines.push(`Pipeline: ${plain(w.pipelineNote, 160)}`);
   const g = w.groups;
-  lines.push(g.days ? `Groups: ${g.offered} comments offered, ${g.pressed} used, ${g.removals} removals, ${g.warnings} warnings (${g.days} days reported)${g.confirmed === null || g.confirmed === undefined ? '' : `; ${g.confirmed} read back on the page, ${g.stillUp ?? 0} still up a day later with ${g.reactions ?? 0} reactions and ${g.replies ?? 0} replies`}` : 'Groups: no data (the PC sent no counts)');
+  lines.push(g.days ? `Groups: ${g.offered} comments offered, ${g.pressed} used, ${g.removals} removals, ${g.warnings} warnings (${g.days} days reported)${g.readBack === null || g.readBack === undefined ? '' : `; ${g.readBack} read back by Quen, ${g.stillUp ?? 0} still up a day later with ${g.reactions ?? 0} reactions and ${g.replies ?? 0} replies`}` : 'Groups: no data (the PC sent no counts)');
   lines.push('', "Fable reads these numbers next and decides this week's changes on its own.");
   return lines.join('\n');
 }

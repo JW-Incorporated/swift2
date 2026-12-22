@@ -46,14 +46,14 @@ describe('the count file', () => {
     expect(groupsBlock([countsOnly(counts), countsOnly({ ...counts, date: '2026-12-15', offered: 2 })], w)).toMatchObject({ offered: 5, pressed: 2, removals: 0, warnings: 0, days: 2, note: null });
   });
   it('carries what the comments were worth on the days that have it, as whole numbers only', () => {
-    const worth = { confirmed: 2, stillUp: 2, reactions: 5, replies: 1 };
+    const worth = { readBack: 2, stillUp: 2, reactions: 5, replies: 1 };
     expect(countsOnly({ ...counts, ...worth, by: 'Example Person' })).toEqual({ ...counts, ...worth });
-    expect(Object.keys(countsOnly({ ...counts, confirmed: 0 }))).toEqual([...COUNT_KEYS, 'confirmed']);
-    expect(dayCounts({ date: DAY, marks: ['posted'], events: [], value: { confirmed: 1, text: 'x' } })).toEqual({ date: DAY, offered: 1, pressed: 1, removals: 0, warnings: 0, confirmed: 1 });
-    for (const bad of [{ confirmed: '2' }, { reactions: -1 }, { replies: 0.5 }, { stillUp: null }]) expect(() => countsOnly({ ...counts, ...bad }), JSON.stringify(bad)).toThrow();
+    expect(Object.keys(countsOnly({ ...counts, readBack: 0 }))).toEqual([...COUNT_KEYS, 'readBack']);
+    expect(dayCounts({ date: DAY, marks: ['posted'], events: [], value: { readBack: 1, text: 'x' } })).toEqual({ date: DAY, offered: 1, pressed: 1, removals: 0, warnings: 0, readBack: 1 });
+    for (const bad of [{ readBack: '2' }, { reactions: -1 }, { replies: 0.5 }, { stillUp: null }]) expect(() => countsOnly({ ...counts, ...bad }), JSON.stringify(bad)).toThrow();
     const w = weekWindowFor(Date.parse('2026-12-17T14:07:00Z'));
-    expect(groupsBlock([countsOnly({ ...counts, ...worth }), countsOnly({ ...counts, date: '2026-12-15' })], w)).toMatchObject({ confirmed: 2, stillUp: 2, reactions: 5, replies: 1 });
-    expect(groupsBlock([countsOnly(counts)], w)).toMatchObject({ confirmed: null, stillUp: null, reactions: null, replies: null });
+    expect(groupsBlock([countsOnly({ ...counts, ...worth }), countsOnly({ ...counts, date: '2026-12-15' })], w)).toMatchObject({ readBack: 2, stillUp: 2, reactions: 5, replies: 1 });
+    expect(groupsBlock([countsOnly(counts)], w)).toMatchObject({ readBack: null, stillUp: null, reactions: null, replies: null });
   });
   it('lets no name, text or address through, and refuses what is not a count', () => {
     expect(countsOnly({ ...counts, groupName: 'Example Open Porch', text: 'a comment', url: 'https://www.facebook.com/x' })).toEqual(counts);

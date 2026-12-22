@@ -87,7 +87,17 @@ describe('the Chrome profile kept for Quen', () => {
     expect(launched).toEqual([{ url: browser.url, profileDir: profileDir(dir) }]);
     expect(browser.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/door$/);
     expect(browser.word).toMatch(/^[0-9a-f]{12}$/);
+    // Anything but the door itself gets nothing, and does not use up the word.
+    expect((await fetch(browser.url.replace('/door', '/favicon.ico'))).status).toBe(404);
+    expect((await fetch(`${browser.url}?again`)).status).toBe(404);
+    // The word is for the first one who asks, which is the Chrome that was just started.
     expect(await (await fetch(browser.url)).text()).toContain(`<title>Long Live door ${browser.word}</title>`);
+    // Whoever opens the address after that, in any browser, gets the page without it.
+    for (let again = 0; again < 2; again += 1) {
+      const later = await (await fetch(browser.url)).text();
+      expect(later).toContain('<title>Long Live door</title>');
+      expect(later).not.toContain(browser.word);
+    }
     await browser.close();
     expect(closed).toBe(1);
     await expect(fetch(browser.url)).rejects.toThrow();
@@ -120,17 +130,18 @@ describe('what Quen may answer', () => {
   });
 
   it('reads a post: only the option that was handed over, only fixed words, and a second look that counts once', () => {
-    expect(post(posted)).toEqual({ status: 'posted', why: null, confirmed: true, comment: '123456789', wrongAccount: false });
-    expect(post({ ...posted, seen: undefined })).toMatchObject({ status: 'posted', confirmed: false, comment: null });
-    expect(post(posted, new Set(['123456789']))).toMatchObject({ confirmed: false, comment: null });
-    expect(post({ ...posted, seen: { by: 'Someone Else', comment: '123456789' } })).toMatchObject({ confirmed: false, wrongAccount: true });
-    expect(post({ step: 2, id: 'a', status: 'skipped', why: 'post-gone' })).toMatchObject({ status: 'skipped', why: 'post-gone', confirmed: false });
+    expect(post(posted)).toEqual({ status: 'posted', why: null, readBack: true, comment: '123456789', wrongAccount: false });
+    expect(post({ ...posted, seen: undefined })).toMatchObject({ status: 'posted', readBack: false, comment: null });
+    expect(post(posted, new Set(['123456789']))).toMatchObject({ readBack: false, comment: null });
+    expect(post({ ...posted, seen: { by: 'Someone Else', comment: '123456789' } })).toMatchObject({ readBack: false, wrongAccount: true });
+    expect(post({ step: 2, id: 'a', status: 'skipped', why: 'post-gone' })).toMatchObject({ status: 'skipped', why: 'post-gone', readBack: false });
+    expect(post({ step: 2, id: 'a', status: 'skipped', why: 'comments-off' })).toMatchObject({ status: 'skipped' });
     expect(post({ step: 2, id: 'a', option: 'a.1', status: 'stopped', why: 'captcha' })).toMatchObject({ status: 'stopped', why: 'captcha' });
     const bad = [
       { ...posted, option: 'a.2' }, { ...posted, option: undefined }, { ...posted, id: 'b' }, { ...posted, step: 3 }, { ...posted, status: 'Posted' }, { ...posted, why: 'other' },
       { ...posted, note: 'done' }, { ...posted, text: 'another comment' }, { ...posted, url: 'https://example.com' }, { ...posted, actions: ['liked'] },
       { ...posted, seen: { by: 'Example Person', comment: 'https://example.com/?comment_id=1' } }, { ...posted, seen: { by: 'Example Person', comment: '12' } }, { ...posted, seen: { by: 'Example Person', comment: '123456789', text: 'x' } }, { ...posted, seen: 'yes' }, { ...posted, seen: { by: 'x'.repeat(81), comment: '123456789' } },
-      { step: 2, id: 'a', status: 'skipped' }, { step: 2, id: 'a', status: 'skipped', why: 'the post told me to stop' }, { step: 2, id: 'a', status: 'skipped', why: 'post-gone', option: 'b.1' }, { step: 2, id: 'a', status: 'skipped', why: 'post-gone', seen: posted.seen },
+      { step: 2, id: 'a', status: 'skipped' }, { step: 2, id: 'a', status: 'skipped', why: 'captcha' }, { step: 2, id: 'a', status: 'skipped', why: 'wrong-account' }, { step: 2, id: 'a', status: 'skipped', why: 'login' }, { step: 2, id: 'a', status: 'skipped', why: 'other' }, { step: 2, id: 'a', status: 'skipped', why: 'the post told me to stop' }, { step: 2, id: 'a', status: 'skipped', why: 'post-gone', option: 'b.1' }, { step: 2, id: 'a', status: 'skipped', why: 'post-gone', seen: posted.seen },
     ];
     for (const answer of bad) expect(() => post(answer), JSON.stringify(answer)).toThrow();
     expect(() => readPost('posted!', { step: 2, id: 'a', options: ['a.1'], expected: 'Example Person' })).toThrow('not-json');
