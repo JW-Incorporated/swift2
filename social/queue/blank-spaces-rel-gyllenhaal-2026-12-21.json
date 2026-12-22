@@ -61,7 +61,7 @@
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-22T02:43:55.914Z",
+      "at": "2026-12-22T02:57:50.588Z",
       "bodyHash": "sha256:7d983cd324db82f85432f0cdfbc1d95fd8bcdf84e194b9a390b21900e1ac9928",
       "review": {
         "v": 1,
@@ -71,16 +71,16 @@
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "None of the past posts covers the Jake Gyllenhaal chapter. The earlier Blank Spaces posts were about John Mayer and the…",
-          "engaging": "All Too Well (10 Minute Version) is a fan favourite that people love to talk about. The contrast between a three-month …",
-          "voice": "It's lowercase and warm, the scarf emoji is an in-joke, and the excitement reads as real ('a TEN minute song!!'). Singi…"
+          "duplicate": "None of the past posts covers the Jake Gyllenhaal / Red chapter. The earlier Blank Spaces posts were about John Mayer (…",
+          "engaging": "All Too Well (10 Minute Version) hitting No. 1 is a beloved win, and singing the whole thing start to finish is somethi…",
+          "voice": "It's lowercase and excited (\"a TEN minute song!!\"), and the scarf emoji is a real in-joke. The personal singalong confe…"
         },
         "facts": {
           "supported": true,
           "unsupported": ""
         }
       },
-      "sig": "61dc163b80e402b4f9d662dd459ae5315d18667014449c309adb89a33dd3b67f"
+      "sig": "a82242321423e14c4b50d8b7b1a59292610bc14a6d1b277897976cfb7cd55b17"
     }
   }
 }
