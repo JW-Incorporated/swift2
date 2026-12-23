@@ -27,6 +27,22 @@ so far".
 
 Stories: 86
 
+## Taylor Swift Surprises Arrowhead Workers with Holiday Gifts
+
+- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has surprised workers at Arrowhead Stadium with holiday gifts, spreading cheer during the festive season. The gesture highlights her ongoing connection with fans and local communities.
+- sources:
+  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swift-gifts-arrowhead-workers-holiday-surprise/
+
+## Taylor Swift Surprises Arrowhead Stadium Staff with Gifts on Game Day
+
+- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: An employee from Arrowhead Stadium has disclosed that Taylor Swift surprised the staff with gifts during game day. The gesture highlights her thoughtfulness towards those working at the venue.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74780791/taylor-swift-gift-arrowhead-stadium-staff/
+
 ## Taylor Swift's Generous Gesture After Kelce Game Attracts Attention
 
 - first seen: 2026-12-23 13:12 UTC | category: relationship | importance: 5
@@ -70,11 +86,12 @@ Stories: 86
 ## Taylor Swift Donates Cash to Arrowhead Stadium Workers
 
 - first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-big-lead-289607885/5086403931538-taylor-swift-gifts-arrowhead-stadium-workers-amazing-christmas-surprise
+  - [unverified] Page Six — https://pagesix.com/2026/12/23/entertainment/taylor-swift-surprises-arrowhead-stadium-staff-with-generous-holiday-gifts-after-chiefs-loss/
   - [unverified] Yahoo — https://uk.sports.yahoo.com/news/taylor-swift-spreads-christmas-cheer-052638534.html
 
 ## Taylor Swift Donates Cash Gifts to Arrowhead Stadium Crew Workers
@@ -723,19 +740,3 @@ Stories: 86
 - summary: A writer of a piece criticizing Taylor Swift shares her challenging experiences following the article. The coverage highlights the backlash she faced related to her comments on Swift.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-hit-piece-writer-nightmare/
-
-## Taylor Swift's Haircare Brand Launches $24 Mini Set
-
-- first seen: 2026-12-20 13:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A haircare brand favored by Taylor Swift has released a new $24 mini set, perfect for holiday gifting. This announcement highlights the brand's connection to the popular singer.
-- sources:
-  - [unverified] Us Weekly — https://www.usmagazine.com/shopping/news/taylor-swift-christophe-robin-haircare-volume-duo/
-
-## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
-
-- first seen: 2026-12-20 13:16 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift draws attention ahead of the Patriots-Chiefs game, with rumors circulating about her pregnancy. Fans and media are focused on her appearance and any potential developments.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/eyes-taylor-swift-ahead-patriots-021840832.html
