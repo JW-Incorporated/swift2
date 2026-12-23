@@ -81,6 +81,8 @@ export const EXCLUDED = {
     'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
   'apps/web/lib/longlive/era-secrets.generated.ts':
     'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
+  'apps/web/lib/longlive/on-this-day-ledger.generated.ts':
+    'On This Day (2026-12-23): tour nights and releases by date, generated from the seeds: gitignored, build-time-only, cannot appear in a PR diff.',
   'apps/web/lib/longlive/song-moods.generated.ts':
     'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
   'apps/web/lib/longlive/clownbot-lore.generated.ts':

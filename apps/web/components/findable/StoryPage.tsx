@@ -5,6 +5,7 @@ import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { eraPath, eraPhrase, skyStarPath, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
+import { momentDay, onThisDayPath } from '@/lib/longlive/on-this-day-paths';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
 import { StoryBody } from './StoryBody';
 import {
@@ -61,6 +62,8 @@ const storyNeighbour = (item?: ContentItem) =>
 export function StoryPage({ model }: { model: StoryPageModel }) {
   const { item, era, covered, related, threads, previous, next } = model;
   const phrase = eraPhrase(era);
+  // The story's date has a page of its own when the day is on record (On This Day).
+  const day = momentDay(item);
 
   return (
     <div className="era-shell font-sans" style={eraStyle(era)}>
@@ -94,7 +97,19 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
           </nav>
 
           <p className={eyebrow}>
-            {era.name} · <time dateTime={item.date}>{item.dateLabel}</time>
+            {era.name} ·{' '}
+            {day ? (
+              <Link
+                href={onThisDayPath(day.slug)}
+                prefetch={false}
+                title={`Everything on ${day.label} in Taylor Swift history`}
+                className={`rounded-sm underline decoration-[color:var(--era-line)] underline-offset-4 hover:decoration-[color:var(--era-accent)] ${focusRing}`}
+              >
+                <time dateTime={item.date}>{item.dateLabel}</time>
+              </Link>
+            ) : (
+              <time dateTime={item.date}>{item.dateLabel}</time>
+            )}
           </p>
           {item.significance && (
             <div className="mt-3">
@@ -227,6 +242,18 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
           <Link href={eraPath(era.id)} prefetch={false} className={`inline-block py-1 ${textLink}`}>
             Every story of the {phrase}
           </Link>
+          {day ? (
+            <>
+              {' · '}
+              <Link
+                href={onThisDayPath(day.slug)}
+                prefetch={false}
+                className={`inline-block py-1 ${textLink}`}
+              >
+                Everything else on {day.label}
+              </Link>
+            </>
+          ) : null}
         </p>
       </main>
 

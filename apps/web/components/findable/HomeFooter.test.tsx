@@ -54,6 +54,17 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     expect(within(screen.getByRole('navigation', { name: 'Eras' })).queryByRole('link', { name: /Sky/ })).toBeNull();
   });
 
+  it('links On This Day from the era stream, above the eras', async () => {
+    mount();
+    await settle();
+    const link = within(screen.getByRole('navigation', { name: 'More pages' })).getByRole('link');
+    expect(link).toHaveAttribute('href', '/on-this-day');
+    expect(link).toHaveTextContent('On this day in Taylor Swift history');
+    act(() => actions.setMode('threads'));
+    await settle();
+    expect(screen.queryByRole('navigation', { name: 'More pages' })).toBeNull();
+  });
+
   it('keeps the shared footer (disclaimer and legal links) around the row', async () => {
     mount();
     await settle();

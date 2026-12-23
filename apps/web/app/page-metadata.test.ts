@@ -45,6 +45,14 @@ const ROUTES: Record<string, Route> = {
     sample: { path: '/era/red', props: { params: Promise.resolve({ eraId: 'red' }) } },
   },
   '/internal/notifications': { load: () => import('./internal/notifications/page'), internal: true },
+  '/on-this-day': {
+    load: () => import('./on-this-day/page'),
+    sample: { path: '/on-this-day', props: { searchParams: Promise.resolve({}) } },
+  },
+  '/on-this-day/[day]': {
+    load: () => import('./on-this-day/[day]/page'),
+    sample: { path: '/on-this-day/december-13', props: { params: Promise.resolve({ day: 'december-13' }) } },
+  },
   '/privacy': { load: () => import('./privacy/page') },
   '/settings/notifications': { load: () => import('./settings/notifications/page') },
   '/sky': { load: () => import('./sky/page') },

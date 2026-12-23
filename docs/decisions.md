@@ -24,6 +24,25 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-23 — On This Day: a page for every date of the year, and a birthday that stays in the browser
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-23, "allow fable to be creative. do cool stuff"; a new set of public addresses, so recorded before the code; reversible, see below).** The site gains `/on-this-day` and `/on-this-day/<month>-<day>` for all 366 dates (`/on-this-day/december-13`). A date page lists every vault moment, tour night and release that fell on that date in any year. A fan can save a birthday and get two personal facts on their date page: the era they were born in, and the era Taylor was in at their age. Spec: `docs/specs/2026-12-23-on-this-day.md`.
+
+**Why.** The recorded numbers say social cannot seed anything yet (Instagram 4 followers, X 1, Facebook 11, flat twelve weeks) and that search is the one channel that grew (25 to 99 weekly visitors, five of the top ten pages are story pages, 1,820 search impressions but 3 clicks). Date pages are new addresses for a query typed every day of the year, they give the site a reason to look different tomorrow, and each one links to the story pages that rank but are not clicked.
+
+- **URL shape is permanent once indexed:** lower-case month name, a dash, the day with no leading zero. `february-29` exists. Anything else under `/on-this-day/` is a 404.
+- **Indexing floor:** a date page is in the sitemap when it has at least two vault stories; tour nights and releases do not count. Thinner pages render `noindex, follow`. (Raised in review the same day from "three entries and at least one moment".)
+- **A date is only printed when it is checked.** A release is printed only when `supabase/seed/releases/_day-check.mjs` records its day against a source that is not Wikipedia, and it is cited to that source; one with no check, or marked unconfirmed there, is kept off the date pages, and the build stops when a check and the seed disagree. The build stops when the ledger and a vault story date one event two ways (`scripts/lib/on-this-day-guard.mjs`; spec §11). Review found the seed dating Midnights (3am Edition) a day late; that is corrected in the release and track seeds.
+- **The birthday is never sent to us.** It is kept in `localStorage` (`longlive.birthday`) and the personal facts are worked out in the browser. A shared link carries the month and day only.
+- **Facts only.** A moment known only to the month is never placed on a date. The personal facts use her birth date and the era windows, both already in the vault. No quiz, no invented mapping.
+- **New build-time artifact:** `apps/web/lib/longlive/on-this-day-ledger.generated.ts` (tour nights and releases by date), written by `scripts/sync-longlive-on-this-day.mjs` in `prebuild` and `sync:content`. Until now tours and releases reached only the database.
+
+**Alternatives considered:** 2026 Wrapped cards (one page, ten days of relevance, needs an audience to share to); a "which era are you" quiz (the mapping would be invented; quiz-first was deferred on 2026-07-15); an embeddable widget (needs adopters we cannot reach and a looser frame-ancestors header); a "today" card inside the reader (the reader is pixel-compared with the app, so a new card there is a redesign).
+
+**Reversing it:** delete the two routes and their components, the sitemap lines and the three links. Nothing else reads them. Indexed date URLs would then 404, so a removal after indexing should redirect them to `/`.
+
+---
+
 ## 2026-12-23 — Day Math: a second kind of carousel, counted from stored dates, behind its own switch
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; reversible, see below; spec: `docs/specs/2026-12-23-day-math.md`).** A new automatic post format, Day Math, counts days from the dates the archive holds: "7,000 days ago today" for one story, "1,774 days apart" for two stories the archive links. It is off until the repo variable `SOCIAL_DAY_MATH_ENABLED` is exactly `true`; the orchestrator turns it on after review. Three calls in it are worth writing down:
