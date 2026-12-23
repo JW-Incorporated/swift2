@@ -24,6 +24,11 @@ const at = (needle: string) => {
   return i;
 };
 
+// The three conditions the bar hangs on, as the workflow must spell them. Pinned here and evaluated below.
+const DISPATCH_IF = "steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true' || steps.judge3.outputs.all_pass == 'true')";
+const ROUND2_IF = "steps.pin.outputs.count != '0' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))";
+const REFUSED_IF = "steps.pin.outputs.count != '0' && steps.sign.outputs.signed == 'true' && ((steps.judge3.outcome == 'success' && steps.judge3.outputs.all_pass == 'false') || (steps.judge3.outcome == 'skipped' && steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge3.outcome == 'skipped' && steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))";
+
 describe('social-draft-judge.yml', () => {
   it('judges again on our own judge commit only for a strict piece without facts, never on a stamp (docs/decisions.md 2026-12-21)', () => {
     expect(wf).toContain('judge-target.mjs needs-facts --repo "$REPO"');
@@ -69,16 +74,40 @@ describe('social-draft-judge.yml', () => {
     });
   }
 
-  it('judges, then rewrites once, then judges again — in that order, each on the pinned PR files', () => {
-    const pass1 = at('--pass 1');
-    const rewrite = at('rewrite-drafts.mjs');
-    const pass2 = at('--pass 2');
-    expect(pass1).toBeLessThan(rewrite);
-    expect(rewrite).toBeLessThan(pass2);
+  it('judges, rewrites, judges, rewrites once more and judges a last time — in that order, each on the pinned PR files', () => {
+    const order = ['--pass 1', 'name: Rewrite the captions the judge refused (round 1)', '--pass 2', 'name: Rewrite the captions the judge still refuses (round 2)', '--pass 3', 'name: Sign the judge records'].map(at);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(wf.match(/node scripts\/social\/rewrite-drafts\.mjs/g)).toHaveLength(2);
+    expect(wf.match(/judge-drafts\.mjs --pass \d/g)).toEqual(['judge-drafts.mjs --pass 1', 'judge-drafts.mjs --pass 2', 'judge-drafts.mjs --pass 3']);
+    // Each rewrite is handed the reasons of the passes before it; pass 2 writes its own for round 2.
     expect(wf).toContain('--reasons-out "$RUNNER_TEMP/judge-reasons.json"');
-    expect(wf).toContain('--reasons "$RUNNER_TEMP/judge-reasons.json"');
-    // Pass 2 re-scores only what the rewrite changed.
-    expect(wf).toContain('--already "$RUNNER_TEMP/judged.json"');
+    expect(wf).toContain('--reasons-out "$RUNNER_TEMP/judge-reasons-2.json"');
+    expect(wf).toContain('for f in judge-reasons-0.json judge-reasons.json; do');
+    expect(wf).toContain('for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do');
+    // Pass 2 and pass 3 re-score only what a rewrite changed: what this run scored before is kept.
+    expect(wf).toContain('ALREADY="$RUNNER_TEMP/judged.json"');
+    expect(wf).toContain('ALREADY="$RUNNER_TEMP/judged-so-far.json"');
+    expect(wf.match(/--already "\$ALREADY"/g)).toHaveLength(2);
+  });
+
+  // docs/decisions.md 2026-12-23: a draft that is already held is mended without its held words being judged again.
+  it('picks up an already held draft on our own judge commit, reads the reasons back, and judges only what changes', () => {
+    expect(wf).toContain('RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}');
+    expect(at('rescue-state.mjs needs "${STALE_FILES[@]}"')).toBeLessThan(at('git worktree add --detach "$RUNNER_TEMP/pr"'));
+    // A strict piece without its facts check is judged first; the rescue is the else of that.
+    expect(at("grep -q '^needs-facts=true$'")).toBeLessThan(at("elif grep -q '^needs-rescue=true$'"));
+    expect(at("elif grep -q '^needs-rescue=true$'")).toBeLessThan(at('echo "rescue=true" >> "$GITHUB_OUTPUT"'));
+    const reasons = wf.slice(at("name: Read the judge's reasons back"), at('name: Judge the captions'));
+    expect(reasons).toContain("if: steps.pin.outputs.rescue == 'true' && steps.pin.outputs.count != '0'");
+    expect(reasons).toContain('continue-on-error: true');
+    expect(reasons).toContain('rescue-state.mjs reasons --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/judge-reasons-0.json"');
+    expect(reasons).not.toMatch(/CLAUDE_CODE_OAUTH_TOKEN|SOCIAL_JUDGE_KEY|SOCIAL_POSTER_PAT/);
+    // Only a rescue run keeps records it did not write itself, and it keeps them in every pass.
+    expect(wf.match(/if \[ "\$RESCUE" = 'true' \]; then ALREADY="\$RUNNER_TEMP\/all-files\.json"; fi/g)).toHaveLength(2);
+    expect(wf).toContain(`if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json"); fi`);
+    expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(3);
+    // A rescue run that changed nothing does not say "held back" a second time.
+    expect(wf).toContain("if: steps.verdict.outputs.refused == 'true' && (steps.pin.outputs.rescue != 'true' || steps.push.outputs.pushed == 'true')");
   });
 
   it('runs the rewrite only on a refusal, and only when a rewrite was actually produced', () => {
@@ -87,9 +116,56 @@ describe('social-draft-judge.yml', () => {
   });
 
   it('keeps the bar: approval is dispatched only when a judge pass reports every score clear', () => {
-    expect(wf).toContain("if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')");
+    expect(wf).toContain(`if: ${DISPATCH_IF}`);
     // No rewrite output can authorise a dispatch on its own.
     expect(wf).not.toMatch(/Dispatch social-tree-approve[\s\S]{0,200}steps\.rewrite/);
+    expect(DISPATCH_IF).not.toContain('rewrite');
+    expect(DISPATCH_IF).not.toContain('rescue');
+  });
+
+  it('runs round 2 only on what the last pass still refuses, and pass 3 only when round 2 produced a rewrite', () => {
+    expect(wf).toContain(`if: ${ROUND2_IF}`);
+    expect(wf).toContain("if: steps.rewrite2.outputs.rewrote != '' && steps.rewrite2.outputs.rewrote != '0'");
+    expect(wf).toContain(`if: ${REFUSED_IF}`);
+  });
+
+  // The conditions themselves, evaluated: what a run does for every way the three passes can end.
+  const walk = (ends: { p1: boolean; rewrote1?: boolean; p2?: boolean; rewrote2?: boolean; p3?: boolean }) => {
+    const step = (ran: boolean, pass?: boolean) => ({ outcome: ran ? 'success' : 'skipped', outputs: { all_pass: ran ? String(pass) : '' } });
+    const judge = step(true, ends.p1);
+    const ranRewrite = !ends.p1;
+    const judge2 = step(ranRewrite && ends.rewrote1 === true, ends.p2);
+    const steps: Record<string, unknown> = { pin: { outputs: { count: '1' } }, sign: { outputs: { signed: 'true' } }, push: { outputs: { pushed: 'true' } }, judge, judge2 };
+    const truth = (expr: string) => Boolean(new Function('steps', `return ${expr.replace(/==/g, '===').replace(/!=(?!=)/g, '!==')};`)(steps));
+    const round2 = truth(ROUND2_IF);
+    steps.judge3 = step(round2 && ends.rewrote2 === true, ends.p3);
+    return { round2, pass3: (steps.judge3 as { outcome: string }).outcome === 'success', dispatch: truth(DISPATCH_IF), refused: truth(REFUSED_IF) };
+  };
+  it('a clean first pass goes to approval with no rewrite at all', () => {
+    expect(walk({ p1: true })).toEqual({ round2: false, pass3: false, dispatch: true, refused: false });
+  });
+  it('a draft that passes after one rewrite goes to approval and is not rewritten again', () => {
+    expect(walk({ p1: false, rewrote1: true, p2: true })).toEqual({ round2: false, pass3: false, dispatch: true, refused: false });
+  });
+  it('a draft that passes after the second rewrite goes to approval', () => {
+    expect(walk({ p1: false, rewrote1: true, p2: false, rewrote2: true, p3: true })).toEqual({ round2: true, pass3: true, dispatch: true, refused: false });
+    // Round 1 was thrown away by the code gates, round 2 worked: pass 2 never ran, pass 3 decides.
+    expect(walk({ p1: false, rewrote1: false, rewrote2: true, p3: true })).toEqual({ round2: true, pass3: true, dispatch: true, refused: false });
+  });
+  it('still held after every attempt allowed: no approval is dispatched and the refusal is recorded (the loud path)', () => {
+    expect(walk({ p1: false, rewrote1: true, p2: false, rewrote2: true, p3: false })).toEqual({ round2: true, pass3: true, dispatch: false, refused: true });
+    expect(walk({ p1: false, rewrote1: true, p2: false, rewrote2: false })).toEqual({ round2: true, pass3: false, dispatch: false, refused: true });
+    expect(walk({ p1: false, rewrote1: false, rewrote2: false })).toEqual({ round2: true, pass3: false, dispatch: false, refused: true });
+  });
+  it('no way the passes end both dispatches approval and records a refusal, and a dispatch always has a passing pass', () => {
+    const bools = [true, false];
+    for (const p1 of bools) for (const rewrote1 of bools) for (const p2 of bools) for (const rewrote2 of bools) for (const p3 of bools) {
+      const r = walk({ p1, rewrote1, p2, rewrote2, p3 });
+      expect(r.dispatch && r.refused).toBe(false);
+      const lastPass = r.pass3 ? p3 : !p1 && rewrote1 ? p2 : p1;
+      expect(r.dispatch, JSON.stringify({ p1, rewrote1, p2, rewrote2, p3 })).toBe(lastPass);
+      expect(r.refused).toBe(!lastPass);
+    }
   });
 
   it('sends no heads-up itself (the approval run does, before its merge) and asks the owner for nothing: no piece waits for his tick (docs/decisions.md 2026-12-21)', () => {
@@ -99,8 +175,8 @@ describe('social-draft-judge.yml', () => {
     expect(wf).not.toContain('social-approval-notify.yml');
   });
 
-  it('comments both judge passes and the rewrite on the PR as one comment', () => {
-    expect(wf).toContain('for f in judge-summary.md rewrite-summary.md judge-summary-2.md; do');
+  it('comments every judge pass and every rewrite on the PR as one comment', () => {
+    expect(wf).toContain('for f in judge-summary.md rewrite-summary.md judge-summary-2.md rewrite-summary-2.md judge-summary-3.md; do');
     expect(wf).toContain('--body-file "$RUNNER_TEMP/judge-comment.md"');
   });
 
@@ -110,7 +186,7 @@ describe('social-draft-judge.yml', () => {
       const next = wf.indexOf('\n      - name:', start + 1);
       return wf.slice(start, next === -1 ? undefined : next);
     };
-    for (const step of ['name: Judge the captions', 'name: Rewrite the captions the judge refused (once)', 'name: Judge the rewritten captions']) {
+    for (const step of ['name: Judge the captions', 'name: Rewrite the captions the judge refused (round 1)', 'name: Judge the rewritten captions', 'name: Rewrite the captions the judge still refuses (round 2)', 'name: Judge the captions rewritten in round 2']) {
       expect(block(step)).not.toContain('SOCIAL_JUDGE_KEY');
       expect(block(step)).not.toContain('SOCIAL_APPROVAL_KEY');
       expect(block(step)).toContain('CLAUDE_CODE_OAUTH_TOKEN');
@@ -119,6 +195,11 @@ describe('social-draft-judge.yml', () => {
     expect(sign).toContain('SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}');
     expect(sign).not.toContain('CLAUDE_CODE_OAUTH_TOKEN');
     expect(sign).toContain('--sign "$RUNNER_TEMP/judged2.json"');
+    expect(sign).toContain('--sign "$RUNNER_TEMP/judged3.json"');
+    // A record this run kept and did not write (an already held draft) is never signed: only the --judged-out lists are.
+    expect(sign).not.toContain('all-files.json');
+    // The key is in the sign step and nowhere else in the judge job.
+    expect(wf.match(/SOCIAL_JUDGE_KEY: \$\{\{ secrets\.SOCIAL_JUDGE_KEY \}\}/g)).toHaveLength(1);
   });
 
   it('runs only the resolve/judge/rewrite/rescue/calibration scripts — never a posting or stamping path', () => {
@@ -130,6 +211,7 @@ describe('social-draft-judge.yml', () => {
       'scripts/social/judge-drafts.mjs',
       'scripts/social/judge-target.mjs',
       'scripts/social/rescue-refused-draft.mjs',
+      'scripts/social/rescue-state.mjs',
       'scripts/social/rewrite-drafts.mjs',
       'scripts/social/rolling-view.mjs',
       'scripts/social/withheld-notice.mjs',
@@ -194,5 +276,7 @@ describe('social-draft-judge.yml entry points', () => {
     expect(sweep).toMatch(/^concurrency:\n {2}group: social-judge-sweep\n {2}cancel-in-progress: false$/m);
     expect(sweep).toContain('node scripts/social/judge-target.mjs sweep --repo "$GITHUB_REPOSITORY" --dispatch');
     expect(sweep).not.toContain('secrets.');
+    // The same switch as the rescue job: "false" stops the pick-up of held drafts and nothing else.
+    expect(sweep).toContain('RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}');
   });
 });

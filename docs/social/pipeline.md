@@ -435,6 +435,42 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    only what the story sources and the film already state, and to add no claim. A hold on an unsupported or unchecked
    fact is never rewritten. The same hold also counts as a refusal for the same-day rescue and for the planner's
    second-try reel (`scoredTooLow`), since both send the result back through the same judge and strict review. The bar and the one-rewrite cap are unchanged, and the same judge and peer review score the result.
+   **A held post is mended and judged again the same day** (2026-12-23, `docs/decisions.md`; it replaces "one
+   rewrite" and "an unsupported fact is never rewritten" above). The bar does not move and held words are never
+   judged a second time unchanged. What a hold gets is one table in code, `lib/rescue-plan.mjs` `remedyOf`:
+
+   | Held on | Remedy |
+   |---|---|
+   | The words: a score under 4, engaging, voice, or at the strict bar `specific` under 5 | A rewrite with the judge's and the reviewer's reasons, judged again |
+   | A fact the strict judge could not find in the sources | A rewrite that may use only the sources, told which statement to drop (`rewriteHolds`, `UNSUPPORTED_NOTE`), judged again |
+   | A duplicate | No rewrite. Another piece from the maker where the lane has one, else the held-back line stands |
+   | The pictures (`framesReadable`, `onScreenTextMatches`, `noSiteError`, or a statement the film shows and the caption does not say) | No rewrite. Another piece where a planner can make one, else the held-back line stands |
+   | Still held after the rewrites allowed | As the two rows above |
+
+   - **Two rewrites for each draft** (`MAX_REWRITES`), in one judge run: judge, rewrite, judge, rewrite, judge
+     (steps `rewrite`/`judge2`/`rewrite2`/`judge3`). Each pass judges only what the rewrite before it changed
+     (`--already`), and the last pass that ran decides: a clean one dispatches approval, anything else is a
+     refusal. The count is in the draft, `critique.rewrite.round` (`captionBy.afterJudge.round` for a planner's
+     piece), so no later run can spend a third. A rewrite the code checks throw away spends nothing.
+   - **A reel made by hand is rewritten too**, the Blank Spaces series included (`captions/by-hand.mjs`; #8010,
+     TikTok's first post, had no way out). The film and the caption's fixed ending (the page, the fan-made label,
+     the tags) never change; the model writes only the lines before it. Code refuses a person the piece did not
+     name, a number none of its sources has, words about a break-up, blame or whom a song is about, a changed set of
+     links or tags, and anything `checkReelDraft` refuses, before the judge sees it.
+   - **A draft that is already held is picked up** by the judge sweep while a rewrite can still answer its hold
+     (`needsRescue`: a signed, held verdict on the current words, not a duplicate, rewrites left). This is the one
+     more case in which the judge runs on top of its own commit. That run (`pin` output `rescue`) reads the
+     judge's reasons back from the bot's own comments on the PR (`rescue-state.mjs reasons`; the reasons are never
+     committed), keeps every current record in pass 1 instead of judging it again, rewrites, and judges what
+     changed. A kept record is never signed again; `social-tree-approve.yml` verifies every signature as before.
+     Still at most two judge runs for a head commit. `SOCIAL_RESCUE_ENABLED=false` switches this pick-up off (and
+     the `rescue` job, as before); the two rewrites inside a run stay.
+   - **The slot is not moved.** A mended draft keeps its `scheduledAt`: it posts in its own slot, or, when that
+     has passed, with the poster's next run after the 60-minute veto, inside the caps and its own window.
+   - **Loud when it fails:** the held-back line in the approval channel (once: a pick-up run that changed nothing
+     does not repeat it), every pass in the PR comment, and the pass-rate alarm, which counts the last verdict.
+   - **Cost:** at most 2 writer calls a rewrite and 2 judge calls for each accepted rewrite, so at most 8 Opus
+     calls more for a held draft in its life, plus at most 4 writer calls when the sweep picks it up once more.
    **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,
    `<!-- social-judge-verdict v1: {...} -->` (`lib/judge-verdict.mjs`): per draft, passed or held, the checks that
    held it and the judge's reason. Each pass's line is the last line of its summary and holds every draft of the run (pass 2 carries what it did not judge again, `--carry`), so a reader takes only the last one of a comment. A hold that no score and no peer check explains is written as `unexplained` with what the gate said, never dropped. The daily

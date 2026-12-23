@@ -114,6 +114,8 @@ export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' }
  * so no signature is needed to trust it. It is what lets judge pass 2 score only the captions
  * the rewrite pass actually changed: re-scoring a caption that already cleared pass 1 would let
  * ordinary judge variance refuse a draft whose rewrite worked (#6890).
+ * A run that mends an ALREADY held draft names every target file (docs/decisions.md 2026-12-23): held words are not
+ * scored twice. A record kept that way is never signed again here; social-tree-approve.yml verifies every signature.
  */
 export function judgedThisRun(item, model = JUDGE_MODEL) {
   const judge = item?.critique?.judge;
