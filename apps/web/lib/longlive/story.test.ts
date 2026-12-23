@@ -235,6 +235,7 @@ describe('story pages: sitemap', () => {
     expect(findablePaths()).toEqual([
       ...ERAS.map((era) => `/era/${era.id}`),
       '/blank-spaces',
+      '/sky',
       ...onThisDayIndexablePaths(),
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);

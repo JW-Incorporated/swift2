@@ -46,6 +46,14 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     );
   });
 
+  it('links to the Sky from the era stream, outside the era row', async () => {
+    mount();
+    await settle();
+    const sky = screen.getByRole('link', { name: 'The Sky: every story as a star' });
+    expect(sky.getAttribute('href')).toBe('/sky');
+    expect(within(screen.getByRole('navigation', { name: 'Eras' })).queryByRole('link', { name: /Sky/ })).toBeNull();
+  });
+
   it('links On This Day from the era stream, above the eras', async () => {
     mount();
     await settle();
