@@ -3,21 +3,25 @@
 // out, so this is where he sees that drafts never get through. Keeps no list of its own: it reads the draft
 // PRs, the reel planner's artifacts, social/{posted,failed} and the feedback ledger.
 // Node's own modules only: weekly-brief.mjs runs where nothing is installed.
-import { fromBranch, scoredTooLow, tidiedAway } from '../formats/history.mjs';
+import { fromBranch, tidiedAway } from '../formats/history.mjs';
 import { ARTIFACT, WORKFLOW } from '../planner/memory.mjs';
 import { DRAFT_LABEL } from './draft-prs.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './judge-rubric.mjs';
 import { LANE_SWITCHES } from './made-by.mjs';
+import { failedPeerChecks } from './peer-review.mjs';
 import { draftItem, madeByRuns, readItems, runGh } from './piece-memory.mjs';
-import { hasOwnLane } from './reel-item.mjs';
+import { hasOwnLane, strictReview } from './reel-item.mjs';
+import { specificOnly } from './rewrite-reasons.mjs';
 
 const DAY_MS = 86_400_000;
 const MOST_DRAFTS = 300;
 const MOST_REASONS = 5;
 const NAMES = { reel: 'Reels', carousel: 'Swipe posts', story: 'Stories' };
-const PLATFORMS = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+// Every platform a piece of these kinds can go to (REEL_TARGETS): one that is missing here reads "undefined" in his brief.
+const PLATFORMS = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
 const FOLDERS = { reels: 'reel', carousels: 'carousel', stories: 'story' };
 const TOO_LOW = { onVoice: 'does not sound like a fan', specific: 'too vague or not backed up', formula: 'stock phrases', notEmbarrassed: 'not good enough for our name' };
+const PEER_NO = { duplicate: 'tells a story another post already has', engaging: 'a fan would scroll past it', voice: 'does not sound like a fan' };
 
 const idOf = (item) => item.reelId ?? item.pieceId;
 /** Text of a person or a script inside a message: one short line without markup. */
@@ -26,7 +30,20 @@ const plain = (text, most = 90) => {
   return line.length > most ? `${line.slice(0, most - 1).trimEnd()}…` : line;
 };
 const nameOf = (item, id) => `"${plain(item?.title ?? item?.slides?.[0]?.title ?? id.replace(/-(?!\d\d(?:-|$))/g, ' '), 60)}"`;
-const lowOn = (item) => JUDGE_DIMENSIONS.filter((d) => item.critique.judge.scores[d] < JUDGE_MIN_SCORE).map((d) => TOO_LOW[d]).join(', ');
+/**
+ * Why the judge holds a piece back, in his words; `''` when it passed. The four scores, and since 2026-12-17 the peer
+ * review, which is the gate: until 2026-12-23 a piece it held as a repeat counted as passed and "still on the way",
+ * and one it held as not engaging was turned down with no reason at all. A draft from before the peer review has none
+ * on record and is read by its scores alone.
+ */
+function heldOn(item) {
+  const judge = item.critique.judge;
+  const low = JUDGE_DIMENSIONS.filter((d) => judge.scores?.[d] < JUDGE_MIN_SCORE).map((d) => TOO_LOW[d]);
+  // "judge onVoice 3/5" is a low score again, and "not reviewed" only follows a repeat: neither is a reason of its own.
+  const peer = !judge.review ? [] : failedPeerChecks(judge, { strict: strictReview(item) }).filter((p) => p.check === 'facts' || (!/^judge /.test(p.why) && p.why !== 'not reviewed'))
+    .map((p) => PEER_NO[p.check] ?? (specificOnly(judge) ? 'not specific enough for a piece nobody ticks' : 'a fact is not backed up by its sources'));
+  return [...new Set([...low, ...peer])].join(', ');
+}
 
 function notSent({ failureReason = '', unconfirmed }) {
   if (unconfirmed || /could not be (?:confirmed|found out)/.test(failureReason)) return 'nobody could tell whether it went out, so look at the account';
@@ -76,10 +93,11 @@ export function readWeek({ root, on, now, feedback = [], repo, gh = runGh }) {
       if (!on.includes(kind) || pieces.has(key)) continue;
       const no = feedback.find((row) => row.action === 'reject' && row.pr === pr.number && (row.file === '*' || row.file === `social/queue/${id}.json`));
       const judged = Boolean(item?.critique?.judge?.sig);
-      const low = judged && scoredTooLow(item);
+      const held = judged ? heldOn(item) : '';
+      const low = held !== '';
       const closed = pr.state === 'CLOSED';
       const why = no ? `you said no: ${plain(no.reason) || 'no reason given'}`
-        : low ? `the judge: ${lowOn(item)}`
+        : low ? `the judge: ${held}`
         : closed ? (tidiedAway({ number: pr.number, repo, gh }) ? 'nobody approved it within two days' : 'the draft was closed') : null;
       // His message only comes after the judge's pass, and his no takes the item out of the draft.
       pieces.set(key, { kind, id, item, passed: judged ? !low : Boolean(no), approved: Boolean(item?.approval) && !closed, why });
