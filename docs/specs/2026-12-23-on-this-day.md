@@ -85,6 +85,7 @@ So the bet has to work with no followers, add addresses a search engine can rank
 | `apps/web/lib/longlive/your-day.ts` | The born-in and at-your-age facts. Pure, clock injected |
 | `apps/web/lib/longlive/on-this-day-ledger.generated.ts` | Tour nights and releases by date, written at build time by `scripts/sync-longlive-on-this-day.mjs` |
 | `scripts/lib/on-this-day-guard.mjs` | The build check of §11: ledger dates against the vault's own stories |
+| `docs/mobile-parity.md` | The two routes, as web-only (`scripts/mobile/parity-inventory.test.ts` requires a row for every page) |
 | `supabase/seed/releases/_day-check.mjs` | The day of each release, the source that states it, and the two days no source settles (§11) |
 | `supabase/seed/releases/releases.mjs`, `supabase/seed/tracks/midnights.mjs`, `scripts/lib/surface-media-legacy.mjs` | The 3am Edition corrected to October 21, 2022 in the release row and its seven tracks; the row gains media, so its text-only pin is removed |
 | `apps/web/app/on-this-day/page.tsx`, `apps/web/app/on-this-day/[day]/page.tsx` | The two routes |
