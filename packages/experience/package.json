@@ -7,8 +7,10 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./card-still": "./src/card-still.ts",
     "./eras": "./src/eras.ts",
     "./format": "./src/format.ts",
+    "./freshness": "./src/freshness.ts",
     "./reader-snapshot": "./src/reader-snapshot/index.ts"
   },
   "scripts": {

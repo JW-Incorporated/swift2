@@ -2,7 +2,7 @@
 
 import { useMemo, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { HostProvider } from '@swift2/ui';
+import { HostProvider } from '@swift2/ui/host';
 import { createWebRootAdapter } from './host-adapter';
 
 export function WebHostProvider({ children }: { children?: ReactNode }) {

@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./fonts/*": "./fonts/*",
+    "./host": "./src/host/index.ts",
     "./reader/lib/*": "./src/reader/lib/*.ts",
     "./reader/store/*": "./src/reader/store/*.tsx",
     "./reader/era/*": "./src/reader/era/*.tsx",
