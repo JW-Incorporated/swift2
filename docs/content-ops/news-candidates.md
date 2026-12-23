@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 88
+Stories: 89
+
+## Taylor Swift Gifts Christmas Presents to Arrowhead Stadium Announcer Crew
+
+- first seen: 2026-12-23 05:09 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reported to have given Christmas gifts to the announcer crew at Arrowhead Stadium. This gesture highlights her appreciation for the team's support during her performances.
+- sources:
+  - [unverified] Complex — https://www.complex.com/sports/a/alex-ocho/taylor-swift-arrowhead-announcer-booth-christmas-gifts
 
 ## Taylor Swift Donates Cash to Arrowhead Stadium Workers
 
