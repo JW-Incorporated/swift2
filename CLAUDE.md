@@ -75,50 +75,47 @@ founder's eyes before it merges, then exit without merging that one. Fix
 what you can see is red before you exit. Scheduled runners live on Joey's
 account per the automation-account-ownership policy (D1=B, 2026-08-31).
 
-**Amended 2026-10-09 (owner decision, final): the founder's ✅ is retired for
-IG/X.** Tree (the active social media manager) clears his own `tree/draft/*`
-PRs by dispatching `.github/workflows/social-tree-approve.yml` with the PR
-number; that main-only workflow requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs trusted
-`check-drafts`, mints a signed v4 stamp and merges (removing the stamp if a run fails).
-**Amended 2026-12-17 (owner decision, final): posts go out automatically, gated by an
-Opus peer review** (`docs/decisions.md` 2026-12-17, `docs/social/pipeline.md` "Peer review
-instead of the owner's ✅"). Every IG/X/Facebook-Page queue item (reels, carousels, stories
-included) is cleared by the independent judge's peer review — not a duplicate, engaging,
-Swiftie voice (`scripts/social/lib/peer-review.mjs`) — and the stamp is kind `peer-review`,
-signing the judge record's verdict hash; a judge error is a hold, never a pass. The Discord
-message is a heads-up with a veto ("reply or ❌ to stop it"); the owner's ✅ still works as a
-manual override, never a requirement: a claim backed by quotes and a hand-made exception reel are cleared by the same peer review at a stricter bar (every fact backed by its sources, `specific` 5; `docs/decisions.md` 2026-12-21). Facebook GROUP comments are posted by Quen, the owner's local agent session, not by a person (owner, 2026-12-21; `docs/decisions.md`, `docs/social/group-comments.md`).
-`social-poster.yml` stays clock-dispatched, never by agents. Every OTHER agent
-still never merges a `social-draft` PR, never dispatches `social-poster.yml`,
-and never writes an `approval` key. Poster caps: 1 item or one pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness. The paragraph below describes the older
-reaction-stamp mechanism, still the model for any item not cleared by Tree's
-workflow.
+**Exception — social posts are cleared by a peer review, never by a merge**
+(owner decisions, final: 2026-10-09, and `docs/decisions.md` 2026-12-17 and
+2026-12-21; mechanics in `docs/social/pipeline.md` "Peer review instead of the
+owner's ✅"). Every IG/X/Facebook-Page queue item (reels, carousels, stories
+included) is cleared by the independent judge's peer review — not a duplicate,
+engaging, Swiftie voice (`scripts/social/lib/peer-review.mjs`); a claim backed
+by quotes and a hand-made exception reel pass the same review at a stricter
+bar (every fact backed by its sources, `specific` 5). A judge error is a hold,
+never a pass. Tree (the active social media manager) dispatches
+`.github/workflows/social-tree-approve.yml` with his draft PR number and the
+judge dispatches it again on a pass (before the judge has scored the draft the
+run is a green no-op). That main-only workflow requires the dispatcher, the PR
+author and every commit author to be a committed Tree identity, refuses under
+`SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only
+`social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or
+less, runs trusted `check-drafts`, mints a signed v4 stamp of kind
+`peer-review` (it signs the judge record's verdict hash) and merges, removing
+the stamp if a run fails. The Discord message is a heads-up with a veto
+("reply or ❌ to stop it"); the owner's ✅ is never required and still works as
+a manual override. Facebook GROUP comments are posted by Quen, the owner's
+local agent session, not by a person (`docs/social/group-comments.md`).
+`social-poster.yml` stays clock-dispatched, never by agents. Poster caps: 1
+item or one pair per run, 1 planned + at most 1 news per platform per day
+(`extraSlot: "news"`, #7433), 48h staleness.
 
-**Exception — approval is the founder's own ✅ in `#longlive-tree`, not a
-merge (docs/social/RULINGS-SOCIAL-2.md B1, superseding A2's merge-keyed stamp).** A
-Discord reaction from the owner's own Discord user id is stamped and
-signed by `social-approval-poll.yml` (schema v2, HMAC-signed with a key
-held only in the `main`-only `social` environment); the poll job merges
-after stamping. **Merging a `social-draft` PR yourself does NOT approve
-it — it kills the draft**, because the poll job only ever stamps and
-merges an OPEN PR (a PR merged unsigned lands unapproved, the poster
-reports it `unapproved` every run, red at 24h, retired at 48h, and the
-poll job posts a "merged before approval" notice to the channel — loud,
-never a post). So: never `gh pr merge` a `social-draft` PR — not because a
-guard denies it (B2 ruled against building that fence; an agent merge now
-yields a dead draft, not a post, so the fence would imply coverage it
-doesn't have), but because doing so strands the draft and wastes the
-brief. A removal-only PR (the poster's own fold-back PRs moving a posted
-item out of `social/queue/`) is NOT covered by this exception — those
-still auto-merge/land normally, per
-`scripts/automerge-social-approval-gate.mjs`. Also never write an
-`"approval"` key into a queue file yourself — that object is written only
-by `social-approval-poll.yml`, and a hand-written one is inert at the
-poster anyway (it fails signature verification), but writing one still
-wastes a CI run and a brief. Residual: agents that run without
-these hooks cannot be held to this by a guard — social work under
-`scripts/social/**` and `social/queue/**` is never dispatched to them for
-exactly this reason.
+**So no agent merges a `social-draft` PR by hand, dispatches
+`social-poster.yml`, or writes an `approval` key.** Merging a `social-draft`
+PR yourself does NOT approve it — it kills the draft: it lands unstamped and
+the poster reports it `unapproved` every run, red at 24h, retired at 48h —
+loud, never a post. No guard denies the merge (`docs/social/RULINGS-SOCIAL-2.md`
+B2: an agent merge yields a dead draft, not a post, so a fence would imply
+coverage it doesn't have); it strands the draft and wastes the brief. A
+removal-only PR (the poster's own fold-back PRs moving a posted item out of
+`social/queue/`) is NOT covered by this exception — those still
+auto-merge/land normally, per `scripts/automerge-social-approval-gate.mjs`.
+The `approval` object is written only by `social-tree-approve.yml` (and by
+`social-approval-poll.yml` for the owner's optional ✅); a hand-written one
+fails signature verification at the poster and only wastes a CI run and a
+brief. Residual: agents that run without these hooks cannot be held to this
+by a guard — social work under `scripts/social/**` and `social/queue/**` is
+never dispatched to them for exactly this reason.
 
 ## Definition of done
 
@@ -370,8 +367,8 @@ line firing — escalate, don't route around it.
 
 Anything needing the owner's identity, login, payment, approval, an
 unreachable UI click, or a guard-denied action goes in `HUMAN-ACTIONS.md` at
-the project root, the moment you identify it. Full conventions (status
-values, numbering, `SKIP` is final) live in the **`human-actions` skill** —
+the project root, the moment you identify it. Full conventions (format v2:
+no status field, numbering, `SKIP` is final) live in the **`human-actions` skill** —
 invoke it whenever you create or open that file.
 
 **Filing rule (founder decision 2026-10-06).** Only file a human action that

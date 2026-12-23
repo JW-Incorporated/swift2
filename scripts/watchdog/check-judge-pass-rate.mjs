@@ -42,6 +42,17 @@ const DAY_MS = 86_400_000;
 const ghApi = (path) => JSON.parse(execFileSync('gh', ['api', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024 }));
 
 /**
+ * The judge's final verdict on every draft of one PR, `[{ pr, file, ok, holds, why }]`. Only the judge's own comments
+ * count: the repo is public. Shared with check-format-output.mjs, which asks for the PRs it has listed already.
+ */
+export function verdictsOfPr({ repo, number, api = ghApi }) {
+  const comments = api(`repos/${repo}/issues/${number}/comments?per_page=100`);
+  if (!Array.isArray(comments)) throw new Error(`the comments of PR #${number} gave no list`);
+  const judged = comments.filter((c) => c?.user?.login === JUDGE_AUTHOR).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)).map((c) => c.body);
+  return Object.entries(finalVerdicts(judged)).map(([file, v]) => ({ pr: number, file, ok: v.ok === true, holds: v.holds ?? [], why: v.why ?? '' }));
+}
+
+/**
  * `[{ pr, file, at, ok, holds, why }]`, newest PR first: the judge's final verdict on every draft of every tree/draft
  * PR opened in the window, open or closed. Only the judge's own comments count: the repo is public.
  */
@@ -53,16 +64,13 @@ export function readVerdicts({ repo, now = Date.now(), api = ghApi }) {
   for (const issue of found.items) {
     const pull = api(`repos/${repo}/pulls/${issue.number}`);
     if (!DRAFT_REF.test(pull?.head?.ref ?? '')) continue;
-    const comments = api(`repos/${repo}/issues/${issue.number}/comments?per_page=100`);
-    if (!Array.isArray(comments)) throw new Error(`the comments of PR #${issue.number} gave no list`);
-    const judged = comments.filter((c) => c?.user?.login === JUDGE_AUTHOR).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)).map((c) => c.body);
-    for (const [file, v] of Object.entries(finalVerdicts(judged))) out.push({ pr: issue.number, file, at: issue.created_at, ok: v.ok === true, holds: v.holds ?? [], why: v.why ?? '' });
+    for (const { pr, file, ...verdict } of verdictsOfPr({ repo, number: issue.number, api })) out.push({ pr, file, at: issue.created_at, ...verdict });
   }
   return out;
 }
 
 /** The check a hold code belongs to: `onVoice 3` -> `onVoice`, `peer:engaging` -> `peer review: engaging`. */
-const checkOf = (hold) => (hold.startsWith('peer:') ? `peer review: ${hold.slice(5)}` : hold === 'not-judged' ? 'the judge could not score it' : hold === 'unexplained' ? 'held with no recorded reason (a fault in the judge: fix it first)' : hold.split(' ')[0]);
+export const checkOf = (hold) => (hold.startsWith('peer:') ? `peer review: ${hold.slice(5)}` : hold === 'not-judged' ? 'the judge could not score it' : hold === 'unexplained' ? 'held with no recorded reason (a fault in the judge: fix it first)' : hold.split(' ')[0]);
 
 /** `{ exitCode, line, body, rate, sample }` over the newest SAMPLE verdicts. */
 export function evaluate(verdicts, { repo = '' } = {}) {

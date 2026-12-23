@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { getEra } from '@swift2/experience';
 
 import { BlankSpacesPage } from '@/components/findable/BlankSpacesPage';
-import { blankSpacesMeta } from '@/lib/longlive/blank-spaces';
+import { JsonLd } from '@/components/findable/JsonLd';
+import { blankSpacesJsonLd, blankSpacesMeta } from '@/lib/longlive/blank-spaces';
 import { OG_IMAGE_SIZE } from '@/lib/longlive/og-card';
 
 // The Blank Spaces timeline as its own indexable page (docs/decisions.md 2026-12-18). The reader's
@@ -36,6 +38,12 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function Page() {
-  return <BlankSpacesPage />;
+export default async function Page() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+  return (
+    <>
+      <JsonLd data={blankSpacesJsonLd()} nonce={nonce} />
+      <BlankSpacesPage />
+    </>
+  );
 }

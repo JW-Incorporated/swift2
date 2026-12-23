@@ -171,6 +171,9 @@ jobs:
       # Every workflow `node <file>` entry must LOAD under plain node (no
       # extensionless imports / TS path re-exports) — vitest hides these (P0-23).
       - run: npm run check:workflow-entries
+      # Offline, files only: the instruction docs (CLAUDE.md, MAP.md, live routine
+      # prompts) name only paths that exist and no term a decision retired.
+      - run: npm run check:doc-drift
       # Offline + ~50ms: proves docs/launch-readiness.md's cadence claims are
       # backed by a real cron and that no gate is green on a cadence nothing
       # provides. Throttling a runner now breaks `build` until the gates that
@@ -264,6 +267,8 @@ jobs:
       # docs/** PRs route here; build-full's check on docs/launch-readiness.md
       # claims is offline and cheap, so docs-only PRs keep it.
       - run: npm run check:launch-gates
+      # docs/** PRs are the ones that edit the docs check:doc-drift guards.
+      - run: npm run check:doc-drift
       - name: Voice gate on changed content
         run: |
           git fetch --no-tags --depth=1 origin main

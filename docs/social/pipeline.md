@@ -49,10 +49,11 @@ check) immediately after posting, and reads the union of that branch and
 visibility problem now, not a duplicate-post risk. `social-poster.yml`'s
 own header comment is the fullest account of the mechanics.
 
-**What this still means for the drafting run.** Since 2026-10-09 (owner decision)
-no founder read of IG/X captions is required before they ship: Tree clears his own drafts
-through `social-tree-approve.yml` (the 2026-09-10 per-post ✅ gate is no longer required
-for IG/X; During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required.), so the desk's own judgment is the only editorial gate. The
+**What this still means for the drafting run.** No founder reads IG/X captions before
+they ship (owner decisions 2026-10-09, 2026-12-17 and 2026-12-21): the gates are the
+desk's own judgment, `check-drafts`, and the independent judge's peer review. That review
+checks duplicates, engagement and voice for every piece, and the facts only of a claim or
+a hand-made reel (the strict bar, below). The
 #36/Clownbot blocklist, the sourcing standard, and the "never invent a stat,
 quote, or trend" rule are still things only the desk reliably catches; don't
 draft assuming anyone will fact-check for you. Draft accordingly.

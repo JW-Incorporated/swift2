@@ -2,7 +2,8 @@
 
 import { useHost } from '../../host';
 import { useEffect, useState, type ReactNode } from 'react';
-import { formatRelativeTime, contentGeneratedAt } from '@swift2/experience';
+import { formatRelativeTime } from '@swift2/experience/format';
+import { contentGeneratedAt } from '@swift2/experience/freshness';
 import { LEGAL_LINKS } from './lib/legal-links';
 import { SOCIAL_LINKS, type SocialLink } from './lib/social';
 
