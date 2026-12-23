@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 85
 
 ## Taylor Swift Reportedly Gave Cash Gifts to Stadium Employees
 
@@ -731,11 +731,3 @@ Stories: 86
 - summary: Taylor Swift and other celebrities, including Glenn Close, have inspired new styling ideas for winter wardrobe staples. This article discusses different ways to incorporate these stars' fashion choices into everyday wear.
 - sources:
   - [established] People — https://people.com/best-celebrity-outfits-this-week-12-20-12266339
-
-## Taylor Swift Inspires Excitement Among Detroit Fans After Game Win
-
-- first seen: 2026-12-20 10:21 UTC | category: tour | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: After the Detroit Clutch's second consecutive win, fans were seen celebrating and vibing with Taylor Swift's music. The connection between the game and her influence heightened the atmosphere among the crowd.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/sports/pwhl/clutch/2026/12/20/taylor-swift-singalong-captures-crowd-at-2nd-detroit-clutch-home-game/93310943007/
