@@ -1,6 +1,7 @@
 // The Sky prints no lyric, not even a line (docs/specs/2026-12-23-the-sky.md), and code cannot
 // tell a lyric from any other quotation. So no quotation of three words or more reaches the sky
-// at all, unless it is exactly the name of a song or an album in the track guide. The full words
+// at all, unless it is exactly the name of an album or of a song the site already lists (the track
+// guide, and the songs the vault's videos are of: `knownTitles()` in `sky.ts`). The full words
 // stay where the vault already prints them with their sources: the story page, The Decode, the
 // Clue Web. Server-side only: the canvas is sent text this file has already been over.
 
@@ -9,10 +10,26 @@ export const QUOTE_WORDS = 3;
 /** What stands where a quotation was. */
 export const ELIDED = '“…”';
 
-// Double marks of any kind, or single marks that open at the start of a word and close at the
-// end of one, so the apostrophe in "Taylor's" or "can’t" neither opens nor closes a quotation.
-const QUOTED =
-  /["“„«]([^"“”„«»]+)["”»]|(?<![A-Za-z0-9])['‘]((?:[^'‘’]|['’](?=[A-Za-z]))+)['’](?![A-Za-z0-9])/g;
+// Four ways a quotation is marked, each with its span as one group:
+//   „…“  low double marks, which close on the mark English opens with
+//   "…" “…” «…»  the other double marks
+//   ‚…‘  low single marks
+//   '…' ‘…’  single marks that open at the start of a word and close at the end of one, so the
+//            apostrophe in "Taylor's" or "can’t" neither opens nor closes a quotation
+const QUOTED = new RegExp(
+  [
+    '„([^„“”"]+)[“”"]',
+    '["“«]([^"“”„«»]+)["”»]',
+    "‚((?:[^‚‘’']|[’'](?=[A-Za-z]))+)[‘’'](?![A-Za-z0-9])",
+    "(?<![A-Za-z0-9])['‘]((?:[^'‘’]|['’](?=[A-Za-z]))+)['’](?![A-Za-z0-9])",
+  ].join('|'),
+  'g',
+);
+const GROUPS = 4;
+
+/** The span a match holds: whichever of its groups matched. */
+const spanOf = (groups: readonly unknown[]): string =>
+  String(groups.slice(0, GROUPS).find((group) => typeof group === 'string') ?? '').trim();
 
 /** A title as it is compared: no case, no punctuation, and no "(Taylor's Version)" after it. */
 export function titleKey(text: string): string {
@@ -34,7 +51,7 @@ function isQuotation(span: string, known: ReadonlySet<string>): boolean {
 export function quotedSpans(text: string, known: ReadonlySet<string>): string[] {
   const found: string[] = [];
   for (const match of text.matchAll(QUOTED)) {
-    const span = (match[1] ?? match[2] ?? '').trim();
+    const span = spanOf(match.slice(1));
     if (isQuotation(span, known)) found.push(span);
   }
   return found;
@@ -42,8 +59,8 @@ export function quotedSpans(text: string, known: ReadonlySet<string>): string[] 
 
 /** The text with each quotation, marks and all, replaced by ELIDED. Titles and short names stay. */
 export function withoutQuotes(text: string, known: ReadonlySet<string>): string {
-  return text.replace(QUOTED, (whole, double?: string, single?: string) =>
-    isQuotation((double ?? single ?? '').trim(), known) ? ELIDED : whole,
+  return text.replace(QUOTED, (whole: string, ...groups: unknown[]) =>
+    isQuotation(spanOf(groups), known) ? ELIDED : whole,
   );
 }
 
@@ -65,24 +82,4 @@ export function everyString(value: unknown, into: string[] = []): string[] {
   else if (value && typeof value === 'object')
     for (const entry of Object.values(value)) everyString(entry, into);
   return into;
-}
-
-/**
- * Refuses a payload that still carries a quotation: a build fails before one is published. The
- * error says where it is (`stars.12.t`) and never repeats it.
- */
-export function refuseQuotes(
-  value: unknown,
-  known: ReadonlySet<string>,
-  name: string,
-  path = '',
-): void {
-  if (typeof value === 'string') {
-    const [span] = quotedSpans(value, known);
-    if (span !== undefined)
-      throw new Error(`${name} carries a quotation of ${wordCount(span)} words at ${path}`);
-  } else if (value && typeof value === 'object') {
-    for (const [key, entry] of Object.entries(value))
-      refuseQuotes(entry, known, name, path ? `${path}.${key}` : key);
-  }
 }

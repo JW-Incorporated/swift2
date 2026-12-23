@@ -11,8 +11,9 @@ import { CONTENT } from './content';
 import { buildSky, knownTitles, skyData } from './sky';
 import { isDayLabel, starsOnDay } from './sky-data';
 import { SKY_EXTENT, dayNumber } from './sky-layout';
-import { quietTitle, withoutQuotes } from './sky-words';
+import { quietTitle, quotedSpans, titleKey, withoutQuotes } from './sky-words';
 import { coverOf, stories, storyKey } from './story';
+import { allVideoRecordsForEra } from './videos';
 
 // The Sky against the real vault (docs/specs/2026-12-23-the-sky.md): every story is a star once,
 // the arm reads as time, and nothing reaches the page that the vault does not hold.
@@ -38,6 +39,28 @@ describe('every story is a star', () => {
       expect(star.n).toBe(item.sources?.length ?? 0);
       expect(ERAS[star.e]!.id).toBe(item.eraId);
     }
+  });
+
+  it('knows a song by its name: the track guide’s, and the ones the vault’s videos are of', () => {
+    const known = knownTitles();
+    const sung = ERAS.flatMap((era) =>
+      allVideoRecordsForEra(era.id).flatMap((video) => video.relatedSongs),
+    );
+    expect(sung.length).toBeGreaterThan(50);
+    for (const song of sung) expect(known.has(titleKey(song)), song).toBe(true);
+    // A song on no album, named in a headline, is printed as the vault prints it.
+    const named = stories().filter((item) =>
+      sung.some(
+        (song) =>
+          song.split(/\s+/).length >= 3 &&
+          (item.title.includes(`"${song}"`) || item.title.includes(`“${song}”`)),
+      ),
+    );
+    expect(named.length).toBeGreaterThan(0);
+    for (const item of named.filter((story) => quotedSpans(story.title, known).length === 0)) {
+      expect(sky.stars.find((star) => star.k === storyKey(item))!.t).toBe(item.title);
+    }
+    expect(named.some((item) => quotedSpans(item.title, known).length === 0)).toBe(true);
   });
 
   it('flags every story whose day the vault does not know, and only those', () => {

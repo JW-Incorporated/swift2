@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ELIDED,
-  everyString,
-  quietTitle,
-  quotedSpans,
-  refuseQuotes,
-  titleKey,
-  withoutQuotes,
-} from './sky-words';
+import { ELIDED, everyString, quietTitle, quotedSpans, titleKey, withoutQuotes } from './sky-words';
 
 // Taking quotations out of what the Sky prints (docs/specs/2026-12-23-the-sky.md). The sentences
 // here are made up for the test: none is a lyric, and none is from the vault.
@@ -34,6 +26,28 @@ describe('finding a quotation', () => {
     ]);
     expect(quotedSpans("Taylor's first show at the fans' favourite hall", known)).toEqual([]);
     expect(quotedSpans('She can’t and she won’t and that’s that', known)).toEqual([]);
+  });
+
+  it('finds one inside low marks, double or single, as German and Polish print them', () => {
+    expect(quotedSpans('Er sagte „wir gehen jetzt los“ und ging', known)).toEqual([
+      'wir gehen jetzt los',
+    ]);
+    expect(quotedSpans('Er sagte „wir gehen jetzt los” und ging', known)).toEqual([
+      'wir gehen jetzt los',
+    ]);
+    expect(quotedSpans('Er sagte ‚wir gehen jetzt los‘ und ging', known)).toEqual([
+      'wir gehen jetzt los',
+    ]);
+    expect(quotedSpans('Sie schrieb ‚das geht’s nicht mehr‘ dazu', known)).toEqual([
+      'das geht’s nicht mehr',
+    ]);
+    // A comma is not a low mark, and a low-marked title is still a title.
+    expect(quotedSpans('One, two three four, five‘ six', known)).toEqual([]);
+    expect(quotedSpans('Dann kam „All Too Well“ endlich', known)).toEqual([]);
+    expect(quotedSpans('„eins zwei drei“ and then “four five six”', known)).toEqual([
+      'eins zwei drei',
+      'four five six',
+    ]);
   });
 
   it('finds every one in a text', () => {
@@ -66,6 +80,9 @@ describe('taking a quotation out', () => {
     expect(withoutQuotes('From ‘one two three’ to “four five six”', known)).toBe(
       `From ${ELIDED} to ${ELIDED}`,
     );
+    expect(withoutQuotes('Von „eins zwei drei“ bis ‚vier fünf sechs‘ und weiter', known)).toBe(
+      `Von ${ELIDED} bis ${ELIDED} und weiter`,
+    );
     const plain = 'Nothing is quoted in "Red" or here';
     expect(withoutQuotes(plain, known)).toBe(plain);
     expect(quotedSpans(withoutQuotes('He said "we should go now"', known), known)).toEqual([]);
@@ -88,12 +105,5 @@ describe('checking a whole payload', () => {
 
   it('reads every string, however deep', () => {
     expect(everyString(payload)).toEqual(['plain', 'He said "we should go now"', 'x']);
-  });
-
-  it('refuses one that carries a quotation, saying where and never repeating it', () => {
-    expect(() => refuseQuotes(payload, known, 'The sky')).toThrow(
-      'The sky carries a quotation of 4 words at b.0.c',
-    );
-    expect(() => refuseQuotes({ a: 'plain', b: ['"Red"'] }, known, 'The sky')).not.toThrow();
   });
 });

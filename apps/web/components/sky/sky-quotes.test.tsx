@@ -18,8 +18,9 @@ import { layerStars, relatedStars } from './sky-select';
 // No lyric reaches the Sky, not even a line (docs/specs/2026-12-23-the-sky.md). Code cannot tell
 // a lyric from any other quotation, so the rule that is checked is wider: nothing the Sky sends
 // or prints holds a quotation of three words or more, unless it is exactly the name of a song or
-// an album in the track guide. Checked over every string of `/sky/data`, the page's HTML, its
-// metadata and structured data, every card the canvas can show, and the saved picture's words.
+// an album the site already lists (`knownTitles()`). Checked over every string of `/sky/data`,
+// the page's HTML, its metadata and structured data, every card the canvas can show, and the
+// saved picture's words.
 
 const known = knownTitles();
 const sky = skyData();
@@ -75,7 +76,7 @@ const LAYERS: SkyLayer[] = [
 ];
 
 describe('the check has teeth', () => {
-  it('knows the track guide’s songs and the albums', () => {
+  it('knows the albums and the songs the site lists', () => {
     expect(known.size).toBeGreaterThan(200);
     expect(known.has(titleKey('Red'))).toBe(true);
   });

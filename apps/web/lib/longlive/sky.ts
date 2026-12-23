@@ -30,8 +30,9 @@ import {
   type SkyStar,
   type SkyThread,
 } from './sky-data';
-import { quietTitle, refuseQuotes, titleKey, withoutQuotes } from './sky-words';
+import { quietTitle, titleKey, withoutQuotes } from './sky-words';
 import { coverOf, stories, storyKey } from './story';
+import { allVideoRecordsForEra } from './videos';
 import './vault-wiring';
 
 // The Sky's model (docs/specs/2026-12-23-the-sky.md): every story with a page as a star on one
@@ -65,12 +66,23 @@ interface Stretch {
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
-/** The names a quotation mark may stand around on the sky: the track guide's songs and the albums. */
+/** A video of one song is named after it. */
+const SONG_VIDEOS: ReadonlySet<string> = new Set(['music_video', 'lyric_video', 'visualizer']);
+
+/**
+ * The names a quotation mark may stand around on the sky: the albums, the track guide's songs,
+ * and the songs the vault's videos are of (which adds the singles and soundtrack songs that are
+ * on no album). All of it is data the site already ships; none is a list kept by hand.
+ */
 export function knownTitles(): ReadonlySet<string> {
   const known = new Set<string>();
   for (const era of ERAS) {
     for (const name of [era.name, era.shortName, era.album]) if (name) known.add(titleKey(name));
     for (const track of tracksForEra(era.id)) known.add(titleKey(track.title));
+    for (const video of allVideoRecordsForEra(era.id)) {
+      for (const song of video.relatedSongs) known.add(titleKey(song));
+      if (video.kind && SONG_VIDEOS.has(video.kind)) known.add(titleKey(video.title));
+    }
   }
   known.delete('');
   return known;
@@ -266,9 +278,7 @@ export function buildSky(): SkyData {
     return a === undefined || b === undefined ? [] : [{ a, b, label: quiet(link.label) }];
   });
 
-  const sky: SkyData = { eras, stars, links, threads, clues, eggs, eggLinks };
-  refuseQuotes(sky, known, 'The sky');
-  return sky;
+  return { eras, stars, links, threads, clues, eggs, eggLinks };
 }
 
 let built: SkyData | undefined;
