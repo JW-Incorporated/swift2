@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 88
+Stories: 87
 
 ## Taylor Swift Reacts to Travis Kelce's Performance in Chiefs' Loss
 
@@ -747,11 +747,3 @@ Stories: 88
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/20/taylor-swift-and-travis-kelce-ditch-the-hiding-game-as-couple-enjoys-carefree-rolls-royce-ride-around-kansas-city-video.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-step-005850992.html
-
-## Taylor Swift in the Spotlight Before Patriots-Chiefs Game Amid Rumors
-
-- first seen: 2026-12-20 00:47 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is garnering attention ahead of the Patriots-Chiefs game, as rumors about a possible pregnancy circulate. Fans and media alike are focused on her appearance and any potential developments.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-rumors-chiefs-patriots/
