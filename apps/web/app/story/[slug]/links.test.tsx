@@ -4,6 +4,7 @@ import { detailVideoFor, heroVideoFor } from '@swift2/ui/reader/lib/video-afford
 
 import { StoryPage } from '@/components/findable/StoryPage';
 import { CONTENT } from '@/lib/longlive/content';
+import { momentDay } from '@/lib/longlive/on-this-day-paths';
 import { coverOf, storyKey, storyPageModel } from '@/lib/longlive/story';
 import { TestHostProvider } from '@/lib/test-host';
 
@@ -16,6 +17,20 @@ const html = (item: (typeof CONTENT)[number]) =>
       <StoryPage model={storyPageModel(coverOf(item) ?? item)} />
     </TestHostProvider>,
   );
+
+describe('a story page links to its date in On This Day', () => {
+  it('links the date page of every day-dated story, and none for a story known only to the month', () => {
+    const dated = CONTENT.filter((item) => !coverOf(item) && momentDay(item));
+    expect(dated.length).toBeGreaterThan(700);
+    for (const item of dated.filter((_, i) => i % 25 === 0)) {
+      const day = momentDay(item)!;
+      expect(html(item), storyKey(item)).toContain(`href="/on-this-day/${day.slug}"`);
+      expect(html(item)).toContain(`Everything else on ${day.label}`);
+    }
+    const undated = CONTENT.find((item) => !coverOf(item) && !momentDay(item))!;
+    expect(html(undated)).not.toContain('/on-this-day/');
+  });
+});
 
 describe('a story page links out to what the reader embeds', () => {
   it('links the Instagram post of every story built on one', () => {
