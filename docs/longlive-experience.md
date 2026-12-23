@@ -778,13 +778,15 @@ everything in §7b applies. Its own rules:
   layer is added to the model first.
 - **No quotation reaches the page, so no lyric can.** Code cannot tell a
   lyric from any other quotation, so nothing the Sky sends or prints holds a
-  quotation of three words or more unless it is exactly a song or album name
-  in the track guide (`lib/longlive/sky-words.ts`). A clue's `line` and
+  quotation of three words or more unless it is exactly an album name or a song
+  the site already lists: the track guide, and the songs the vault's videos
+  are of (`knownTitles()` in `sky.ts`, `lib/longlive/sky-words.ts`). A clue's `line` and
   `what`, an egg's `detail` and a story's summary are not sent at all. A
   headline, a clue's title and `connection`, an egg's label, a tag and a
   thread's name are sent with each quotation replaced by “…” (or, when the
-  headline was only a quotation, by a line built from data). `buildSky()`
-  throws if one is left, and `components/sky/sky-quotes.test.tsx` scans
+  headline was only a quotation, by a line built from data). The build
+  does not throw on one (a content PR must never break the site build over
+  this); `components/sky/sky-quotes.test.tsx` is the guard, and it scans
   every string of `/sky/data`, the page HTML, the metadata, every card and
   the saved picture's words. Any new text field goes through `withoutQuotes`
   or `quietTitle` in `sky.ts`; do not add one that carries her words, and do
@@ -837,9 +839,10 @@ everything in §7b applies. Its own rules:
 - **Links in.** `skyStarPath`, `skyEraPath`, `skyThreadPath`
   (`findable-paths.ts`). The view rides after `#`, so every one is the same
   page with the same canonical; `parseSkyHash` reads it and `skyHash`
-  writes it back (star, layer, or the era flown to). The address is written
-  only after the link's own view has landed, and a link to a star or era the
-  sky does not have shows one line saying so.
+  writes it back (star, layer, or the era flown to, until the visitor moves
+  the view by hand). The address is written only after the link's own view
+  has landed, and a link to a star, era or thread the sky does not have shows
+  one line saying so.
 
 ### Casual-language guardrails
 
