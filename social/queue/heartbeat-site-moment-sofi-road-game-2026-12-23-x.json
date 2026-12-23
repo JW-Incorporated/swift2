@@ -1,0 +1,24 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3",
+  "media": ["/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-23T22:00:00Z",
+  "campaign": "heartbeat:site-moment:sofi-road-game:2026-12-23",
+  "body": "i love it so much when Taylor just goes out with her friends 🥹 Chiefs at the Rams at SoFi, Alana Haim, Dakota Johnson and MGK in the box, her first Chiefs road game since January 2024. this pic is her on that same stadium's stage in 2023 https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "News reserve #2 (Wed 12-23), drafted as the calendar's named fallback: the one uncovered event (#8034, a New Heights episode where Tom Cruise talks about watching football with Taylor) is an unverified RSS lead nobody has watched, so it can't be sourced. Every fact is on the linked story (Dec. 3, 2026, Thursday Night Football at SoFi; box with Alana Haim, Dakota Johnson, MGK; first Chiefs road game since the AFC Championship on Jan. 28, 2024; sources Billboard + The Hollywood Reporter). The photo is the Wikimedia Commons shot of the Eras Tour folklore set in Inglewood, 2023, and the Inglewood Eras shows were at SoFi Stadium. X written first, as its own post. Nothing about marriage or family.",
+  "critique": {
+    "v": 1,
+    "scores": { "onStrategy": 4, "onVoice": 4, "specific": 4, "mediaEarnsItsPlace": 4, "notEmbarrassed": 4 },
+    "total": 20,
+    "rationale": "Opens on the plain joy of her out with friends, then the checkable night: SoFi, who was in the box, first road game since January 2024. The photo pays off, since it is her on that same stadium's stage in 2023.",
+    "rulesChecked": ["L005", "L004", "L003", "L002"],
+    "revision": 1
+  }
+}

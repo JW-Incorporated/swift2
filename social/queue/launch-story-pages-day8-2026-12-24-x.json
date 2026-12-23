@@ -1,0 +1,24 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": ["/social/library/photos/press-2aed23b54ae7.jpg"],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-24T22:00:00Z",
+  "campaign": "launch:story-pages:day8",
+  "body": "Aug. 20, 2024 at Wembley is the one i keep texting people 🥹 night EIGHT of one tour, more than any solo artist ever played there. it has its own page now. ok your turn, what's the Taylor moment you send somebody? https://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "launch:story-pages day +8, the callback beat (Thu 12-24 22:00Z). Asks which moment fans send, with one named example; no reply is quoted. The Aug. 20 record-setting night, her telling the crowd she was the first solo artist to play Wembley eight times on a single tour, and the 36-year mark (Michael Jackson's seven shows on the 1988 Bad Tour) are on the linked story, sourced to The Hollywood Reporter. The photo is a credited press shot of Taylor on stage, not from Wembley, and the caption does not say it is. Feature gets one clause (L005). X written first, as its own post, carrying the ask.",
+  "critique": {
+    "v": 1,
+    "scores": { "onStrategy": 5, "onVoice": 4, "specific": 5, "mediaEarnsItsPlace": 3, "notEmbarrassed": 4 },
+    "total": 21,
+    "rationale": "Opens on the moment a fan actually keeps sharing, her own Wembley line, then asks for theirs. The story page gets one clause. The photo is a warm real shot of her at a mic, but it is not from London.",
+    "rulesChecked": ["L005", "L004", "L003", "L002"],
+    "revision": 1
+  }
+}
