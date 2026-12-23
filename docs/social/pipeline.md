@@ -82,6 +82,14 @@ runs per head commit. The bar, the keys and who may approve did not change.
 The sweep also adds the `social-draft` label (#7394) to each such draft that changes a queue file and lacks it,
 before any dispatch and whatever the judge outcome; `social-approval-notify.yml` still labels when its trigger can start.
 
+**A fork's PR is outside this pipeline (2026-12-23 security sweep).** The repo is public and `pull_request_target`
+starts for anyone's fork with no approval. `social-approval-notify.yml` therefore sends an approval message (and adds
+the `social-draft` label) only for a PR whose head is in this repository, in both the per-PR job and the daily digest;
+`social-approval-poll.mjs` reads `isCrossRepository` and acts on no reaction to a fork's PR (no checkout, stamp, push,
+close or merge), because its pushes go to `origin` under the PR's own branch name with the owner's token. The judge
+(`judge-target.mjs`) and `social-tree-approve` (`tree-approve-gate.mjs`) already refused forks. Pinned by
+`scripts/social/social-approval-fork-guard.test.ts`; the rule for every workflow is `scripts/check-workflow-security.mjs`.
+
 Live once these exist (founder TX, issue #738): an X (Twitter) developer
 App on `@longlivetscom` with Read+Write permissions → repo secrets
 `X_API_KEY`, `X_API_KEY_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`;

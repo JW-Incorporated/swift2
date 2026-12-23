@@ -102,6 +102,8 @@ const CROSS_MARK = '%E2%9D%8C'; // ❌
 const PENCIL = '%E2%9C%8F%EF%B8%8F'; // ✏️ (U+270F U+FE0F) — variation selector required, Discord keys them separately
 const SKIP_MARK = '%E2%8F%AD%EF%B8%8F'; // ⏭️ (U+23ED U+FE0F) — variation selector required, same rule as PENCIL; reddit-only (spec §3)
 const LEDGER_BRANCH = 'social-ledger'; // unprotected branch, issue #2040's pattern — see social-poster.yml
+/** What the poll reads of a PR before anything else. `isCrossRepository` is the fork check: without it nothing is acted on. */
+export const PR_VIEW_FIELDS = 'headRefOid,headRefName,state,number,isCrossRepository';
 // T4 (docs/specs/tree-overhaul/t4-weekly-brief.md §Data "Message layout"):
 // weekly-brief.mjs's own ref: scope tokens — never a real queue file path,
 // so groupTargets' social/queue/<basename> normalization does not apply to
@@ -1064,9 +1066,17 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
     };
     try {
       try {
-        prView = JSON.parse(execGh(['pr', 'view', String(pr), '--repo', repo, '--json', 'headRefOid,headRefName,state,number']));
+        prView = JSON.parse(execGh(['pr', 'view', String(pr), '--repo', repo, '--json', PR_VIEW_FIELDS]));
       } catch (err) {
         console.error(`::error::social-approval-poll: could not resolve PR #${pr} — ${err.message}`);
+        continue;
+      }
+      // A fork's PR is never acted on, whatever was reacted to. Everything below checks out the PR head and pushes
+      // `HEAD:<headRefName>` to `origin` with this job's token: for a fork that head is a stranger's commits and the
+      // branch name is theirs to choose, so one ✅ or ❌ would land their history on a branch of THIS repo (an open
+      // draft's, for one). Unknown counts as a fork.
+      if (prView?.isCrossRepository !== false) {
+        console.error(`::error::social-approval-poll: PR #${pr} comes from a fork (or where it comes from could not be read) — not acting on any reaction to it: no checkout, stamp, push, close or merge.`);
         continue;
       }
       gitState = makeGitState(execGit, pr);
