@@ -1,0 +1,38 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-3614962b3be7",
+  "media": [
+    "/social/library/photos/press-3614962b3be7.jpg"
+  ],
+  "mediaCredit": "via Deccan Chronicle",
+  "mediaSource": "https://www.deccanchronicle.com/entertainment/hollywood/taylor-swift-set-to-return-to-cma-awards-stage-as-performer-after-13-years-2004293",
+  "altText": [
+    "Taylor Swift singing into a blue jeweled microphone with her hair swinging out behind her and one hand held open, in a blue and gold sequined bodysuit and a gold chain necklace, against a dark stage."
+  ],
+  "scheduledAt": "2026-12-23T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:arrowhead-crew-christmas-gifts-2026-12-23",
+  "body": "Taylor handing out Christmas gifts to the stadium crew is the sweetest thing i've read all week ❤️\n\nafter monday night's Chiefs vs Patriots game at Arrowhead, she went up to the announcer booth with cash gifts for the people working it, and thanked them for their effort all season (via People).\n\none of the workers' texts says she \"blessed the crew with some Christmas gifts\" and i can't stop smiling at that line.\n\n(the photo is her on the Eras Tour stage, not from monday night) 📸 via Deccan Chronicle\n\nhttps://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8051: after the Chiefs vs. Patriots Monday Night Football game at Arrowhead Stadium (Mon Dec 21, 2026), Taylor gave the announcer-booth crew Christmas cash gifts. Sources read: Bleacher Report (Dec 22, 2026, citing People: cash gifts to crew workers in the announcer's booth after the 23-20 loss, she thanked the workers for their efforts throughout the season) and Complex (People reported she was observed handing out presents; a venue worker posted a screenshot of a colleague's text saying she \"blessed the crew with some Christmas gifts\"). The dollar amount is left out (sources disagree on what \"$800 bills\" means). Photo is an Eras Tour stage shot, not from this game. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush first, then the checkable night: Monday's Chiefs-Patriots game, the Arrowhead announcer booth, cash gifts and a thank-you for the season, plus the one quoted line from a worker's text that Complex reproduces. Honest that the photo is an older stage shot.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
