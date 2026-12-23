@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 94
+
+## Caitlin Clark to Release Taylor Swift-themed 'Friendship Bracelet' Sneakers
+
+- first seen: 2026-12-23 18:59 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: A new look at Caitlin Clark's upcoming Taylor Swift-themed 'Friendship Bracelet' sneakers has been revealed. Fans can look forward to these sneakers hitting the market soon.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/sneaker-news/nike-caitlin-1-premium-friendship-bracelet-release-date-jj9579-900-1239511419/
+
+## Taylor Swift's Song for 'Toy Story 5' Receives Phoenix Film Critics Award
+
+- first seen: 2026-12-23 18:59 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's song for the animated film 'Toy Story 5' has won a Phoenix Film Critics Award, showcasing her continued impact in the music and film industry.
+- sources:
+  - [unverified] Backstage Country — https://backstagecountry.com/2026/12/23/taylor-swifts-toy-story-5-song-wins-phoenix-film-critics-award/
+
+## Taylor Swift Donates to Kansas City Chiefs Stadium Workers
+
+- first seen: 2026-12-23 18:59 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has provided financial support and gifts to workers at the Kansas City Chiefs’ stadium, showcasing her philanthropic efforts.
+- sources:
+  - [unverified] NewsNation — https://www.newsnationnow.com/entertainment-news/taylor-swift-arrowhead-gifts-holidays/
 
 ## Taylor Swift Donates Gifts to Kansas City Chiefs Workers for Christmas
 
@@ -782,11 +806,3 @@ Stories: 92
 - summary: Taylor Swift has been accused of intentionally using her silence to torment one of her significant critics, according to an article by MARCA. This issue highlights tensions between the artist and her critics.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/21/taylor-swift-accused-of-using-silence-to-torment-one-of-her-biggest-critics.html
-
-## Steelers Game Coincides with Taylor Swift Concert
-
-- first seen: 2026-12-20 18:07 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A significant event took place as the Steelers game occurred during a Taylor Swift concert, creating a memorable night for fans in attendance. Local news highlights the unique overlap of these two events.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/gridiron-heroics-316411403/5081638533327-steelers-game-at-the-taylor-swift-concert-best-night-ever
