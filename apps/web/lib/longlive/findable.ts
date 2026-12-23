@@ -10,6 +10,7 @@ import { contentForEra } from './content';
 import { DAILY_GAME_PATH } from './daily-game';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
 import { BLANK_SPACES_PATH, eraPath, eraPhrase, storyPath } from './findable-paths';
+import { onThisDayIndexablePaths } from './on-this-day';
 import { clampOnWord, resolveShareTarget } from './share-target';
 import {
   coverOf,
@@ -150,7 +151,8 @@ export interface FindableEntry {
 
 /**
  * Every indexable page this module owns, in sitemap order: the eras, the
- * Blank Spaces timeline, the daily game, then every story above the §4.1 floor. An era carries
+ * Blank Spaces timeline, the daily game, On This Day (its hub and each date page above its
+ * floor, docs/specs/2026-12-23-on-this-day.md §6), then every story above the §4.1 floor. An era carries
  * the newest day one of its stories went live; a story with no `publishedOn`
  * and the timeline carry no date.
  */
@@ -159,6 +161,7 @@ export function findableEntries(): FindableEntry[] {
     ...ERAS.map((era) => ({ path: eraPath(era.id), lastModified: newestPublishedOn(era.id) })),
     { path: BLANK_SPACES_PATH },
     { path: DAILY_GAME_PATH },
+    ...onThisDayIndexablePaths().map((path) => ({ path })),
     ...stories()
       .filter(isIndexableStory)
       .map((item) => ({ path: storyPath(storyKey(item)), lastModified: item.publishedOn })),

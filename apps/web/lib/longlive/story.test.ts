@@ -5,6 +5,7 @@ import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
 import { CONTENT } from './content';
 import { eraPageMeta, eraPageModel, findableEntries, findablePaths } from './findable';
+import { onThisDayIndexablePaths } from './on-this-day';
 import {
   MIN_INDEXABLE_TEXT,
   coverOf,
@@ -235,6 +236,7 @@ describe('story pages: sitemap', () => {
       ...ERAS.map((era) => `/era/${era.id}`),
       '/blank-spaces',
       '/daily',
+      ...onThisDayIndexablePaths(),
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);
     const storyUrls = urls.filter((url) => url.startsWith(`${CANONICAL_ORIGIN}/story/`));

@@ -14,6 +14,11 @@ const track = { title: 'Fearless', note: 'A rushing first-love anthem.', trackNu
 vi.mock('../../../lib/longlive/vault-wiring', () => ({}));
 vi.mock('@/lib/longlive/content', () => ({
   getContentItemByIdOrSlug: (id: string) => (id === item.id || id === item.slug ? item : undefined),
+  // The On This Day card reads the vault by date: two day-dated stories on one date.
+  CONTENT: [
+    { id: 'a', slug: 'dress-rehearsal', eraId: 'fearless', date: '2009-06-14', dateLabel: 'June 14, 2009', title: 'A', summary: '', body: [] },
+    { id: 'b', slug: 'second-night', eraId: 'red', date: '2013-06-14', dateLabel: 'June 14, 2013', title: 'B', summary: '', body: [] },
+  ],
 }));
 
 import { DEFAULT_OG_COPY } from '@/lib/longlive/og-card';
@@ -81,6 +86,19 @@ describe('ogCopyForRequest', () => {
     const era = getEra('fearless');
     expect(ogCopyForRequest(request('guide=fearless'))).toMatchObject({ title: era.album });
     expect(ogCopyForRequest(request('theories=fearless'))).toMatchObject({ title: `${era.shortName} decoded` });
+  });
+
+  it('prints an On This Day date large, with what the vault holds for it', () => {
+    const copy = ogCopyForRequest(request('day=june-14'));
+    expect(copy.kicker).toBe('On this day in Taylor Swift history');
+    expect(copy.title).toBe('June 14');
+    expect(copy.subtitle).toMatch(/^2 sourced moments.* · fan-made$/);
+  });
+
+  it('gives any other day value the On This Day hub card, never an error', () => {
+    for (const value of ['today', 'june-31', '', '__proto__']) {
+      expect(ogCopyForRequest(request(`day=${value}`)).title).toBe('On This Day');
+    }
   });
 
   it('falls back to the generic card for an invalid target', () => {

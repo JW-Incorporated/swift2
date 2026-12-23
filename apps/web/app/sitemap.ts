@@ -4,6 +4,7 @@ import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
 import { DAILY_GAME_PATH } from '@/lib/longlive/daily-game';
 import { eraPath, findableEntries } from '@/lib/longlive/findable';
 import { legalSitemapEntries } from '@/lib/longlive/legal';
+import { ON_THIS_DAY_PATH } from '@/lib/longlive/on-this-day-paths';
 import '@/lib/longlive/vault-wiring';
 
 // Closes the #653 gap (Nils, 2026-07-15): sitemap.xml was a 404 in production.
@@ -19,6 +20,8 @@ import '@/lib/longlive/vault-wiring';
 //   never listed.
 // - `/daily`, the daily game (docs/specs/2026-12-23-daily-game.md), also from
 //   `findableEntries()`.
+// - `/on-this-day` and each `/on-this-day/<month>-<day>` above its indexing
+//   floor (docs/specs/2026-12-23-on-this-day.md §6), from the same list.
 // - `/desk`, `/support`, and the legal pages once counsel has approved them
 //   (#800). While they are drafts they render `noindex`, and listing a
 //   `noindex` URL here would be a contradictory signal.
@@ -34,8 +37,11 @@ import '@/lib/longlive/vault-wiring';
 // among its stories. The static pages carry none: the stamp is the deploy
 // time, not the time that page last changed, and a `lastmod` that moves on
 // every deploy teaches a crawler to ignore the field.
-/** The pages that are new every day: the current era, and the daily game (`/daily`). */
-const DAILY_PATHS = new Set([eraPath(CURRENT_ERA_ID), DAILY_GAME_PATH]);
+/**
+ * The pages that are new every day: the current era gains stories, the daily
+ * game (`/daily`) is a new puzzle, and the On This Day hub opens on a new date.
+ */
+const DAILY_PATHS = new Set([eraPath(CURRENT_ERA_ID), DAILY_GAME_PATH, ON_THIS_DAY_PATH]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const stamp = contentGeneratedAt();

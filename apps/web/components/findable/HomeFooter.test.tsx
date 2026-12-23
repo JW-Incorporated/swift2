@@ -46,11 +46,21 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     );
   });
 
-  it('links to the daily game on the era stream', async () => {
+  it('links On This Day and the daily game from the era stream, above the eras', async () => {
     mount();
     await settle();
-    const link = screen.getByRole('link', { name: 'Long Story Short, the daily game' });
-    expect(link.getAttribute('href')).toBe('/daily');
+    const more = screen.getByRole('navigation', { name: 'More pages' });
+    const links = within(more).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/on-this-day', '/daily']);
+    expect(links[0]).toHaveTextContent('On this day in Taylor Swift history');
+    expect(links[1]).toHaveTextContent('Long Story Short, the daily game');
+    expect(
+      more.compareDocumentPosition(screen.getByRole('navigation', { name: 'Eras' })) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    act(() => actions.setMode('threads'));
+    await settle();
+    expect(screen.queryByRole('navigation', { name: 'More pages' })).toBeNull();
   });
 
   it('keeps the shared footer (disclaimer and legal links) around the row', async () => {
