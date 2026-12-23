@@ -9,12 +9,10 @@ import {
   MIN_INDEXABLE_ENTRIES,
   QUOTED,
   ON_THIS_DAY_PATH,
-  dayCount,
   dayOfDate,
   dayPageModel,
   dayRef,
   findDay,
-  hubModel,
   momentDay,
   onThisDayIndexablePaths,
   onThisDayPath,
@@ -29,7 +27,6 @@ import {
   dayOgCopy,
   dayPageJsonLd,
   dayPageMeta,
-  hubMeta,
   topMoments,
 } from './on-this-day-meta';
 import { findStory, stories, storyKey } from './story';
@@ -284,27 +281,5 @@ describe('what each page is called', () => {
     expect(list[0].url).toMatch(new RegExp(`^${CANONICAL_ORIGIN}/story/`));
     const trail = (graph[1].itemListElement as { name: string }[]).map((crumb) => crumb.name);
     expect(trail).toEqual(['Long Live', 'On this day', 'December 13']);
-  });
-});
-
-describe('the hub', () => {
-  const hub = hubModel(day('december-13'));
-
-  it('opens on the date it is given and links all 366', () => {
-    expect(hub.today.day.slug).toBe('december-13');
-    expect(hub.months).toHaveLength(12);
-    expect(hub.months.flatMap((month) => month.days)).toHaveLength(366);
-    expect(hub.months[1].days).toHaveLength(29);
-    expect(hub.months[11].days[12]).toEqual(dayCount(day('december-13')));
-  });
-
-  it('counts the whole vault once', () => {
-    expect(hub.totals.nights).toBe(TOUR_NIGHTS.length);
-    expect(hub.totals.releases).toBe(DATED_RELEASES.length);
-    expect(hub.totals.moments).toBe(stories().filter((item) => momentDay(item)).length);
-    expect(hub.totals.daysWithEntries).toBe(MODELS.filter((m) => m.entryCount > 0).length);
-    const meta = hubMeta(hub);
-    expect(meta.path).toBe('/on-this-day');
-    expect(meta.description).toContain(`${hub.totals.moments} sourced moments`);
   });
 });
