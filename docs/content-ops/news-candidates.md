@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 90
+Stories: 92
+
+## Taylor Swift Donates Gifts to Kansas City Chiefs Workers for Christmas
+
+- first seen: 2026-12-23 18:04 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has secretly gifted Kansas City Chiefs workers for Christmas, with details shared by InStyle. The amount of her donations has garnered attention, highlighting her charitable spirit.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-gifted-kansas-city-chiefs-workers-cash-christmas-12409588
+
+## Taylor Swift Unveils New Christmas ‘Wintry Mix’ Playlist
+
+- first seen: 2026-12-23 18:04 UTC | category: release | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has officially released her Christmas playlist titled ‘Wintry Mix’. This new collection brings together festive songs for the holiday season.
+- sources:
+  - [unverified] Holler Country — https://holler.country/news/breaking/taylor-swift-releases-official-christmas-wintry-mix-playlist/
 
 ## Tribute Show Celebrating Taylor Swift Announced for Cape Girardeau
 
@@ -154,10 +170,11 @@ Stories: 90
 ## Taylor Swift and Selena Gomez Discuss Future Parenting Plans
 
 - first seen: 2026-12-23 02:16 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift and Selena Gomez have expressed their desire to raise children together, according to a report by Daily Mail.
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16368647/Taylor-Swift-Selena-Gomez-babies-timeline.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/selena-gomez-20k-nursery-surprising-162551072.html
 
 ## Taylor Swift Reacts to Travis Kelce's Performance in Chiefs' Loss
 
