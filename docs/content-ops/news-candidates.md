@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 87
+Stories: 86
 
 ## Taylor Swift Reportedly Gave Cash Gifts to Stadium Employees
 
@@ -739,11 +739,3 @@ Stories: 87
 - summary: After the Detroit Clutch's second consecutive win, fans were seen celebrating and vibing with Taylor Swift's music. The connection between the game and her influence heightened the atmosphere among the crowd.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/sports/pwhl/clutch/2026/12/20/taylor-swift-singalong-captures-crowd-at-2nd-detroit-clutch-home-game/93310943007/
-
-## Top 10 Taylor Swift Songs Exploring Heartbreak Themes
-
-- first seen: 2026-12-20 08:25 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A list featuring the ten best Taylor Swift songs that delve into the theme of heartbreak, highlighting their emotional impact.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/10-best-taylor-swift-songs-030000451.html
