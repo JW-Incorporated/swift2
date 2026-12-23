@@ -26,6 +26,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-23 — Day Math: a second kind of carousel, counted from stored dates, behind its own switch
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; reversible, see below; spec: `docs/specs/2026-12-23-day-math.md`).** A new automatic post format, Day Math, counts days from the dates the archive holds: "7,000 days ago today" for one story, "1,774 days apart" for two stories the archive links. It is off until the repo variable `SOCIAL_DAY_MATH_ENABLED` is exactly `true`; the orchestrator turns it on after review. Three calls in it are worth writing down:
+
+- **It is a carousel, not a new media kind.** The queue item is `mediaKind: "carousel"` with one new slide kind, `count`, that stands once, right before the end. So the draft gate, the judge, the peer review, the stamp, the poster, the withdrawn-post watcher and the planner's memory take it as they are; no second sending path and no change to the judge, rewrite or rescue code. The price: it shares the carousel's lane switch and its weekly number.
+- **A carousel with a count may have four slides** (cover, story, count, end); every other carousel still needs five. Instagram and Facebook take two or more.
+- **The count is the first thing on a post that no story says.** Until now every number on a carousel had to stand in one of its stories. The count is computed by code from two stored dates (`countOf` in `scripts/social/lib/day-math.mjs`) and computed again at the build, in the draft gate and right before sending; a piece whose number, dates or words differ is refused, and a "today" piece cannot outlive its day. The post says only the count and, when it is so, that thirteen divides it. It never says a count was planned or means anything.
+
+**Why.** The owner asked for something new that fans would share, save or argue about. Counting days is what fans do anyway, the archive has 593 exact days to count from, and a number that code proves is safer than a sentence a model writes.
+
+**The weekly number is not changed here.** `carousels.maxPerPlatformPerWeek` stays 1, which the themed carousel uses, so with the switch on Day Math only takes a place the themed carousel left empty (a weekend of a week without one, or a day after the week's carousel was refused). One a week needs that number at 2 (the poster's own ceiling). That is the owner's call.
+
+**Alternatives considered:** era against era as a stat card (the versus reel and the "This or that" story already do it); "this day N years ago" (the daily story and the on-this-day reel already do it); a two-slide easter-egg reveal (the clue film already does it); pairs of any two stories that happen to be 1,989 or 1,313 days apart (the archive has none worth telling, and a pair the archive does not link reads as a claim that the two belong together); a media kind of its own (a second lane, a second switch in the poster and a second set of gates for the same five pictures).
+
+**Reversing it:** set the switch to `false`, or revert the change. A queue item with a `count` slide that is still waiting would then fail the shape check and be given up with an alert; take it out of the queue with a PR first.
+
+---
+
 ## 2026-12-21 — A new story is a new seed file; the era file takes no new rows
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-21, "for all errors ensure they cannot ever recur"; a data layout, so recorded before the code; reversible, see below).** `supabase/seed/content/` keeps one era file per era (`<era>.mjs`) and gains story files beside it: `<era>.<YYYY-MM-DD>-<name>.mjs`, same shape (`{ eraSlug, items: [ … ] }`). Whoever adds a story writes a new story file. An era file may have its rows changed or removed, never added to. The same goes for the Vault Run's list of live items it has dealt with: each new line is its own file, `supabase/seed/live-items-reviewed/<YYYY-MM-DD>-<first 8 characters of the item id>.txt`, and `live-items-reviewed.txt` stays as the record up to today. (One file per day was the first draft; review found that two PRs opened on the same day would both create it, which git cannot merge.)
