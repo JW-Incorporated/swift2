@@ -58,9 +58,10 @@
 # the deterministic body gates (platform length, the same link set, and the
 # voice, opener and first-word rules check-drafts enforces at approval) is
 # discarded so the original caption stands. Words the judge held are never
-# judged a second time unchanged. The cap of two rewrites is
+# judged a second time unchanged. The cap of two tries at a rewrite is
 # `critique.rewrite.round` (`captionBy.afterJudge.round` for a planner's
-# piece) in the committed file, so a re-triggered run cannot spend a third.
+# piece) in the committed file, so a re-triggered run cannot spend a third. A
+# discarded try counts too and is committed with the judge records.
 #
 # A draft that is ALREADY held is picked up as well (2026-12-23). Its head is
 # this workflow's own judge commit, which is never judged on top of; the one
@@ -68,8 +69,13 @@
 # can still answer (scripts/social/rescue-state.mjs needs, started by the sweep).
 # That run reads the judge's reasons back from its own PR comment, rewrites
 # first, and judges only what the rewrite changed: pass 1 keeps every record
-# that is current. Kept records are not verified here (this job's judge step has
-# no key) and never signed again; social-tree-approve.yml verifies every one.
+# that is current AND signed (--signed-only; an unsigned one is judged like any
+# other). The judge step has no key, so the sign step proves the kept
+# signatures (--verify-kept) before it signs anything: one that is not this
+# workflow's fails the run, and nothing is pushed or sent to approval. Kept
+# records are never signed again; social-tree-approve.yml verifies every one.
+# Only a comment that names a run of this workflow is read back
+# (rescue-state.mjs fromJudgeRun), which is why the comment ends with a run line.
 #
 # This job SKIPS when the PR's head commit is one of this machinery's own
 # commits (#6890): a judge commit, a rewrite commit, social-tree-approve's
@@ -161,6 +167,8 @@ jobs:
     outputs:
       refused: ${{ steps.verdict.outputs.refused }}
       dropped: ${{ steps.dropcommit.outputs.pushed }}
+      # A run that picked a held draft up again and pushed nothing: no other run comes for that commit.
+      last: ${{ steps.pin.outputs.rescue == 'true' && steps.push.outputs.pushed != 'true' }}
       pr: ${{ needs.resolve.outputs.pr }}
     # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
@@ -339,8 +347,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/social/rescue-state.mjs reasons --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/judge-reasons-0.json"
 
-      # In a rescue run pass 1 keeps every record that is current for its words (--already): the held words are not
-      # judged a second time, and what has no current record is judged as always.
+      # In a rescue run pass 1 keeps every record that is current for its words and signed (--already --signed-only): the
+      # held words are not judged a second time, and what has no such record is judged as always. --kept-out lists what
+      # was kept, for the later passes and for the sign step, which proves those signatures.
       - name: Judge the captions
         id: judge
         if: steps.pin.outputs.count != '0'
@@ -352,9 +361,9 @@ jobs:
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           KEEP=()
-          if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json"); fi
+          if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json" --signed-only); fi
           node scripts/social/judge-drafts.mjs --pass 1 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary.md" \
-            --judged-out "$RUNNER_TEMP/judged.json" --reasons-out "$RUNNER_TEMP/judge-reasons.json" "${KEEP[@]}" "${FILES[@]}"
+            --judged-out "$RUNNER_TEMP/judged.json" --kept-out "$RUNNER_TEMP/kept.json" --reasons-out "$RUNNER_TEMP/judge-reasons.json" "${KEEP[@]}" "${FILES[@]}"
 
       # A rewrite pass, given the judge's written reasons (#6890). A planner's reel or carousel gets a new caption for
       # the same pictures (scripts/social/captions/after-judge.mjs), a reel made by hand one for the same film
@@ -378,27 +387,26 @@ jobs:
           node scripts/social/rewrite-drafts.mjs "${REASONS[@]}" \
             --summary "$RUNNER_TEMP/rewrite-summary.md" --rewritten-out "$RUNNER_TEMP/rewritten.json" "${FILES[@]}"
 
-      # Pass 2: the same independent judge, same bar, on the rewritten captions. --already names what pass 1 scored
-      # (in a rescue run: every target file, pass 1 kept their records): only a draft whose record no longer fits its
-      # words, because the rewrite removed it, is judged. Words that were already scored are never scored twice (#6890).
+      # Pass 2: the same independent judge, same bar, on the rewritten captions. --already names what pass 1 scored or
+      # kept (both lists are this run's own): only a draft whose record no longer fits its words, because the rewrite
+      # removed it, is judged. Words that were already scored are never scored twice (#6890).
       - name: Judge the rewritten captions
         id: judge2
         if: steps.rewrite.outputs.rewrote != '' && steps.rewrite.outputs.rewrote != '0'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN_BACKUP: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP }}
-          RESCUE: ${{ steps.pin.outputs.rescue }}
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          ALREADY="$RUNNER_TEMP/judged.json"
-          if [ "$RESCUE" = 'true' ]; then ALREADY="$RUNNER_TEMP/all-files.json"; fi
+          jq -s 'add' "$RUNNER_TEMP/judged.json" "$RUNNER_TEMP/kept.json" > "$RUNNER_TEMP/scored-1.json"
           node scripts/social/judge-drafts.mjs --pass 2 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary-2.md" \
             --judged-out "$RUNNER_TEMP/judged2.json" --reasons-out "$RUNNER_TEMP/judge-reasons-2.json" \
-            --already "$ALREADY" --carry "$RUNNER_TEMP/judge-summary.md" "${FILES[@]}"
+            --already "$RUNNER_TEMP/scored-1.json" --carry "$RUNNER_TEMP/judge-summary.md" "${FILES[@]}"
 
       # Round 2 (docs/decisions.md 2026-12-23): whatever the last pass still holds gets one more rewrite, with that
-      # pass's reasons, unless its two rewrites are spent (the count is in the file). Same step, same token, no key.
+      # pass's reasons, unless its two tries are spent (the count is in the file, and a try that the code checks threw
+      # away counts). Same step, same token, no key.
       - name: Rewrite the captions the judge still refuses (round 2)
         id: rewrite2
         if: steps.pin.outputs.count != '0' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))
@@ -422,24 +430,24 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CLAUDE_CODE_OAUTH_TOKEN_BACKUP: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP }}
-          RESCUE: ${{ steps.pin.outputs.rescue }}
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          # What this run has scored so far: passes 1 and 2 (pass 2 is skipped when round 1 changed nothing).
-          SCORED=("$RUNNER_TEMP/judged.json")
+          # What this run has scored or kept so far: pass 1, and pass 2 (skipped when round 1 changed nothing).
+          SCORED=("$RUNNER_TEMP/judged.json" "$RUNNER_TEMP/kept.json")
           if [ -s "$RUNNER_TEMP/judged2.json" ]; then SCORED+=("$RUNNER_TEMP/judged2.json"); fi
-          jq -s 'add' "${SCORED[@]}" > "$RUNNER_TEMP/judged-so-far.json"
-          ALREADY="$RUNNER_TEMP/judged-so-far.json"
-          if [ "$RESCUE" = 'true' ]; then ALREADY="$RUNNER_TEMP/all-files.json"; fi
+          jq -s 'add' "${SCORED[@]}" > "$RUNNER_TEMP/scored-2.json"
           CARRY="$RUNNER_TEMP/judge-summary.md"
           if [ -s "$RUNNER_TEMP/judge-summary-2.md" ]; then CARRY="$RUNNER_TEMP/judge-summary-2.md"; fi
           node scripts/social/judge-drafts.mjs --pass 3 --others "$RUNNER_TEMP/others.json" --summary "$RUNNER_TEMP/judge-summary-3.md" \
-            --judged-out "$RUNNER_TEMP/judged3.json" --already "$ALREADY" --carry "$CARRY" "${FILES[@]}"
+            --judged-out "$RUNNER_TEMP/judged3.json" --reasons-out "$RUNNER_TEMP/judge-reasons-3.json" \
+            --already "$RUNNER_TEMP/scored-2.json" --carry "$CARRY" "${FILES[@]}"
 
       # Separate step: ONLY SOCIAL_JUDGE_KEY is in its env (no Claude token, never SOCIAL_APPROVAL_KEY).
       # Signs exactly the records the judge step wrote this run. Without the key the records stay
-      # unsigned and approval does not enforce the judge (rollout; it warns loudly).
+      # unsigned and approval does not enforce the judge (rollout; it warns loudly). First it proves the
+      # signature of every record pass 1 kept from the branch (a run that mends a held draft): one that
+      # is not this workflow's fails the step, so nothing is signed, pushed or sent to approval.
       - name: Sign the judge records
         id: sign
         if: steps.pin.outputs.count != '0'
@@ -447,6 +455,7 @@ jobs:
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
         run: |
           set -euo pipefail
+          node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json"
           node scripts/social/judge-drafts.mjs --sign "$RUNNER_TEMP/judged.json"
           # Pass 2 rewrote the record in place, so signing is idempotent and
           # always covers whatever record the file actually ends up carrying.
@@ -495,6 +504,9 @@ jobs:
             [ -s "$RUNNER_TEMP/$f" ] && { cat "$RUNNER_TEMP/$f" >> "$RUNNER_TEMP/judge-comment.md"; echo >> "$RUNNER_TEMP/judge-comment.md"; }
           done
           if [ -s "$RUNNER_TEMP/judge-comment.md" ]; then
+            # The run line ties the comment to this workflow: a later run reads the judge's reasons back only from a
+            # comment whose run GitHub confirms (scripts/social/rescue-state.mjs fromJudgeRun).
+            echo "<!-- social-draft-judge run $GITHUB_RUN_ID -->" >> "$RUNNER_TEMP/judge-comment.md"
             # This comment is the only lasting record of a hold (the PR closes unmerged) and what the daily pass-rate
             # alarm counts, so try twice and say so when it is lost. Never fail here: the approval dispatch comes next.
             gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" \
@@ -539,7 +551,7 @@ jobs:
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
           MORE=()
           if [ "$LAST" = "true" ]; then MORE+=(--last); fi
-          for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do
+          for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json judge-reasons-3.json; do
             if [ -s "$RUNNER_TEMP/$f" ]; then MORE+=(--reasons "$RUNNER_TEMP/$f"); fi
           done
           node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" "${MORE[@]}" --held "${FILES[@]}"
@@ -629,7 +641,13 @@ jobs:
           FREEZE: ${{ vars.SOCIAL_FREEZE }}
           RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}
           SUMMARY_DIR: ${{ runner.temp }}/refusal
-        run: node scripts/social/rescue-refused-draft.mjs --pr "$PR" --repo "$REPO" --summary "$SUMMARY_DIR/judge-summary.md" --summary "$SUMMARY_DIR/judge-summary-2.md" --summary "$SUMMARY_DIR/judge-summary-3.md" --apply
+          LAST: ${{ needs.judge.outputs.last }}
+        run: |
+          set -euo pipefail
+          # --last: the judge job picked a held draft up again and pushed nothing, so no rewrite is still to come.
+          MORE=()
+          if [ "$LAST" = "true" ]; then MORE+=(--last); fi
+          node scripts/social/rescue-refused-draft.mjs --pr "$PR" --repo "$REPO" --summary "$SUMMARY_DIR/judge-summary.md" --summary "$SUMMARY_DIR/judge-summary-2.md" --summary "$SUMMARY_DIR/judge-summary-3.md" "${MORE[@]}" --apply
 
   calibrate:
     if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != '' && inputs.pr == ''

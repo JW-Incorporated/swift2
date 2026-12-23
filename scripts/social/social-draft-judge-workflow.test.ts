@@ -82,12 +82,15 @@ describe('social-draft-judge.yml', () => {
     // Each rewrite is handed the reasons of the passes before it; pass 2 writes its own for round 2.
     expect(wf).toContain('--reasons-out "$RUNNER_TEMP/judge-reasons.json"');
     expect(wf).toContain('--reasons-out "$RUNNER_TEMP/judge-reasons-2.json"');
+    // The last pass writes its reasons too: the held-back line of a draft that pass 3 refused had none to go by.
+    expect(wf).toContain('--reasons-out "$RUNNER_TEMP/judge-reasons-3.json"');
     expect(wf).toContain('for f in judge-reasons-0.json judge-reasons.json; do');
     expect(wf).toContain('for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do');
-    // Pass 2 and pass 3 re-score only what a rewrite changed: what this run scored before is kept.
-    expect(wf).toContain('ALREADY="$RUNNER_TEMP/judged.json"');
-    expect(wf).toContain('ALREADY="$RUNNER_TEMP/judged-so-far.json"');
-    expect(wf.match(/--already "\$ALREADY"/g)).toHaveLength(2);
+    // Pass 2 and pass 3 re-score only what a rewrite changed: what this run scored or kept before is kept.
+    expect(wf).toContain(`jq -s 'add' "$RUNNER_TEMP/judged.json" "$RUNNER_TEMP/kept.json" > "$RUNNER_TEMP/scored-1.json"`);
+    expect(wf).toContain('--already "$RUNNER_TEMP/scored-1.json" --carry "$RUNNER_TEMP/judge-summary.md"');
+    expect(wf).toContain('SCORED=("$RUNNER_TEMP/judged.json" "$RUNNER_TEMP/kept.json")');
+    expect(wf).toContain('--already "$RUNNER_TEMP/scored-2.json" --carry "$CARRY"');
   });
 
   // docs/decisions.md 2026-12-23: a draft that is already held is mended without its held words being judged again.
@@ -102,19 +105,34 @@ describe('social-draft-judge.yml', () => {
     expect(reasons).toContain('continue-on-error: true');
     expect(reasons).toContain('rescue-state.mjs reasons --pr "$PR" --repo "$REPO" --out "$RUNNER_TEMP/judge-reasons-0.json"');
     expect(reasons).not.toMatch(/CLAUDE_CODE_OAUTH_TOKEN|SOCIAL_JUDGE_KEY|SOCIAL_POSTER_PAT/);
-    // Only a rescue run keeps records it did not write itself, and it keeps them in every pass.
-    expect(wf.match(/if \[ "\$RESCUE" = 'true' \]; then ALREADY="\$RUNNER_TEMP\/all-files\.json"; fi/g)).toHaveLength(2);
-    expect(wf).toContain(`if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json"); fi`);
-    expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(3);
+    // Only a rescue run keeps records it did not write itself, and only signed ones: pass 1 lists what it kept, and
+    // the later passes go by that list and by what the run judged, never by "every file" again.
+    expect(wf).toContain(`if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json" --signed-only); fi`);
+    expect(wf).toContain('--judged-out "$RUNNER_TEMP/judged.json" --kept-out "$RUNNER_TEMP/kept.json"');
+    expect(wf.match(/all-files\.json" --signed-only/g)).toHaveLength(1);
+    expect(wf.match(/--already "\$RUNNER_TEMP\/all-files\.json"/g)).toHaveLength(1);
+    expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(1);
+    // The comment a later run reads the reasons back from names its run, as the last thing in it.
+    const say = wf.slice(at('name: Comment the scores on the PR'), at('name: Dispatch social-tree-approve once every score and the peer review clear'));
+    expect(say).toContain('echo "<!-- social-draft-judge run $GITHUB_RUN_ID -->" >> "$RUNNER_TEMP/judge-comment.md"');
+    expect(say.indexOf('social-draft-judge run $GITHUB_RUN_ID')).toBeGreaterThan(say.indexOf('for f in judge-summary.md'));
+    expect(say.indexOf('social-draft-judge run $GITHUB_RUN_ID')).toBeLessThan(say.indexOf('gh pr comment'));
     // A rescue run that changed nothing is the last run for that commit, and its line says so; the reasons of the run go with it.
     const tell = wf.slice(wf.indexOf('name: Tell the approval channel what the peer review held back'), wf.indexOf('name: Drop the refused pairs'));
     expect(tell).toContain("if: steps.verdict.outputs.refused == 'true'\n");
     expect(tell).toContain("LAST: ${{ steps.pin.outputs.rescue == 'true' && steps.push.outputs.pushed != 'true' }}");
     expect(tell).toContain('if [ "$LAST" = "true" ]; then MORE+=(--last); fi');
-    expect(tell).toContain('for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do');
+    expect(tell).toContain('for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json judge-reasons-3.json; do');
     expect(tell).toContain('withheld-notice.mjs --repo "$REPO" --pr "$PR" "${MORE[@]}" --held "${FILES[@]}"');
     // It holds the channel's webhook and no signing key, and never dispatches anything.
     expect(tell).not.toMatch(/SOCIAL_JUDGE_KEY|gh workflow run|CLAUDE_CODE_OAUTH_TOKEN/);
+    // The rescue job is told the same thing, so a planner's reel that no rewrite came for is replaced and never left
+    // held until its deadline (rescue-refused-draft.mjs reelPlan).
+    expect(wf).toContain("      last: ${{ steps.pin.outputs.rescue == 'true' && steps.push.outputs.pushed != 'true' }}");
+    const rescueJob = wf.slice(wf.indexOf('\n  rescue:\n'), wf.indexOf('\n  calibrate:\n'));
+    expect(rescueJob).toContain('LAST: ${{ needs.judge.outputs.last }}');
+    expect(rescueJob).toContain('if [ "$LAST" = "true" ]; then MORE+=(--last); fi');
+    expect(rescueJob).toContain('--summary "$SUMMARY_DIR/judge-summary-3.md" "${MORE[@]}" --apply');
   });
 
   it('runs the rewrite only on a refusal, and only when a rewrite was actually produced', () => {
@@ -205,6 +223,14 @@ describe('social-draft-judge.yml', () => {
     expect(sign).toContain('--sign "$RUNNER_TEMP/judged3.json"');
     // A record this run kept and did not write (an already held draft) is never signed: only the --judged-out lists are.
     expect(sign).not.toContain('all-files.json');
+    expect(sign).not.toContain('--sign "$RUNNER_TEMP/kept.json"');
+    // But its signature is proved here, where the key is, before anything is signed: a kept record that is not this
+    // workflow's fails the step, and the push, the approval dispatch and the rescue all come after it.
+    expect(sign).toContain('node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json"');
+    expect(sign.indexOf('--verify-kept')).toBeLessThan(sign.indexOf('--sign "$RUNNER_TEMP/judged.json"'));
+    expect(sign).toContain('set -euo pipefail');
+    expect(sign).not.toContain('continue-on-error');
+    expect(at('--verify-kept')).toBeLessThan(at('name: Commit the judge records to the PR branch'));
     // The key is in the sign step and nowhere else in the judge job.
     expect(wf.match(/SOCIAL_JUDGE_KEY: \$\{\{ secrets\.SOCIAL_JUDGE_KEY \}\}/g)).toHaveLength(1);
   });

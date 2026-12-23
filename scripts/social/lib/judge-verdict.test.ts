@@ -183,7 +183,7 @@ describe('the marker', () => {
     // Pass 2 is handed pass 1's summary, and pass 3 the newest one there is, so each marker is whole and the last marker of the comment is enough.
     expect(wf).toMatch(/--pass 2 [^\n]*\\\n(?:[^\n]*\\\n)?[^\n]*--carry "\$RUNNER_TEMP\/judge-summary\.md" "\$\{FILES\[@\]\}"/);
     expect(wf).toContain('CARRY="$RUNNER_TEMP/judge-summary.md"\n          if [ -s "$RUNNER_TEMP/judge-summary-2.md" ]; then CARRY="$RUNNER_TEMP/judge-summary-2.md"; fi');
-    expect(wf).toMatch(/--pass 3 [^\n]*\\\n[^\n]*--carry "\$CARRY" "\$\{FILES\[@\]\}"/);
+    expect(wf).toMatch(/--pass 3 [^\n]*\\\n(?:[^\n]*\\\n)?[^\n]*--carry "\$CARRY" "\$\{FILES\[@\]\}"/);
     // A comment that cannot be posted is tried again and then reported, never dropped without a word.
     const post = wf.split(`${LOOP}; do`)[1].split('\n      - name: ')[0];
     expect(post.match(/gh pr comment "\$PR" --repo "\$REPO" --body-file "\$RUNNER_TEMP\/judge-comment\.md"/g)).toHaveLength(2);

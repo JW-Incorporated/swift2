@@ -9,8 +9,9 @@
 //   node scripts/social/rescue-state.mjs reasons --pr N --repo OWNER/NAME --out <reasons.json>
 //       The judge's written reasons are never committed, so a later run has to read them back from the comment the
 //       judge workflow left on the PR. Writes { "<basename>": { reasons: { <dimension>: "<why>" } } }, the shape of
-//       judge-drafts.mjs --reasons-out. Only comments of github-actions[bot] count: this repo is public and anybody
-//       may comment. What is read is still a model's words, so the rewriter gets it as data, never as an instruction.
+//       judge-drafts.mjs --reasons-out. Only a comment of the judge workflow counts (fromJudgeRun): this repo is
+//       public and anybody may comment, and other workflows comment as github-actions[bot] too. What is read is still
+//       a model's words, so the rewriter gets it as data, never as an instruction.
 // Read-only: the files and comments are data, nothing from the PR is run.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,13 @@ import { JUDGE_DIMENSIONS } from './lib/judge-rubric.mjs';
 import { needsRescue } from './lib/rescue-plan.mjs';
 
 export const JUDGE_COMMENT_AUTHOR = 'github-actions[bot]';
+export const JUDGE_WORKFLOW_PATH = '.github/workflows/social-draft-judge.yml';
+/** The line social-draft-judge.yml puts last in its comment: the run that wrote it. */
+export const runMark = (runId) => `<!-- social-draft-judge run ${runId} -->`;
+const RUN_MARK = /^<!-- social-draft-judge run (\d{1,20}) -->[ \t]*\r?$/m;
+/** Judge comments from before the run line existed carry none; one written from this moment on must. Compared with GitHub's own `created_at`, never with a clock here. */
+export const RUN_MARK_SINCE = Date.parse('2026-12-25T00:00:00Z');
+const SLACK_MS = 120_000;
 const REASON_MAX = 1200;
 const SPLIT = new RegExp(` \\| (?=(?:${JUDGE_DIMENSIONS.join('|')}): )`);
 
@@ -55,13 +63,35 @@ export function reasonsFromComments(bodies) {
   return files;
 }
 
+/**
+ * Did the judge workflow write this comment? The author and the heading are not enough: any workflow comments as
+ * github-actions[bot], and one that echoes a drafter's text could carry the heading. So the comment names its run, and
+ * GitHub must say that this run is a run of social-draft-judge.yml and that the comment was written while it ran. A
+ * comment from before the run line existed (RUN_MARK_SINCE) counts on author and heading, as it did. A run that
+ * cannot be looked up proves nothing: the comment is left out, which costs the reasons and never the rewrite.
+ */
+export function fromJudgeRun(comment, { repo, gh }) {
+  const body = String(comment?.body ?? '');
+  if (comment?.user?.login !== JUDGE_COMMENT_AUTHOR || !/^## Independent social judge /m.test(body)) return false;
+  const at = Date.parse(comment.created_at);
+  const id = RUN_MARK.exec(body)?.[1];
+  if (!id) return at < RUN_MARK_SINCE;
+  try {
+    const run = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${id}`]));
+    const ours = run?.path === JUDGE_WORKFLOW_PATH || String(run?.path ?? '').startsWith(`${JUDGE_WORKFLOW_PATH}@`);
+    return ours && at >= Date.parse(run.created_at) - SLACK_MS && (run.status !== 'completed' || at <= Date.parse(run.updated_at) + SLACK_MS);
+  } catch {
+    return false;
+  }
+}
+
 /** The bodies of the judge workflow's own comments on a PR, oldest first. */
 export function judgeComments({ repo, pr, gh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 60_000 }) }) {
   const out = [];
   for (let page = 1; page <= 5; page += 1) {
     const batch = JSON.parse(gh(['api', `repos/${repo}/issues/${pr}/comments?per_page=100&page=${page}`]));
     if (!Array.isArray(batch)) throw new Error(`GitHub gave no list of comments for PR #${pr}`);
-    out.push(...batch.filter((c) => c?.user?.login === JUDGE_COMMENT_AUTHOR && /^## Independent social judge /m.test(String(c.body ?? ''))).map((c) => String(c.body)));
+    out.push(...batch.filter((c) => fromJudgeRun(c, { repo, gh })).map((c) => String(c.body)));
     if (batch.length < 100) break;
   }
   return out;
