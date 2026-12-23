@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 95
+
+## Taylor Swift and Travis Kelce Gift Christmas Presents to Chiefs Player and Partner
+
+- first seen: 2026-12-23 19:34 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce have given a Chiefs player and his girlfriend boxes of Christmas presents, showcasing their generosity during the holiday season.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-christmas-gifts-chiefs-player-12356883
 
 ## Caitlin Clark to Release Taylor Swift-themed 'Friendship Bracelet' Sneakers
 
