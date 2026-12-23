@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// One rewrite pass for a draft the independent judge scored below the bar
-// (issue #6890). A rejection used to end the day: the judge commented its
+// A rewrite pass for a draft the independent judge scored below the bar
+// (issue #6890), run up to twice in a judge run (docs/decisions.md 2026-12-23). A rejection used to end the day: the judge commented its
 // reasons on the PR, nothing fed them back to the writer, and the slot went
 // dark. This takes those written reasons and asks for ONE rewrite of the
 // caption, which social-draft-judge.yml then re-judges in the same run.
@@ -14,17 +14,20 @@
 // approval step's check-drafts run enforces) or the rewrite is discarded and
 // the original caption stands.
 //
-// The one-rewrite cap lives in the committed file as `critique.rewrite`, so
-// a re-triggered workflow run cannot spend a second rewrite on the same
-// draft.
+// The cap (MAX_REWRITES in lib/rescue-plan.mjs, two) lives in the committed
+// file as `critique.rewrite.round`, or `captionBy.afterJudge.round` for a
+// planner's piece, so a re-triggered workflow run cannot spend a third rewrite
+// on the same draft. A reel made by hand is written again by
+// captions/by-hand.mjs, a planner's piece by captions/after-judge.mjs.
 //
 // Needs CLAUDE_CODE_OAUTH_TOKEN (never read or printed here).
 //
 // Usage:
-//   node scripts/social/rewrite-drafts.mjs --reasons <reasons.json> [--summary <out.md>] \
+//   node scripts/social/rewrite-drafts.mjs --reasons <reasons.json> [--reasons <later.json>] [--summary <out.md>] \
 //     [--rewritten-out <list.json>] [--model <id>] <file.json> [file.json …]
 // `--reasons` is the `--reasons-out` file judge-drafts.mjs wrote in the same
-// run: { "<basename>": { scores, reasons } }. Exit 0 even when nothing was
+// run: { "<basename>": { scores, reasons } }; of several, the last one that
+// names a file counts for it. Exit 0 even when nothing was
 // rewritten — a rewrite that cannot be made is a draft left as it was, not a
 // broken run.
 
@@ -50,7 +53,9 @@ import { PLATFORM_RULES } from './lib/queue-schema.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { mayRewrite, rewriteAfterJudge } from './captions/after-judge.mjs';
-import { PEER_RUBRIC, peerHoldLines, peerHoldName, peerHolds } from './lib/rewrite-reasons.mjs';
+import { mayRewriteByHand, rewriteByHand } from './captions/by-hand.mjs';
+import { MAX_REWRITES, heldAsRepeat, rewritesSpent } from './lib/rescue-plan.mjs';
+import { PEER_RUBRIC, peerHoldLines, peerHoldName, rewriteHolds } from './lib/rewrite-reasons.mjs';
 import { oneLine } from './lib/judge-verdict.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
@@ -169,17 +174,22 @@ export async function validateRewrite(item, candidate, { posted = [], now = Date
  * carries the new `body` and `critique.rewrite`, with the stale
  * `critique.judge` removed, only when the outcome is `ok`.
  */
-export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {} } = {}) {
+export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {}, byHandContext = {} } = {}) {
   const judge = item?.critique?.judge;
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
   }
   // A planner's piece whose caption a model wrote gets a new one by the same writer; its pictures stay (docs/social/captions.md).
-  // What the peer review held back and new words can mend (engaging, voice, or at the strict bar a specific that is 4 of 5 with every fact supported): the same one rewrite answers it.
-  const peer = peerHolds(item, peerReasons);
+  // What the peer review held back and new words can mend (engaging, voice, or at the strict bar a specific under 5 or a fact that is not in the sources): the same rewrite answers it.
+  const peer = rewriteHolds(item, peerReasons);
+  // A repeat stays a repeat in other words: its remedy is another piece (lib/rescue-plan.mjs), never a rewrite.
+  if (heldAsRepeat(item)) {
+    return { item, outcome: { status: 'skipped', reason: 'held as a repeat of another post; new words do not make it another post' } };
+  }
   if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, peer, claude, now, ...captionContext });
+  if (mayRewriteByHand(item)) return rewriteByHand(item, { reasons, peer, claude, model, now, file, ...byHandContext });
   if (item.mediaKind === 'reel') {
-    return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
+    return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here when it carries an approval, has no self-critique, or its caption is no longer the one a planner wrote for it' } };
   }
   if (item.mediaKind === 'carousel' || item.mediaKind === 'story') {
     return { item, outcome: { status: 'skipped', reason: `a ${item.mediaKind} is not rewritten here; its words are drawn on the picture, so it needs a new draft` } };
@@ -187,8 +197,8 @@ export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude
   if (!judge || (failingDimensions(judge).length === 0 && peer.length === 0)) {
     return { item, outcome: { status: 'skipped', reason: 'no failing judge record to rewrite from' } };
   }
-  if (item.critique.rewrite) {
-    return { item, outcome: { status: 'skipped', reason: 'already rewritten once — the one-rewrite cap is spent' } };
+  if (rewritesSpent(item) >= MAX_REWRITES) {
+    return { item, outcome: { status: 'skipped', reason: `already rewritten ${MAX_REWRITES} times: the rewrite cap is spent` } };
   }
   const baseUser = buildRewriteUserMessage({ platform: item.platform, body: item.body, judge, reasons, siblingBody, peer });
   const attempt = (user) => claude({
@@ -211,7 +221,7 @@ export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude
     if (call >= 2) return { item, outcome: { status: 'rejected', reason: findings.join(' | ') } };
     user = `${baseUser}\n\nYour previous rewrite was rejected by these checks: ${findings.join(' | ')}; fix them.`;
   }
-  const critique = { ...item.critique, rewrite: { model, at: now().toISOString(), fromBodyHash: bodyHash(item.body), changes: parsed.changes } };
+  const critique = { ...item.critique, rewrite: { model, at: now().toISOString(), fromBodyHash: bodyHash(item.body), changes: parsed.changes, round: rewritesSpent(item) + 1 } };
   delete critique.judge;
   return { item: { ...item, body: parsed.body, critique }, outcome: { status: 'ok', changes: parsed.changes, failed: [...failingDimensions(judge), ...peer.map(peerHoldName)] } };
 }
@@ -287,6 +297,24 @@ export function summaryLine(file, outcome) {
   return `- \`${file}\`: rewrite DISCARDED, the original caption stands (${note(outcome.reason)})`;
 }
 
+/**
+ * The judge's reasons by draft, from every --reasons file in order: an earlier pass of this run, or the ones read back
+ * from the PR for a draft that was already held (rescue-state.mjs). The last file that names a draft counts for it,
+ * whole. An unreadable file costs its reasons, never the rewrite.
+ */
+export function readReasons(paths, { read = (p) => readFileSync(p, 'utf8'), warn = console.warn } = {}) {
+  const byFile = {};
+  for (const reasonsPath of paths) {
+    try {
+      const parsed = JSON.parse(read(reasonsPath));
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) Object.assign(byFile, parsed);
+    } catch {
+      warn(`::warning::rewrite-drafts: could not read the judge reasons in ${path.basename(reasonsPath)}; rewriting from the scores alone`);
+    }
+  }
+  return byFile;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const model = flag(args, '--model') ?? JUDGE_MODEL;
@@ -297,15 +325,7 @@ async function main() {
     console.log('rewrite-drafts: no draft files to rewrite.');
     return 0;
   }
-  const reasonsPath = flag(args, '--reasons');
-  let reasonsByFile = {};
-  if (reasonsPath) {
-    try {
-      reasonsByFile = JSON.parse(readFileSync(reasonsPath, 'utf8'));
-    } catch {
-      console.warn('::warning::rewrite-drafts: could not read the judge reasons; rewriting from the scores alone');
-    }
-  }
+  const reasonsByFile = readReasons(args.flatMap((a, i) => (args[i - 1] === '--reasons' ? [a] : [])));
   const posted = readPosted(process.cwd());
   const history = await loadOpenerHistory();
   const lines = [];

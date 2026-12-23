@@ -204,10 +204,16 @@ describe('the judge', () => {
       expect(checkJudge({ ...item, ...change }, { required: true }).join(' ')).toContain('re-run the judge');
     }
   });
-  it('a refused reel is not given new words by the rewriter', async () => {
+  // docs/decisions.md 2026-12-23: a refused reel made by hand gets new words from captions/by-hand.mjs (tested there).
+  // What stays: nothing is written without the piece's sources, and nothing once it carries an approval.
+  it('a refused reel is given no new words when its sources cannot be read, or once it is approved', async () => {
     const item = sound({ critique: { ...critique, judge: buildJudgeRecord({ model: 'claude-opus-5-5', scores: { ...scores, onVoice: 2 }, body: judgedContent(sound()), at: new Date().toISOString() }) } });
     const claude = vi.fn();
-    expect((await rewriteItem(item, { claude } as never)).outcome.status).toBe('skipped');
+    const byHandContext = { sources: async () => { throw new Error('source story "x" is not on the site'); }, around: async () => ({ allQueue: [], allPosted: [], allFailed: [], openerContext: [] }) };
+    const unread = await rewriteItem(item, { claude, byHandContext } as never);
+    expect(unread.outcome).toMatchObject({ status: 'invalid', reason: expect.stringContaining('could not be read') });
+    expect(unread.item).toBe(item);
+    expect((await rewriteItem({ ...item, approval: { v: 4 } } as never, { claude, byHandContext } as never)).outcome.status).toBe('skipped');
     expect(claude).not.toHaveBeenCalled();
   });
 });

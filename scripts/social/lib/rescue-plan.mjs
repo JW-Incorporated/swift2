@@ -1,0 +1,109 @@
+// What a held draft gets (docs/decisions.md 2026-12-23): "If a post is ever held/rejected by the reviewer, we should
+// have a method to improve it and get it out that same day." One table for the rewrite step (rewrite-drafts.mjs), the
+// judge sweep (judge-target.mjs), the judge workflow's own check (rescue-state.mjs) and the rescue job
+// (rescue-refused-draft.mjs), so they can never disagree about what is mended, what is replaced and what is final.
+//
+// Nothing here moves the bar. It only reads a verdict that exists: which check held the draft decides the remedy,
+//   rewrite  - new words for the same pictures, judged again (at most MAX_REWRITES in a draft's life);
+//   replace  - new words cannot mend it (a repeat, the pictures themselves, the rewrites all spent): the lane's maker
+//              makes another piece where it can, else it is a loud hold (the rescue job decides, it knows the lane);
+//   none     - nothing to mend: no verdict on these words, a pass, an approved item, or facts nobody checked yet.
+// Pure and free of npm packages: the sweep runs without an install.
+import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './judge-rubric.mjs';
+import { plannerMade } from './made-by.mjs';
+import { failedPeerChecks } from './peer-review.mjs';
+import { hasOwnLane, isReelItem, judgedContent, strictReview } from './reel-item.mjs';
+
+/**
+ * Rewrites in the life of one draft, each judged again. It was 1. Two, because the measured runs of
+ * docs/social/captions.md passed 14 of 20 at once and 17 of 20 after one rewrite: one rewrite mends about half of what
+ * is held, a second leaves about one piece in thirteen, a third would mend under one in twenty for the same price. And
+ * every further try is one more draw of the judge's own noise, which is how a bar gets lowered by asking again.
+ */
+export const MAX_REWRITES = 2;
+
+/** What is wrong with the pictures themselves (lib/reel-judge.mjs writes the failed check first): no caption mends that. */
+export const NOT_THE_WORDS = /^(?:framesReadable|onScreenTextMatches|noSiteError) failed/;
+
+const lowOf = (judge) => JUDGE_DIMENSIONS.filter((d) => !(judge?.scores?.[d] >= JUDGE_MIN_SCORE));
+/** What a reason puts in double quotes, when the film shows it and the caption does not say it: that statement is in the pictures. */
+const onlyInPictures = (item, why) => {
+  const shown = [item?.onScreenText ?? []].flat().join('\n').toLowerCase();
+  const said = String(item?.body ?? '').toLowerCase();
+  return [...String(why ?? '').matchAll(/["“]([^"“”]{4,80})["”]/g)].some(([, q]) => shown.includes(q.trim().toLowerCase()) && !said.includes(q.trim().toLowerCase()));
+};
+
+/**
+ * The reason that shows the hold is on the pictures, or null: a check on the film itself failed, or the statement the
+ * judge could not find in the sources is quoted from the film and is not in the caption. New words mend neither.
+ */
+export function heldOnPictures(item, reasons = {}) {
+  const judge = item?.critique?.judge;
+  for (const d of lowOf(judge)) {
+    const why = String(reasons?.[d] ?? '');
+    if (NOT_THE_WORDS.test(why) || (/^claimsSupported failed/.test(why) && onlyInPictures(item, why))) return why;
+  }
+  const facts = judge?.review?.facts;
+  return facts?.supported === false && onlyInPictures(item, facts.unsupported) ? `unsupported: ${facts.unsupported}` : null;
+}
+
+/** The peer review held it as the same post again: `why`, or null. Other words do not make it another post. */
+export function heldAsRepeat(item) {
+  const judge = item?.critique?.judge;
+  return (judge?.review ? failedPeerChecks(judge, { strict: strictReview(item) }) : []).find((p) => p.check === 'duplicate')?.why ?? null;
+}
+
+const roundOf = (note) => (note && typeof note === 'object' ? (Number.isInteger(note.round) && note.round > 0 ? note.round : 1) : 0);
+/** How many rewrites this draft has had. A note from before the count was kept is one. */
+export const rewritesSpent = (item) => Math.max(roundOf(item?.critique?.rewrite), roundOf(item?.captionBy?.afterJudge));
+
+/**
+ * Who can write this draft's words again, or null: `planner` (captions/after-judge.mjs: a planner's reel or carousel
+ * whose caption is still the model's own), `by-hand` (captions/by-hand.mjs: any other reel), `photo` (rewrite-drafts.mjs).
+ * A daily story has no caption, and a carousel made by hand has its words on its slides.
+ */
+export function writerOf(item) {
+  if (!item || typeof item !== 'object' || item.approval || typeof item.body !== 'string') return null;
+  if (plannerMade(item)) return (isReelItem(item) || item.mediaKind === 'carousel') && item.captionBy?.bodyHash === bodyHash(item.body) ? 'planner' : null;
+  if (isReelItem(item)) return 'by-hand';
+  return !hasOwnLane(item) && item.critique !== null && typeof item.critique === 'object' ? 'photo' : null;
+}
+
+/** The judge's verdict on exactly these words, or null. `signed`: only one the sign step signed counts (the default; the rewrite step of the same run reads it before it is signed). */
+function verdictOn(item, signed) {
+  const judge = item?.critique?.judge;
+  if (!judge || typeof judge !== 'object' || judge.model !== JUDGE_MODEL || judge.bodyHash !== bodyHash(judgedContent(item))) return null;
+  if (signed && (typeof judge.sig !== 'string' || judge.sig === '' || !judge.review)) return null;
+  return judge;
+}
+
+const answer = (remedy, cause, why = '') => ({ remedy, cause, why });
+
+/**
+ * `{ remedy, cause, why }` for one draft. `reasons` are the judge's written reasons by dimension, when this run has
+ * them (they are never committed); without them a hold on the pictures cannot be told from one on the words, and the
+ * rewrite is tried. `signed: false` is for the rewrite step, which runs before the sign step of its own run.
+ */
+export function remedyOf(item, { reasons = {}, signed = true } = {}) {
+  if (item?.approval) return answer('none', 'approved');
+  const judge = verdictOn(item, signed);
+  if (!judge) return answer('none', 'no-verdict');
+  const strict = strictReview(item);
+  const low = lowOf(judge);
+  const peer = judge.review ? failedPeerChecks(judge, { strict }) : [];
+  if (low.length === 0 && peer.length === 0) return answer('none', 'passed');
+  const repeat = heldAsRepeat(item);
+  if (repeat) return answer('replace', 'duplicate', repeat);
+  const pictures = heldOnPictures(item, reasons);
+  if (pictures) return answer('replace', 'pictures', pictures);
+  // A strict piece judged before its facts were checked is judged once more (judge-target.mjs needsFactsJudge), not rewritten.
+  if (strict && !judge.review?.facts) return answer('none', 'facts-unchecked');
+  const writer = writerOf(item);
+  if (!writer) return answer('replace', 'no-writer', item.mediaKind === 'story' ? 'the words of a story are drawn on its picture' : 'nothing here can write these words again');
+  if (rewritesSpent(item) >= MAX_REWRITES) return answer('replace', 'rewrites-spent', `still held after ${MAX_REWRITES} rewrites`);
+  const facts = peer.find((p) => p.check === 'facts' && judge.review.facts?.supported === false);
+  return answer('rewrite', facts ? 'facts' : 'words', facts ? facts.why : [...low.map((d) => `${d} ${judge.scores?.[d]}`), ...peer.map((p) => `${p.check}: ${p.why}`)].join(' | '));
+}
+
+/** For the sweep and the judge workflow: a signed, held verdict that a rewrite can still answer. */
+export const needsRescue = (item) => remedyOf(item).remedy === 'rewrite';

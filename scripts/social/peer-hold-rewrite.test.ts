@@ -93,7 +93,7 @@ describe('the rewrite pass on a peer-review hold', () => {
     const claude = async () => { throw new Error('no call expected'); };
     expect((await rewriteItem(draft(review()), { claude, now })).outcome).toMatchObject({ status: 'skipped', reason: 'no failing judge record to rewrite from' });
     const spent = draft(NOT_ENGAGING);
-    (spent.critique as Record<string, unknown>).rewrite = { model: JUDGE_MODEL };
+    (spent.critique as Record<string, unknown>).rewrite = { model: JUDGE_MODEL, round: 2 };
     expect((await rewriteItem(spent, { claude, now })).outcome).toMatchObject({ status: 'skipped', reason: expect.stringMatching(/cap is spent/) });
   });
 

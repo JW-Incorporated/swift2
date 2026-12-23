@@ -68,6 +68,14 @@ stretch has the same shape: how long, and what she made or released in it.
   feels, one song from the card and one moment from a stored story of those months, in the
   first person. No "the site files", "in those months" or "the bar shows", and no list of
   tour facts. The length may appear once, in passing, and must agree with the film.
+- **When the reviewer holds a series reel** (2026-12-23, `docs/decisions.md`): the film stays
+  as it is and the caption is written again by the judge workflow, at most twice, and judged
+  again at the same strict bar each time (`scripts/social/captions/by-hand.mjs`). Only the
+  lines before the fixed ending change; the page line, the fan-made label and the tags are
+  put back by code. The rules above bind the rewrite, and code refuses one that names a
+  person the caption did not name, states a number that is in none of the chapter's sources,
+  speaks of a break-up, of blame or of whom a song is about, or calls a single stretch "a
+  blank space". The approved caption is still what the reel opens with.
 - A story's other photo is shown by its library id (`picture`), never by changing the
   story's card. A tall photo may be shown whole (`whole: true`), so the card's crop does
   not cut off her face; a wide one is not, since the card would leave a gap under it.

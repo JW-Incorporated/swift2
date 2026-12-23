@@ -1,6 +1,7 @@
-// One new caption for a planner's reel or carousel that the judge refused, written with the judge's reasons for the
-// same film or slides. Called by rewrite-drafts.mjs in the rewrite step of social-draft-judge.yml, whose second judge
-// pass then scores it; a second refusal ends the draft as before. Writes no score and no approval.
+// A new caption for a planner's reel or carousel that the judge refused, written with the judge's reasons for the
+// same film or slides. Called by rewrite-drafts.mjs in the rewrite steps of social-draft-judge.yml, whose next judge
+// pass then scores it. At most MAX_REWRITES in a draft's life (lib/rescue-plan.mjs, docs/decisions.md 2026-12-23);
+// after that the rescue job takes over. Writes no score and no approval.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { callClaude } from '../../lib/claude-call.mjs';
@@ -9,6 +10,7 @@ import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { isCarouselItem } from '../lib/carousel-item.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, bodyHash } from '../lib/judge-rubric.mjs';
 import { plannerMade } from '../lib/made-by.mjs';
+import { MAX_REWRITES, heldOnPictures, rewritesSpent } from '../lib/rescue-plan.mjs';
 import { peerHoldLines, peerHoldName } from '../lib/rewrite-reasons.mjs';
 import { readItems } from '../lib/piece-memory.mjs';
 import { loadArchive } from '../links/stories.mjs';
@@ -17,10 +19,8 @@ import { budgetOf, unwritten, withCaption, writeCaption } from './write.mjs';
 import { recentCaptions } from './recent.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-/** Two calls at most, once in the life of a draft. */
+/** Two calls at most for one rewrite. */
 export const TRIES = 2;
-/** What is wrong with the pictures themselves (reel-judge.mjs): no caption mends that. */
-const NOT_THE_WORDS = /^(?:framesReadable|onScreenTextMatches|noSiteError) failed/;
 
 /** Is this the kind of piece whose caption a model wrote, and still the model's own words, with no approval on it? Only then may it be written again. */
 export const mayRewrite = (item) => plannerMade(item) && needsCaption(item) && Boolean(item.captionBy) && unwritten(item) === null && !item.approval;
@@ -38,8 +38,8 @@ export async function rewriteAfterJudge(item, { reasons = {}, peer = [], claude 
   const failed = JUDGE_DIMENSIONS.filter((d) => Number.isInteger(scores[d]) && scores[d] < JUDGE_MIN_SCORE);
   // `peer`: what the peer review held back and new words can mend (lib/rewrite-reasons.mjs).
   if (!failed.length && !peer.length) return same('skipped', 'no failing judge record to rewrite from');
-  if (item.captionBy.afterJudge) return same('skipped', 'already rewritten once — the one-rewrite cap is spent');
-  if (failed.some((d) => NOT_THE_WORDS.test(reasons[d] ?? ''))) return same('skipped', 'the judge refused the pictures, and no caption mends that');
+  if (rewritesSpent(item) >= MAX_REWRITES) return same('skipped', `already rewritten ${MAX_REWRITES} times: the rewrite cap is spent`);
+  if (heldOnPictures(item, reasons)) return same('skipped', 'the judge refused the pictures, and no caption mends that');
   let written;
   try {
     const with_ = await around(now().getTime());
@@ -52,7 +52,7 @@ export async function rewriteAfterJudge(item, { reasons = {}, peer = [], claude 
     return same('invalid', err.message);
   }
   if (written.status !== 'ok') return same('rejected', written.why);
-  const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed: [...failed, ...peer.map(peerHoldName)] } } });
+  const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed: [...failed, ...peer.map(peerHoldName)], round: rewritesSpent(item) + 1 } } });
   delete next.critique; // its scores were for the old words
   return { item: next, outcome: { status: 'ok', failed: [...failed, ...peer.map(peerHoldName)], changes: 'a new caption for the same pictures' } };
 }
