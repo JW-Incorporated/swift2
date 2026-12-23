@@ -4,72 +4,26 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { addDays } from '@/lib/longlive/daily-game';
-import { DAILY_STORAGE_KEY, parseSave, type DailyPuzzle } from '@/lib/longlive/daily-game-state';
+import { DAILY_STORAGE_KEY } from '@/lib/longlive/daily-game-state';
 import { TestHostProvider } from '@/lib/test-host';
-import { DailyGame, puzzleFor } from './DailyGame';
+import { DailyGame } from './DailyGame';
+import {
+  ANSWER,
+  DAYS,
+  TITLES,
+  TODAY,
+  arrange,
+  card,
+  check,
+  mount,
+  noon,
+  stored,
+  swap,
+  titles,
+} from './daily-test-kit';
 
 // The board, driven the way a player drives it, on an injected clock: no test reads the real one.
-
-const TODAY = '2027-01-06';
-const TITLES = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo'];
-
-function puzzle(day: string, number: number): DailyPuzzle {
-  const slugs = TITLES.map((title) => `${title.toLowerCase()}-${number}`);
-  return {
-    day,
-    number,
-    difficulty: 'medium',
-    cards: TITLES.map((title, i) => ({
-      slug: slugs[i]!,
-      title: `${title} ${number}`,
-      tag: 'Music',
-      dateLabel: `October ${i + 1}, 2014`,
-      eraName: '1989',
-      href: `/story/${slugs[i]}`,
-      theme: { '--era-bg': '#101820' },
-    })),
-    // Charlie, Alpha, Echo, Bravo, Delta
-    start: [2, 0, 4, 1, 3].map((i) => slugs[i]!),
-  };
-}
-
-const PUZZLES = [-1, 0, 1, 2].map((offset) => puzzle(addDays(TODAY, offset), 15 + offset));
-
-/** Noon on `day`, local time: the component reads the player's own calendar day. */
-const noon = (day: string) => {
-  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
-  return new Date(y, m - 1, d, 12, 0, 0);
-};
-
-function mount(clock: { day: string } = { day: TODAY }) {
-  const now = () => noon(clock.day);
-  return render(
-    <TestHostProvider>
-      <DailyGame puzzles={PUZZLES} now={now} />
-    </TestHostProvider>,
-  );
-}
-
-const board = () =>
-  screen.getAllByRole('listitem').filter((li) => li.querySelector('.text-pretty'));
-const titles = () => board().map((li) => li.querySelector('.text-pretty')?.textContent);
-const card = (title: string) => screen.getByRole('button', { name: new RegExp(`: ${title}$`) });
-const check = () => screen.getByRole('button', { name: /Check the order/ });
-const swap = (a: string, b: string) => {
-  fireEvent.click(card(a));
-  fireEvent.click(card(b));
-};
-/** Arrange the board top to bottom with swaps, skipping places already right. */
-function arrange(order: string[]) {
-  order.forEach((title, i) => {
-    const now = titles();
-    if (now[i] !== title) swap(now[i]!, title);
-  });
-  expect(titles()).toEqual(order);
-}
-const stored = () => parseSave(window.localStorage.getItem(DAILY_STORAGE_KEY));
-const ANSWER = TITLES.map((title) => `${title} 15`);
+// What happens when the day turns is in DailyGame.days.test.tsx.
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -79,7 +33,7 @@ describe('the daily board', () => {
   it('renders no moment on the server: the visitor’s day is only known in the browser', () => {
     const html = renderToStaticMarkup(
       <TestHostProvider>
-        <DailyGame puzzles={PUZZLES} now={() => noon(TODAY)} />
+        <DailyGame days={DAYS} now={() => noon(TODAY)} />
       </TestHostProvider>,
     );
     expect(html).not.toContain('Alpha');
@@ -92,6 +46,17 @@ describe('the daily board', () => {
     expect(titles()).toEqual(['Charlie 15', 'Alpha 15', 'Echo 15', 'Bravo 15', 'Delta 15']);
     expect(document.body.textContent).not.toMatch(/October \d|1989/);
     expect(document.querySelector('a[href^="/story/"]')).toBeNull();
+  });
+
+  it('is sent, and keeps on the device, nothing that reads as the answer until the day is over', () => {
+    const sent = JSON.stringify(DAYS);
+    expect(sent).not.toMatch(/Alpha|Bravo|October|1989|\/story\//);
+    mount();
+    arrange(['Alpha 15', 'Charlie 15', 'Bravo 15', 'Echo 15', 'Delta 15']);
+    fireEvent.click(check());
+    const held = window.localStorage.getItem(DAILY_STORAGE_KEY) ?? '';
+    expect(held).toContain('Alpha 15');
+    expect(held).not.toMatch(/October|1989|\/story\//);
   });
 
   it('swaps two tapped moments, and a second tap on the same one puts it down', () => {
@@ -211,52 +176,10 @@ describe('the daily board', () => {
     expect(stored().stats.played).toBe(1);
   });
 
-  it('turns to the next day’s puzzle at the player’s midnight, and the streak carries', () => {
-    const clock = { day: TODAY };
-    mount(clock);
-    arrange(ANSWER);
-    fireEvent.click(check());
-    expect(screen.getByText('Solved in 1 of 4')).toBeInTheDocument();
-
-    clock.day = addDays(TODAY, 1);
-    act(() => {
-      document.dispatchEvent(new Event('visibilitychange'));
-    });
-    expect(screen.getByText(/No\. 16 · Thursday/)).toBeInTheDocument();
-    arrange(TITLES.map((title) => `${title} 16`));
-    fireEvent.click(check());
-    expect(stored().stats).toMatchObject({ played: 2, wins: 2, streak: 2, best: 2 });
-  });
-
-  it('says a new puzzle is out when the day turns to one the page was never sent', () => {
-    const clock = { day: TODAY };
-    mount(clock);
-    clock.day = addDays(TODAY, 5);
-    act(() => {
-      document.dispatchEvent(new Event('visibilitychange'));
-    });
-    expect(screen.getByRole('link', { name: 'Load today’s five' })).toHaveAttribute(
-      'href',
-      '/daily',
-    );
-    expect(titles()[0]).toBe('Charlie 15');
-  });
-
-  it('gives a device whose clock is far off the nearest puzzle, with no nagging', () => {
-    mount({ day: addDays(TODAY, 400) });
-    expect(screen.getByText(/No\. 17 ·/)).toBeInTheDocument();
-    act(() => {
-      document.dispatchEvent(new Event('visibilitychange'));
-    });
-    expect(screen.queryByRole('link', { name: 'Load today’s five' })).toBeNull();
-    expect(puzzleFor(PUZZLES, '2020-01-01')?.number).toBe(14);
-    expect(puzzleFor([], TODAY)).toBeUndefined();
-  });
-
   it('says so when there is no puzzle at all', () => {
     render(
       <TestHostProvider>
-        <DailyGame puzzles={[]} now={() => noon(TODAY)} />
+        <DailyGame days={[]} now={() => noon(TODAY)} />
       </TestHostProvider>,
     );
     expect(screen.getByText(/No puzzle today/)).toBeInTheDocument();

@@ -6,7 +6,6 @@ import {
   DAILY_GAME_PATH,
   DAILY_MAX_TRIES,
   DIFFICULTY_LABEL,
-  dayNumber,
   localDayKey,
   weekdayName,
 } from '@/lib/longlive/daily-game';
@@ -15,42 +14,43 @@ import {
   alreadyTried,
   dayStatus,
   openDay,
+  openSealedDay,
   parseSave,
+  puzzleFor,
   submitTry,
   swapCards,
-  type DailyPuzzle,
   type DailySave,
+  type SealedDay,
 } from '@/lib/longlive/daily-game-state';
 import { BoardSkeleton, DailyCard, focusRing } from './DailyCard';
 import { DailyResult } from './DailyResult';
 import { TryRows, describeRow } from './marks';
 
-// Long Story Short, the board (docs/specs/2026-12-23-daily-game.md). The server sends the
-// puzzles for the days around now; this picks the visitor's own calendar day, keeps the board
-// and the record in localStorage, and never talks to a server again: it plays offline.
-
-/** The puzzle for `today`, else the nearest day the server sent (a device whose clock is far off). */
-export function puzzleFor(puzzles: DailyPuzzle[], today: string): DailyPuzzle | undefined {
-  const distance = (puzzle: DailyPuzzle) => Math.abs(dayNumber(puzzle.day) - dayNumber(today));
-  return [...puzzles].sort((a, b) => distance(a) - distance(b))[0];
-}
+// Long Story Short, the board (docs/specs/2026-12-23-daily-game.md). The server sends a sealed
+// puzzle for each day that is "today" somewhere; this opens the one for the visitor's own
+// calendar day, keeps the board and the record in localStorage, and never talks to a server
+// again: it plays offline. It holds no answer: a try is marked from per-card checks, and the
+// dates open with the true order as their key (lib/longlive/daily-game-seal.ts).
 
 export interface DailyGameProps {
-  puzzles: DailyPuzzle[];
+  /** The sealed days the server sent (`dailySealedWindow`). */
+  days: SealedDay[];
   /** The clock. Injected by tests; the browser's own otherwise. */
   now?: () => Date;
 }
 
 const browserNow = () => new Date();
 
-export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
+export function DailyGame({ days, now = browserNow }: DailyGameProps) {
   const host = useHost();
   const storage = host.storage.local;
   // Null until mounted: the server cannot know the visitor's day or what their device holds.
   const [save, setSave] = useState<DailySave | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  const [newDayWaiting, setNewDayWaiting] = useState(false);
+  /** The visitor's day, once it has moved past the board on screen. */
+  const [newDay, setNewDay] = useState<string | null>(null);
+  const listRef = useRef<HTMLOListElement>(null);
   const cardRefs = useRef(new Map<string, HTMLElement>());
   const tops = useRef(new Map<string, number>());
   const refocus = useRef<string | null>(null);
@@ -71,35 +71,34 @@ export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
     [show, storage],
   );
 
-  // Open the visitor's day on mount, and again when their calendar day changes under an open
-  // tab. A board the device already holds for a day always wins over the one the server sent.
+  // Open the visitor's day once, on mount: the board the device already holds if it is for
+  // that day or a later one, else a fresh board. After that the board on screen is never
+  // changed under the player. When their calendar day moves on, a notice offers the new one.
   useEffect(() => {
-    const open = () => {
+    const check = () => {
       const today = localDayKey(now());
-      mountDay.current ??= today;
-      const showing = saveRef.current?.progress?.puzzle.day;
-      if (showing === today) return;
-      const held = parseSave(storage.get(DAILY_STORAGE_KEY));
-      if (held.progress?.puzzle.day === today) return show(held);
-      const puzzle = puzzleFor(puzzles, today);
-      if (!puzzle) return saveRef.current ? undefined : show(held);
-      if (showing === puzzle.day) return;
-      if (showing && puzzle.day !== today) {
-        // Midnight passed and the server never sent the new day (a tab open for days).
-        if (today !== mountDay.current) setNewDayWaiting(true);
+      if (!saveRef.current) {
+        mountDay.current = today;
+        const held = parseSave(storage.get(DAILY_STORAGE_KEY));
+        const puzzle = puzzleFor(days, today);
+        const opened = puzzle ? openDay(held, puzzle) : held;
+        if (opened === held) show(held);
+        else commit(opened);
         return;
       }
-      commit(openDay(held, puzzle));
-      setSelected(null);
+      const showing = saveRef.current.progress?.puzzle.day;
+      // Only a day that turned while the page was open: a device whose clock is far off was
+      // given the nearest puzzle on purpose, and is not nagged about it.
+      if (showing !== undefined && today > showing && today !== mountDay.current) setNewDay(today);
     };
-    open();
-    const timer = window.setInterval(open, 30_000);
-    document.addEventListener('visibilitychange', open);
+    check();
+    const timer = window.setInterval(check, 30_000);
+    document.addEventListener('visibilitychange', check);
     return () => {
       window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', open);
+      document.removeEventListener('visibilitychange', check);
     };
-  }, [commit, now, puzzles, show, storage]);
+  }, [commit, days, now, show, storage]);
 
   const progress = save?.progress;
   const orderKey = progress?.order.join('|') ?? '';
@@ -107,8 +106,10 @@ export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
   // A swapped card slides to its new row instead of jumping there.
   useLayoutEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    // Measured from the list, so a notice appearing above the board is not taken for a move.
+    const base = listRef.current?.getBoundingClientRect().top ?? 0;
     for (const [slug, el] of cardRefs.current) {
-      const top = el.getBoundingClientRect().top + window.scrollY;
+      const top = el.getBoundingClientRect().top - base;
       const before = tops.current.get(slug);
       tops.current.set(slug, top);
       if (before === undefined || before === top || reduce || typeof el.animate !== 'function')
@@ -165,6 +166,19 @@ export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
     return null;
   };
 
+  // The new day's puzzle, when the server sent it with this page: it can then start with no
+  // network. Otherwise the notice is a link that loads the page again.
+  const nextSealed = newDay ? days.find((day) => day.day === newDay) : undefined;
+  const startNewDay = () => {
+    const puzzle = nextSealed ? openSealedDay(nextSealed) : undefined;
+    const opened = puzzle ? openDay(save, puzzle) : save;
+    if (opened === save) return window.location.assign(DAILY_GAME_PATH);
+    commit(opened);
+    setSelected(null);
+    setNewDay(null);
+    setAnnouncement(`Puzzle ${puzzle?.number ?? ''} is ready.`);
+  };
+
   const submit = () => {
     const next = submitTry(save);
     if (next === save || !next.progress) return;
@@ -188,15 +202,26 @@ export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
         {announcement}
       </p>
 
-      {newDayWaiting && (
+      {newDay && (
         <p
+          role="status"
           className="mt-4 rounded-xl border p-3 text-center text-sm"
           style={{ borderColor: 'var(--era-accent)' }}
         >
           A new puzzle is out.{' '}
-          <a href={DAILY_GAME_PATH} className={`underline underline-offset-4 ${focusRing}`}>
-            Load today’s five
-          </a>
+          {nextSealed ? (
+            <button
+              type="button"
+              onClick={startNewDay}
+              className={`underline underline-offset-4 ${focusRing}`}
+            >
+              {status.done ? 'Play today’s five' : 'Leave this one and play today’s five'}
+            </button>
+          ) : (
+            <a href={DAILY_GAME_PATH} className={`underline underline-offset-4 ${focusRing}`}>
+              Load today’s five
+            </a>
+          )}
         </p>
       )}
 
@@ -214,7 +239,7 @@ export function DailyGame({ puzzles, now = browserNow }: DailyGameProps) {
           <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent-text)]">
             Earliest
           </p>
-          <ol className="mt-2 list-none space-y-2 p-0">
+          <ol ref={listRef} className="mt-2 list-none space-y-2 p-0">
             {progress.order.map((slug, index) => {
               const card = bySlug.get(slug);
               if (!card) return null;

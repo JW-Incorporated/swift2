@@ -1,8 +1,8 @@
 // Long Story Short, the daily game at `/daily` (docs/specs/2026-12-23-daily-game.md): five
 // moments from the vault, shuffled; the player puts them in order, earliest first.
 //
-// This file is the rules, and nothing else: which day it is, which five moments a day gets,
-// how a guess is marked and what the share text says. It is dependency-free on purpose. The
+// This file is the rules, and nothing else: which day it is, which five moments a day gets
+// and how a guess is marked. It is dependency-free on purpose. The
 // client component imports it, so it must not reach the vault (`daily-game-pool.ts` does that,
 // on the server), and no function here reads the clock: the day is always passed in.
 
@@ -87,8 +87,10 @@ export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
 /** What the picker needs to know about a moment. Built from the vault by `daily-game-pool.ts`. */
 export interface PoolMoment {
   slug: string;
-  /** `YYYY-MM-DD`. A month-only date is its first day; every gap below is wider than a month. */
+  /** `YYYY-MM-DD`. A date the vault only states to the month is that month's first day. */
   date: string;
+  /** The vault states the month, not the day. */
+  monthOnly?: boolean;
   eraId: string;
   /** A landmark: the vault marks it `defining` or `notable`. */
   landmark: boolean;
@@ -109,19 +111,33 @@ interface Rule {
   minGapDays: number;
   /** At most this many moments from one era. */
   perEra?: number;
-  /** Only moments within this many days of the first pick. */
-  windowDays?: number;
+  /** Only moments within this many days of the day's first pick, before or after it. */
+  withinDaysOfFirst?: number;
   landmarksOnly?: boolean;
 }
 
 export const DAILY_RULES: Record<Difficulty, Rule> = {
   easy: { minGapDays: 365, perEra: 1, landmarksOnly: true },
   medium: { minGapDays: 120, perEra: 2 },
-  hard: { minGapDays: 45, windowDays: 540 },
+  // 540 days is 18 months: every card is within 18 months of the first, so the five can span
+  // three years at the very most.
+  hard: { minGapDays: 45, withinDaysOfFirst: 540 },
 };
 
 /** The rule every day can fall back to if its own cannot find five. */
 const LAST_RESORT: Rule = { minGapDays: 45 };
+
+/**
+ * Whether the vault's dates say which of two moments came first. They do not when both are on
+ * the same day, or when one is only dated to a month and the other falls in that month. Every
+ * rule's gap is wider than a month, so this never decides a pick today; it is here so that no
+ * later rule can deal a pair nobody could order.
+ */
+export function orderIsKnown(a: PoolMoment, b: PoolMoment): boolean {
+  if (a.date === b.date) return false;
+  const sameMonth = a.date.slice(0, 7) === b.date.slice(0, 7);
+  return !(sameMonth && (a.monthOnly === true || b.monthOnly === true));
+}
 
 function pickWith(ranked: PoolMoment[], rule: Rule): PoolMoment[] {
   const candidates = rule.landmarksOnly ? ranked.filter((m) => m.landmark) : ranked;
@@ -131,8 +147,14 @@ function pickWith(ranked: PoolMoment[], rule: Rule): PoolMoment[] {
   const picked: PoolMoment[] = [];
   for (const moment of candidates) {
     const day = dayNumber(moment.date);
-    if (rule.windowDays !== undefined && Math.abs(day - anchorDay) > rule.windowDays) continue;
+    if (
+      rule.withinDaysOfFirst !== undefined &&
+      Math.abs(day - anchorDay) > rule.withinDaysOfFirst
+    ) {
+      continue;
+    }
     if (picked.some((p) => Math.abs(dayNumber(p.date) - day) < rule.minGapDays)) continue;
+    if (picked.some((p) => !orderIsKnown(p, moment))) continue;
     if (
       rule.perEra !== undefined &&
       picked.filter((p) => p.eraId === moment.eraId).length >= rule.perEra
@@ -146,6 +168,7 @@ function pickWith(ranked: PoolMoment[], rule: Rule): PoolMoment[] {
 }
 
 export interface DailyPick {
+  /** The rule the five were really drawn under: the weekday's own, or the one it fell back to. */
   difficulty: Difficulty;
   /** The five slugs, earliest first: the answer. */
   answer: string[];
@@ -159,18 +182,26 @@ export const DAILY_BLOCK_DAYS = 14;
 // Plain code-unit order: the same on every engine, which a locale comparison is not.
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-function pickFor(
-  pool: PoolMoment[],
-  dayKey: string,
-  resting: Set<string>,
-): PoolMoment[] | undefined {
+interface Drawn {
+  picked: PoolMoment[];
+  difficulty: Difficulty;
+}
+
+function pickFor(pool: PoolMoment[], dayKey: string, resting: Set<string>): Drawn | undefined {
   const rank = new Map(pool.map((m) => [m.slug, hash(`${dayKey}|${m.slug}`)]));
   const ranked = pool
     .filter((m) => !resting.has(m.slug))
     .sort((a, b) => (rank.get(a.slug) ?? 0) - (rank.get(b.slug) ?? 0) || byText(a.slug, b.slug));
-  for (const rule of [DAILY_RULES[difficultyFor(dayKey)], DAILY_RULES.medium, LAST_RESORT]) {
+  const own = difficultyFor(dayKey);
+  // The last resort has no theme of its own: it is labelled as the midweek mix it resembles.
+  const tries: [Rule, Difficulty][] = [
+    [DAILY_RULES[own], own],
+    [DAILY_RULES.medium, 'medium'],
+    [LAST_RESORT, 'medium'],
+  ];
+  for (const [rule, difficulty] of tries) {
     const picked = pickWith(ranked, rule);
-    if (picked.length === DAILY_CARD_COUNT) return picked;
+    if (picked.length === DAILY_CARD_COUNT) return { picked, difficulty };
   }
   return undefined;
 }
@@ -181,14 +212,14 @@ function drawRun(
   from: number,
   to: number,
   resting: Set<string>,
-): PoolMoment[] | undefined {
-  let picked: PoolMoment[] | undefined;
+): Drawn | undefined {
+  let drawn: Drawn | undefined;
   for (let day = from; day <= to; day += 1) {
     const dayKey = new Date(day * DAY_MS).toISOString().slice(0, 10);
-    picked = pickFor(pool, dayKey, resting) ?? pickFor(pool, dayKey, new Set());
-    for (const m of picked ?? []) resting.add(m.slug);
+    drawn = pickFor(pool, dayKey, resting) ?? pickFor(pool, dayKey, new Set());
+    for (const m of drawn?.picked ?? []) resting.add(m.slug);
   }
-  return picked;
+  return drawn;
 }
 
 /**
@@ -202,19 +233,24 @@ function drawRun(
  * pool, so the one before and the one after cannot share a card. A day therefore depends on at
  * most the thirteen days before it, never on every day since the launch. Undefined when the
  * pool cannot yield five moments under any rule.
+ *
+ * The no-repeat promise holds for a pool that stays as it is through the fortnight. Each day is
+ * drawn from the pool of that day, so a story that joins or leaves mid-fortnight can change
+ * what an earlier day is taken to have drawn, and a card can then come back early. The pool
+ * rules (`daily-game-pool.ts`) keep that rare: a story joins only a week after it went live.
  */
 export function pickDailyMoments(pool: PoolMoment[], dayKey: string): DailyPick | undefined {
   const day = dayNumber(dayKey);
   // 1970-01-05 (day 4) was a Monday.
   const block = Math.floor((day - 4) / DAILY_BLOCK_DAYS);
   const half = pool.filter((m) => hash(m.slug) % 2 === ((block % 2) + 2) % 2);
-  const picked =
+  const drawn =
     drawRun(half, block * DAILY_BLOCK_DAYS + 4, day, new Set()) ?? pickFor(pool, dayKey, new Set());
-  if (!picked) return undefined;
-  const answer = [...picked]
+  if (!drawn) return undefined;
+  const answer = [...drawn.picked]
     .sort((a, b) => byText(a.date, b.date) || byText(a.slug, b.slug))
     .map((m) => m.slug);
-  return { difficulty: difficultyFor(dayKey), answer, start: startOrder(answer, dayKey) };
+  return { difficulty: drawn.difficulty, answer, start: startOrder(answer, dayKey) };
 }
 
 /** A seeded shuffle of the answer in which no card sits in its own place. */
@@ -231,6 +267,11 @@ export function startOrder(answer: string[], dayKey: string): string[] {
 /** `hit`: in its place. `near`: one place away. `miss`: further. */
 export type Mark = 'hit' | 'near' | 'miss';
 
+/**
+ * Marking with the answer in the open: the rule itself. The browser is never given the answer;
+ * it marks from per-card checks (`markByChecks` in daily-game-seal.ts), which the tests hold to
+ * this function for every order.
+ */
 export function markGuess(guess: string[], answer: string[]): Mark[] {
   return guess.map((slug, i) => {
     const at = answer.indexOf(slug);
@@ -241,38 +282,4 @@ export function markGuess(guess: string[], answer: string[]): Mark[] {
 
 export function isSolved(marks: Mark[] | undefined): boolean {
   return marks !== undefined && marks.length > 0 && marks.every((mark) => mark === 'hit');
-}
-
-export const MARK_EMOJI: Record<Mark, string> = { hit: '🟩', near: '🟨', miss: '⬛' };
-
-/** What a result is called. Song titles, never a line from one. */
-export function resultTitle(tries: number | null): string {
-  if (tries === null) return 'Begin Again';
-  return (
-    ['Mastermind', 'Fearless', 'Daylight', 'Out of the Woods'][tries - 1] ?? 'Out of the Woods'
-  );
-}
-
-export function scoreLine(tries: number | null): string {
-  return `${tries ?? 'X'}/${DAILY_MAX_TRIES}`;
-}
-
-/**
- * The text a player shares: the puzzle's number, the score and one row of squares per try.
- * It names no moment and no date, so it cannot spoil the day for whoever reads it.
- */
-export function shareText(input: {
-  number: number;
-  rows: Mark[][];
-  url: string;
-  streak?: number;
-}): string {
-  const last = input.rows.at(-1);
-  const tries = isSolved(last) ? input.rows.length : null;
-  return [
-    `${DAILY_GAME_NAME} #${input.number} ${scoreLine(tries)}`,
-    ...input.rows.map((row) => row.map((mark) => MARK_EMOJI[mark]).join('')),
-    ...(input.streak && input.streak > 1 ? [`${input.streak}-day streak`] : []),
-    `Five Taylor Swift moments, one order (fan-made): ${input.url}`,
-  ].join('\n');
 }

@@ -14,15 +14,15 @@ import {
   localDayKey,
   markGuess,
   msUntilNextLocalDay,
+  orderIsKnown,
   pickDailyMoments,
   puzzleNumber,
-  resultTitle,
-  shareText,
   startOrder,
   utcDayKey,
   weekdayName,
   type PoolMoment,
 } from './daily-game';
+import { resultTitle, shareText } from './daily-game-share';
 
 // Every day in this file is written out or counted from one: nothing reads the wall clock, so
 // the suite gives the same answers on any date it is run.
@@ -123,11 +123,45 @@ describe('the day’s five moments', () => {
         expect(Math.max(...perEra.values())).toBeLessThanOrEqual(2);
       } else {
         const span = dayNumber(picked.at(-1)!.date) - dayNumber(picked[0]!.date);
-        expect(span).toBeLessThanOrEqual(2 * DAILY_RULES.hard.windowDays!);
+        expect(span).toBeLessThanOrEqual(2 * DAILY_RULES.hard.withinDaysOfFirst!);
       }
     }
   });
 
+  it('deals no pair the vault’s dates cannot order: the same day, or a month-only date in that month', () => {
+    const at = (date: string, monthOnly = false): PoolMoment => ({
+      slug: `${date}-${monthOnly}`,
+      date,
+      eraId: 'red',
+      landmark: false,
+      monthOnly,
+    });
+    expect(orderIsKnown(at('2014-11-01'), at('2014-11-01'))).toBe(false);
+    // "November 2014" is stored as the 1st: it could be any day of that month.
+    expect(orderIsKnown(at('2014-11-01', true), at('2014-11-20'))).toBe(false);
+    expect(orderIsKnown(at('2014-11-20'), at('2014-11-01', true))).toBe(false);
+    expect(orderIsKnown(at('2014-11-01', true), at('2014-10-31'))).toBe(true);
+    expect(orderIsKnown(at('2014-11-01', true), at('2014-12-01'))).toBe(true);
+    expect(orderIsKnown(at('2014-11-01'), at('2014-11-20'))).toBe(true);
+
+    // A pool where every date comes twice, and one in three is only dated to its month.
+    const twins = pool(300).flatMap((m, i) => [
+      { ...m, monthOnly: i % 3 === 0, date: i % 3 === 0 ? `${m.date.slice(0, 7)}-01` : m.date },
+      { ...m, slug: `${m.slug}-twin` },
+    ]);
+    const twinLookup = bySlug(twins);
+    for (let i = 0; i < 60; i += 1) {
+      const picked = pickDailyMoments(twins, addDays('2026-12-23', i))!.answer.map((slug) =>
+        twinLookup.get(slug)!,
+      );
+      for (const a of picked) {
+        for (const b of picked) if (a !== b) expect(orderIsKnown(a, b)).toBe(true);
+      }
+    }
+  });
+
+  // For a pool that stays as it is: a story that joins or leaves mid-fortnight can bring a card
+  // back early (see `pickDailyMoments`).
   it('never brings a moment back within a fortnight', () => {
     const lastSeen = new Map<string, number>();
     for (let i = 0; i < 400; i += 1) {
@@ -170,7 +204,8 @@ describe('the day’s five moments', () => {
   it('falls back to a looser rule before giving up, and gives up without five moments', () => {
     const few = pool(400).filter((m) => !m.landmark);
     const monday = pickDailyMoments(few, '2027-01-04');
-    expect(monday?.difficulty).toBe('easy');
+    // It says the rule it really used, not the weekday's own: no landmarks, so not "easy".
+    expect(monday?.difficulty).toBe('medium');
     expect(monday?.answer).toHaveLength(DAILY_CARD_COUNT);
     expect(pickDailyMoments(pool(4), '2027-01-04')).toBeUndefined();
     expect(pickDailyMoments([], '2027-01-04')).toBeUndefined();

@@ -8,13 +8,15 @@ import {
   addDays,
   dayNumber,
   difficultyFor,
+  orderIsKnown,
 } from './daily-game';
 import {
   DAILY_SETTLE_DAYS,
   dailyPool,
   dailyPuzzle,
-  dailyPuzzleWindow,
+  datePrecision,
   isDailyCandidate,
+  isSettled,
   quotedSpans,
   quotesOnlyTitles,
 } from './daily-game-pool';
@@ -27,6 +29,8 @@ import './vault-wiring';
 const DAYS = Array.from({ length: 441 }, (_, i) => addDays(DAILY_LAUNCH_DAY, i));
 const bySlug = new Map(stories().map((item) => [storyKey(item), item]));
 const puzzles = DAYS.map((day) => dailyPuzzle(day));
+const A_MONTH =
+  /^(January|February|March|April|May|June|July|August|September|October|November|December) /;
 
 describe('the daily pool', () => {
   it('is large, and holds enough landmarks for the easy days', () => {
@@ -44,6 +48,48 @@ describe('the daily pool', () => {
       expect(isIndexableStory(item), slug).toBe(true);
       expect(findStory(slug), slug).toEqual({ kind: 'story', item });
       expect(item.dateLabel, slug).toMatch(/\d{4}$/);
+      expect(item.dateLabel, slug).toMatch(A_MONTH);
+    }
+  });
+
+  it('takes a date to the day or to a named month, never a season or a part of a year', () => {
+    expect(datePrecision('October 30, 2012')).toBe('day');
+    expect(datePrecision('October 2012')).toBe('month');
+    for (const label of [
+      'Late 2014',
+      'Fall 2025',
+      'Spring 2009',
+      'Early 2020',
+      'Summer 2016',
+      '2012',
+      'Mid-October 2012',
+      'Octember 2012',
+      'October 30',
+    ]) {
+      expect(datePrecision(label), label).toBeUndefined();
+    }
+    const base = stories().find((item) => isDailyCandidate(item, DAILY_LAUNCH_DAY))!;
+    expect(
+      isDailyCandidate({ ...base, dateLabel: 'Late 2014', date: '2014-11-01' }, DAILY_LAUNCH_DAY),
+    ).toBe(false);
+    expect(
+      isDailyCandidate({ ...base, dateLabel: 'Fall 2025', date: '2025-10-01' }, DAILY_LAUNCH_DAY),
+    ).toBe(false);
+    // The vault's own season-dated stories are out of the pool on every day checked.
+    const seasonal = stories().filter((item) =>
+      /^(Late|Early|Mid|Fall|Spring|Summer|Winter|Autumn)\b/.test(item.dateLabel),
+    );
+    expect(seasonal.length).toBeGreaterThan(0);
+    for (const day of [DAYS[0]!, DAYS[220]!, DAYS[440]!]) {
+      const pool = new Set(dailyPool(day).map((m) => m.slug));
+      for (const item of seasonal) expect(pool.has(storyKey(item)), item.dateLabel).toBe(false);
+    }
+  });
+
+  it('marks a month-only date as such, so the picker can keep it apart from its own month', () => {
+    for (const moment of dailyPool(DAILY_LAUNCH_DAY)) {
+      const item = bySlug.get(moment.slug)!;
+      expect(moment.monthOnly, moment.slug).toBe(!/\d, \d{4}$/.test(item.dateLabel));
     }
   });
 
@@ -83,6 +129,29 @@ describe('the daily pool', () => {
       false,
     );
   });
+
+  it('needs a publish day from any story added after the launch: no stamp, no card', () => {
+    const day = '2027-06-20';
+    // A story that was in the vault at the launch with no publish day keeps its place.
+    const old = stories().find(
+      (item) => item.publishedOn === undefined && isDailyCandidate(item, DAILY_LAUNCH_DAY),
+    )!;
+    expect(isSettled(old, day)).toBe(true);
+    // The same story under a name the launch never saw: added later, and not stamped.
+    const added: ContentItem = {
+      ...old,
+      id: 'added-after-launch',
+      slug: 'a-story-added-after-the-launch',
+    };
+    expect(storyKey(added)).not.toBe(storyKey(old));
+    expect(isSettled(added, day)).toBe(false);
+    expect(isDailyCandidate(added, day)).toBe(false);
+    expect(isDailyCandidate(added, addDays(day, 400))).toBe(false);
+    // With its publish day it joins a week later, and not a day sooner.
+    const stamped = { ...added, publishedOn: '2027-06-10' };
+    expect(isDailyCandidate(stamped, '2027-06-16')).toBe(false);
+    expect(isDailyCandidate(stamped, '2027-06-17')).toBe(true);
+  });
 });
 
 describe('quoted words in a headline', () => {
@@ -108,13 +177,18 @@ describe('quoted words in a headline', () => {
 });
 
 describe('the puzzle of each day, launch day to 440 days on', () => {
-  it('exists every day, numbered from 1, with the weekday’s difficulty', () => {
+  it('exists every day, numbered from 1, labelled with the rule it was really drawn under', () => {
+    let own = 0;
     puzzles.forEach((puzzle, i) => {
       expect(puzzle, DAYS[i]).toBeDefined();
       expect(puzzle!.number).toBe(i + 1);
       expect(puzzle!.day).toBe(DAYS[i]);
-      expect(puzzle!.difficulty).toBe(difficultyFor(DAYS[i]!));
+      // The weekday's own rule, or the midweek mix it fell back to.
+      expect([difficultyFor(DAYS[i]!), 'medium']).toContain(puzzle!.difficulty);
+      if (puzzle!.difficulty === difficultyFor(DAYS[i]!)) own += 1;
     });
+    // Falling back is the exception.
+    expect(own).toBeGreaterThan(DAYS.length * 0.9);
   });
 
   it('is five stories in true date order, far enough apart that the vault’s dates settle it', () => {
@@ -129,6 +203,17 @@ describe('the puzzle of each day, launch day to 440 days on', () => {
       // on a fixed pool, so a content change can never fail it.)
       expect(Math.min(...gaps), puzzle!.day).toBeGreaterThanOrEqual(45);
     }
+  });
+
+  it('never deals two cards the vault’s dates cannot order: no shared day, no month-only date in a card’s month', () => {
+    puzzles.forEach((puzzle, i) => {
+      const moments = new Map(dailyPool(DAYS[i]!).map((m) => [m.slug, m]));
+      const picked = puzzle!.cards.map((card) => moments.get(card.slug)!);
+      for (const card of puzzle!.cards) expect(card.dateLabel, card.slug).toMatch(A_MONTH);
+      for (const a of picked) {
+        for (const b of picked) if (a !== b) expect(orderIsKnown(a, b), puzzle!.day).toBe(true);
+      }
+    });
   });
 
   it('gives each card its story page, its date and its era, and starts with none in place', () => {
@@ -177,27 +262,17 @@ describe('the puzzle of each day, launch day to 440 days on', () => {
     }));
     expect(dailyPuzzle(day, [...stories(), ...fresh])).toEqual(dailyPuzzle(day));
   });
-});
 
-describe('what the page is sent', () => {
-  it('is yesterday, today, tomorrow and the day after, by the injected clock', () => {
-    const now = new Date('2027-03-10T15:30:00Z');
-    expect(dailyPuzzleWindow(now).map((puzzle) => puzzle.day)).toEqual([
-      '2027-03-09',
-      '2027-03-10',
-      '2027-03-11',
-      '2027-03-12',
-    ]);
-    expect(dailyPuzzleWindow(now)).toEqual(dailyPuzzleWindow(new Date('2027-03-10T00:00:01Z')));
-  });
-
-  it('covers the calendar day of every timezone, and the midnight after it', () => {
-    // UTC-12 to UTC+14: a visitor's own date is the server's UTC date, the day before or the day after.
-    const now = new Date('2027-12-31T23:30:00Z');
-    const days = dailyPuzzleWindow(now).map((puzzle) => puzzle.day);
-    expect(days).toContain('2027-12-31');
-    expect(days).toContain('2028-01-01');
-    expect(days).toContain('2028-01-02');
-    expect(days).toContain('2027-12-30');
+  it('is not changed by stories added without a publish day, that day or any later one', () => {
+    const base = stories().find((item) => item.publishedOn === undefined)!;
+    const unstamped: ContentItem[] = Array.from({ length: 30 }, (_, i) => ({
+      ...base,
+      id: `unstamped-${i}`,
+      slug: `unstamped-story-${i}`,
+      date: addDays('2010-01-01', i * 150),
+    }));
+    for (const day of [DAYS[30]!, DAYS[300]!]) {
+      expect(dailyPuzzle(day, [...stories(), ...unstamped])).toEqual(dailyPuzzle(day));
+    }
   });
 });

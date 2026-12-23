@@ -5,7 +5,7 @@ import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
 import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { DailyGamePage } from '@/components/daily/DailyGamePage';
-import { dailyPuzzleWindow } from '@/lib/longlive/daily-game-pool';
+import { dailyPuzzle, dailySealedWindow } from '@/lib/longlive/daily-game-pool';
 import { TestHostProvider } from '@/lib/test-host';
 
 import Page, { metadata } from './page';
@@ -14,7 +14,7 @@ import Image, { alt, size } from './opengraph-image';
 // The page around the board. The clock is injected wherever a day matters; the one render of
 // `Page()` itself only checks words that are the same on every day.
 
-const puzzles = dailyPuzzleWindow(new Date('2027-03-10T12:00:00Z'));
+const days = dailySealedWindow(new Date('2027-03-10T12:00:00Z'));
 const html = (node: React.ReactNode) =>
   renderToStaticMarkup(<TestHostProvider>{node}</TestHostProvider>);
 
@@ -38,7 +38,7 @@ describe('the daily game page', () => {
   });
 
   it('says what it is in server HTML: the rules, fan-made, no account, and no lyric game', () => {
-    const page = html(<DailyGamePage puzzles={puzzles} />);
+    const page = html(<DailyGamePage days={days} />);
     expect(page).toContain('<h1');
     expect(page).toContain('Long Story Short');
     expect(page).toContain('fan-made');
@@ -49,10 +49,16 @@ describe('the daily game page', () => {
     expect(page.toLowerCase()).not.toContain('lyric');
   });
 
-  it('prints no moment of the day in the server HTML, so the answer is not in the page source order', () => {
-    const page = html(<DailyGamePage puzzles={puzzles} />);
-    for (const puzzle of puzzles) {
-      for (const card of puzzle.cards) expect(page).not.toContain(card.href);
+  it('prints no moment of any day it holds in the server HTML', () => {
+    // The markup only. What Next adds to the served page are the client component's props:
+    // lib/longlive/daily-game-sent.test.ts checks those, and e2e/daily-game.spec.ts checks the
+    // HTML a real server sends, script data included.
+    const page = html(<DailyGamePage days={days} />);
+    for (const { day } of days) {
+      for (const card of dailyPuzzle(day)!.cards) {
+        expect(page).not.toContain(card.href);
+        expect(page).not.toContain(card.dateLabel);
+      }
     }
   });
 

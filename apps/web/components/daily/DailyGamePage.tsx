@@ -3,7 +3,7 @@ import { vaultStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { SiteHeader, SkipLink, eyebrow, textLink } from '@/components/findable/shared';
 import { DAILY_GAME_NAME, DAILY_MAX_TRIES } from '@/lib/longlive/daily-game';
-import type { DailyPuzzle } from '@/lib/longlive/daily-game-state';
+import type { SealedDay } from '@/lib/longlive/daily-game-state';
 import { BLANK_SPACES_PATH } from '@/lib/longlive/findable-paths';
 import { DailyGame } from './DailyGame';
 import { MARK_COLOUR, MARK_WORD } from './marks';
@@ -18,7 +18,7 @@ const RULES: [keyof typeof MARK_WORD, string][] = [
   ['miss', 'it belongs two or more places away.'],
 ];
 
-export function DailyGamePage({ puzzles }: { puzzles: DailyPuzzle[] }) {
+export function DailyGamePage({ days }: { days: SealedDay[] }) {
   return (
     <div className="era-shell font-sans" style={vaultStyle()}>
       <SkipLink />
@@ -38,7 +38,7 @@ export function DailyGamePage({ puzzles }: { puzzles: DailyPuzzle[] }) {
           </header>
 
           <div className="mt-4 sm:mt-6">
-            <DailyGame puzzles={puzzles} />
+            <DailyGame days={days} />
             <noscript>
               <p className="era-card mt-4 rounded-2xl border p-5 text-center text-sm">
                 The game needs JavaScript to keep your board. Everything else on Long Live reads

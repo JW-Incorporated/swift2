@@ -1,5 +1,5 @@
 import type { Mark } from '@/lib/longlive/daily-game';
-import type { DailyCard as Card } from '@/lib/longlive/daily-game-state';
+import type { BoardCard } from '@/lib/longlive/daily-game-state';
 import { MARK_COLOUR, MARK_WORD } from './marks';
 
 // One row of the board: a moment to place. A card that is in place is locked (a plain box); any
@@ -12,7 +12,7 @@ const shell =
   'flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-[color:var(--era-ink)]';
 
 export interface DailyCardProps {
-  card: Card;
+  card: BoardCard;
   index: number;
   locked: boolean;
   /** The mark this card earned in this place on the last try; gone once it is moved. */

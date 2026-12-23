@@ -3,7 +3,7 @@ import { VAULT_THEME } from '@swift2/ui/reader/lib/theme';
 
 import { DailyGamePage } from '@/components/daily/DailyGamePage';
 import { DAILY_GAME_NAME, DAILY_GAME_PATH } from '@/lib/longlive/daily-game';
-import { dailyPuzzleWindow } from '@/lib/longlive/daily-game-pool';
+import { dailySealedWindow } from '@/lib/longlive/daily-game-pool';
 import { SITE_NAME } from '@/lib/longlive/page-meta';
 import '@/lib/longlive/vault-wiring';
 
@@ -33,5 +33,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DailyGamePage puzzles={dailyPuzzleWindow(new Date())} />;
+  return <DailyGamePage days={dailySealedWindow(new Date())} />;
 }

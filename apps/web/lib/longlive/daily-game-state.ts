@@ -1,13 +1,15 @@
+import { DAILY_MAX_TRIES, dayNumber, isSolved, type Difficulty, type Mark } from './daily-game';
+import { parsePuzzle, parseReveal } from './daily-game-parse';
+export { emptyStats, parseSave } from './daily-game-parse';
 import {
-  DAILY_CARD_COUNT,
-  DAILY_MAX_TRIES,
-  dayNumber,
-  isDayKey,
-  isSolved,
-  markGuess,
-  type Difficulty,
-  type Mark,
-} from './daily-game';
+  answerFromChecks,
+  boardKey,
+  makeChecks,
+  markByChecks,
+  revealKey,
+  seal,
+  unseal,
+} from './daily-game-seal';
 
 // What a player's device remembers of Long Story Short (docs/specs/2026-12-23-daily-game.md):
 // today's board and tries, and the running record. One localStorage key, never sent anywhere.
@@ -15,12 +17,17 @@ import {
 
 export const DAILY_STORAGE_KEY = 'longlive.daily.v1';
 
-/** One moment as a card. The date, era and link are only shown once the day is over. */
-export interface DailyCard {
+/** One moment as the player sees it while playing: a headline and its first tag, no date. */
+export interface BoardCard {
   slug: string;
   title: string;
-  /** "Music", "Fashion": the moment's first tag, shown while playing. */
+  /** "Music", "Fashion": the moment's first tag. */
   tag: string;
+}
+
+/** What is shown of a moment once the day is over. */
+export interface RevealCard {
+  slug: string;
   dateLabel: string;
   eraName: string;
   /** The story's own page. */
@@ -29,14 +36,87 @@ export interface DailyCard {
   theme: Record<string, string>;
 }
 
+/**
+ * A day's puzzle as the browser holds it. It does not say the order: `checks` can mark a try
+ * and `reveal` opens with the true order as its key (`daily-game-seal.ts`).
+ */
 export interface DailyPuzzle {
   day: string;
   number: number;
   difficulty: Difficulty;
+  /** The five cards in the order the player first sees. */
+  cards: BoardCard[];
+  seed: string;
+  /** For each card, the hash of the card in its true place. */
+  checks: Record<string, number>;
+  /** The five `RevealCard`s, earliest first, sealed. */
+  reveal: string;
+}
+
+/** One moment with everything the game ever shows of it. Server side only: see `toPuzzle`. */
+export type AnswerCard = BoardCard & RevealCard;
+
+/** A day's puzzle with its answer in the open. It never leaves the server: `toPuzzle` hides it. */
+export interface DailyAnswer {
+  day: string;
+  number: number;
+  /** The rule the five were really drawn under (`DailyPick.difficulty`). */
+  difficulty: Difficulty;
   /** Earliest first: the answer. */
-  cards: DailyCard[];
+  cards: AnswerCard[];
   /** The slugs in the order the player first sees. */
   start: string[];
+}
+
+/**
+ * The puzzle as a browser may hold it: the cards in their shuffled order with no date, a check
+ * per card to mark a try with, and the dates, eras and links sealed with the true order as the
+ * key (`daily-game-seal.ts`). Nothing in it reads as the answer.
+ */
+export function toPuzzle(answer: DailyAnswer): DailyPuzzle {
+  const order = answer.cards.map((card) => card.slug);
+  const bySlug = new Map(answer.cards.map((card) => [card.slug, card]));
+  const reveal: RevealCard[] = answer.cards.map(({ slug, dateLabel, eraName, href, theme }) => ({
+    slug,
+    dateLabel,
+    eraName,
+    href,
+    theme,
+  }));
+  return {
+    day: answer.day,
+    number: answer.number,
+    difficulty: answer.difficulty,
+    cards: answer.start.flatMap((slug) => {
+      const card = bySlug.get(slug);
+      return card ? [{ slug, title: card.title, tag: card.tag }] : [];
+    }),
+    ...makeChecks(answer.day, order),
+    reveal: seal(reveal, revealKey(answer.day, order)),
+  };
+}
+
+/** A day's puzzle as the server sends it: sealed whole, so the page source shows no headline. */
+export interface SealedDay {
+  day: string;
+  board: string;
+}
+
+export function sealDay(puzzle: DailyPuzzle): SealedDay {
+  return { day: puzzle.day, board: seal(puzzle, boardKey(puzzle.day)) };
+}
+
+/** Open a day the server sent. Undefined if it is damaged or is not the day it says it is. */
+export function openSealedDay(sealed: SealedDay): DailyPuzzle | undefined {
+  const puzzle = parsePuzzle(unseal(sealed.board, boardKey(sealed.day)));
+  return puzzle?.day === sealed.day ? puzzle : undefined;
+}
+
+/** The puzzle for `today`, else the nearest day the server sent (a device whose clock is far off). */
+export function puzzleFor(days: SealedDay[], today: string): DailyPuzzle | undefined {
+  const distance = (day: SealedDay) => Math.abs(dayNumber(day.day) - dayNumber(today));
+  const nearest = [...days].sort((a, b) => distance(a) - distance(b))[0];
+  return nearest ? openSealedDay(nearest) : undefined;
 }
 
 export interface DayProgress {
@@ -68,19 +148,6 @@ export interface DailySave {
   stats: DailyStats;
 }
 
-export function emptyStats(): DailyStats {
-  return {
-    played: 0,
-    wins: 0,
-    dist: Array.from({ length: DAILY_MAX_TRIES }, () => 0),
-    streak: 0,
-    best: 0,
-    lastDay: null,
-  };
-}
-
-const answerOf = (puzzle: DailyPuzzle) => puzzle.cards.map((card) => card.slug);
-
 export interface DayStatus {
   rows: Mark[][];
   solved: boolean;
@@ -94,8 +161,8 @@ export interface DayStatus {
 }
 
 export function dayStatus(progress: DayProgress): DayStatus {
-  const answer = answerOf(progress.puzzle);
-  const rows = progress.guesses.map((guess) => markGuess(guess, answer));
+  const { checks, seed } = progress.puzzle;
+  const rows = progress.guesses.map((guess) => markByChecks(guess, checks, seed));
   const solved = isSolved(rows.at(-1));
   const last = rows.at(-1);
   return {
@@ -108,10 +175,34 @@ export function dayStatus(progress: DayProgress): DayStatus {
   };
 }
 
-/** Today's progress: what the device already holds for this day, else a fresh board. */
+/**
+ * Open a day: what the device already holds for it, else a fresh board. Days only go forward.
+ * A day at or before the one the device holds, or at or before the last one it finished, is
+ * not opened (a traveller who crosses the date line westward keeps the later day's board).
+ */
 export function openDay(save: DailySave, puzzle: DailyPuzzle): DailySave {
-  if (save.progress?.puzzle.day === puzzle.day) return save;
-  return { ...save, progress: { puzzle, order: [...puzzle.start], guesses: [] } };
+  const held = save.progress?.puzzle.day;
+  if (held !== undefined && puzzle.day <= held) return save;
+  if (save.stats.lastDay !== null && puzzle.day <= save.stats.lastDay) return save;
+  const order = puzzle.cards.map((card) => card.slug);
+  return { ...save, progress: { puzzle, order, guesses: [] } };
+}
+
+/**
+ * The true order with dates, eras and links, once the day is over; undefined before then. The
+ * key is the order itself: the player's last try if they solved it, else worked out from the
+ * checks.
+ */
+export function revealOf(progress: DayProgress): RevealCard[] | undefined {
+  const status = dayStatus(progress);
+  if (!status.done) return undefined;
+  const { puzzle } = progress;
+  const slugs = puzzle.cards.map((card) => card.slug);
+  const answer = status.solved
+    ? progress.guesses.at(-1)
+    : answerFromChecks(slugs, puzzle.checks, puzzle.seed);
+  if (!answer) return undefined;
+  return parseReveal(unseal(puzzle.reveal, revealKey(puzzle.day, answer)), answer);
 }
 
 /** Swap two board positions. A locked position, a finished day and a bad index change nothing. */
@@ -133,7 +224,8 @@ export function alreadyTried(progress: DayProgress): boolean {
 
 /**
  * Submit the board as a try. When that ends the day, the record is updated once: the streak
- * counts days finished in a row (win or lose), so one hard Sunday does not end it.
+ * counts days finished in a row (win or lose), so one hard Sunday does not end it. The record
+ * only moves forward: a day at or before the last finished one never changes it.
  */
 export function submitTry(save: DailySave): DailySave {
   const progress = save.progress;
@@ -143,7 +235,7 @@ export function submitTry(save: DailySave): DailySave {
   if (!status.done) return { ...save, progress: next };
   const day = next.puzzle.day;
   const { stats } = save;
-  if (stats.lastDay === day) return { ...save, progress: next };
+  if (stats.lastDay !== null && day <= stats.lastDay) return { ...save, progress: next };
   const consecutive = stats.lastDay !== null && dayNumber(day) - dayNumber(stats.lastDay) === 1;
   const streak = consecutive ? stats.streak + 1 : 1;
   const dist = [...stats.dist];
@@ -167,93 +259,4 @@ export function currentStreak(stats: DailyStats, today: string): number {
   if (stats.lastDay === null) return 0;
   const gap = dayNumber(today) - dayNumber(stats.lastDay);
   return gap === 0 || gap === 1 ? stats.streak : 0;
-}
-
-const isCount = (value: unknown): value is number =>
-  typeof value === 'number' && Number.isInteger(value) && value >= 0;
-const isText = (value: unknown): value is string => typeof value === 'string' && value.length > 0;
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-function parseCard(value: unknown): DailyCard | undefined {
-  if (!isRecord(value) || !isRecord(value.theme)) return undefined;
-  const { slug, title, tag, dateLabel, eraName, href, theme } = value;
-  if (![slug, title, tag, dateLabel, eraName].every(isText)) return undefined;
-  // The link is rendered as an href: only a path on this site is ever restored.
-  if (typeof href !== 'string' || !/^\/story\/[a-z0-9-]+$/i.test(href)) return undefined;
-  const safeTheme: Record<string, string> = {};
-  for (const [name, colour] of Object.entries(theme)) {
-    if (
-      /^--era-[a-z0-9-]+$/.test(name) &&
-      typeof colour === 'string' &&
-      !/[;{}<>]|url\(/i.test(colour)
-    ) {
-      safeTheme[name] = colour;
-    }
-  }
-  return {
-    slug: slug as string,
-    title: title as string,
-    tag: tag as string,
-    dateLabel: dateLabel as string,
-    eraName: eraName as string,
-    href,
-    theme: safeTheme,
-  };
-}
-
-function isOrder(value: unknown, slugs: Set<string>): value is string[] {
-  return (
-    Array.isArray(value) &&
-    value.length === slugs.size &&
-    new Set(value).size === slugs.size &&
-    value.every((slug) => typeof slug === 'string' && slugs.has(slug))
-  );
-}
-
-function parseProgress(value: unknown): DayProgress | undefined {
-  if (!isRecord(value) || !isRecord(value.puzzle)) return undefined;
-  const { day, number, difficulty, cards, start } = value.puzzle;
-  if (!isDayKey(day) || !isCount(number) || !Array.isArray(cards)) return undefined;
-  if (difficulty !== 'easy' && difficulty !== 'medium' && difficulty !== 'hard') return undefined;
-  const parsed = cards.map(parseCard);
-  if (parsed.length !== DAILY_CARD_COUNT || parsed.some((card) => !card)) return undefined;
-  const slugs = new Set(parsed.map((card) => (card as DailyCard).slug));
-  if (slugs.size !== DAILY_CARD_COUNT) return undefined;
-  const { order, guesses } = value;
-  if (!isOrder(start, slugs) || !isOrder(order, slugs) || !Array.isArray(guesses)) return undefined;
-  if (guesses.length > DAILY_MAX_TRIES || !guesses.every((guess) => isOrder(guess, slugs))) {
-    return undefined;
-  }
-  return {
-    puzzle: { day, number, difficulty, cards: parsed as DailyCard[], start },
-    order,
-    guesses,
-  };
-}
-
-function parseStats(value: unknown): DailyStats {
-  if (!isRecord(value)) return emptyStats();
-  const { played, wins, dist, streak, best, lastDay } = value;
-  const ok =
-    [played, wins, streak, best].every(isCount) &&
-    Array.isArray(dist) &&
-    dist.length === DAILY_MAX_TRIES &&
-    dist.every(isCount) &&
-    (lastDay === null || isDayKey(lastDay));
-  if (!ok) return emptyStats();
-  return { played, wins, dist, streak, best, lastDay } as DailyStats;
-}
-
-/** Read what storage holds. Never throws: anything unreadable is an empty record. */
-export function parseSave(raw: string | null | undefined): DailySave {
-  if (!raw) return { v: 1, stats: emptyStats() };
-  try {
-    const value: unknown = JSON.parse(raw);
-    if (!isRecord(value) || value.v !== 1) return { v: 1, stats: emptyStats() };
-    const progress = parseProgress(value.progress);
-    return { v: 1, ...(progress ? { progress } : {}), stats: parseStats(value.stats) };
-  } catch {
-    return { v: 1, stats: emptyStats() };
-  }
 }

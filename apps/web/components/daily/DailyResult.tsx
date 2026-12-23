@@ -1,18 +1,20 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useHost } from '@swift2/ui/host';
 import {
   DAILY_GAME_PATH,
   DAILY_MAX_TRIES,
+  dayNumber,
   formatCountdown,
+  localDayKey,
   msUntilNextLocalDay,
-  resultTitle,
-  shareText,
 } from '@/lib/longlive/daily-game';
+import { resultTitle, shareText } from '@/lib/longlive/daily-game-share';
 import {
   currentStreak,
+  revealOf,
   type DailyStats,
   type DayProgress,
   type DayStatus,
@@ -43,6 +45,9 @@ export function DailyResult({
   const [shared, setShared] = useState<Shared>('idle');
   const [countdown, setCountdown] = useState<string | null>(null);
   const list = useRef<HTMLOListElement>(null);
+  // The dates, eras and links open only now: their key is the true order (daily-game-seal.ts).
+  const reveal = useMemo(() => revealOf(progress), [progress]);
+  const titles = new Map(puzzle.cards.map((card) => [card.slug, card.title]));
 
   const streak = currentStreak(stats, puzzle.day);
   const text = shareText({
@@ -53,11 +58,16 @@ export function DailyResult({
   });
 
   useEffect(() => {
-    const tick = () => setCountdown(formatCountdown(msUntilNextLocalDay(now())));
+    const tick = () => {
+      const at = now();
+      // A device that is a day behind the board it holds (a westward flight) waits a day more.
+      const ahead = Math.max(0, dayNumber(puzzle.day) - dayNumber(localDayKey(at)));
+      setCountdown(formatCountdown(msUntilNextLocalDay(at) + ahead * 86_400_000));
+    };
     tick();
     const timer = window.setInterval(tick, 20_000);
     return () => window.clearInterval(timer);
-  }, [now]);
+  }, [now, puzzle.day]);
 
   // The true order turns over one card at a time.
   useEffect(() => {
@@ -162,8 +172,16 @@ export function DailyResult({
       <h2 className="mt-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent-text)]">
         How it really went
       </h2>
+      {!reveal && (
+        <p className="mt-3 text-center text-sm text-[color:var(--era-ink-soft)]">
+          The dates could not be opened on this device.{' '}
+          <a href={DAILY_GAME_PATH} className={`underline underline-offset-4 ${focusRing}`}>
+            Reload the page
+          </a>
+        </p>
+      )}
       <ol ref={list} className="mt-3 list-none space-y-2.5 p-0">
-        {puzzle.cards.map((card) => (
+        {(reveal ?? []).map((card) => (
           <li key={card.slug}>
             <Link
               href={card.href}
@@ -180,7 +198,7 @@ export function DailyResult({
                 </span>
               </span>
               <span className="mt-1 block text-pretty text-[15px] font-medium leading-snug sm:text-base">
-                {card.title}
+                {titles.get(card.slug)}
               </span>
               <span className="mt-2 block text-sm underline decoration-[color:var(--era-line)] underline-offset-4">
                 Read the story <span aria-hidden>&rarr;</span>
