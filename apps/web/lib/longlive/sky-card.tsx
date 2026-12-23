@@ -13,6 +13,20 @@ const NIGHT = '#07070d';
 const GOLD = '#f3cf7a';
 const INK = '#f3efe6';
 
+/**
+ * The glow is flat discs, not gradients: a smooth gradient over half the card is most of a PNG's
+ * weight, and a link preview has to load at once. Each entry is how far a disc reaches and how
+ * faint it is: an era's haze in glow radii, a star's halo in star radii.
+ */
+const HAZE: readonly (readonly [number, number])[] = [
+  [0.9, 0.04],
+  [0.5, 0.05],
+];
+const HALO: readonly (readonly [number, number])[] = [
+  [3.2, 0.14],
+  [2, 0.3],
+];
+
 export const SKY_CARD_KICKER = 'Fan-made · Long Live';
 export const SKY_CARD_TITLE = 'Every story is a star';
 
@@ -23,51 +37,44 @@ export function skyCardSubtitle(): string {
 
 function Galaxy({ size }: { size: number }) {
   const data = skyData();
+  // Only the brighter stars wear a halo: the faint ones are most of the sky, and most of its bytes.
+  const bright = data.stars.filter((star) => star.m < 2);
   return (
     <svg width={size} height={size} viewBox={`${-FRAME} ${-FRAME} ${2 * FRAME} ${2 * FRAME}`}>
-      <defs>
-        {data.eras.map((era, e) => (
-          <radialGradient key={era.id} id={`haze-${e}`}>
-            <stop offset="0" stopColor={era.color} stopOpacity="0.2" />
-            <stop offset="1" stopColor={era.color} stopOpacity="0" />
-          </radialGradient>
-        ))}
-        {data.eras.map((era, e) => (
-          <radialGradient key={`halo-${era.id}`} id={`halo-${e}`}>
-            <stop offset="0.2" stopColor={era.color} stopOpacity="0.85" />
-            <stop offset="1" stopColor={era.color} stopOpacity="0" />
-          </radialGradient>
-        ))}
-      </defs>
-      {data.eras.flatMap((era, e) =>
-        Array.from({ length: era.glow.length / 3 }, (_, i) => (
+      {HAZE.flatMap(([reach, opacity]) =>
+        data.eras.flatMap((era) =>
+          Array.from({ length: era.glow.length / 3 }, (_, i) => (
+            <circle
+              key={`${reach}-${era.id}-${i}`}
+              cx={era.glow[3 * i]}
+              cy={era.glow[3 * i + 1]}
+              r={era.glow[3 * i + 2]! * reach}
+              fill={era.color}
+              opacity={opacity}
+            />
+          )),
+        ),
+      )}
+      {HALO.flatMap(([reach, opacity]) =>
+        bright.map((star) => (
           <circle
-            key={`${era.id}-${i}`}
-            cx={era.glow[3 * i]}
-            cy={era.glow[3 * i + 1]}
-            r={era.glow[3 * i + 2]}
-            fill={`url(#haze-${e})`}
+            key={`halo-${reach}-${star.k}`}
+            cx={star.x}
+            cy={star.y}
+            r={STAR_RADIUS[star.m] * reach}
+            fill={data.eras[star.e]!.color}
+            opacity={star.m === 0 ? opacity * 1.3 : opacity}
           />
         )),
       )}
-      {data.stars.map((star) => (
-        <circle
-          key={`halo-${star.k}`}
-          cx={star.x}
-          cy={star.y}
-          r={STAR_RADIUS[star.m] * 3.4}
-          fill={`url(#halo-${star.e})`}
-          opacity={star.m === 0 ? 0.9 : 0.7}
-        />
-      ))}
       {data.stars.map((star) => (
         <circle
           key={star.k}
           cx={star.x}
           cy={star.y}
           r={STAR_RADIUS[star.m]}
-          fill="#ffffff"
-          opacity={star.m === 2 ? 0.85 : 1}
+          fill={star.m === 2 ? data.eras[star.e]!.color : '#ffffff'}
+          opacity={star.m === 2 ? 0.95 : 1}
         />
       ))}
     </svg>

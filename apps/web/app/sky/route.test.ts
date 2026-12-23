@@ -40,5 +40,8 @@ describe('the link preview', () => {
     expect(response.headers.get('content-type')).toBe('image/png');
     expect([...bytes.slice(1, 4)]).toEqual([0x50, 0x4e, 0x47]);
     expect(bytes.length).toBeGreaterThan(20_000);
+    // A link preview over about 300 KB is slow to unfurl. The card grows with the vault: when
+    // this trips, lower HAZE or HALO in `lib/longlive/sky-card.tsx`.
+    expect(bytes.length).toBeLessThan(300_000);
   }, 30_000);
 });
