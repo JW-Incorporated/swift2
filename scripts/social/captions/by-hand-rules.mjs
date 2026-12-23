@@ -1,0 +1,174 @@
+// What code refuses in a rewritten caption of a hand-made reel before the judge sees it (docs/decisions.md 2026-12-23).
+// Called by captions/by-hand.mjs. Round 1 of this guard knew ten full names and a few phrases, and let "the song about
+// travis", "harry and taylor" and a quoted lyric through. So the first rule is a list of what MAY be written, not of
+// what may not:
+//
+//   words     every word is one the piece already has (its old lead, its on-screen text), or an everyday word: one the
+//             site's own archive writes in small letters somewhere, or one of EVERYDAY (everyday-words.mjs). A name is
+//             neither. The archive writes "Travis", "Selena" and "Nashville" with a capital and never small, so a
+//             lower-case caption cannot bring one in. Her own name is always allowed. A first name or surname from
+//             the timeline (RELATIONSHIPS) and a full name the site knows (links/entities.mjs) are refused by name.
+//             One more thing may come in: the title of a song or an album of hers that the piece's sources state,
+//             word for word.
+//   capitals  a word with a capital letter must already be in the piece, whatever its case there. "I" is fine.
+//   numbers   every number, spelled out or in digits, is in the piece's sources or on its screen. A month, a weekday
+//             and a word for a length ("decade", "dozen") are treated the same way.
+//   quotes    a quoted run of three or more words must already stand in the piece. Code knows no lyric (the repo
+//             stores none), so it refuses the form a lyric takes; a title is written without quotes.
+//
+// Then two lists of what may not be written, because meaning cannot be listed as allowed words:
+//   PRIVATE   a break-up, blame, falling in love, hurt feelings, whom a song is about or was written for. "about" is allowed only
+//             before a number or a length ("about six years") and before this/that/it/how/time/to or "the <thing of
+//             the site>"; any other "about" is refused.
+//   series    "Blank Spaces" is the name of the whole timeline: never singular unless the piece already writes the
+//             song's title, never after a/this/her/two/each and the like, never as things that last or lie between.
+//             And never "gap" or "gaps", unless the piece already says so: the series is not about the gaps.
+//
+// What is left for the judge, and said so in the decision: a name that is also an everyday word ("rose"), a lyric
+// written without quotes, and anything about her private life that no listed word carries. The bar for those is the
+// judge's facts check at the strict bar, which every hand-made reel gets.
+import { namesIn as knownNames, numbersIn } from '../lib/carousel-words.mjs';
+import { plain } from '../links/text.mjs';
+import { RELATIONSHIPS } from '../../../supabase/seed/lenses/relationships.mjs';
+import { EVERYDAY } from './everyday-words.mjs';
+
+export { EVERYDAY };
+
+/** Herself. "taylor" is also Taylor Lautner's first name; alone it is her, and "lautner" is refused. */
+const SELF = new Set(['taylor', 'swift', 'swiftie', 'swifties']);
+/** First names and surnames of everyone on the timeline. */
+const PARTNER = new Set(RELATIONSHIPS.flatMap(({ name }) => String(name ?? '').toLowerCase().split(/\s+/)).filter(Boolean));
+/** Months and weekdays: a date is a fact, so it comes from the sources or the screen like a number. */
+const CALENDAR = new Set('january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday'.split(' '));
+/** A length in one word: a fact like a number. */
+const QUANTITY = new Set(['decade', 'decades', 'dozen', 'dozens', 'century', 'centuries', 'fortnight']);
+/** "may" and "march" are also everyday words. */
+const ALSO_A_WORD = new Set(['may', 'march']);
+
+const LINKS = /(?:https?:\/\/)?(?:www\.)?longlivets\.com(?:[/?#]\S*)?|https?:\/\/\S+|(?<![\w&])#\w+/gi;
+/** A caption without its links and tags: those are checked on their own (by-hand.mjs). */
+export const proseOf = (text) => String(text ?? '').replace(LINKS, ' ');
+const tokensOf = (text) => plain(text).match(/[\p{L}\p{N}']+/gu) ?? [];
+const bare = (word) => word.toLowerCase().replace(/^'+/, '').replace(/'s$|'+$/, '');
+const flat = (text) => ` ${tokensOf(text).map((w) => w.toLowerCase()).join(' ')} `;
+
+const smalls = new WeakMap();
+/** Every word the archive writes in small letters somewhere: its everyday words. A name never is one. */
+function smallOf(archive) {
+  if (!smalls.has(archive)) {
+    const set = new Set();
+    for (const text of archive.flatMap((s) => [s.title, s.lead, s.body])) for (const w of plain(text).match(/(?<![\p{L}\p{N}'])\p{Ll}[\p{L}\p{N}']*/gu) ?? []) set.add(bare(w));
+    smalls.set(archive, set);
+  }
+  return smalls.get(archive);
+}
+
+const list = (words) => [...new Set(words)].map((w) => `"${w}"`).join(', ');
+
+/** Her albums; her songs come from the seed (links/vocabulary.mjs loadSongs). */
+export const ALBUMS = ['taylor swift', 'fearless', 'speak now', 'red', '1989', 'reputation', 'lover', 'folklore', 'evermore', 'midnights', 'the tortured poets department', 'the life of a showgirl'];
+
+/**
+ * The word rules. `piece` = the old lead and the on-screen text; `reference` = the sources; `archive` = the site's
+ * stories; `titles` = her songs and albums. A title counts only where the lead writes it whole and the sources or the
+ * piece state it; a name of the timeline inside one ("dear john") is still a name.
+ */
+export function wordFindings(lead, { piece, reference = '', archive = [], titles = [] }) {
+  const have = new Set(tokensOf(proseOf(piece)).map(bare));
+  const told = new Set(tokensOf(reference).map(bare));
+  const small = smallOf(archive);
+  const [written, stated] = [flat(proseOf(lead)), flat(reference) + flat(proseOf(piece))];
+  const titled = new Set(titles.map(flat).filter((t) => t.trim() && written.includes(t) && stated.includes(t)).flatMap((t) => t.trim().split(' ').map(bare)));
+  const fine = (w) => have.has(w) || SELF.has(w) || (titled.has(w) && !PARTNER.has(w));
+  const known = (text) => knownNames(proseOf(text).toLowerCase(), archive);
+  const had = new Set(known(piece));
+  const [capitals, names, dates, unknown] = [[], [], [], []];
+  for (const name of known(lead)) if (!had.has(name) && !CALENDAR.has(name) && !name.split(' ').every(fine)) names.push(name);
+  const named = new Set(names.flatMap((n) => n.split(' ')));
+  for (const raw of tokensOf(proseOf(lead))) {
+    const w = bare(raw);
+    if (!w || /^\d/.test(w) || have.has(w)) continue;
+    if (/\p{Lu}/u.test(raw) && !/^I(?:'(?:m|ve|d|ll))?$/.test(raw)) capitals.push(raw);
+    else if (fine(w) || named.has(w)) continue;
+    else if (PARTNER.has(w)) names.push(w);
+    else if ((CALENDAR.has(w) && !(ALSO_A_WORD.has(w) && small.has(w))) || QUANTITY.has(w)) dates.push(...(told.has(w) ? [] : [w]));
+    else if (!small.has(w) && !EVERYDAY.has(w)) unknown.push(w);
+  }
+  return [
+    ...(capitals.length ? [`rewrite: ${list(capitals)} is written with a capital; write lower case, and give a capital only to a word the old caption or the film already has.`] : []),
+    ...(names.length ? [`rewrite: it names ${list(names)}, whom or which the piece did not name; a name comes only from the old caption or the on-screen text.`] : []),
+    ...(dates.length ? [`rewrite: ${list(dates)} is a date or a length that is in none of the piece's sources and not on its screen.`] : []),
+    ...(unknown.length ? [`rewrite: ${list(unknown)} is neither in the piece nor an everyday word of the site (a name?); name nobody new and say it in plainer words.`] : []),
+  ];
+}
+
+/** Numbers, spelled out or in digits, that `allowed` (the sources and the screen) does not hold. */
+export function numberFindings(lead, allowed) {
+  const extra = [...new Set(numbersIn(proseOf(lead)))].filter((n) => !allowed.has(n));
+  return extra.length ? [`rewrite: the number ${extra.join(', ')} is in none of the piece's sources and not on its screen.`] : [];
+}
+
+const QUOTED = [/["«]([^"«»\n]+)["»]/g, /(?<![\p{L}\p{N}])'((?:[^'\n]|(?<=\p{L})'(?=\p{L}))+)'(?![\p{L}\p{N}])/gu];
+/** A quoted run of three or more words that the piece does not already hold: the form a lyric takes. */
+export function quoteFindings(lead, piece) {
+  const have = flat(piece);
+  const runs = QUOTED.flatMap((re) => [...plain(lead).matchAll(re)].map((m) => m[1].trim())).filter((q) => tokensOf(q).length >= 3 && !have.includes(flat(q)));
+  return runs.length ? [`rewrite: ${list(runs)} is quoted and is not in the old caption or on screen; quote nothing, and never a lyric (a song's title is written without quotes).`] : [];
+}
+
+const NUMBER = /^(?:\d[\d.,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|half)$/;
+const LENGTH = /^(?:year|month|week|day|decade|dozen|hundred|thousand|minute|second|third|quarter|half)s?$/;
+const OF_THE_SITE = /^(?:one|timeline|site|series|page|map|chart|math|dates|numbers|years|months|songs|albums|music|eras|video|reel|same|whole)$/;
+/** "about" only as "roughly", or about the site's own things. Anything else is refused: "about him", "about travis", "about the guy". */
+function aboutFindings(lead) {
+  const bad = [];
+  for (const m of plain(proseOf(lead)).toLowerCase().matchAll(/\babout\b(?: +([\p{L}\p{N}']+))?(?: +([\p{L}\p{N}']+))?/gu)) {
+    const [, next = '', after = ''] = m;
+    const ok = NUMBER.test(next) || ((next === 'a' || next === 'an') && LENGTH.test(after)) || ['it', 'how', 'time', 'to'].includes(next) || (['this', 'that', 'the'].includes(next) && (after === '' || OF_THE_SITE.test(after)));
+    if (!ok) bad.push(m[0].trim());
+  }
+  return bad.length ? [`rewrite: ${list(bad)} says what or whom something is about; "about" may only mean "roughly" ("about six years") or point at the site's own things.`] : [];
+}
+
+const BREAK = '(?:break|breaks|breaking|broke|broken)';
+/** "about" as "roughly" is no statement about a song: "13 songs in about six years". */
+const ROUGHLY = '(?! +(?:\\d|a |an |half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve))';
+/** Why something ended, who was at fault, how anybody felt, whom a song is about (docs/social/blank-spaces-series.md): never, in any words listed here. */
+export const PRIVATE = new RegExp(`\\b(?:${[
+  `${BREAK}[ -]?ups?`, 'breakups?', `${BREAK} (?:it|things) off`, 'split(?:s|ting)?(?:[ -]up)?', 'part(?:ed|ing|s)? ways', 'call(?:s|ed|ing)? it (?:off|quits)', 'ended (?:it|things)', 'end(?:s|ing)? things',
+  'dump(?:ed|s|ing)?', 'cheat(?:ed|ing|s|er|ers)?', 'affairs?', 'unfaithful', 'infidelity', 'betray(?:ed|s|ing|al|als)?', 'ghost(?:ed|ing)', 'left (?:her|him)', 'walk(?:ed|s|ing)? (?:away|out)',
+  'mov(?:e|ed|es|ing) on from', '(?:she|he|they) moved on', 'rebounds?', 'got away', 'meant to be', '(?:in|out of) love', 'love of (?:her|his) life', 'soul ?mates?', 'love (?:letters?|songs?) (?:to|for|about)', 'f(?:a|e)ll(?:s|ing)? (?:out|apart)', 'divorc\\w*', 'drama', 'messy', 'toxic', 'scandal\\w*', 'feud\\w*',
+  'at fault', 'faults?', 'blam(?:e|ed|es|ing)', 'guilty', 'because of (?:him|her|them)', 'why (?:it|they|she|he|things) (?:ended|began|started|left|broke|split|fell|did|didn\'t)',
+  `heart[ -]?(?:break|breaks|breaking|broken|ache)`, `${BREAK} (?:her|his|their|my|your|our|a|the) hearts?`, 'hearts? (?:was |were |is |are |got |gets )?(?:broken|shattered|crushed)',
+  'hurt(?:s|ing)?', 'devastat\\w*', 'miserable', 'lonel(?:y|iness)', 'happ(?:y|ier|iest) (?:with|together)', 'griev\\w*', 'mourn\\w*', 'regret\\w*', 'bitter(?:ness)?', 'jealous\\w*', 'resent\\w*', 'revenge', 'aveng\\w*',
+  'inspir\\w*', 'muses?', 'dedicat\\w*', 'diss(?:es|ed|ing)?', 'shade', 'aimed at', 'refer(?:s|red|ring)? to', 'call(?:s|ed|ing)? (?:him |her |them )?out',
+  `(?:wrote|writes?|writing|written|penned|sang|sings?|sung)\\b[^.!?]{0,40}\\b(?:for|about${ROUGHLY})`, `(?:songs?|tracks?|albums?|bridges?|verses?|chorus(?:es)?|lyrics?|ballads?|anthems?)\\b[^.!?]{0,60}\\babout${ROUGHLY}`,
+  'ex(?:es)?', 'ex[- ](?:boyfriends?|girlfriends?|partners?|lovers?)',
+].join('|')})\\b`, 'i');
+
+function privateFindings(lead) {
+  const told = PRIVATE.exec(plain(proseOf(lead)));
+  return told ? [`rewrite: "${told[0]}" speaks of a break-up, of blame, of how somebody felt or of whom a song is about; the piece says who, when and how long, nothing else.`] : [];
+}
+
+const BEFORE = /^(?:a|an|this|that|these|those|her|his|their|my|your|our|its|each|every|some|any|no|another|both|all|which|what|whose|few|many|several|more|most|first|last|next|final|longest|shortest|biggest|long|short|big|little|new|old|other|whole|between|\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
+const AFTER = /^(?:are|were|between|after|before|lasted|lasts|last|got|grew|add|where|she|he|they|of)$/;
+/** "Blank Spaces" is the timeline's name, after the song. Never one stretch of her life, never the gaps. */
+export function seriesFindings(lead, piece) {
+  const bad = [];
+  const titled = /\bblank[ -]space\b/i.test(plain(piece));
+  for (const m of plain(proseOf(lead)).matchAll(/(?:([\p{L}\p{N}']+) +)?\bblank[ -]space(s?)\b(?: +([\p{L}\p{N}']+))?/giu)) {
+    const [whole, before = '', plural, after = ''] = m;
+    if ((!plural && !titled) || BEFORE.test(before.toLowerCase()) || /'s$/.test(before) || (plural && AFTER.test(after.toLowerCase()))) bad.push(whole.trim());
+  }
+  const gap = /\bgaps?\b/i.test(plain(piece)) ? null : /\bgaps?\b/i.exec(plain(proseOf(lead)));
+  return [
+    ...(bad.length ? [`rewrite: ${list(bad)} treats a blank space as a stretch of her life; "Blank Spaces" is only the name of the site's whole timeline.`] : []),
+    ...(gap ? [`rewrite: "${gap[0]}" makes it about the gaps; the piece is about who, when and how long, and never about the gaps.`] : []),
+  ];
+}
+
+/** Every rule above, in one list. Empty means code has nothing against these words. */
+export function ruleFindings(lead, { piece, reference = '', numbers = new Set(), archive = [], titles = [] }) {
+  return [...wordFindings(lead, { piece, reference, archive, titles }), ...numberFindings(lead, numbers), ...quoteFindings(lead, piece), ...aboutFindings(lead), ...privateFindings(lead), ...seriesFindings(lead, piece)];
+}

@@ -211,7 +211,7 @@ describe('the judge', () => {
     const claude = vi.fn();
     const byHandContext = { sources: async () => { throw new Error('source story "x" is not on the site'); }, around: async () => ({ allQueue: [], allPosted: [], allFailed: [], openerContext: [] }) };
     const unread = await rewriteItem(item, { claude, byHandContext } as never);
-    expect(unread.outcome).toMatchObject({ status: 'invalid', reason: expect.stringContaining('could not be read') });
+    expect(unread.outcome).toMatchObject({ status: 'unavailable', reason: expect.stringContaining('could not be read') });
     expect(unread.item).toBe(item);
     expect((await rewriteItem({ ...item, approval: { v: 4 } } as never, { claude, byHandContext } as never)).outcome.status).toBe('skipped');
     expect(claude).not.toHaveBeenCalled();
