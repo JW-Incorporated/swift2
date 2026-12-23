@@ -27,6 +27,14 @@ so far".
 
 Stories: 86
 
+## Taylor Swift's Generous Gesture After Kelce Game Attracts Attention
+
+- first seen: 2026-12-23 13:12 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's kind action following Travis Kelce's game has gained notable media attention. The gesture, observed during the holiday season, showcases her thoughtful nature.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sweet-christmas-gesture-122116769.html
+
 ## Taylor Swift Featured on Sports Illustrated Cover
 
 - first seen: 2026-12-23 11:27 UTC | category: business | importance: 5
@@ -731,11 +739,3 @@ Stories: 86
 - summary: Taylor Swift draws attention ahead of the Patriots-Chiefs game, with rumors circulating about her pregnancy. Fans and media are focused on her appearance and any potential developments.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/eyes-taylor-swift-ahead-patriots-021840832.html
-
-## Criticism Grows as Taylor Swift Pushes for Oscar Recognition
-
-- first seen: 2026-12-20 12:21 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: As Taylor Swift embarks on her campaign for Oscar consideration, criticism surrounding her efforts has increased. The discourse highlights the dedication she has shown in her pursuit of the prestigious award.
-- sources:
-  - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/ive-never-seen-a-musician-work-harder-for-an-oscar-criticism-mounts-for-taylor-swift-amidst-awards-push.html
