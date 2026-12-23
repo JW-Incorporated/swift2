@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 96
+
+## Taylor Swift Surprises Arrowhead Stadium Staff with Cash Gifts
+
+- first seen: 2026-12-23 20:30 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a generous gesture, Taylor Swift gifted $100 to employees at Arrowhead Stadium, surprising them with cash gifts. This act of kindness highlights her appreciation for the staff's hard work.
+- sources:
+  - [unverified] Extra — https://extratv.com/2026/12/23/taylor-swift-gifts-100-to-several-arrowhead-stadium-employees-report/
 
 ## Taylor Swift and Travis Kelce Gift Christmas Presents to Chiefs Player and Partner
 
