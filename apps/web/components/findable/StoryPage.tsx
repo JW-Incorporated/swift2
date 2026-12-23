@@ -4,7 +4,7 @@ import { SignificanceBadge } from '@swift2/ui/reader/era/SignificanceBadge';
 import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
-import { eraPath, eraPhrase, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
+import { eraPath, eraPhrase, skyStarPath, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
 import { StoryBody } from './StoryBody';
 import {
@@ -154,6 +154,11 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
               className={buttonLink}
             >
               Open this moment in the time machine
+            </Link>
+          </p>
+          <p className="mt-4">
+            <Link href={skyStarPath(storyKey(item))} prefetch={false} className={`inline-block py-1 ${textLink}`}>
+              Find this story’s star in the sky
             </Link>
           </p>
         </article>
