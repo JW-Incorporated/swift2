@@ -761,6 +761,59 @@ Rules that must survive edits:
 - **Track numbers are the album's.** Where a number has no guide row the page
   says so (`trackGaps`); do not renumber.
 
+### 7c. The Sky (`/sky`)
+
+Spec `docs/specs/2026-12-23-the-sky.md`, decision `docs/decisions.md`
+2026-12-23. Every story with a page is a star on one spiral arm (2006 at the
+centre, today at the edge); each era is a stretch of the arm in its accent
+colour. Layers drawn over it: strings (`relatedIds`), a constellation per
+thread that tags stories (`threadIds`), The Decode (`CLUE_PAIRS`), The Clue
+Web (`EGG_NODES`/`EGG_LINKS`), and "your day". It is a findable page, so
+everything in §7b applies. Its own rules:
+
+- **One model, three readers.** `skyData()` (`lib/longlive/sky.ts`) is the
+  only place the vault becomes a sky. The canvas fetches it from `/sky/data`
+  (static), the server list (`skyList()`) walks the same stories in the same
+  order, and the link preview (`sky-card.tsx`) draws the same stars. A new
+  layer is added to the model first.
+- **No lyric and no summary reaches the page.** A clue's `line` is not in
+  `SkyClue`, and a star carries its tags and source count (`starFacts`), not
+  its summary, because a summary may quote. `sky.test.ts` holds both. Do not
+  add a field that carries her words.
+- **A star's place is its date, and it does not move.** The arm is shared
+  between eras by story count and length in time (`eraShares`); inside an era
+  a star sits by date and by rank (`eraAnchors`), across the arm by a hash of
+  its slug (`seededAcross`). No `Math.random`, no clock: the same vault draws
+  the same sky, and a test builds it twice to prove it.
+- **The canvas is never the only way.** The page renders without scripts
+  (`SkyPage`): the heading, what it is, and every story as a link under its
+  era. Every card on the canvas ends on a link into the site, and a picked
+  star's link is `/story/<slug>`.
+- **Qualifiers.** A sub-confirmed story is labelled in the card, in every list
+  of stars, in the server list and in the labels drawn on the canvas. A clue
+  pair or an egg that is not confirmed says "Fan theory".
+- **The page ships almost nothing until the sky is near.** `SkyStage` is the
+  only client code in the page's own bundle; it imports `SkyCanvas` and
+  fetches `/sky/data` when the stage is within 400 px of the viewport. Do not
+  import `@swift2/experience` (the barrel) from anything under
+  `components/sky/` that the canvas loads: it is not tree-shaken.
+- **A frame is drawn only when asked for** (`use-sky-painter.ts`): the view
+  moved, the pick changed, a layer is drawing itself out, or the 120 ms
+  twinkle ticks while the canvas is on screen and the tab is visible. With
+  reduced motion nothing moves on its own. The backing store is capped at
+  twice the CSS size.
+- **Scroll is the page's until the visitor zooms.** At the whole-galaxy view
+  the canvas is `touch-action: pan-y` and the wheel scrolls the page (Ctrl or
+  a trackpad pinch zooms); once zoomed in, the canvas takes drags and the
+  wheel. Do not make the whole-galaxy view swallow a vertical swipe on a
+  phone.
+- **The saved picture** (`sky-export.ts`) is drawn by the same `drawScene` and
+  always carries `Fan-made · longlivets.com/sky`. It is made without an
+  `await` before `navigator.share`, which iOS requires.
+- **Links in.** `skyStarPath`, `skyEraPath`, `skyThreadPath`
+  (`findable-paths.ts`). The view rides after `#`, so every one is the same
+  page with the same canonical; `parseSkyHash` reads it.
+
 ### Casual-language guardrails
 
 Mood's keyword fallback recognizes the issue-named casual register (including
