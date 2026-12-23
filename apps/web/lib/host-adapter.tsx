@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentProps } from 'react';
 import NextImage from 'next/image';
 import NextLink from 'next/link';
-import { webApiFetch } from '@swift2/content';
+import { webApiFetch } from '@swift2/content/api-fetch';
 import type {
   HostAdapter,
   HostImageProps,

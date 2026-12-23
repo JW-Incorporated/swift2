@@ -674,8 +674,27 @@ Rules that must survive edits:
   ledger's `gone` entries, so the proxy never imports the vault.
 
 - **Server components only, no client state.** The page must read the same
-  with JavaScript off. The only client code on it is the shared `SiteFooter`.
+  with JavaScript off. The only client code on it is the shared `SiteFooter`
+  (and the video poster on a story that has one).
+- **A page loads only its own client code, and CI measures it.** Client
+  components that every page loads (the root layout's `WebHostProvider` and
+  `SiteAnalytics`, `SiteFooter`, `MomentVideo`) import the one file they
+  need by package subpath (`@swift2/ui/host`, `@swift2/content/api-fetch`,
+  `@swift2/experience/format`, `/freshness`, `/card-still`), never a package
+  barrel: the barrels are not tree-shaken, and until 2026-12-23 they put the
+  reader's baked data and all of zod (337 KB) on every story, era and legal
+  page. `check:budget:bundle` fails any page but the reader over 150 KB of
+  its own client JS, and `scripts/check-bundle-size.test.ts` names the
+  import that reached a barrel.
 - **Baked data only.** No database, network or model call in the render.
+- **Every page states its own address.** The root layout's metadata has no
+  canonical and no `og:url`, because every page that does not replace them
+  inherits them; the home page sets its own in `app/page.tsx`. A new plain
+  page uses `pageMetadata()` (`lib/longlive/page-meta.ts`); a page with a
+  card of its own spells out `openGraph` and `twitter` whole, as the era
+  and story routes do (Next merges them shallowly). `app/page-metadata.test.ts`
+  walks every `page.tsx` and fails one whose canonical or `og:url` is not
+  itself.
 - **One list of pages.** `findablePaths()` feeds the sitemap and the
   uniqueness and completeness tests. Add a page kind there, not in the
   sitemap.

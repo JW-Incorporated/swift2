@@ -5,7 +5,8 @@ import { useHost } from '../../host/context';
 import { YOUTUBE_REFERRER_POLICY, youtubeEmbedSrc } from '../lib/youtube-embed';
 import { EmbedNotice, useEmbedGate } from '../lib/use-embed-gate';
 import { Play } from 'lucide-react';
-import { youtubePosterUrl, type MomentVideo as MomentVideoData } from '@swift2/experience';
+import type { MomentVideo as MomentVideoData } from '@swift2/experience';
+import { youtubePosterUrl } from '@swift2/experience/card-still';
 
 /**
  * The 16:9 frame every video on the site sits in — poster or player, one
