@@ -105,5 +105,18 @@ export function remedyOf(item, { reasons = {}, signed = true } = {}) {
   return answer('rewrite', facts ? 'facts' : 'words', facts ? facts.why : [...low.map((d) => `${d} ${judge.scores?.[d]}`), ...peer.map((p) => `${p.check}: ${p.why}`)].join(' | '));
 }
 
+/**
+ * For the held-back line in the approval channel: what the same-day rescue does with this hold, in one plain sentence,
+ * or null when the draft holds no signed, held verdict. The last word on a draft is never silence.
+ */
+export function afterHold(item) {
+  const { remedy, cause } = remedyOf(item);
+  if (remedy === 'rewrite') return 'It gets new words and is judged again';
+  if (cause === 'rewrites-spent') return `Still held after ${MAX_REWRITES} rewrites, so it is not rewritten again`;
+  if (cause === 'duplicate') return 'New words do not make a repeat another post, so it is not rewritten';
+  if (cause === 'no-writer') return 'Nothing can write this kind of post again, so it stays held';
+  return null;
+}
+
 /** For the sweep and the judge workflow: a signed, held verdict that a rewrite can still answer. */
 export const needsRescue = (item) => remedyOf(item).remedy === 'rewrite';

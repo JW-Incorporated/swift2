@@ -467,8 +467,24 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      the `rescue` job, as before); the two rewrites inside a run stay.
    - **The slot is not moved.** A mended draft keeps its `scheduledAt`: it posts in its own slot, or, when that
      has passed, with the poster's next run after the 60-minute veto, inside the caps and its own window.
+   - **Another piece when new words cannot mend it** (the `rescue` job, `rescue-refused-draft.mjs`; one for each
+     lane each UTC day, never after 21:00 UTC, never under `SOCIAL_FREEZE`, off with `SOCIAL_RESCUE_ENABLED=false`):
+     - **Tree's daily pair** (`tree/draft/<date>`), as since 2026-12-02, and now also when it was held as a
+       repeat: the PR is closed, Tree drafts again and is told which post it repeated (`refusedToday`).
+     - **A planner's reel** (`tree/draft/reel-<id>`, `madeBy: planner`) held as a repeat, on its film, or still
+       held after its rewrites (`reelPlan`: `remedyOf` says `replace`): the PR is closed with
+       `replaced: held reel closed for another piece (rescue <day>)` and `social-reel-planner.yml` is started once
+       (`mode=make`). The closed piece gives its place back and never returns; the planner may make one more piece
+       that day (`planner/due.mjs` `replacedToday` reads the marker; `MADE_A_DAY`), which becomes a draft and is judged like any other.
+       A reel that a rewrite can still answer is left to the sweep. The marker is not `retired:` on purpose: no
+       second try with the same film (`formats/place.mjs`), and Tree's `refusedToday` never reads it.
+     - **Everything else** (an event pair, a carousel, a daily story, a reel made by hand): nothing can make
+       another one the same day. The job changes nothing and says why; the draft stays held.
    - **Loud when it fails:** the held-back line in the approval channel (once: a pick-up run that changed nothing
      does not repeat it), every pass in the PR comment, and the pass-rate alarm, which counts the last verdict.
+     The line ends with what happens next (`lib/rescue-plan.mjs` `afterHold`): new words and another verdict,
+     or "Still held after 2 rewrites, so it is not rewritten again", or that a repeat or this kind of post is not
+     rewritten. A photo post that only the scores refused gets the line too (it had none).
    - **Cost:** at most 2 writer calls a rewrite and 2 judge calls for each accepted rewrite, so at most 8 Opus
      calls more for a held draft in its life, plus at most 4 writer calls when the sweep picks it up once more.
    **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,

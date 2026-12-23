@@ -27,6 +27,7 @@ import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
 import { heldBackLine } from './lib/peer-review.mjs';
 import { hasOwnLane, judgedContent, reelDeadline, reelRecordName, strictReview } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
+import { afterHold } from './lib/rescue-plan.mjs';
 import { lateStory } from './lib/story-lead.mjs';
 import { ghApiJson } from './tree-approve-gate.mjs';
 
@@ -114,17 +115,28 @@ export const channelLine = (repo, pr, held) =>
 export const commentBody = (held) =>
   [held.some((h) => WENT_NOWHERE.includes(h.code)) ? 'These pieces did not go out:' : 'These pieces cannot be approved yet, and no message for them is on its way:', '', ...held.map((h) => `- \`${h.name}\`: ${h.why}. Next: ${h.next}.`), '', ...held.map((h) => `<!-- social-withheld: ${h.key} -->`)].join('\n');
 
-/** One channel line per post (a campaign pair counts once) whose signed judge record failed the peer review. `drafts` = `[{ name, item }]`. */
+/** A photo post the judge scored under the bar while the peer review found nothing: said here, because the 90-minute notice above only knows the pieces with a lane of their own. */
+const scoredDown = (item) => {
+  const { scores } = item.critique.judge;
+  const low = hasOwnLane(item) || !scores ? [] : JUDGE_DIMENSIONS.filter((d) => !(scores[d] >= JUDGE_MIN_SCORE));
+  return low.length ? `held back: scores, ${low.map((d) => `${d} ${Number.isInteger(scores[d]) ? scores[d] : '?'}`).join(', ')}, needs ${JUDGE_MIN_SCORE}` : null;
+};
+
+/**
+ * One channel line per post (a campaign pair counts once) whose signed judge record failed the peer review or the
+ * scores, and what the same-day rescue does with it next (docs/decisions.md 2026-12-23). `drafts` = `[{ name, item }]`.
+ */
 export function heldBackLines(repo, pr, drafts) {
   const seen = new Set();
   const lines = [];
   for (const { name, item } of drafts) {
     const judge = item?.critique?.judge;
-    const held = judge?.review ? heldBackLine(judge, { strict: strictReview(item) }) : null;
+    const held = judge?.review ? (heldBackLine(judge, { strict: strictReview(item) }) ?? scoredDown(item)) : null;
     const post = item?.campaign || name;
     if (!held || seen.has(post)) continue;
     seen.add(post);
-    lines.push(`\`${String(name).replace(/[`\s]+/g, ' ')}\` in PR #${pr}, ${held.replace(/`+/g, ' ')}. <https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`);
+    const next = afterHold(item);
+    lines.push(`\`${String(name).replace(/[`\s]+/g, ' ')}\` in PR #${pr}, ${held.replace(/`+/g, ' ')}. ${next ? `${next}. ` : ''}<https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`);
   }
   return lines;
 }

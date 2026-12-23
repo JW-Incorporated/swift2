@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { dayFrom, limits, nothingDue, weekOf } from './due.mjs';
+import { MADE_A_DAY, dayFrom, limits, nothingDue, replacedToday, weekOf } from './due.mjs';
 import { makeWorld } from './fixture';
 import { WEEK_TOTAL, readMix } from './mix.mjs';
 import { ARTIFACT, entryFromItem, memory, recall, reelIdOf } from './memory.mjs';
@@ -128,6 +128,38 @@ describe('a day at a time', () => {
     expect(at([entry('2026-12-16'), entry('2026-12-17')])).toMatch(/taken/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`)))).toMatch(/its 4/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`, d !== '18')))).toBeNull();
+    expect(MADE_A_DAY).toBe(2);
+  });
+
+  // docs/decisions.md 2026-12-23: a piece of today that the same-day rescue closed makes room for ONE more today.
+  it('gives the day one more piece only when the rescue closed today\'s, never for a draft a person closed', () => {
+    const today = '2026-12-16';
+    const gone = { id: 'x', date: today, counts: false };
+    const at = (entries: Loose[], madeToday: string[], replaced?: string[]) => nothingDue({ entries, madeToday, replaced }, { today, perWeek: 4, perDay: 1 });
+    expect(at([gone], ['x'])).toMatch(/one was made today: x/);
+    expect(at([gone], ['x'], ['x'])).toBeNull();
+    expect(at([gone, { id: 'y', date: today, counts: true }], ['x', 'y'], ['x'])).toMatch(/one was made today: y/);
+    expect(at([gone, { id: 'y', date: today, counts: false }], ['x', 'y'], ['x', 'y'])).toMatch(/2 were made today, and a day gets one replacement at most/);
+    // The closed piece's day is free again, and a day that is otherwise taken still stops it.
+    expect(at([gone, { id: 'p', date: today, counts: true }, { id: 'q', date: '2026-12-17', counts: true }], ['x'], ['x'])).toMatch(/taken/);
+
+    const marker = (day: string) => `replaced: held reel closed for another piece (rescue ${day})\n- x: duplicate`;
+    const pr = (body: string, login = 'sffan15-sys', headRefName = 'tree/draft/reel-x') => ({ number: 9, headRefName, comments: [{ author: { login }, body }] });
+    const calls: string[][] = [];
+    const ask = (closed: unknown[], memory = { entries: [gone], madeToday: ['x'] }) => replacedToday(memory, { today, repo: 'o/r', gh: (args: string[]) => (calls.push(args), JSON.stringify(closed)) });
+    expect(ask([pr(marker(today))])).toEqual(['x']);
+    expect(calls[0]).toEqual(['pr', 'list', '--repo', 'o/r', '--state', 'closed', '--label', 'social-draft', '--search', 'is:unmerged closed:>=2026-12-16', '--limit', '30', '--json', 'number,headRefName,comments']);
+    expect(ask([pr(marker(today), 'sffan15-sys', 'tree/draft/reel-x-retry')])).toEqual(['x']);
+    // Yesterday's marker, a stranger's comment, the clean-up's `retired:` line and another piece's draft open nothing.
+    expect(ask([pr(marker('2026-12-15'))])).toEqual([]);
+    expect(ask([pr(marker(today), 'mallory')])).toEqual([]);
+    expect(ask([pr('retired: no approval within 48 hours')])).toEqual([]);
+    expect(ask([pr(marker(today), 'sffan15-sys', 'tree/draft/reel-other')])).toEqual([]);
+    // Nothing of today is gone: GitHub is not asked at all.
+    calls.length = 0;
+    expect(ask([pr(marker(today))], { entries: [{ id: 'x', date: today, counts: true }], madeToday: ['x'] })).toEqual([]);
+    expect(calls).toEqual([]);
+    expect(() => replacedToday({ entries: [gone], madeToday: ['x'] }, { today, repo: 'o/r', gh: () => 'not json' })).toThrow();
   });
 
   it('takes only a real day for today', () => {

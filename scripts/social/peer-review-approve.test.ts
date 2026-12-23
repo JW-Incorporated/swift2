@@ -144,10 +144,31 @@ describe('the held-back notice and the other open drafts', () => {
       { name: 'a-ig', item: { ...failed, platform: 'instagram' } },
       { name: 'b-x', item: reviewed(PASS, { ...ITEM, campaign: 'other' }) },
     ]);
-    expect(lines).toEqual([expect.stringMatching(/^`a-x` in PR #77, held back: engaging, 2\/5, needs 4\. <https:\/\/github\.com\/JW-Incorporated\/swift2\/pull\/77>\nwaiting: PR #77$/)]);
+    expect(lines).toEqual([expect.stringMatching(/^`a-x` in PR #77, held back: engaging, 2\/5, needs 4\. It gets new words and is judged again\. <https:\/\/github\.com\/JW-Incorporated\/swift2\/pull\/77>\nwaiting: PR #77$/)]);
     const fetchImpl = vi.fn(async () => ({ ok: true }));
     expect(await tellHeldBack({ repo: 'JW-Incorporated/swift2', pr: 77, drafts: [{ name: 'a-x', item: failed }], webhook: 'https://example.invalid/hook', fetchImpl, log: () => {} } as never)).toBe(0);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  // docs/decisions.md 2026-12-23: the line also says what the same-day rescue does next, and the last word on a
+  // draft that stays held is never silence.
+  it('says what happens next: new words, or that the rewrites are spent, or that nothing can rewrite it', async () => {
+    const { heldBackLines } = await import('./withheld-notice.mjs');
+    const line = (item: Record<string, unknown>) => heldBackLines('JW-Incorporated/swift2', 77, [{ name: 'a-x', item }])[0]?.split('\n')[0];
+    const held = reviewed({ ...PASS, engaging: 2 });
+    const spent = { ...held, critique: { ...held.critique, rewrite: { round: 2 } } };
+    expect(line(spent)).toBe('`a-x` in PR #77, held back: engaging, 2/5, needs 4. Still held after 2 rewrites, so it is not rewritten again. <https://github.com/JW-Incorporated/swift2/pull/77>');
+    const repeat = reviewed({ ...PASS, duplicateHit: 'same source as a queued post', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null });
+    expect(line(repeat)).toMatch(/held back: duplicate, .*\. New words do not make a repeat another post, so it is not rewritten\. <https/);
+    // A photo post the scores alone refused had no line at all.
+    const low = buildJudgeRecord({ model: JUDGE_MODEL, scores: { ...SCORES, formula: 3 }, body: ITEM.body, at: AT });
+    const scored = (over: Record<string, unknown> = {}) => ({ ...ITEM, ...over, critique: { ...(over.critique as object), judge: { ...low, review: PASS, sig: signJudge({ ...low, review: PASS }, FILE, JKEY) } } });
+    expect(line(scored())).toBe('`a-x` in PR #77, held back: scores, formula 3, needs 4. It gets new words and is judged again. <https://github.com/JW-Incorporated/swift2/pull/77>');
+    expect(line(scored({ critique: { rewrite: { round: 2 } } }))).toContain('held back: scores, formula 3, needs 4. Still held after 2 rewrites, so it is not rewritten again.');
+    // An unsigned record is no verdict: the check is named, and nothing is promised.
+    const unsigned = { ...held, critique: { judge: { ...held.critique.judge, sig: '' } } };
+    expect(line(unsigned)).toBe('`a-x` in PR #77, held back: engaging, 2/5, needs 4. <https://github.com/JW-Incorporated/swift2/pull/77>');
+    expect(heldBackLines('JW-Incorporated/swift2', 77, [{ name: 'a-x', item: reviewed() }])).toEqual([]);
   });
 
   it('lists the drafts of every other open Tree draft PR, never its own', async () => {

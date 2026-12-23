@@ -48,9 +48,11 @@
 # and the next judge pass scores the result; a draft still held gets one more
 # rewrite and one more pass. Every pass is named in a single PR comment, and
 # only a clean sweep of the last pass dispatches approval. A draft still held
-# after that is not dispatched: the `rescue` job below closes a daily draft the
-# same day and re-runs Tree once (at most one rescue per UTC day,
-# docs/decisions.md 2026-12-02), and any other one is named in the channel. The
+# after that is not dispatched: the `rescue` job below closes a daily draft, or
+# a planner's reel that new words cannot mend, the same day and starts its maker
+# once (Tree, or the reel planner; one per lane per UTC day, docs/decisions.md
+# 2026-12-02 and 2026-12-23). Every held post is named in the channel, with
+# what happens to it next; one that nothing can make again stays held. The
 # bar itself is untouched: every score still has to reach 4 and the peer review
 # has to pass, scored by the same independent judge, and a rewrite that fails
 # the deterministic body gates (platform length, the same link set, and the
@@ -521,7 +523,8 @@ jobs:
             [ -s "$RUNNER_TEMP/$f" ] && cp "$RUNNER_TEMP/$f" "$RUNNER_TEMP/refusal/$f"
           done
           echo "refused=true" >> "$GITHUB_OUTPUT"
-      # One "held back: <check>, <why>" line per post that failed the peer review; the rescue closes the PR next.
+      # One "held back: <check>, <why>" line per post that failed the peer review or the scores, with what the rescue
+      # does next (lib/rescue-plan.mjs afterHold); the rescue job may close the PR right after.
       # A rescue run that changed nothing has nothing new to say: the line went out with the run that held it.
       - name: Tell the approval channel what the peer review held back
         if: steps.verdict.outputs.refused == 'true' && (steps.pin.outputs.rescue != 'true' || steps.push.outputs.pushed == 'true')
@@ -580,9 +583,11 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
-  # Same-day rescue (docs/decisions.md 2026-12-02): a draft the judge still refuses after its one
-  # rewrite is closed unmerged and Tree is re-dispatched once. Its own job so one concurrency group
-  # serialises every rescue and the once-per-UTC-day budget (in the script) cannot be raced. Never
+  # Same-day rescue (docs/decisions.md 2026-12-02 and 2026-12-23): a daily draft the judge still refuses
+  # after its rewrites, or holds as a repeat, is closed unmerged and Tree is re-dispatched once; a planner's
+  # reel that new words cannot mend is closed and social-reel-planner.yml (make) is started once, for the
+  # next piece of its plan. Any other draft is left as it is. Its own job so one concurrency group
+  # serialises every rescue and the once-per-UTC-day budgets (in the script) cannot be raced. Never
   # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
   rescue:
     needs: judge
@@ -610,7 +615,7 @@ jobs:
         with:
           name: judge-refusal
           path: ${{ runner.temp }}/refusal
-      - name: Close the refused draft and re-dispatch Tree once
+      - name: Close the refused draft and start its maker once (Tree, or the reel planner)
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           FREEZE: ${{ vars.SOCIAL_FREEZE }}
