@@ -11,7 +11,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-24T20:00:00Z",
   "title": "The Fearless vault scramble",
-  "body": "a vault video full of scrambled letters is my ideal kind of evening\nwhoever solved the Fearless tracklist before the official reveal deserves a plaque\n\nhttps://www.longlivets.com/era/fearless\nfan-made video #taylorswift #swifties",
+  "body": "scrambled letters in a vault video beat a plain Fearless tracklist post every time\nwhoever solved it before the official reveal, i want to see your scratch paper\n\nhttps://www.longlivets.com/era/fearless\nfan-made video #taylorswift #swifties",
   "media": [
     "/social/library/reels/clue-fearless-vault-scramble-2026.jpg"
   ],
@@ -122,9 +122,44 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-23T16:06:15.630Z",
+    "at": "2026-12-23T16:10:31.185Z",
     "tries": 1,
-    "bodyHash": "sha256:ef6856664d1536055bee7829c6f2da522dacf7d4a126493ec40eae7e8fae0078"
+    "bodyHash": "sha256:7dfd0d218f53d4b104a995398f02a3870b0d4560c09ce2c1e2f98a26f9597190",
+    "afterJudge": {
+      "fromBodyHash": "sha256:ef6856664d1536055bee7829c6f2da522dacf7d4a126493ec40eae7e8fae0078",
+      "failed": [
+        "specific",
+        "notEmbarrassed",
+        "peer review engaging"
+      ]
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 1,
+        "formula": 3,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-23T16:10:48.647Z",
+      "bodyHash": "sha256:fd1dc007bd93a23c0f7931295f40e51c13b898d4928ccc269d3bd559add029bf",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 3,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about the scrambled-letter puzzle in the Fearless (Taylor's Version) vault video. Post 5 covered the hidde…",
+          "engaging": "The \"show me your scratch paper\" ask is a fun prompt and could pull in replies from fans who decoded it. The opening li…",
+          "voice": "The lowercase and the scratch-paper line feel like a fan. But \"beat a plain Fearless tracklist post every time\" sounds …"
+        }
+      },
+      "sig": "046337590fa5ef185889450f682a2043386e7d0c297eee46b98e738aa24d2b50"
+    }
+  }
 }
