@@ -7,7 +7,7 @@
   ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-24T17:00:00.000Z",
-  "body": "magenta for the acoustic surprise songs is the right color for a surprise and i won't hear otherwise\na guitar and a jessica jones gown that pink, that's the whole recipe\n\nhttps://www.longlivets.com/era/midnights\njust a fan-made post #swifties #taylorswift",
+  "body": "knee-high louboutins under a pink versace bodysuit to open the Lover set on night one\nboots that high deserve an era of their own. i would campaign for it\n\nhttps://www.longlivets.com/era/midnights\njust a fan-made post #swifties #taylorswift",
   "campaign": "carousel:eras-tour-outfits",
   "why": "The format planner chose the theme \"eras-tour-outfits\", unused the longest.",
   "media": [
@@ -117,14 +117,17 @@
   "madeBy": "planner",
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-22T16:37:55.504Z",
-    "tries": 2,
-    "bodyHash": "sha256:caadeaacf7dc9dec4f3d35baac8e90bbe62a1b9a1f1dfffb30b1b32d09476a6b",
+    "at": "2026-12-23T20:01:19.060Z",
+    "tries": 1,
+    "bodyHash": "sha256:8a97425133e99d2701c250b85c22c6d54612d711431731a86f114c776e62ce46",
     "afterJudge": {
-      "fromBodyHash": "sha256:504f86a02713ef032e0a878a912a497befe9e054c4d01be19cc6403ddc3f6d10",
+      "fromBodyHash": "sha256:caadeaacf7dc9dec4f3d35baac8e90bbe62a1b9a1f1dfffb30b1b32d09476a6b",
       "failed": [
+        "formula",
+        "notEmbarrassed",
         "peer review engaging"
-      ]
+      ],
+      "round": 2
     }
   },
   "critique": {
@@ -132,12 +135,12 @@
       "model": "claude-opus-5-5",
       "scores": {
         "onVoice": 4,
-        "specific": 4,
-        "formula": 3,
-        "notEmbarrassed": 3
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
       },
-      "at": "2026-12-22T16:38:09.303Z",
-      "bodyHash": "sha256:a923ce14b95fab2e8aeff48973793d98f110dd7fe933b3101bbde593fe03bb14",
+      "at": "2026-12-23T20:01:31.728Z",
+      "bodyHash": "sha256:ea9ae5a97eb6915f6be8fa9a6a4f7d891ea5922e78037c21541a7fe8c8d1dae6",
       "review": {
         "v": 1,
         "duplicateHit": null,
@@ -146,12 +149,12 @@
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "This post is about the magenta gown she wore for the acoustic surprise songs, linked to the Midnights era. None of the …",
-          "engaging": "The playful \"i won't hear otherwise\" take invites a few fans to agree or argue about surprise song outfits. But it's sh…",
-          "voice": "It's lowercase, opinionated and casual, and it names the gown's designer the way a fan who pays attention to Eras outfi…"
+          "duplicate": "None of the past posts are about Eras Tour fashion. They cover the Critics Choice nomination, Gracie Abrams, Love Story…",
+          "engaging": "The outfit detail is specific and fun, and the line about the boots deserving their own era is a cute hook. But there's…",
+          "voice": "It's lowercase and casual, and the \"era of their own\" / \"i would campaign for it\" joke sounds like a real fan. It's bri…"
         }
       },
-      "sig": "5fde1e4052547d7b06d41891799df0195b7c645c4e50cbd3fe321f7acf50f417"
+      "sig": "dc1e106b88e88d6ca0095d23cf1d462cc5f5c0c1598c25313d64099c20c807f3"
     }
   }
 }
