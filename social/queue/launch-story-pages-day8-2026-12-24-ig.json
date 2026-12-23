@@ -3,7 +3,9 @@
   "lane": "calendar",
   "mediaKind": "photo",
   "photoId": "press-2aed23b54ae7",
-  "media": ["/social/library/photos/press-2aed23b54ae7.jpg"],
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
   "mediaCredit": "via CinemaBlend",
   "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
   "altText": [
@@ -11,14 +13,56 @@
   ],
   "scheduledAt": "2026-12-24T22:00:00Z",
   "campaign": "launch:story-pages:day8",
-  "body": "i hand this one Taylor moment to people like a business card 🥹\n\nher last London night of 2024, telling the crowd: \"You just made me the first solo artist to ever play Wembley eight times in a single tour.\" Michael Jackson's seven shows on the 1988 Bad Tour had held that record for 36 years.\n\neight sold-out nights, the Wembley arch relit in a different era's colors each show, and Florence Welch walking out for the live debut of \"Florida!!!\"\n\nthe whole night lives on one page now, so that link is what i paste into the group chat. tell me yours in the comments, the moment you've sent a friend more than once.\n\nphoto via CinemaBlend\n\nhttps://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "body": "i hand this one Taylor moment to people like a business card 🥹\n\nher last London night of 2024, she tells the crowd: \"You just made me the first solo artist to ever play Wembley eight times in a single tour.\" and i'm gone every rewatch, because Michael Jackson's seven shows on the 1988 Bad Tour had held that record for 36 years and she just walked right past it.\n\neight sold-out nights. the Wembley arch lit up in a different era's colors every single show, which is my favorite tiny detail of the whole run. and then Florence Welch walking out for the first ever live \"Florida!!!\" like it was nothing 💛\n\nwhenever someone in the group chat asks why i'm like this about Wembley, i just paste them the page with the whole night on it:\n\nphoto via CinemaBlend\n\nhttps://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=instagram&utm_medium=social&utm_campaign=launch",
   "why": "launch:story-pages day +8, the callback beat (Thu 12-24 22:00Z). Asks which moment fans send, with one named example; no reply is quoted. Every fact is on the linked story, sourced to The Hollywood Reporter: the quote from her final 2024 London night, Michael Jackson's seven-show mark on the 1988 Bad Tour standing 36 years, all eight nights sold out, the arch relit in era colors, Florence Welch joining for the live debut of \"Florida!!!\". The photo is a credited press shot of Taylor on stage, not from Wembley, and the caption does not say it is. Feature gets one clause (L005).",
   "critique": {
     "v": 1,
-    "scores": { "onStrategy": 5, "onVoice": 4, "specific": 5, "mediaEarnsItsPlace": 3, "notEmbarrassed": 4 },
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
     "total": 21,
     "rationale": "A fan's favorite moment told as one: her own Wembley line, the 36-year record, the arch in era colors, Florence and Florida!!!. The page gets one clause and the ask closes it. The photo is real but not from London.",
-    "rulesChecked": ["L005", "L004", "L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-23T11:09:56.033Z",
+      "fromBodyHash": "sha256:eb07b3494973c7010fd4e7fba8ec6f5a4b2fa7497bf1bfdf1004b97048146839",
+      "changes": "I cut the \"tell me yours in the comments\" call to action. That was the formula frame the judge flagged. Nothing replaces it, and I didn't add a closing aphorism.\n\nI rewrote the middle two paragraphs as a fan reacting instead of a narrator listing facts: \"i'm gone every rewatch\", \"she just walked right past it\", \"my favorite tiny detail of the whole run\". Every fact is unchanged: the quote, Michael Jackson's seven shows on the 1988 Bad Tour, the 36 years, the eight sold-out nights, the arch colors, and Florence Welch's live debut of \"Florida!!!\".\n\nThe link line now sounds like something you'd say in a group chat (someone asks why i'm like this, so i paste the page) rather than a promo.\n\nI kept the \"business card\" opener, the CinemaBlend credit and the exact link. It has no em dashes and two emoji (🥹 💛). The wording and sentence structure are different from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:10:14.644Z",
+      "bodyHash": "sha256:c693d240414e1c18d97ef1f0abe2265a9e34b2ec3ccb6dec4c47fa4a7041df58",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the 2024 Wembley run or the eight-night record. They're about the 1989 chapter, the Billbo…",
+          "engaging": "Wembley is a big emotional moment for fans, and it has a lot going for it: beating Michael Jackson's 36-year record, th…",
+          "voice": "It's lowercase and warm, with specific fan details like \"i'm gone every rewatch\" and the group chat bit. It reads like …"
+        }
+      },
+      "sig": "f7cc3f51123ec8a7136a97bc719d77bdf046e6d5c8253b3f02b40dd3ddb56df3"
+    }
   }
 }

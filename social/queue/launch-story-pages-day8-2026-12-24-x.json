@@ -3,7 +3,9 @@
   "lane": "calendar",
   "mediaKind": "photo",
   "photoId": "press-2aed23b54ae7",
-  "media": ["/social/library/photos/press-2aed23b54ae7.jpg"],
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
   "mediaCredit": "via CinemaBlend",
   "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
   "altText": [
@@ -11,14 +13,56 @@
   ],
   "scheduledAt": "2026-12-24T22:00:00Z",
   "campaign": "launch:story-pages:day8",
-  "body": "Aug. 20, 2024 at Wembley is the one i keep texting people 🥹 night EIGHT of one tour, more than any solo artist ever played there. it has its own page now. ok your turn, what's the Taylor moment you send somebody? https://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "Aug. 20, 2024 at Wembley is the one i keep texting people 🥹 night EIGHT of one tour, more than any solo artist ever played there, and i still go a little teary typing that out. it has its own page now, so the group chat is getting the link from here on https://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "launch:story-pages day +8, the callback beat (Thu 12-24 22:00Z). Asks which moment fans send, with one named example; no reply is quoted. The Aug. 20 record-setting night, her telling the crowd she was the first solo artist to play Wembley eight times on a single tour, and the 36-year mark (Michael Jackson's seven shows on the 1988 Bad Tour) are on the linked story, sourced to The Hollywood Reporter. The photo is a credited press shot of Taylor on stage, not from Wembley, and the caption does not say it is. Feature gets one clause (L005). X written first, as its own post, carrying the ask.",
   "critique": {
     "v": 1,
-    "scores": { "onStrategy": 5, "onVoice": 4, "specific": 5, "mediaEarnsItsPlace": 3, "notEmbarrassed": 4 },
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
     "total": 21,
     "rationale": "Opens on the moment a fan actually keeps sharing, her own Wembley line, then asks for theirs. The story page gets one clause. The photo is a warm real shot of her at a mic, but it is not from London.",
-    "rulesChecked": ["L005", "L004", "L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-23T11:10:03.997Z",
+      "fromBodyHash": "sha256:1182bc99877c88013cf461d6b6fed5efc3263a2871842967d3c6f652c9adeb9a",
+      "changes": "I cut the closing engagement question (\"ok your turn, what's the Taylor moment you send somebody?\"). That question was the one formula frame the judge flagged. In its place is a first-person fan line, \"i still go a little teary typing that out\", and the link now comes in as something i'm sending the group chat instead of an open call to action. The date, the night-eight fact, the solo-artist claim, the single emoji and the link are all the same, and there are still no em dashes. It's well under 280 weighted characters, and the wording and sentence shapes stay different from the Instagram version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:10:36.209Z",
+      "bodyHash": "sha256:6dbacb8efd8fcc6b46e05985edc4ea75ed0bbba7d8c7d0c4f3b276207daa8562",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the eight Wembley nights. They're about Spotify Wrapped, Billboard's year-end chart, the E…",
+          "engaging": "Wembley night eight is a big, emotional record that most fans will stop for. It's held back by being a 2024 memory with…",
+          "voice": "Lowercase, warm and personal, with real details like texting people, the group chat and getting teary. It sounds like a…"
+        }
+      },
+      "sig": "a8da0b0f918be7328497f5566126d549d01b8705807a6e77c67a10c027262b85"
+    }
   }
 }

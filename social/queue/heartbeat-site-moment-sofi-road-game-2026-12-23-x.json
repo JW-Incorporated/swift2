@@ -3,7 +3,9 @@
   "lane": "calendar",
   "mediaKind": "photo",
   "photoId": "folklore-inglewood-2023-3",
-  "media": ["/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"],
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"
+  ],
   "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
   "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
   "altText": [
@@ -15,10 +17,46 @@
   "why": "News reserve #2 (Wed 12-23), drafted as the calendar's named fallback: the one uncovered event (#8034, a New Heights episode where Tom Cruise talks about watching football with Taylor) is an unverified RSS lead nobody has watched, so it can't be sourced. Every fact is on the linked story (Dec. 3, 2026, Thursday Night Football at SoFi; box with Alana Haim, Dakota Johnson, MGK; first Chiefs road game since the AFC Championship on Jan. 28, 2024; sources Billboard + The Hollywood Reporter). The photo is the Wikimedia Commons shot of the Eras Tour folklore set in Inglewood, 2023, and the Inglewood Eras shows were at SoFi Stadium. X written first, as its own post. Nothing about marriage or family.",
   "critique": {
     "v": 1,
-    "scores": { "onStrategy": 4, "onVoice": 4, "specific": 4, "mediaEarnsItsPlace": 4, "notEmbarrassed": 4 },
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
     "total": 20,
     "rationale": "Opens on the plain joy of her out with friends, then the checkable night: SoFi, who was in the box, first road game since January 2024. The photo pays off, since it is her on that same stadium's stage in 2023.",
-    "rulesChecked": ["L005", "L004", "L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:08:31.688Z",
+      "bodyHash": "sha256:be0373f0c38f88bcaa19c193198cfc8068eec63b6e7fdb6c011b2c7067a603de",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover a Chiefs game. They're about her birthday, Gracie Abrams crediting her on stage, the Acade…",
+          "engaging": "A famous box at SoFi (Alana Haim, Dakota Johnson, MGK) plus her first Chiefs road game since January 2024 is fresh news…",
+          "voice": "It sounds like a warm, lowercase fan with the 🥹 and the \"goes out with her friends\" framing, and the SoFi Eras callbac…"
+        }
+      },
+      "sig": "ce1e1cc62f9bef95979abbac95db3bdeff2244d1c311c439a5781d749e2cff39"
+    }
   }
 }
