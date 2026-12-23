@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift's Previous Cash Gifts to Workers Revealed
+
+- first seen: 2026-12-23 23:29 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: An article discusses instances where Taylor Swift has given financial bonuses, including $100 stadium tips and $100,000 bonuses for truckers. This highlights her philanthropic efforts towards workers in her industry.
+- sources:
+  - [unverified] Nacionale — https://www.nacionale.com/en/articles/how-much-has-taylor-swift-given-workers-eras-tour-bonuses-truck-drivers-stadium-tips
 
 ## Taylor Swift Wears $4,150 Jacket Igniting Baby Speculations
 
@@ -206,9 +214,11 @@ Stories: 98
 ## Taylor Swift Donates Cash to Arrowhead Stadium Workers
 
 - first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: corroborated | source_count: 6
+- verification_status: corroborated | source_count: 8
 - summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
 - sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-handed-100-bills-arrowhead-stadium-workers-chiefs-loss-patriots
+  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261223942827/taylor-swift-surprises-arrowhead-stadium-workers-with-generous-cash-gifts/
   - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-big-lead-289607885/5086403931538-taylor-swift-gifts-arrowhead-stadium-workers-amazing-christmas-surprise
   - [unverified] Page Six — https://pagesix.com/2026/12/23/entertainment/taylor-swift-surprises-arrowhead-stadium-staff-with-generous-holiday-gifts-after-chiefs-loss/
