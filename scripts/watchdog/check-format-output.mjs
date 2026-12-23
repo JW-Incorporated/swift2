@@ -17,6 +17,10 @@
 // decline it (a decline also ends green, and leaves his fixed comment on the intake issue), and a post only when a
 // news draft was opened in it.
 //
+// Under each funnel stand the lines of format-funnel.mjs: the pieces published per platform (TikTok and YouTube
+// too, which no alarm counts), what the judge and the peer review held and on which checks, and the open drafts
+// that are held. They are shown in the log every day and in an alert; they open no alert and change no verdict.
+//
 // Usage: node scripts/watchdog/check-format-output.mjs            verdict only, opens nothing
 //        node scripts/watchdog/check-format-output.mjs --alerts   also open/close through upsert-alert.sh
 // Env:   SILENCE_EXTRA_POSTED  a second social/posted folder (the social-ledger overlay of the silence step)
@@ -30,8 +34,10 @@ import { isDeclineComment, runIssue } from '../social/lib/event-dispatch.mjs';
 import { LANE_SWITCHES, mayOpen } from '../social/lib/made-by.mjs';
 import { loadStrategyParams } from '../social/lib/strategy-params.mjs';
 import { QUIET_DAYS as PLANNER_QUIET_DAYS } from './check-format-planner.mjs';
+import { verdictsOfPr } from './check-judge-pass-rate.mjs';
 import { isFrozen } from './check-posting-gap.mjs';
 import { WATCHED_PLATFORMS, gh, readFreezeChange } from './check-social-silence.mjs';
+import { funnelDetail } from './format-funnel.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DAY_MS = 86_400_000;
@@ -78,7 +84,10 @@ export function switchedOnAt(ledger, names) {
   return at;
 }
 
-/** Posted records of the watched platforms: `{ format, piece, ms }`, one per file name. Throws if `dir` cannot be read. */
+/**
+ * Posted records of every platform: `{ format, piece, ms, platform }`, one per file name. Throws if `dir` cannot be
+ * read. The verdict counts the watched platforms only (`watched`); the others are for the funnel's platform line.
+ */
 export function readPosted(dir) {
   const out = new Map();
   for (const name of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
@@ -89,11 +98,13 @@ export function readPosted(dir) {
       continue;
     }
     const ms = Date.parse(record?.postedAt ?? '');
-    if (Number.isNaN(ms) || !WATCHED_PLATFORMS.includes(record?.platform)) continue;
-    out.set(name, { format: formatOfRecord(record), piece: record.reelId ?? record.pieceId ?? record.campaign ?? name, ms });
+    if (Number.isNaN(ms) || typeof record?.platform !== 'string') continue;
+    out.set(name, { format: formatOfRecord(record), piece: record.reelId ?? record.pieceId ?? record.campaign ?? name, ms, platform: record.platform });
   }
   return out;
 }
+/** A record the outcome alarm counts: of Instagram, X or Facebook. One without a platform is a test's shorthand. */
+const watched = (p) => p.platform === undefined || WATCHED_PLATFORMS.includes(p.platform);
 
 /**
  * Pure. One format's verdict: `{ format, state, lines, body }`, `state` one of
@@ -101,16 +112,18 @@ export function readPosted(dir) {
  *   'clear'    every leg it owes has at least one
  *   'problem'  a leg it owes has 0
  *   'unknown'  the freeze changed inside a window and nothing else is wrong: the alert stays as it is
- * `prs`: [{ headRefName, createdAt, state }], `posted`: [{ format, piece, ms }], `eventRuns`: [{ createdAt, conclusion, declined }].
+ * `prs`: [{ number, headRefName, createdAt, state }], `posted`: [{ format, piece, ms, platform }], `eventRuns`: [{ createdAt, conclusion, declined }],
+ * `verdicts`: the judge's last word per draft (format-funnel.mjs), for the lines under the funnel only.
  */
-export function formatVerdict(format, { prs, posted, eventRuns = [], env, params, ledger = '', freezeChange = { ms: 0, known: true }, now }) {
+export function formatVerdict(format, { prs, posted, eventRuns = [], verdicts, env, params, ledger = '', freezeChange = { ms: 0, known: true }, now }) {
   const spec = FORMATS[format];
   const nowMs = now.getTime();
   const within = (ms, days) => ms <= nowMs && nowMs - ms <= days * DAY_MS;
   const laneOff = spec.switches.some((name) => env[name] !== 'true') || (LANE_SWITCHES[format] && !mayOpen(format, params, env));
   if (isFrozen(env.SOCIAL_FREEZE) || laneOff) return { format, state: 'off', lines: [], body: '' };
   const mine = prs.filter((p) => formatOfBranch(p.headRefName) === format).map((p) => ({ ...p, ms: Date.parse(p.createdAt) }));
-  const out = posted.filter((p) => p.format === format);
+  const everywhere = posted.filter((p) => p.format === format);
+  const out = everywhere.filter(watched);
   const count = (list, days) => new Set(list.filter((x) => within(x.ms, days)).map((x) => x.piece ?? x.headRefName)).size;
   const onSince = switchedOnAt(ledger, spec.switches);
   const lines = [];
@@ -128,19 +141,22 @@ export function formatVerdict(format, { prs, posted, eventRuns = [], env, params
   const recent = mine.filter((p) => within(p.ms, LOOK_BACK_DAYS));
   const by = (state) => recent.filter((p) => p.state === state).length;
   const funnel = `The last ${LOOK_BACK_DAYS} days: ${recent.length} drafted (${by('MERGED')} merged, ${by('CLOSED')} closed unmerged, ${by('OPEN')} open), ${count(out, LOOK_BACK_DAYS)} published.`;
+  const detail = funnelDetail(format, { prs: recent, posted: everywhere.filter((p) => within(p.ms, LOOK_BACK_DAYS)), verdicts });
   const early = freezeChange.known ? '' : '\n\nThe time SOCIAL_FREEZE was last lifted could not be read. If the owner lifted a freeze inside the window, this alert came too early.';
-  const body = lines.length ? `**${spec.name[0].toUpperCase()}${spec.name.slice(1)}** (SOCIAL_FREEZE is off, the lane is switched on):\n\n${lines.map((l) => `- ${l}`).join('\n')}\n\n${funnel}\n\nThis alert closes itself when the count is above 0 again.${early}\n` : '';
-  return { format, state: lines.length ? 'problem' : unsure ? 'unknown' : 'clear', lines, body, funnel };
+  const body = lines.length ? `**${spec.name[0].toUpperCase()}${spec.name.slice(1)}** (SOCIAL_FREEZE is off, the lane is switched on):\n\n${lines.map((l) => `- ${l}`).join('\n')}\n\n${funnel}\n\n${detail.map((l) => `- ${l}`).join('\n')}\n\nThis alert closes itself when the count is above 0 again.${early}\n` : '';
+  return { format, state: lines.length ? 'problem' : unsure ? 'unknown' : 'clear', lines, body, funnel, detail };
 }
 
 /**
  * Draft PRs and event-draft runs of the look-back, read through `gh` (three tries, as the silence check). A green
  * run is `declined` when the intake issue it was for carries Tree's decline comment from after the run began: the
  * dispatcher's own reading (lib/event-dispatch.mjs). A run without a readable issue number counts as not declined.
+ * `verdicts` is the judge's last word per draft, for the funnel's lines only: null when it cannot be read, and the
+ * outcome alarm goes on without it (`log` says so).
  */
-export function fetchState({ run = gh, now = new Date(), repo = process.env.REPO || process.env.GITHUB_REPOSITORY } = {}) {
+export function fetchState({ run = gh, now = new Date(), repo = process.env.REPO || process.env.GITHUB_REPOSITORY, log = console.log } = {}) {
   const since = new Date(now.getTime() - LOOK_BACK_DAYS * DAY_MS).toISOString().slice(0, 10);
-  const prs = JSON.parse(run(['pr', 'list', '--state', 'all', '--limit', '400', '--search', `head:tree/draft/ created:>=${since}`, '--json', 'headRefName,createdAt,state']));
+  const prs = JSON.parse(run(['pr', 'list', '--state', 'all', '--limit', '400', '--search', `head:tree/draft/ created:>=${since}`, '--json', 'number,headRefName,createdAt,state']));
   const runs = JSON.parse(run(['run', 'list', '--workflow', EVENT_WORKFLOW, '--limit', '60', '--json', 'createdAt,conclusion,displayTitle']));
   if (!Array.isArray(prs) || !Array.isArray(runs)) throw new Error('GitHub gave no list');
   const declines = new Map();
@@ -157,7 +173,15 @@ export function fetchState({ run = gh, now = new Date(), repo = process.env.REPO
     const asks = r.conclusion === 'success' && issue !== null && now.getTime() - Date.parse(r.createdAt) <= LOOK_BACK_DAYS * DAY_MS;
     return { createdAt: r.createdAt, conclusion: r.conclusion, declined: asks && declinesOf(issue).some((at) => at >= Date.parse(r.createdAt)) };
   });
-  return { prs, eventRuns };
+  let verdicts = null;
+  try {
+    if (!repo) throw new Error('no repository is named (REPO)');
+    const api = (route) => JSON.parse(run(['api', route]));
+    verdicts = prs.filter((p) => Number.isInteger(p.number) && formatOfBranch(p.headRefName)).flatMap((p) => verdictsOfPr({ repo, number: p.number, api }));
+  } catch (error) {
+    log(`format-output: the judge's verdicts were not read (${String(error.message).split('\n')[0]}); the funnel goes without them`);
+  }
+  return { prs, eventRuns, verdicts };
 }
 
 function runUpsert(action, title, file, env) {
@@ -178,7 +202,7 @@ function postedOf(root, extraDir, log) {
 }
 
 /** Opens what holds and closes the rest, one title per format. What cannot be read touches no format alert and opens the one about the check. */
-export function main({ root = ROOT, env = process.env, now = new Date(), alerts = process.argv.includes('--alerts'), upsert = runUpsert, log = console.log, state = () => fetchState({ now }), freezeChange = () => readFreezeChange({ env, root }) } = {}) {
+export function main({ root = ROOT, env = process.env, now = new Date(), alerts = process.argv.includes('--alerts'), upsert = runUpsert, log = console.log, state = () => fetchState({ now, log }), freezeChange = () => readFreezeChange({ env, root }) } = {}) {
   let verdicts = [];
   let broken = null;
   try {
@@ -188,7 +212,7 @@ export function main({ root = ROOT, env = process.env, now = new Date(), alerts 
     broken = error.message;
     log(`format-output: could not read what it needs (${broken})`);
   }
-  for (const v of verdicts) log(`format-output: ${v.format} ${v.state}${v.lines.length ? `: ${v.lines.map((l) => l.split('. ')[0]).join('; ')}` : ''}${v.funnel ? ` | ${v.funnel}` : ''}`);
+  for (const v of verdicts) log(`format-output: ${v.format} ${v.state}${v.lines.length ? `: ${v.lines.map((l) => l.split('. ')[0]).join('; ')}` : ''}${v.funnel ? ` | ${[v.funnel, ...v.detail].join(' ')}` : ''}`);
   let failed = broken ? 1 : 0;
   let told = false;
   if (alerts) {

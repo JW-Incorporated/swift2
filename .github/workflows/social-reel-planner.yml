@@ -5,7 +5,8 @@
 # the one piece that is due today or tomorrow, checks it, and drops a weak one
 # for the next candidate. At most four a week (social/strategy-params.json). The
 # finished files are handed over as the artifact `reels-<run id>`: the video, its
-# poster and its queue item. social-format-planner.yml turns them into a draft PR.
+# poster and its queue item. social-format-planner.yml turns them into a draft PR,
+# and the job `draft` here starts that pass the moment a reel is handed over.
 #
 # ITS MEMORY is what exists anyway: social/{queue,posted,failed}, the draft PRs
 # (closed ones too) and the artifacts `reel-made-<piece>` of its last runs
@@ -74,6 +75,8 @@ jobs:
       contents: read
       actions: read # what its own last runs made
       pull-requests: read # the drafts there were
+    outputs:
+      handed: ${{ steps.hand.outcome }}
     env:
       MODE: ${{ inputs.mode || 'make' }}
       KIND: ${{ inputs.kind || 'any' }}
@@ -165,6 +168,7 @@ jobs:
           if-no-files-found: error
 
       - name: Hand the piece over
+        id: hand
         if: ${{ !cancelled() && steps.make.outputs.made && (inputs.mode == 'rehearse' || steps.remember.outcome == 'success') }}
         uses: actions/upload-artifact@v7
         with:
@@ -177,6 +181,35 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+  # Tells the format planner at once that a reel waits for its draft. GitHub sends no `workflow_run` for a
+  # run that the home clock started, and the clock starts nearly every real run: until 2026-12-23 a reel
+  # waited two to four hours for the late cron run, and one draft opened after its own posting time.
+  # Only after `make` ended well, and never for a rehearsal. No checkout, no browser, no secret: this
+  # token can start a workflow and nothing else, and the draft is still opened over there (REJECTED 3).
+  # When it fails the run stays green and says so: the next pass of the format planner reads the runs
+  # of four days, so the reel is late and not lost.
+  draft:
+    needs: make
+    if: needs.make.outputs.handed == 'success' && inputs.mode != 'rehearse' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Start the pass that opens the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for TRY in 1 2 3; do
+            if gh workflow run social-format-planner.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=reels -f run="$GITHUB_RUN_ID"; then
+              exit 0
+            fi
+            sleep $((TRY * 20))
+          done
+          echo "::warning::social-reel-planner: the format planner could not be started. The reel gets its draft with its next pass, hours later."
+          exit 1
 
   plan:
     if: github.ref == 'refs/heads/main' && inputs.mode == 'plan'

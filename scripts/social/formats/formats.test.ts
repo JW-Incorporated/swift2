@@ -449,6 +449,46 @@ describe('social-format-planner.yml', () => {
     expect(jobs.reels.if).toContain("workflow_run.conclusion == 'success'");
     expect(jobs.reels.if).toContain("endsWith(github.event.workflow_run.display_title, '(make)')");
   });
+  // The expressions of the workflow, worked out as GitHub would: `==`, `&&`, `||` and `endsWith` mean the same in JS.
+  const flow = parse(text);
+  const worked = (expr: string, { event = 'workflow_dispatch', mode = '', run = '', ref = 'refs/heads/main', on = 'true', ended = {} as object } = {}) => new Function('vars', 'github', 'inputs', 'endsWith', `return ${expr.replace(/^\$\{\{|\}\}$/g, '')}`)(
+    { SOCIAL_FORMAT_PLANNER_ENABLED: on },
+    { event_name: event, ref, repository: 'o/r', event: { schedule: event === 'schedule' ? '17 9 * * *' : '', workflow_run: event === 'workflow_run' ? { head_branch: 'main', head_repository: { full_name: 'o/r' }, conclusion: 'success', display_title: 'social-reel-planner (make)', id: 7, ...ended } : {} } },
+    { mode, run },
+    (s: string, end: string) => String(s).endsWith(end),
+  );
+  const inner = (s: string) => /\$\{\{(.*)\}\}/.exec(s)![1];
+  it('the reel planner starts the pass that opens its reels: a run the home clock started sends no workflow_run', () => {
+    const { reels, make, open } = jobs;
+    const handed = { mode: 'reels', run: '51330068407' };
+    expect(flow.on.workflow_dispatch.inputs.mode.options).toEqual(['rehearse', 'make', 'second', 'reels']);
+    expect(Boolean(worked(reels.if, handed))).toBe(true);
+    expect(Boolean(worked(make.if, handed))).toBe(false);
+    expect(`social-format-planner (${worked(inner(flow['run-name']), handed)})`).toBe('social-format-planner (reels)');
+    expect(worked(inner(flow.concurrency.group), handed)).toBe('reels');
+    expect(worked(inner(reels.env.RUN_ID), handed)).toBe('51330068407');
+    expect(worked(inner(reels.env.HANDED), handed)).toBe('51330068407');
+    const probe = (open.steps as { name?: string; if?: string }[]).find((s) => s.name?.startsWith('ffprobe'))!;
+    expect(Boolean(worked(probe.if!, handed))).toBe(true);
+    // Not on a branch, not with the switch off, and no other mode opens reels.
+    expect([{ ...handed, ref: 'refs/heads/x' }, { ...handed, on: 'false' }, { mode: 'make' }, { mode: 'second' }, { mode: 'rehearse' }, { event: 'schedule' }].map((c) => Boolean(worked(reels.if, c)))).toEqual([false, false, false, false, false, false]);
+    expect([worked(inner(flow.concurrency.group), { mode: 'make' }), worked(inner(flow.concurrency.group), { mode: 'rehearse' }), worked(inner(flow.concurrency.group), { event: 'schedule' })]).toEqual(['make', 'rehearse', 'make']);
+    expect(Boolean(worked(probe.if!, { mode: 'make' }))).toBe(false);
+  });
+  it('a run that the cron started still brings its reels when it ends, and an id that came by dispatch is checked before it is read', () => {
+    const ended = (over: object) => ({ event: 'workflow_run', ended: over });
+    expect([{}, { conclusion: 'failure' }, { display_title: 'social-reel-planner (rehearse)' }, { head_branch: 'x' }, { head_repository: { full_name: 'fork/r' } }].map((c) => Boolean(worked(jobs.reels.if, ended(c))))).toEqual([true, false, false, false, false]);
+    expect(worked(inner(jobs.reels.env.RUN_ID), ended({}))).toBe(7);
+    // A run that ended has GitHub's own verdict (the `if` above). One that is still open has none, so the step asks.
+    expect(worked(inner(jobs.reels.env.HANDED), ended({}))).toBe('');
+    const read = (jobs.reels.steps as { id?: string; run?: string }[]).find((s) => s.id === 'reels')!.run!;
+    const check = read.slice(read.indexOf('if [ -n "$HANDED" ]'), read.indexOf('SINCE='));
+    expect(check).toContain('[[ "$HANDED" =~ ^[0-9]+$ ]]');
+    expect(check).toContain('.path == ".github/workflows/social-reel-planner.yml" and .head_branch == "main" and (.display_title | endswith("(make)"))');
+    expect(check).toContain('select(.name == "make") | .conclusion');
+    expect(check).toMatch(/if \[ "\$REAL" != "\$HANDED" \] \|\| \[ "\$MADE" != success \]; then\n\s+echo "::warning::[^\n]+\n\s+RUN_ID=''/);
+    expect(read.indexOf('RUN_ID=\'\'')).toBeLessThan(read.indexOf('echo "$RUN_ID"'));
+  });
   it('the clock starts a real run, under the name that its gap check and the watchdog look for', () => {
     expect(table.find((e) => e.workflow === 'social-format-planner.yml')).toMatchObject({ runName: 'social-format-planner (make)', inputs: { mode: 'make' } });
     expect(text).toContain("|| inputs.mode || 'make' }})");

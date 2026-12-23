@@ -11,6 +11,15 @@ export const isDotId = (id) => /^egg-[a-z0-9-]+$/.test(id);
 /** A source that is a piece of the Clue Web and no story of the vault. */
 export const isWebId = (id) => isClueId(id) || isDotId(id);
 
+/**
+ * When a clue was planted or paid off: the label the site shows ("April 2021") and the day it stores. A clue film
+ * counts the days between the two (planner/formats/clue-file.mjs `later`, checked by words-gate.mjs against these
+ * stored days), and a reader who is given only the months cannot check that. Until 2026-12-23 the judge was given
+ * only the labels: the first clue film with "one day later" on screen was held on `specific` 1, "the story only says
+ * April 2021 for both" (#8055), and seven of the eleven written clue films count days.
+ */
+const when = ({ dateLabel, date }) => (/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? `${dateLabel}; the day: ${date}` : dateLabel);
+
 /** What the site says about the clue or the dot, or '' when nobody confirmed it or there is none by that name. */
 export function clueSourceText(id, clues = CLUE_PAIRS, dots = EGG_NODES) {
   if (isDotId(id)) {
@@ -20,7 +29,7 @@ export function clueSourceText(id, clues = CLUE_PAIRS, dots = EGG_NODES) {
   const clue = isClueId(id) ? clues.find((c) => c.id === id) : null;
   if (clue?.confirmed !== true) return '';
   const { title, plant, payoff, connection } = clue;
-  return [`Title: ${title}`, `Clue (${plant.dateLabel}): ${plant.what}`, `What it turned out to be (${payoff.dateLabel}): ${payoff.what}`, connection && `Connection: ${connection}`].filter(Boolean).join('\n');
+  return [`Title: ${title}`, `Clue (${when(plant)}): ${plant.what}`, `What it turned out to be (${when(payoff)}): ${payoff.what}`, connection && `Connection: ${connection}`].filter(Boolean).join('\n');
 }
 
 /**
