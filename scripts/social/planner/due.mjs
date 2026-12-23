@@ -6,6 +6,9 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import { DRAFT_LABEL } from '../lib/draft-prs.mjs';
+import { DRAFT_PREFIX, runGh } from '../lib/piece-memory.mjs';
+import { replacedOn } from '../lib/rescue-marker.mjs';
 import { readMemory } from './memory.mjs';
 import { noReceiver } from './receiver.mjs';
 
@@ -29,9 +32,29 @@ export function limits(file = PARAMS) {
   return { perWeek: Number.isInteger(week) && week >= 0 ? week : 4, perDay: Number.isInteger(day) && day >= 1 ? Math.min(2, day) : 1 };
 }
 
-/** Why nothing can be due, or null. Cheap and one-sided: null still leaves the plan free to find nothing. */
-export function nothingDue({ entries, madeToday }, { today, perWeek, perDay }) {
-  if (madeToday.length) return `one was made today: ${madeToday.join(', ')}`;
+/** Pieces a day at most, the replacement of a held one included (docs/decisions.md 2026-12-23). */
+export const MADE_A_DAY = 2;
+
+/**
+ * Of today's pieces, those whose draft the judge workflow's same-day rescue closed for another piece: its trusted
+ * `replaced:` comment of today (lib/rescue-marker.mjs). A draft a person closed is not one of them. GitHub is asked
+ * only when a piece of today no longer counts, and an answer that cannot be read stops the run like the rest of the memory.
+ */
+export function replacedToday({ entries, madeToday }, { today, repo = process.env.GITHUB_REPOSITORY, gh = runGh }) {
+  if (!madeToday.some((id) => entries.find((e) => e.id === id)?.counts === false)) return [];
+  const closed = JSON.parse(gh(['pr', 'list', ...(repo ? ['--repo', repo] : []), '--state', 'closed', '--label', DRAFT_LABEL, '--search', `is:unmerged closed:>=${today}`, '--limit', '30', '--json', 'number,headRefName,comments']));
+  const ids = new Set(replacedOn(closed, today).map((pr) => pr.headRefName.slice(`${DRAFT_PREFIX}reel-`.length).replace(/-retry$/, '')));
+  return madeToday.filter((id) => ids.has(id));
+}
+
+/**
+ * Why nothing can be due, or null. Cheap and one-sided: null still leaves the plan free to find nothing.
+ * `replaced` (replacedToday): a piece of today that the same-day rescue closed does not stand in the way of ONE more.
+ */
+export function nothingDue({ entries, madeToday, replaced = [] }, { today, perWeek, perDay }) {
+  const stands = madeToday.filter((id) => !replaced.includes(id));
+  if (stands.length) return `one was made today: ${stands.join(', ')}`;
+  if (madeToday.length >= MADE_A_DAY) return `${madeToday.length} were made today, and a day gets one replacement at most: ${madeToday.join(', ')}`;
   const counting = entries.filter((e) => e.counts);
   const free = [today, addDays(today, 1)].filter((day) =>
     counting.filter((e) => e.date === day).length < perDay && counting.filter((e) => weekOf(e.date) === weekOf(day)).length < perWeek);
@@ -46,7 +69,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (!why) {
     const found = readMemory({ today });
     writeFileSync(values.memory, JSON.stringify(found));
-    why = values.always ? null : nothingDue(found, { today, ...limits() });
+    why = values.always ? null : nothingDue({ ...found, replaced: replacedToday(found, { today }) }, { today, ...limits() });
     console.log(`${found.entries.length} earlier reels read.`);
   }
   console.log(why ? `Nothing is due: ${why}.` : 'One may be due.');
