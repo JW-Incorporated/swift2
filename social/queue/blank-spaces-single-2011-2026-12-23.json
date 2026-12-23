@@ -9,7 +9,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-23T20:00:00Z",
   "title": "Eighteen months on her own",
-  "body": "i think about mean winning two grammys on the same night a lot. she wrote it by herself, an answer to the critics, and then it won twice in one night 💜\n\nthat happened right in the middle of her eighteen months on her own, while she was out on the speak now world tour. on longlivets.com mean sits in that stretch of her timeline, next to long live and enchanted.\n\ni still put it on whenever someone tells me i can't do something.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #speaknow #speaknowtaylorsversion",
+  "body": "february 12, 2012 lives in my head rent free. mean took best country song AND best country solo performance at the 54th grammys, same night, and she played it live with a banjo in hand 💜\n\nshe wrote all 14 standard edition songs on speak now by herself, and this landed mid tour, right inside her eighteen months on her own. on longlivets.com mean is filed in that stretch with long live and enchanted.\n\nstill my go-to song whenever someone says i can't.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #speaknow #speaknowtaylorsversion",
   "media": [
     "/social/library/reels/blank-spaces-single-2011-2026-12-23.jpg"
   ],
@@ -51,34 +51,41 @@
       "L002"
     ],
     "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-23T20:15:34.270Z",
+      "fromBodyHash": "sha256:11c0e749fa6474c9747c765052ed40d94b5a5f358ee2b3b6ad11946c15caaed8",
+      "changes": "I rewrote the caption around details a fan can check, which the judge asked for to move specific from 4 to 5.\n\n- **New details, all from the reference:** the date (february 12, 2012), the 54th grammys, both award names (best country song and best country solo performance), playing it live with a banjo in hand, and all 14 standard edition songs on speak now being written by her alone.\n- **Kept:** the eighteen months on her own, longlivets.com written once and exactly, and the three songs filed in that stretch (mean, long live, enchanted).\n- **New opening and ending:** the first line now leads with the date instead of \"i think about…\". The ending line the reviewers liked is reworded, not copied.\n- **Rules:** one emoji, no quotation marks, no lyrics, no em dashes, no hashtags, and nothing about her private life beyond the timeline stretch.\n\nThe new caption is about the same length as the old one.",
+      "round": 1
+    },
     "judge": {
       "model": "claude-opus-5-5",
       "scores": {
         "onVoice": 4,
-        "specific": 4,
+        "specific": 5,
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-22T14:50:14.795Z",
-      "bodyHash": "sha256:781fa187545543338e9a1a23b754d8e4be9f2e81a97523b6877b358fa94fbf18",
+      "at": "2026-12-23T20:15:50.745Z",
+      "bodyHash": "sha256:e8e029a652637e48c1ff135f32eb8f6184758d21f02b28572215b5447b8d4501",
       "review": {
         "v": 1,
         "duplicateHit": null,
         "sameAsPast": false,
-        "engaging": 3,
+        "engaging": 4,
         "voice": 4,
         "speaksAsTaylor": false,
         "notes": {
-          "duplicate": "None of the past posts are about Mean or its two Grammys. Post 4 is also from the Speak Now era, but it covers the tour…",
-          "engaging": "It's a sweet, relatable moment, and the last line about playing it whenever someone says you can't do something is a go…",
-          "voice": "It's lowercase and warm, and the personal closing line about putting the song on sounds like a real fan. The middle par…"
+          "duplicate": "This post is about \"Mean\" winning two Grammys and the banjo performance at the 2012 Grammys. The closest past post is t…",
+          "engaging": "The Grammy night with the banjo is a moment fans love to look back on, and the facts are right. The closing line about …",
+          "voice": "It's lowercase and warm, with fan phrasing like \"lives in my head rent free\" and a personal \"still my go-to song\" endin…"
         },
         "facts": {
           "supported": true,
           "unsupported": ""
         }
       },
-      "sig": "3868d226fc81b96c4b20ce7f9c0f7549811fc1c7936e57f35447dc446db4dfeb"
+      "sig": "b1d3f79ba4ae45f08be2e63ae6228f0b77876436c07f45a354404591e3d30415"
     }
   }
 }
