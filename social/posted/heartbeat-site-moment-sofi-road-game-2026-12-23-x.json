@@ -70,5 +70,8 @@
     "by": "judge:peer-review",
     "verdict": "sha256:7211c742f774b33182ea62dc07260de1271d3d3ea1638cf2191b135cac90f943",
     "sig": "hmac-sha256:7d4744b3b52f4d6c918bccde872ad6c52ea4e0a9b97ca0e1688e6d9c7375a85f"
-  }
+  },
+  "postedAt": "2026-12-23T22:00:21.366Z",
+  "platformPostId": "2135858129942585722",
+  "url": "https://x.com/longlivetscom/status/2135858129942585722"
 }
