@@ -173,7 +173,8 @@ jobs:
           for RUN in $( { echo "$RUNS"; echo "$RUN_ID"; } | sort -un); do
             NAMES=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" --jq '.artifacts[] | select(.expired | not) | .name')
             if grep -qx "reels-$RUN" <<< "$NAMES"; then
-              gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "reels-$RUN" --dir "$RUNNER_TEMP/pieces"
+              gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "reels-$RUN" --dir "$RUNNER_TEMP/pieces" \
+                || echo "::warning::could not download reels-$RUN; the next pass picks it up"
             fi
           done
           node scripts/social/formats/place.mjs reels --dir "$RUNNER_TEMP/pieces" | tee -a "$GITHUB_STEP_SUMMARY"
