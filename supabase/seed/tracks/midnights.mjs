@@ -1166,7 +1166,7 @@ const ERA = {
       trackTitle: 'The Great War',
       youtubeId: 'iFX6_9h7th0', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
       note: 'The 3am Edition’s WWI-imagery centerpiece — a relationship’s worst fight survived, with poppies planted over the trench afterward.',
@@ -1292,7 +1292,7 @@ const ERA = {
       trackTitle: 'Bigger Than the Whole Sky',
       youtubeId: 'l8Tps3PITx4', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The 3am track that became a grief anthem — embraced by listeners mourning a loss that had no name, with Taylor leaving the subject open.',
@@ -1319,7 +1319,7 @@ const ERA = {
       trackTitle: 'Paris',
       youtubeId: 'ySZGZrcqvr4', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The 3am bonus about being so in love the room becomes another city — privacy as the actual romance.',
@@ -1431,7 +1431,7 @@ const ERA = {
       trackTitle: 'High Infidelity',
       youtubeId: '-qee6dFKlw4', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
       note: 'The 3am track with the date stamp that sent the fandom to the archives — April 29 is in the lyric, and the timeline detectives never recovered.',
@@ -1558,7 +1558,7 @@ const ERA = {
       trackTitle: 'Glitch',
       youtubeId: 'Y2a73EvnZ4s', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff', 'Sounwave', 'Sam Dew'],
       producers: ['Taylor Swift', 'Jack Antonoff', 'Sounwave'],
       note: 'The friends-with-benefits system error — a casual arrangement that keeps outputting feelings.',
@@ -1575,7 +1575,7 @@ const ERA = {
       trackTitle: "Would've, Could've, Should've",
       youtubeId: 'B-MfwP_RmHY', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
       note: 'The 3am edition’s reckoning — an adult re-litigating what happened to her when she was young, in the fandom’s consensus pick for the deepest cut of the era.',
@@ -1602,7 +1602,7 @@ const ERA = {
       trackTitle: 'Dear Reader',
       youtubeId: 'X0Jti9F-oQA', // oEmbed-verified official Taylor Swift channel
       release: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The 3am closer as an advice column from someone disqualified to write one — take her guidance, she says, and then absolutely do not.',

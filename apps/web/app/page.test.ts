@@ -93,9 +93,17 @@ describe('generateMetadata (og:image selection)', () => {
     await expect(metadataFor({ lens: 'hidden-clues' })).resolves.toMatchObject({ openGraph: { url: '/?lens=hidden-clues' } });
   });
 
+  // The home page states its own canonical (the root layout carries none for other pages to
+  // inherit), and it is `/` whatever the query: every deep link serves the same shell.
   it('never sets a per-query canonical', async () => {
-    const meta = await metadataFor({ item: item.id });
-    expect(meta.alternates).toBeUndefined();
+    const queries: Record<string, string>[] = [{ item: item.id }, { era: 'fearless' }, { lens: 'not-real' }, {}];
+    for (const params of queries) {
+      expect((await metadataFor(params)).alternates).toEqual({ canonical: '/' });
+    }
+  });
+
+  it('gives the bare home page its own og:url', async () => {
+    await expect(metadataFor({})).resolves.toMatchObject({ openGraph: { url: '/' } });
   });
 
   it('gives deep-link card images 1200x630 dimensions and target alt text', async () => {

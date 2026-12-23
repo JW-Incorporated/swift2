@@ -3,6 +3,7 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #199 · 2026-12-22 · done · Make a YouTube channel on Marjorie's Google account — "auto-closed: variable-equals YOUTUBE_ENABLED true passed 2026-12-22" · by auto-close
 - #193 · 2026-12-21 · done · Add a card in Zernio, then pick the new YouTube channel — "auto-closed: variable-equals YOUTUBE_ENABLED true passed 2026-12-21" · by auto-close
 - #192 · 2026-12-20 · done · Take down or correct two posts about a withdrawn story — "auto-closed: issue-closed 7910 passed 2026-12-20" · by auto-close
 - #188 · 2026-12-19 · done · #7534 has had no activity for 4 days — "auto-closed: issue-closed 7534 passed 2026-12-19" · by auto-close · <!-- marjorie-chase: 96h issue=7534 -->

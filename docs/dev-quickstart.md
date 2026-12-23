@@ -41,6 +41,9 @@ Workflow + decision authority live in `CLAUDE.md`; stack rationale in
 npm run typecheck        # all workspaces
 npm run lint             # eslint (web + mobile lint themselves)
 npm run test             # vitest
+npm run check:time-bombs # the same suite with the clock moved 400 days ahead: a test that is green only
+                         # because of today's date fails. One file: npm run check:time-bombs -- -- <file>
+                         # (never while another vitest run is going in this checkout)
 npm run build --workspace @swift2/web
 ```
 **CI gates — safe, no prod (these must pass; CI runs them):**
@@ -62,6 +65,12 @@ npm run check:budget:bundle # apps/web shipped client bundle (.next/static): ≤
                              # its output. Raise the threshold deliberately in
                              # scripts/check-bundle-size.mjs (with a comment) if legitimate growth
                              # needs more room; don't raise it to make a regression pass.
+                             # Also holds every page but the reader at / to 150 KB of its own
+                             # client JS (scripts/lib/route-js.mjs; a story page is 64 KB). Over
+                             # budget almost always means a client component every page loads
+                             # (root layout, footer) imported a package barrel: import the one
+                             # file instead (@swift2/ui/host, @swift2/content/api-fetch,
+                             # @swift2/experience/format).
 ```
 **Database / seed — ⚠️ writes to PROD, needs `apps/worker/.env`.** Content
 seeding (eras/content/tracks/releases/tours/theories/videos) was retired

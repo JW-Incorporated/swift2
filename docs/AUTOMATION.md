@@ -1,11 +1,19 @@
 # AUTOMATION.md — everything that runs by itself
 
-**Read this first for anything scheduled.** The index of every automated
-routine keeping longlivets.com running: *what runs, when, why, and where its
+**Read this first for anything scheduled.** The index of the automated
+routines keeping longlivets.com running: *what runs, when, why, and where its
 real documentation lives*. It duplicates none of that documentation and
 overrides none of it — [`CLAUDE.md`](../CLAUDE.md) is the authoritative
 operating manual, and where two docs conflict this file says so rather than
 picking a winner.
+
+**It does not list every workflow.** The complete list of every job that runs
+on a clock is `scripts/watchdog/cadence-registry.json`, which CI holds to the
+workflow files. On 2026-12-23, 64 of the 143 workflow files had no row here
+(every `routine-*.yml` desk is in Tier 2 under its desk name only);
+`npm run check:doc-drift` lists them (`AUTOMATION_UNDESCRIBED` in
+`scripts/lib/doc-drift-rules.mjs`), fails a PR that adds a workflow without a
+row, and lets that list only shrink.
 
 - Owner: the repo (any desk may propose changes by PR).
 - Last full audit: **2026-08-31**, written up in two companion files so this
@@ -229,7 +237,7 @@ deterministic detector for a desk that supplies the judgment.
 | [`social-reel-planner.yml`](../.github/workflows/social-reel-planner.yml) | daily 08:52 and by the home clock, or manual (`plan` by default; `rehearse` makes one reel and only uploads it) | no | makes at most one reel a day and four a week and hands it over as the artifact `reels-<run id>`; **posts and queues nothing** | header + [`social/reel-planner.md`](social/reel-planner.md); off until the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`, and makes nothing while no reel may become a draft ([`social/switching-on.md`](social/switching-on.md)) |
 | [`social-reel-rehearsal.yml`](../.github/workflows/social-reel-rehearsal.yml) | **MANUAL** | no | **posts nothing**; runs one reel through its whole path, with `upload` also up to the last step before publishing on each platform | header + [`social/reels.md`](social/reels.md) § Rehearsal; main only; retire when reels are switched off for good |
 | [`social-audio-search.yml`](../.github/workflows/social-audio-search.yml) | **MANUAL** | no | **posts nothing**; asks Instagram which songs of its licensed library our account may put on a reel | header; main only; retire when the question is answered |
-| [`social-format-planner.yml`](../.github/workflows/social-format-planner.yml) | daily 09:17 and again 11:47, and the home clock; after each `social-reel-planner` run; or manual (`rehearse` by default: only uploads the pictures) | yes (captions) | one draft PR per daily story, carousel or reel (`tree/draft/*`, not armed); a reel's video goes into the public store; the caption of a reel or carousel comes from a short model call (Claude key, at most 12 a day, [`social/captions.md`](social/captions.md)); **posts and approves nothing** | header + [`social/format-planner.md`](social/format-planner.md); off until the repo variable `SOCIAL_FORMAT_PLANNER_ENABLED` is `true` and the owner accepted the plan |
+| [`social-format-planner.yml`](../.github/workflows/social-format-planner.yml) | daily 09:17 and again 11:47, and the home clock; after each `social-reel-planner` run; or manual (`rehearse` by default: only uploads the pictures) | yes (captions) | one draft PR per daily story, carousel or reel (`tree/draft/*`, not armed), and per Day Math carousel while `SOCIAL_DAY_MATH_ENABLED` is `true` ([`social/day-math.md`](social/day-math.md)); a reel's video goes into the public store; the caption of a reel or carousel comes from a short model call (Claude key, at most 12 a day, [`social/captions.md`](social/captions.md)); **posts and approves nothing** | header + [`social/format-planner.md`](social/format-planner.md); off until the repo variable `SOCIAL_FORMAT_PLANNER_ENABLED` is `true` and the owner accepted the plan |
 | [`social-tiktok-rehearsal.yml`](../.github/workflows/social-tiktok-rehearsal.yml) | manual, once a year on 12-21 14:41, and the home clock on 2026-12-21 from 14:41 (first: the day before reels start going to TikTok) | no | nothing: checks the Zernio key and the TikTok account, uploads a test clip and runs the service's dry run; **cannot post** | header + [`social/tiktok.md`](social/tiktok.md); main only, no inputs; retire once the poster posts to TikTok regularly |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |
 | [`social-delete-media.yml`](../.github/workflows/social-delete-media.yml) | **MANUAL** | no | **deletes live IG/FB posts** | header — ⚠️ agents are forbidden to run this |

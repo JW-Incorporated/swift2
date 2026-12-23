@@ -67,7 +67,7 @@ const signed = (item: Record<string, unknown>, by: string, stamp: Record<string,
 const byVideo = { v: 5, kind: 'reel-video', video: reelItem().video.sha256 };
 
 /** One run of the real poll over one PR with one draft. A message holds the reel's video unless it says otherwise. */
-async function poll(item: object, messages: Message[], { git = makeFakeGit({ trees: { [SHA]: { [FILE]: JSON.stringify(item) } }, head: SHA, root }), push = () => '' }: { git?: ReturnType<typeof makeFakeGit>; push?: () => string } = {}) {
+async function poll(item: object, messages: Message[], { git = makeFakeGit({ trees: { [SHA]: { [FILE]: JSON.stringify(item) } }, head: SHA, root }), push = () => '', now }: { git?: ReturnType<typeof makeFakeGit>; push?: () => string; now?: () => Date } = {}) {
   const at = git.state.trees[git.state.head][FILE];
   if (at) writeFileSync(FILE, at);
   const merged: string[][] = [];
@@ -75,7 +75,7 @@ async function poll(item: object, messages: Message[], { git = makeFakeGit({ tre
   const execGh = (args: string[]) => {
     if (args[1] === 'merge') merged.push(args);
     if (args[1] !== 'view') return '';
-    return JSON.stringify(args.includes('files') ? { files: [{ path: FILE }] } : { headRefOid: SHA, headRefName: 'tree/draft/x', state: 'OPEN', number: 9 });
+    return JSON.stringify(args.includes('files') ? { files: [{ path: FILE }] } : { headRefOid: SHA, headRefName: 'tree/draft/x', state: 'OPEN', number: 9, isCrossRepository: false });
   };
   const list = messages.flatMap(({ id = MESSAGE, target = FILE, files = video(), reply, minute = 0 }) => [
     { id, webhook_id: '999999999999999999', timestamp: `2026-12-13T00:${String(minute).padStart(2, '0')}:00Z`, content: `Draft\nref: PR #9 · ${SHA} · ${target}`, attachments: files },
@@ -88,7 +88,7 @@ async function poll(item: object, messages: Message[], { git = makeFakeGit({ tre
     return json(url.includes('/messages?') ? list : {});
   };
   const execGit = (args: string[]) => (args[0] === 'push' && args[2].endsWith('tree/draft/x') ? push() : git.impl(args));
-  const crashed = await run({ execGh, execGit, fetchImpl, sleepImpl: async () => {}, checkDraftImpl: () => ({ ok: true, findings: [] }) }).then(() => null, (err: Error) => err.message);
+  const crashed = await run({ execGh, execGit, fetchImpl, sleepImpl: async () => {}, checkDraftImpl: () => ({ ok: true, findings: [] }), ...(now ? { now } : {}) }).then(() => null, (err: Error) => err.message);
   const tree = git.state.trees[git.state.head][FILE];
   return { item: tree ? JSON.parse(tree) : null, merged: merged.length, said: said.join('\n'), git, crashed };
 }
@@ -264,15 +264,17 @@ describe('a carousel', () => {
 describe('a story', () => {
   const still = (item: Story) => ({ filename: slidePictureName(item, 0), size: item.slides[0].bytes });
   const marks = { '✅': [OWNER] };
+  /** The afternoon before the story of 2027-03-13 goes out. By the real clock the poll finds it over from that day on, and approves nothing. */
+  const inTime = { now: () => new Date('2027-03-12T16:00:00Z') };
   it('is approved by the owner on the message with its still, and not on any other', async () => {
     const item = await story();
-    const { item: stamped, merged } = await poll(item, [{ marks, files: [still(item)] }]);
+    const { item: stamped, merged } = await poll(item, [{ marks, files: [still(item)] }], inTime);
     expect(stamped.approval).toMatchObject({ v: 5, kind: 'story-still', by: OWNER, still: item.slides[0].sha256 });
     expect(merged).toBe(1);
-    const other = await poll(item, [{ marks, files: [{ ...still(item), filename: 'x.jpg' }] }]);
+    const other = await poll(item, [{ marks, files: [{ ...still(item), filename: 'x.jpg' }] }], inTime);
     refused(other);
     expect(other.said).toContain('the still on its message does not have');
-    refused(await poll(item, [{ marks: { '✅': [OTHER] }, files: [still(item)] }]));
+    refused(await poll(item, [{ marks: { '✅': [OTHER] }, files: [still(item)] }], inTime));
   });
   it('is not approved after its end', async () => {
     const item = await story('day', { scheduledAt: '2026-03-13T09:00:00.000Z' });

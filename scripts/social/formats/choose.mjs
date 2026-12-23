@@ -53,7 +53,7 @@ export function namesOtherEra({ title, eraId }) {
 }
 
 /** `of`: a theme may take the stories back that only the judge saw with it. */
-const rested = ({ history, posts }, date, of) => (story) =>
+export const rested = ({ history, posts }, date, of) => (story) =>
   !history.pieces.some((p) => near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id) && !(of && p.theme === of && p.judgedDown)) &&
   !recentUse(story, posts);
 

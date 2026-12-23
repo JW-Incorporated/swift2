@@ -7,6 +7,9 @@
 //   - moment.context: extended context, still not a rehosted body (≤2000).
 //   - all image URLs are HOTLINKS to the source — never rehosted.
 //   - category is one of: sighting | fashion | relationship | tour | business | music | release
+//   - a `release` or `tour` story with a day must agree with the date ledger: the build stops when one sits a
+//     day or two from the release or show it names (scripts/lib/on-this-day-guard.mjs). Fix the wrong date, or if
+//     it really is another event, list it in supabase/seed/releases/_on-this-day-exceptions.mjs with the reason.
 //
 // Then run:  npm run db:seed:content
 export default {

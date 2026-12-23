@@ -88,8 +88,11 @@ describe('allocateHitRanges', () => {
   it('holds the centre invariant on the real 18-entry timeline at every plausible band width', () => {
     const timeline = mergedTimeline(RELATIONSHIPS, SINGLE_PERIODS);
     const T0 = new Date('2006-01-01').getTime();
-    const TOTAL = new Date('2026-12-31').getTime() - T0;
-    const asPct = (iso: string | null) => ((new Date(iso ?? new Date().toISOString()).getTime() - T0) / TOTAL) * 100;
+    const END = '2026-12-31';
+    const TOTAL = new Date(END).getTime() - T0;
+    // One still going ends where the band ends. It used to end at today's date, which runs off a band
+    // that stops at 2026-12-31: from 2030 its centre is past 100% and this test fails with no change.
+    const asPct = (iso: string | null) => ((new Date(iso ?? END).getTime() - T0) / TOTAL) * 100;
     const segments = timeline.map((e) => {
       const start = asPct(e.start);
       return { start, end: start + Math.max(asPct(e.end) - start, 0.6) };

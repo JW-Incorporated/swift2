@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Qualifier } from '@swift2/ui/reader/moment/ConfidenceBanner';
+import { focusRing, navLink } from './classes';
 
 // Pieces the era and story pages share (docs/specs/2026-12-12-findable-pages.md).
 // Plain HTML styled with the era's theme tokens, so each page reads the same
@@ -8,15 +9,9 @@ import { Qualifier } from '@swift2/ui/reader/moment/ConfidenceBanner';
 // (nonce CSP), so a prefetch is a function call spent on a visitor who may
 // never click.
 
-export const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--era-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--era-bg)]';
-export const textLink = `rounded-sm underline decoration-[color:var(--era-line)] underline-offset-4 transition-colors hover:decoration-[color:var(--era-accent)] ${focusRing}`;
-export const eyebrow =
-  'text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent-text)]';
-export const sectionHeading =
-  'font-era text-3xl font-semibold leading-tight tracking-tight sm:text-4xl';
-export const navLink = `rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`;
-export const buttonLink = `inline-flex min-h-12 items-center justify-center rounded-full bg-[color:var(--era-accent)] px-7 py-3 text-base font-semibold text-[color:var(--era-accent-fg)] transition-opacity hover:opacity-90 ${focusRing}`;
+// The class strings live in `classes.ts`, which has no imports, so a client island can take them
+// without this file's components.
+export * from './classes';
 
 // "Unconfirmed" / "Debunked" beside a sub-confirmed headline. One component for these pages and
 // for the reader, so it lives with the reader's own chip.

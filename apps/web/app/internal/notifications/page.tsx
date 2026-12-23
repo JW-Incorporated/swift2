@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   loadMetrics,
   MUTE_RATE_FLAG_THRESHOLD,
@@ -13,6 +14,13 @@ import { supabaseAdmin } from '@/lib/supabase-server';
 // that route's header for the tradeoff reasoning). Not in the sitemap, not
 // linked from anywhere in the public app.
 export const dynamic = 'force-dynamic';
+
+// Not a public page: no search engine should list it or follow anything on it. It set no metadata
+// at all before, so it was indexable under the home page's title.
+export const metadata: Metadata = {
+  title: 'Notifications dashboard (internal) — Long Live',
+  robots: { index: false, follow: false },
+};
 
 function pct(rate: number | null): string {
   if (rate === null) return '\u2014';

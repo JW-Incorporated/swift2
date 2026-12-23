@@ -102,6 +102,8 @@ const CROSS_MARK = '%E2%9D%8C'; // ❌
 const PENCIL = '%E2%9C%8F%EF%B8%8F'; // ✏️ (U+270F U+FE0F) — variation selector required, Discord keys them separately
 const SKIP_MARK = '%E2%8F%AD%EF%B8%8F'; // ⏭️ (U+23ED U+FE0F) — variation selector required, same rule as PENCIL; reddit-only (spec §3)
 const LEDGER_BRANCH = 'social-ledger'; // unprotected branch, issue #2040's pattern — see social-poster.yml
+/** What the poll reads of a PR before anything else. `isCrossRepository` is the fork check: without it nothing is acted on. */
+export const PR_VIEW_FIELDS = 'headRefOid,headRefName,state,number,isCrossRepository';
 // T4 (docs/specs/tree-overhaul/t4-weekly-brief.md §Data "Message layout"):
 // weekly-brief.mjs's own ref: scope tokens — never a real queue file path,
 // so groupTargets' social/queue/<basename> normalization does not apply to
@@ -945,7 +947,8 @@ async function processPlanBriefRefs({ pr, planRefs, repliesByParent, failedThrea
   return rows;
 }
 
-export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleepImpl = defaultSleep, checkDraftImpl = defaultCheckDraft } = {}) {
+/** `now` is the run's clock: every time this run writes or judges by (a stamp's `at`, an edit's `at`, the ledger rows) is read from it, so a test can run a draft with fixed dates. */
+export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleepImpl = defaultSleep, checkDraftImpl = defaultCheckDraft, now = () => new Date() } = {}) {
   const botToken = requireEnv.call(null, 'DISCORD_BOT_TOKEN');
   const webhookUrl = requireEnv.call(null, 'SOCIAL_APPROVAL_WEBHOOK_URL');
   const approvalKey = requireEnv.call(null, 'SOCIAL_APPROVAL_KEY');
@@ -994,7 +997,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
   const repliesByParent = mergeReplyMaps(buildRepliesByParent(messages), threadRepliesByParent);
   const nudgeHistory = recentTrailers(messages, webhookId, NUDGE_LINE_RE);
   const noticeHistory = recentTrailers(messages, webhookId, NOTICE_LINE_RE);
-  const runResolvedAt = new Date();
+  const runResolvedAt = now();
   const reactionCache = new Map();
 
   // Every window message naming a PR, with its ref's head SHA — stale or
@@ -1064,9 +1067,17 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
     };
     try {
       try {
-        prView = JSON.parse(execGh(['pr', 'view', String(pr), '--repo', repo, '--json', 'headRefOid,headRefName,state,number']));
+        prView = JSON.parse(execGh(['pr', 'view', String(pr), '--repo', repo, '--json', PR_VIEW_FIELDS]));
       } catch (err) {
         console.error(`::error::social-approval-poll: could not resolve PR #${pr} — ${err.message}`);
+        continue;
+      }
+      // A fork's PR is never acted on, whatever was reacted to. Everything below checks out the PR head and pushes
+      // `HEAD:<headRefName>` to `origin` with this job's token: for a fork that head is a stranger's commits and the
+      // branch name is theirs to choose, so one ✅ or ❌ would land their history on a branch of THIS repo (an open
+      // draft's, for one). Unknown counts as a fork.
+      if (prView?.isCrossRepository !== false) {
+        console.error(`::error::social-approval-poll: PR #${pr} comes from a fork (or where it comes from could not be read) — not acting on any reaction to it: no checkout, stamp, push, close or merge.`);
         continue;
       }
       gitState = makeGitState(execGit, pr);
@@ -1327,7 +1338,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
           continue;
         }
 
-        const nowIso = new Date().toISOString();
+        const nowIso = now().toISOString();
         const editedItem = { ...item, body: c.editedBody, edit: { by: c.approver, at: nowIso, message: anchor.messageId, reply: c.replyId, fromBody: item.body } };
         writeFileSync(absPath, JSON.stringify(editedItem, null, 2) + '\n');
 
@@ -1399,7 +1410,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         // (PR #4139 round 4, M1).
         const own = classified.get(relPath);
         if (hasOwnLane(item) && (own?.action === 'approve' || header?.action === 'approve' || misplaced.has(relPath))) {
-          const at = new Date().toISOString();
+          const at = now().toISOString();
           const always = reelApprovalProblem(item, { ...shownStamp(item), by: REEL_APPROVERS[0], at }) ?? unprovenJudge(item, { key: process.env.SOCIAL_JUDGE_KEY, file: path.basename(relPath) });
           const why = always ?? (own?.action === 'approve' ? null : misplaced.get(relPath) ?? reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at }));
           if (why) {
@@ -1437,7 +1448,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
       }
 
       if (toStamp.length > 0) {
-        const nowIso = new Date().toISOString();
+        const nowIso = now().toISOString();
         const groups = new Map(); // `${approver}::${messageId}` -> { by, message, files: [] }
         for (const candidate of toStamp) {
           if (candidate.carryEditAt) {

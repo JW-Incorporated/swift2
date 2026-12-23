@@ -1,0 +1,74 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-23T22:00:00Z",
+  "campaign": "heartbeat:site-moment:sofi-road-game:2026-12-23",
+  "body": "i love it so much when Taylor just goes out with her friends 🥹 Chiefs at the Rams at SoFi, Alana Haim, Dakota Johnson and MGK in the box, her first Chiefs road game since January 2024. this pic is her on that same stadium's stage in 2023 https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "News reserve #2 (Wed 12-23), drafted as the calendar's named fallback: the one uncovered event (#8034, a New Heights episode where Tom Cruise talks about watching football with Taylor) is an unverified RSS lead nobody has watched, so it can't be sourced. This X half is unchanged from PR #8044, where the judge cleared it (4/5/5/4); only the Instagram sibling was held. Every fact is on the linked story (Dec. 3, 2026, Thursday Night Football at SoFi; box with Alana Haim, Dakota Johnson, MGK; first Chiefs road game since the AFC Championship on Jan. 28, 2024; sources Billboard + The Hollywood Reporter). The photo is the Wikimedia Commons shot of the Eras Tour folklore set in Inglewood, 2023, and the Inglewood Eras shows were at SoFi Stadium. X written first, as its own post. Nothing about marriage or family.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the plain joy of her out with friends, then the checkable night: SoFi, who was in the box, first road game since January 2024. The photo pays off, since it is her on that same stadium's stage in 2023.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:17:31.154Z",
+      "bodyHash": "sha256:be0373f0c38f88bcaa19c193198cfc8068eec63b6e7fdb6c011b2c7067a603de",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover this. It's about Taylor at the Chiefs vs Rams game at SoFi with friends, her first Chiefs …",
+          "engaging": "Celebrity friends in the box, a road-game milestone and a neat SoFi Eras callback give fans plenty to react to. It pack…",
+          "voice": "It's lowercase and warm, with the 🥹 and the specific SoFi stage callback, so it sounds like a real fan. But \"i love it…"
+        }
+      },
+      "sig": "0d6fe59f44b3bb301298e1fea82dcf9b22412c8b2b349225ae2b380d87ce672d"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-23T11:20:09.736Z",
+    "pr": 8047,
+    "message": "social-tree-approve run 51319191050",
+    "contentHash": "sha256:c50c06602d379e9891670ed8beeee57fd96ba9a70dfd3f1f6aaadcf2be26d834",
+    "mediaDigest": "sha256:6460aec141f07c8523783b0af6fd415e08597b264c5c341fe1f9c37afaa48d41",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:7211c742f774b33182ea62dc07260de1271d3d3ea1638cf2191b135cac90f943",
+    "sig": "hmac-sha256:7d4744b3b52f4d6c918bccde872ad6c52ea4e0a9b97ca0e1688e6d9c7375a85f"
+  }
+}

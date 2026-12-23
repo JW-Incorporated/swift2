@@ -117,8 +117,9 @@ describe('every step that reads a draft\'s pictures before merge has LFS_MEDIA_R
     return Object.values(wf.jobs).flatMap((job) => (job.steps ?? []).filter((s) => s.run?.includes(`node scripts/social/${script}`)).map((s) => ({ ...job.env, ...s.env }).LFS_MEDIA_REF));
   };
   it.each([
-    ['social-draft-judge.yml', 'judge-drafts.mjs --pass', 2, '${{ needs.resolve.outputs.head_sha }}'],
-    ['social-draft-judge.yml', 'rewrite-drafts.mjs', 1, '${{ needs.resolve.outputs.head_sha }}'],
+    // Three judge passes and two rewrite rounds since docs/decisions.md 2026-12-23; each reads the draft's pictures.
+    ['social-draft-judge.yml', 'judge-drafts.mjs --pass', 3, '${{ needs.resolve.outputs.head_sha }}'],
+    ['social-draft-judge.yml', 'rewrite-drafts.mjs', 2, '${{ needs.resolve.outputs.head_sha }}'],
     ['social-tree-approve.yml', 'stamp-tree-auto.mjs', 1, '${{ steps.pin.outputs.head_sha }}'],
     ['auto-merge-content.yml', 'check-drafts.mjs', 1, '${{ github.event.pull_request.head.sha }}'],
   ])('%s: the steps running %s', (name, script, count, ref) => expect(stepsRunning(name, script)).toEqual(Array(count).fill(ref)));

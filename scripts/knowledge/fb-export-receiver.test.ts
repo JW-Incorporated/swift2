@@ -42,6 +42,34 @@ afterEach(async () => {
   await Promise.all(dirs.splice(0).map((d) => rm(d, { recursive: true, force: true })));
 });
 
+/**
+ * A stall watchdog the test fires by hand, for the tests where something must happen BEFORE the stall
+ * time is up. With a real 100 ms timer the receiver also counted the time the machine took to answer:
+ * on a busy one the group that should have been collected stalled too (4 failures in 17 runs on 2026-12-23).
+ */
+function manualWatchdog() {
+  const live = new Set<() => void>();
+  let armed = 0;
+  return {
+    watchdogTimers: {
+      setTimeout: (fn: () => void) => {
+        armed += 1;
+        live.add(fn);
+        return fn;
+      },
+      clearTimeout: (fn?: (() => void) | null) => void (fn && live.delete(fn)),
+    },
+    /** The stall time is up: whatever is still armed fires. */
+    stall: () => {
+      const due = [...live];
+      live.clear();
+      for (const fn of due) fn();
+    },
+    armed: () => armed,
+    live: () => live.size,
+  };
+}
+
 const call = (
   r: Receiver,
   method: string,
@@ -385,8 +413,10 @@ describe('fb export receiver', () => {
   });
 
   it('a stall fails only that group: the run waits for a relaunch, then serves the rest', async () => {
-    const { r, log } = await setup({ stallMs: 100 });
+    const dog = manualWatchdog();
+    const { r, log } = await setup({ watchdogTimers: dog.watchdogTimers });
     await call(r, 'GET', '/next'); // group-a handed out, the tab then freezes
+    dog.stall();
     expect(await r.lostSignal()).toBe('lost');
     expect(log).toHaveBeenCalledWith('fb-receiver group-a: stalled');
     // Not over, and a late wake-up of the dead tab gets no job and cannot end the run.
@@ -488,14 +518,20 @@ describe('fb export receiver', () => {
   });
 
   it('heartbeats keep the watchdog from firing', async () => {
-    const { r } = await setup({ stallMs: 200 });
+    const dog = manualWatchdog();
+    const { r } = await setup({ watchdogTimers: dog.watchdogTimers });
     await call(r, 'GET', '/next');
     for (let i = 0; i < 4; i += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      const before = dog.armed();
       await call(r, 'POST', '/heartbeat', { slug: 'group-a' });
+      // A fresh timer in place of the one before, which can no longer fire.
+      expect([dog.armed(), dog.live()]).toEqual([before + 1, 1]);
     }
     const state = await Promise.race([r.done.then(() => 'done'), Promise.resolve('pending')]);
     expect(state).toBe('pending');
+    // The one that is left is live: with no further heartbeat the group is lost.
+    dog.stall();
+    expect(await r.lostSignal()).toBe('lost');
   });
 
   it('answers 413 above 64 MB', async () => {

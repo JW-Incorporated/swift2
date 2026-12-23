@@ -58,7 +58,6 @@ import {
   checkJudge,
   buildJudgeUserMessage,
   parseJudgeOutput,
-  signJudge,
   verifyJudgeSig,
 } from './lib/judge-rubric.mjs';
 import { siteItemTextForBody } from './lib/site-item-reference.mjs';
@@ -70,7 +69,10 @@ import { peerPlatform, storyPeerPiece } from './lib/story-rubric.mjs';
 import { plannerMade } from './lib/made-by.mjs';
 import { cannotPostAsItStands } from './lib/live-drafts.mjs';
 import { carriedVerdicts, verdictMarker, verdictOf } from './lib/judge-verdict.mjs';
+import { judgedThisRun, keptRecord, signItem, signMode, verifyKeptMode } from './lib/judge-records.mjs';
 import { PEER_REVIEW_SCHEMA, PEER_REVIEW_SYSTEM_PROMPT, buildPeerReviewUserMessage, buildReviewRecord, findDuplicate, heldBackLine, parsePeerReview } from './lib/peer-review.mjs';
+
+export { judgedThisRun, signItem };
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -105,25 +107,6 @@ export async function judgeCaption({ platform, body, why }, { claude = callClaud
 export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' } = {}) {
   const judge = item?.critique?.judge;
   return Boolean(judge) && Boolean(judge.review) && (!strictReview(item) || Boolean(judge.review.facts)) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
-}
-
-/**
- * True for a record THIS run already wrote for this exact body: same model, bodyHash still
- * matching. Only ever consulted for a file named by `--already` (the `--judged-out` list of an
- * earlier pass in the same run), where the record's provenance is this process, not the draft —
- * so no signature is needed to trust it. It is what lets judge pass 2 score only the captions
- * the rewrite pass actually changed: re-scoring a caption that already cleared pass 1 would let
- * ordinary judge variance refuse a draft whose rewrite worked (#6890).
- */
-export function judgedThisRun(item, model = JUDGE_MODEL) {
-  const judge = item?.critique?.judge;
-  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item));
-}
-
-/** Adds `sig` to an existing judge record; null when there is nothing to sign or no key. */
-export function signItem(item, file, key) {
-  if (!key || !item?.critique?.judge) return null;
-  return { ...item, critique: { ...item.critique, judge: { ...item.critique.judge, sig: signJudge(item.critique.judge, file, key) } } };
 }
 
 /**
@@ -216,7 +199,7 @@ function targetsFrom(args) {
     if (!dir) throw new Error('--dir requires a path');
     return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f));
   }
-  const skip = new Set(['--summary', '--model', '--judged-out', '--reasons-out', '--pass', '--already', '--others', '--history-root', '--carry']);
+  const skip = new Set(['--summary', '--model', '--judged-out', '--reasons-out', '--pass', '--already', '--others', '--history-root', '--carry', '--kept-out']);
   return args.filter((a, i) => !a.startsWith('--') && !skip.has(args[i - 1]));
 }
 
@@ -225,22 +208,9 @@ function flag(args, name) {
   return i === -1 ? undefined : args[i + 1];
 }
 
-/** `--sign <list.json>`: signs the judge records of the files the judge step wrote this run. Runs with only SOCIAL_JUDGE_KEY in env; without it the records stay unsigned (rollout). */
-function signMode(args) {
-  const key = process.env.SOCIAL_JUDGE_KEY ?? '';
-  if (!key) {
-    console.warn('::warning::judge records left unsigned: SOCIAL_JUDGE_KEY missing');
-    return 0;
-  }
-  for (const file of JSON.parse(readFileSync(flag(args, '--sign'), 'utf8'))) {
-    const signed = signItem(JSON.parse(readFileSync(file, 'utf8')), path.basename(file), key);
-    if (signed) writeFileSync(file, `${JSON.stringify(signed, null, 2)}\n`);
-  }
-  return 0;
-}
-
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--verify-kept')) return verifyKeptMode(args);
   if (args.includes('--sign')) return signMode(args);
   const model = flag(args, '--model') ?? JUDGE_MODEL;
   if (!MODEL_PATTERN.test(model)) throw new Error('--model must match ^[a-z0-9.-]+$');
@@ -261,12 +231,16 @@ async function main() {
   const verdicts = []; // one per draft, written as data under the prose (lib/judge-verdict.mjs)
   const carried = carriedVerdicts(flag(args, '--carry')); // an earlier pass's verdicts, for what this pass does not judge again
   const judgedFiles = [];
+  const keptFiles = []; // records this pass kept instead of judging; with --signed-only (a run that mends a held draft) only signed ones
+  const signedOnly = args.includes('--signed-only');
   const reasons = {};
   let failed = false;
   let allPass = true;
   for (const file of files) {
     const item = JSON.parse(readFileSync(file, 'utf8'));
-    const { item: judged, outcome } = already.has(path.resolve(file)) && judgedThisRun(item, model)
+    const keep = already.has(path.resolve(file)) && keptRecord(item, model, { signedOnly });
+    if (keep) keptFiles.push(file);
+    const { item: judged, outcome } = keep
       ? { item, outcome: { status: 'skipped', reason: 'already judged in this run' } }
       : await judgeItem(item, { model, root: path.resolve(path.dirname(file), '..', '..'), peer: { ...peer, name: path.basename(file, '.json') } });
     if (outcome.status === 'ok') {
@@ -283,6 +257,7 @@ async function main() {
   const summary = `## Independent social judge (${model})${label}\n\n${lines.join('\n')}\n\n${verdictMarker(pass, verdicts)}\n`;
   const judgedOut = flag(args, '--judged-out');
   if (judgedOut) writeFileSync(judgedOut, JSON.stringify(judgedFiles));
+  if (flag(args, '--kept-out')) writeFileSync(flag(args, '--kept-out'), JSON.stringify(keptFiles));
   const reasonsOut = flag(args, '--reasons-out');
   if (reasonsOut) writeFileSync(reasonsOut, JSON.stringify(reasons, null, 2));
   const out = flag(args, '--summary');

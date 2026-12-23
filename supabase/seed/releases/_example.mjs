@@ -11,6 +11,9 @@
 //   - tracklist: track TITLES in order — facts only, never lyrics.
 //   - note: <=400 chars, hook-voiced, sourced. No fabrication.
 //   - sources: full provenance objects (audit §5) — >=1 REQUIRED.
+//   - releaseDate: the On This Day pages print it only once _day-check.mjs records the day against a source that
+//     is not Wikipedia, and the build stops when a release story a day or two away names this release
+//     (scripts/lib/on-this-day-guard.mjs; a different event goes in _on-this-day-exceptions.mjs with the reason).
 //
 // Then run:  npm run db:seed:releases
 export default {

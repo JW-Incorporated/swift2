@@ -79,28 +79,39 @@ git worktree add "C:\Users\<you>\AppData\Local\Temp\claude-worktrees\<branch-nam
 | [`austin.md`](austin.md) | Build desk autonomous lane | **Active** (2026-07-11, #494; G3 waived pending the Team-plan upgrade) |
 | [`nils.md`](nils.md) | The critic — walks the site daily, tickets what's unworthy | **Active** (2026-07-11, Joey directive) |
 | [`content-shift.md`](content-shift.md) | The standing writer — authors intake + experience + depth tickets | **Active** (2026-07-11, Joey directive) |
-| [`tree.md`](tree.md) | Social media manager — plans `social/calendar.md` weekly and drafts it daily, the poster ships it | **Active** (2026-08-11, Joey directive; Growth & Community folded in 2026-09-12, T1) — routine is a pending Wyatt-side paste, see [`runners.md`](runners.md) |
-| `../kevin.md` | Ticket ops (moves here in Phase 2) | Active on Wyatt's side |
+| [`tree.md`](tree.md) | Social media manager — plans `social/calendar.md` weekly and drafts it daily, the poster ships it | **Active** (2026-08-11, Joey directive; Growth & Community folded in 2026-09-12, T1) — runs as `routine-tree-weekly-plan.yml` and `routine-tree-daily-draft.yml` |
+| `../kevin.md` | Ticket ops (moves here in Phase 2) | **Active** — runs as `routine-kevin-daily-desk.yml`, `routine-kevin-s1-karen-solver.yml` and `routine-kevin-radar.yml` |
 | *(Phase 2)* | Karen (Integrity), v0, delegation scripts | Charters pending |
-| *(Phase 1, copy desk)* | Theo, Loren, Vera, Deb — `docs/content-ops/personas/` | Spec approved (#463) |
+| *(Phase 1, copy desk)* | Theo, Loren, Vera, Deb | Spec approved (#463), never built: there is no personas folder; the voice rules in use are `docs/content-ops/voice/` |
 | *(Phase 3)* | Watch | Pre-launch |
 
 ## The kill switch — pausing the org (gap analysis G10)
 
-To stop all autonomous activity **right now**:
+To stop all autonomous activity **right now** (every step is instant and
+reversible; no work is lost — all state lives in GitHub artifacts):
 
-1. **Scheduled agents:** disable every routine at
-   <https://claude.ai/code/routines> (Marjorie's 6 AM / 8 PM runs, any Austin
-   runner). Disabling is instant and reversible; no work is lost — all state
-   lives in GitHub artifacts.
-2. **Session crons on founder machines** (Kevin, on Wyatt's side): stop the
-   session/scheduler task on that machine.
-3. **What keeps running on purpose:** the watchdog and CI are dumb GitHub
-   Actions — they only observe and alert. To silence even those, disable the
-   workflows under the repo's Actions tab.
-4. **Freezing one desk only:** disable just its routine; its queue simply
-   accumulates (labels keep working) and the brief's Health section shows
-   the stopped cadence.
+1. **Every Claude routine:** set the repo variable `ROUTINES_PAUSED` to
+   `true`. Every `routine-*.yml` desk runs through `routine-template.yml`,
+   whose pause step (`scripts/routines/limit-gate.mjs`) then skips the agent
+   (a workflow's plain pre-compute jobs still run). The claude.ai routine
+   fleet has had 0 enabled triggers since 2026-09-06, Kevin included, so
+   there is nothing to disable there.
+2. **One kind of output only:** `SOCIAL_FREEZE` stops all posting, the
+   Facebook group comments Quen posts from the owner's PC included (so does
+   the local stop file `~/.longlive/groups/quen.stop`);
+   `CONTENT_AUTOMERGE_FREEZE` stops all content auto-merge, `PUSH_FREEZE` push
+   notifications — `node scripts/ops/set-switch.mjs <NAME> true --reason
+   "..."`. Agents engage a freeze; only Joey lifts one (`CLAUDE.md` →
+   Decision authority).
+3. **What keeps running:** every workflow that is not a `routine-*.yml` desk
+   (the news worker, the planners, the judge, the watchdog, CI). The watchdog
+   and CI only observe and alert. To stop any of them, disable that workflow
+   under the repo's Actions tab.
+4. **Freezing one desk only:** disable just its `routine-*.yml` workflow in
+   the Actions tab; its queue simply accumulates (labels keep working) and
+   the brief's Health section shows the stopped cadence. Lanes the owner has
+   paused, and their switches: [`../AUTOMATION.md`](../AUTOMATION.md)
+   § Paused lanes.
 5. **Degraded mode is always available:** the decision bank is plain labeled
    issues — founders can read and answer everything with every agent off.
 

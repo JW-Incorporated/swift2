@@ -14,6 +14,7 @@ import { withoutCaptionLinks } from './caption-links.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
 import { capitalsIn, carriesClaim, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
+import { countText, dayMathIssues } from './day-math.mjs';
 
 /** The last slide says one of these and points to the site. It asks nothing: a question to the reader reads as a quiz. */
 export const END_LINES = [
@@ -108,18 +109,22 @@ export function carouselFactIssues(item, archive) {
   if (![...END_LINES, ...RETIRED_END_LINES].includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
 
   const cover = item.slides[0];
-  const told = stories.map(toldBy).join(' ');
+  // A Day Math piece says one thing no story says, the count between its own dates (lib/day-math.mjs). It is made
+  // again below, so its days and its two dates count as said by each of its stories. Nothing else of the count slide does.
+  const counted = countText(item);
+  const tells = (story) => (counted ? `${toldBy(story)} ${counted}` : toldBy(story));
+  const told = stories.map(tells).join(' ');
   const numbers = new Set([...numbersIn(told), String(factSlides(item).length)]);
   const words = new Set(wordsOf(told));
   for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', wordsOfCaption(item.body)]]) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);
-    const mixed = mixedUp(text, stories.map(toldBy), archive, factSlides(item).length);
+    const mixed = mixedUp(text, stories.map(tells), archive, factSlides(item).length);
     if (mixed) issues.push(`${where}: "${mixed.trim()}" puts together what no single story says`);
     for (const name of namesIn(text, archive)) if (!name.split(' ').every((w) => words.has(w)) && !ALWAYS_NAMED.has(name)) issues.push(`${where}: the name "${name}" is in none of the stories`);
   }
-  return [...issues, ...claimIssues(item, [cover.title, cover.note].filter(Boolean).join('. '), stories)];
+  return [...issues, ...dayMathIssues(item, stories), ...claimIssues(item, [cover.title, cover.note].filter(Boolean).join('. '), stories)];
 }
 
 const near = (a, b) => {

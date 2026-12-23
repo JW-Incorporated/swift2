@@ -46,7 +46,7 @@ jobs:
       corpus: ${{ steps.filter.outputs.corpus }}
     steps:
       - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           predicate-quantifier: 'every'
@@ -97,13 +97,13 @@ jobs:
       - run: npm run check:content-bundle
       # One UI WP0.3: the snapshot built from the web's baked modules and the
       # one built from this commit's D1 bundle must hash equal; a mismatch
-      # names the diverging domains. Also runs inside `npm run test` below;
-      # the explicit step makes a divergence its own red line.
+      # names the diverging domains. Also runs in the `test` job; the explicit
+      # step makes a divergence its own red line.
       - name: ReaderSnapshot equivalence (baked vs bundle)
         run: npx vitest run packages/experience/src/reader-snapshot
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run test
+      # The vitest suite is the `test` job below, beside this one.
       # Mobile-in-CI (OS-005, Phase 0): the shell must not rot silently
       # between store builds. typecheck runs @swift2/mobile's own tsconfig
       # (separate from the root `npm run typecheck --workspaces` above,
@@ -171,6 +171,9 @@ jobs:
       # Every workflow `node <file>` entry must LOAD under plain node (no
       # extensionless imports / TS path re-exports) — vitest hides these (P0-23).
       - run: npm run check:workflow-entries
+      # Offline, files only: the instruction docs (CLAUDE.md, MAP.md, live routine
+      # prompts) name only paths that exist and no term a decision retired.
+      - run: npm run check:doc-drift
       # Offline + ~50ms: proves docs/launch-readiness.md's cadence claims are
       # backed by a real cron and that no gate is green on a cadence nothing
       # provides. Throttling a runner now breaks `build` until the gates that
@@ -225,6 +228,50 @@ jobs:
       - run: npm run check:client-corpus
       - run: npm run check:budget:seed
 
+  # The vitest suite, beside build-full and no longer inside it (2026-12-23). Two reasons.
+  #
+  # Speed: `npm run test` was 328 s of build-full's ~590 s (run 51124314549), in one line after
+  # typecheck and lint, so every code pull request, and every social draft with a picture, waited
+  # ~10 minutes for the required check (median 586 s over the 491 green full builds of
+  # 2026-12-09 to 12-23). The suite now runs here in two halves while build-full does the rest.
+  #
+  # The clock: each half also runs once with the clock moved 400 days ahead
+  # (scripts/check-time-bombs.mjs). A test that is green only because of today's date fails
+  # there, on the pull request that writes it, and not on main weeks later with no change to
+  # blame: three such tests turned main red in the four days to 2026-12-23 (#7944, #7989, #8031;
+  # the last for 21 hours), and the first moved run found seven more waiting for 2027.
+  #
+  # Same `if` as build-full, so both run or neither does; `build` below requires both.
+  test:
+    name: test (${{ matrix.clock }} clock, ${{ matrix.shard }}/2)
+    needs: [changes]
+    if: |
+      !cancelled() &&
+      (github.event_name != 'pull_request' || needs.changes.outputs.non_content == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # One red half must not hide what the others would have said.
+      fail-fast: false
+      matrix:
+        clock: [real, moved]
+        shard: [1, 2]
+    steps:
+      - name: Checkout (resolve local composite actions)
+        uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+          cache: npm
+      # The generated content modules the tests import; see build-full.
+      - run: npm run sync:content
+      - name: Tests
+        if: matrix.clock == 'real'
+        run: npm run test -- --shard=${{ matrix.shard }}/2
+      - name: Tests, with the clock moved 400 days ahead
+        if: matrix.clock == 'moved'
+        run: node scripts/check-time-bombs.mjs -- --shard=${{ matrix.shard }}/2
+
   # Fast path (R22, #3709): content-only PRs skip typecheck/vitest/next build
   # and run only the validators that actually gate that content. Mirrors the
   # relevant subset of build-full's steps so a content PR gets the checks that
@@ -264,6 +311,8 @@ jobs:
       # docs/** PRs route here; build-full's check on docs/launch-readiness.md
       # claims is offline and cheap, so docs-only PRs keep it.
       - run: npm run check:launch-gates
+      # docs/** PRs are the ones that edit the docs check:doc-drift guards.
+      - run: npm run check:doc-drift
       - name: Voice gate on changed content
         run: |
           git fetch --no-tags --depth=1 origin main
@@ -303,18 +352,23 @@ jobs:
   # `build`, which now never runs the work itself — it just fans in whichever
   # of build-full / build-content actually ran (exactly one always does; see
   # each job's `if`) and fails if that job failed, was cancelled, or — the
-  # defensive case — somehow neither ran at all.
+  # defensive case — somehow neither ran at all. The full path is build-full
+  # AND every `test` job: whenever build-full ran, `test` must have succeeded
+  # (a matrix job's result is success only when every one of its jobs is).
+  # scripts/ci-concurrency.test.ts runs this script over every combination.
   build:
     name: build
-    needs: [changes, build-full, build-content]
+    needs: [changes, build-full, test, build-content]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Verify the applicable CI path succeeded
         run: |
           full="${{ needs.build-full.result }}"
+          test="${{ needs.test.result }}"
           content="${{ needs.build-content.result }}"
           echo "build-full: $full"
+          echo "test: $test"
           echo "build-content: $content"
           if [ "$full" = "skipped" ] && [ "$content" = "skipped" ]; then
             echo "::error::Neither build-full nor build-content ran for this event."
@@ -322,6 +376,14 @@ jobs:
           fi
           if [ "$full" = "failure" ] || [ "$full" = "cancelled" ]; then
             echo "::error::build-full did not succeed."
+            exit 1
+          fi
+          if [ "$full" != "skipped" ] && [ "$test" != "success" ]; then
+            echo "::error::build-full ran, and the test jobs did not all succeed ($test)."
+            exit 1
+          fi
+          if [ "$test" = "failure" ] || [ "$test" = "cancelled" ]; then
+            echo "::error::test did not succeed ($test)."
             exit 1
           fi
           if [ "$content" = "failure" ] || [ "$content" = "cancelled" ]; then

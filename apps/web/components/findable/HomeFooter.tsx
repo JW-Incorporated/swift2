@@ -5,12 +5,14 @@ import { ERAS } from '@swift2/experience';
 import { SiteFooter } from '@swift2/ui/reader/legal/SiteFooter';
 import { useAppState } from '@swift2/ui/reader/store/index';
 import { eraPath } from '@/lib/longlive/findable-paths';
+import { ON_THIS_DAY_PATH } from '@/lib/longlive/on-this-day-paths';
 
 /**
  * The website reader's footer: the shared SiteFooter plus one quiet row of
- * links to the era pages, newest first. This row is the path a crawler follows
- * from the homepage to every `/era/<id>` (the era grid in the reader is
- * buttons, not links). It is website-only: the app mounts the shared footer
+ * links to the era pages, newest first, under one link to On This Day
+ * (docs/specs/2026-12-23-on-this-day.md). These rows are the path a crawler
+ * follows from the homepage to every `/era/<id>` and to the date pages (the era
+ * grid in the reader is buttons, not links). It is website-only: the app mounts the shared footer
  * itself, and would hand a `/era/` link to the browser. It shows on the era
  * stream only, the surface the server renders for `/`; the other surfaces keep
  * the footer the parity gate compares against the app. The row is
@@ -22,9 +24,18 @@ export function HomeFooter() {
   if (mode !== 'era') return <SiteFooter />;
   return (
     <SiteFooter>
+      <nav aria-label="More pages" className="mx-auto mt-5 flex max-w-4xl justify-center px-9 text-xs">
+        <Link
+          href={ON_THIS_DAY_PATH}
+          prefetch={false}
+          className="py-1.5 font-medium text-[color:var(--era-ink)] underline underline-offset-4 transition-opacity hover:opacity-80"
+        >
+          On this day in Taylor Swift history: find your birthday
+        </Link>
+      </nav>
       <nav
         aria-label="Eras"
-        className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-9 text-xs"
+        className="mx-auto mt-2 flex max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-9 text-xs"
       >
         {[...ERAS].reverse().map((era) => (
           <Link
