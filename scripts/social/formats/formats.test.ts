@@ -270,7 +270,8 @@ describe('a run', () => {
   it('makes nothing while the owner has not accepted the plan, except in a rehearsal', async () => {
     plan.accepted = false;
     expect((await make()).made).toEqual([]);
-    expect((await make({ rehearse: true, params: real })).made).toHaveLength(3);
+    // Two stories, the week's carousel and a Day Math piece (docs/social/day-math.md).
+    expect((await make({ rehearse: true, params: real })).made.map((i: { pieceId: string; mediaKind: string }) => (i.pieceId.startsWith('carousel-daymath-') ? 'daymath' : i.mediaKind))).toEqual(['story', 'story', 'carousel', 'daymath']);
   });
   it('a story that leaves the judge, the veto and the poster no time is not made; the afternoon before is in time', async () => {
     const ids = (made: { pieceId: string }[]) => made.map((i) => i.pieceId);

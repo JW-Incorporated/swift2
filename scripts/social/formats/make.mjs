@@ -14,13 +14,16 @@ import { parseArgs } from 'node:util';
 import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
 import { buildCarousel } from '../carousel/build.mjs';
+import { buildDayMath } from '../daymath/build.mjs';
 import { checkCarouselDraft, checkStoryDraft, isWarningFinding, recentPostedOpeners } from '../check-drafts.mjs';
+import { DAY_MATH } from '../lib/day-math.mjs';
 import { PLANNER, mayOpen } from '../lib/made-by.mjs';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { readMemory } from '../planner/memory.mjs';
 import { addDays, weekOf } from '../planner/plan.mjs';
 import { buildStory } from '../story/build.mjs';
 import { carouselBriefs, loadPool, storyBriefs } from './choose.mjs';
+import { dayMathBriefs, dayMathOn, sinceOn } from './daymath.mjs';
 import { fromItem, readHistory } from './history.mjs';
 import { CAROUSEL_WEEKDAYS, DAYS_AHEAD, opensInTime, roomFor, tooLate, weekday } from './week.mjs';
 
@@ -28,9 +31,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 /** Ways tried for one place before it stays empty. */
 export const MAX_TRIES = 5;
 
+/** A Day Math piece is a carousel with a count (docs/social/day-math.md): its own builder, the carousel's checks. */
+const BUILDERS = { story: buildStory, carousel: buildCarousel, [DAY_MATH]: buildDayMath };
+
 /** Builds a brief, puts its files where they belong under `root` and runs the draft check on them. Throws with the findings. */
 async function tryBrief(kind, brief, { root, archive, items, openers, params, now, render }) {
-  const build = (b) => (kind === 'story' ? buildStory : buildCarousel)(b, { archive, ...(render ? { render } : {}) });
+  const build = (b) => BUILDERS[kind](b, { archive, ...(render ? { render } : {}) });
   const plain = { ...brief, ...(brief.facts ? { facts: brief.facts.map(({ story }) => ({ story })) } : { note: undefined }) };
   const { item: made, pictures } = await build(brief).catch((err) => {
     if (!/do not fit/.test(err.message)) throw err;
@@ -68,7 +74,11 @@ export function placesDue({ today, now, rehearse = false, params, history, pool,
   const stories = !opens('story') ? [] : storyDays.map((day) => ({ kind: 'story', place: day, briefs: () => inTime(storyBriefs(day, ctx)), missed: () => late(storyBriefs(day, ctx)) }));
   const days = ahead(rehearse ? 7 : DAYS_AHEAD).filter((d) => CAROUSEL_WEEKDAYS.includes(weekday(d)));
   // One draft a week, also when it was refused: the owner's no is no order for another one.
-  const free = (day) => roomFor('carousel', day, history, params) > 0 && !history.pieces.some((p) => p.kind === 'carousel' && weekOf(p.date) === weekOf(day));
+  // A Day Math piece is a carousel for the poster and none for this place: it leaves the place free (daymath.mjs, `roomForDayMath`).
+  const free = (day) => {
+    const own = { pieces: history.pieces.filter((p) => p.theme !== DAY_MATH) };
+    return roomFor('carousel', day, own, params) > 0 && !own.pieces.some((p) => p.kind === 'carousel' && weekOf(p.date) === weekOf(day));
+  };
   const carousels = !days.length || !opens('carousel') ? [] : (rehearse ? days.slice(0, 1) : days).map((day) => ({ kind: 'carousel', place: day, briefs: () => {
     if (!rehearse && !free(day)) return [];
     const { briefs, skipped } = carouselBriefs(day, ctx);
@@ -76,7 +86,11 @@ export function placesDue({ today, now, rehearse = false, params, history, pool,
     if (open.length) for (const { theme, why } of skipped) log(`left out the theme ${theme}: ${why}`);
     return withCaptions(open);
   }, missed: () => weekday(day) === CAROUSEL_WEEKDAYS.at(-1) && free(day) && late(carouselBriefs(day, ctx).briefs) }));
-  return [...stories, ...carousels];
+  // Day Math: its own switch on top of the carousel's. A rehearsal shows the next milestone of the coming month, or else two linked stories.
+  const counted = (day) => dayMathBriefs(day, ctx, { alone: rehearse });
+  const mathDays = rehearse ? [ahead(30).find((day) => sinceOn(day, ctx).length) ?? ahead(1)[0]] : dayMathOn(env) && mayOpen('carousel', params, env) ? ahead(DAYS_AHEAD) : [];
+  const maths = mathDays.map((day) => ({ kind: DAY_MATH, place: day, briefs: () => inTime(counted(day)), missed: () => false }));
+  return [...stories, ...carousels, ...maths];
 }
 
 /**

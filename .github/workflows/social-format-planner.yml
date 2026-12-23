@@ -55,6 +55,8 @@ permissions:
 env:
   SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
   SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+  # Day Math (docs/social/day-math.md): a carousel that counts days. Off unless exactly `true`, and never without the carousel lane.
+  SOCIAL_DAY_MATH_ENABLED: ${{ vars.SOCIAL_DAY_MATH_ENABLED }}
   SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
 
 concurrency:
