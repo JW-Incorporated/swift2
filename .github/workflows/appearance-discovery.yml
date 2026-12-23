@@ -185,6 +185,6 @@ jobs:
             `scripts/appearance-discovery/lib/appearance-intent.mjs` and docs/decisions.md 2026-08-25
             ("Detection-triggered social auto-post"). Never a claim about the video's content, only RSS
             metadata (title/channel/URL) — no caption, no queue write. Writes a fact sheet to
-            social/inbox/. Tree drafts any post from it in its next daily run; a founder still approves
-            that post in #longlive-tree.
+            social/inbox/. Tree drafts any post from it in its next daily run; that post is cleared
+            by the judge's peer review, not by this PR.
           no-changes-message: "No new inbox intents staged this run."

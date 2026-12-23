@@ -205,7 +205,7 @@ jobs:
             new products, also writes a store-drop fact sheet to social/inbox/*.json
             (scripts/merch-engine/build-drop-draft.mjs) and its rendered card image. Restates only
             observed catalog metadata (R2) — no fabricated price/stock/content claims. Writes a fact
-            sheet to social/inbox/. Tree drafts any post from it in its next daily run; a founder still
-            approves that post in #longlive-tree.
+            sheet to social/inbox/. Tree drafts any post from it in its next daily run; that post is
+            cleared by the judge's peer review, not by this PR.
           no-changes-message: "Nothing to commit — a diff was detected but staged empty; nothing to do."
 

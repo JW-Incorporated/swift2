@@ -5,6 +5,7 @@ import {
   mergedTimeline,
   monthsBetween,
 } from '@swift2/experience';
+import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { BLANK_SPACES_PATH } from './findable-paths';
 import { clampOnWord } from './share-target';
 
@@ -103,5 +104,36 @@ export function blankSpacesMeta(): BlankSpacesMeta {
     ),
     path: BLANK_SPACES_PATH,
     ogImage: { url: '/api/og?lens=love-story', alt: 'Long Live card: Blank Spaces' },
+  };
+}
+
+/**
+ * schema.org data for the page: what it is, who it is about, and the breadcrumb trail the page
+ * itself prints (Long Live › Blank Spaces), in the same shape as an era page's. It names the
+ * subject of the page only; the people on the timeline are not listed as data.
+ */
+export function blankSpacesJsonLd(meta: BlankSpacesMeta = blankSpacesMeta()): Record<string, unknown> {
+  const url = `${CANONICAL_ORIGIN}${meta.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': url,
+        url,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', name: 'Long Live', url: `${CANONICAL_ORIGIN}/` },
+        about: { '@type': 'Person', name: 'Taylor Swift' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Long Live', item: `${CANONICAL_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blank Spaces', item: url },
+        ],
+      },
+    ],
   };
 }

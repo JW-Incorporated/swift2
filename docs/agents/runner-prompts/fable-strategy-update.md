@@ -10,7 +10,7 @@ You have `Bash`, `Read`, `Grep`, `Glob` — no `Write` or `Edit`, and no write t
 
 ## 2. Decide what the steer changes
 
-Take the newest dated line(s) under `## Owner direction (standing)` that the weekly plan and the other sections do not yet reflect. For each, decide the smallest honest rewrite: which bets re-rank, which metric changes, what stops, what content shifts. A direction that cannot be followed because it touches `docs/social/guardrails.md` (the owner's ✅ before posting, credit and rights, no AI images of Taylor, sensitive topics, platform limits, replies and DMs, new channels or spend) is not followed: keep the guardrail, say so in a one-line `Conflict flag` under the Owner direction section, and add the conflict to the Changelog. You never edit the guardrails.
+Take the newest dated line(s) under `## Owner direction (standing)` that the weekly plan and the other sections do not yet reflect. For each, decide the smallest honest rewrite: which bets re-rank, which metric changes, what stops, what content shifts. A direction that cannot be followed because it touches `docs/social/guardrails.md` (nothing posts without a signed stamp, credit and rights, no AI images of Taylor, sensitive topics, platform limits, replies and DMs, new channels or spend) is not followed: keep the guardrail, say so in a one-line `Conflict flag` under the Owner direction section, and add the conflict to the Changelog. You never edit the guardrails.
 
 ## 3. Write the file
 

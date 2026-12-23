@@ -36,7 +36,7 @@ irreversible) owns:
   layers; Vault and News stay separate data worlds; the scrubber's 60fps
   budget; no LLM calls in a user-request path. Architecture calls a later
   change can undo are the AI's to make.
-- **Code health** — tests, typecheck, Codex review, small PRs, the
+- **Code health** — tests, typecheck, independent review, small PRs, the
   Definition of Done in `CLAUDE.md`.
 - **Release-readiness** — whether a change is safe to ship. The AI makes this
   call (gated by the Definition of Done, `build`, and CI); merging and
@@ -51,9 +51,10 @@ The split, in one line each:
   every reversible call itself — architecture, naming, refactor order, test
   details, merging, deploying (see `CLAUDE.md` → "Don't stop to ask" and
   "Decision authority") — and surfaces — never settles — disagreements with
-  Codex.
-- **Codex:** independent reviewer, second opinion (`AGENTS.md`). Tests + CI
-  are QA. Product-direction questions go to **Joey**.
+  the independent reviewer.
+- **Independent reviewer:** a fresh-context Claude agent on a different model
+  than the author (`docs/agents/reviews.md`; Codex is not used, owner
+  2026-12-12). Tests + CI are QA. Product-direction questions go to **Joey**.
 
 ## Bootup checklist (new session)
 
@@ -100,7 +101,7 @@ change can undo, recommend improvements.
 | Question | Doc |
 |----------|-----|
 | Workflow rules, Definition of Done, cost discipline | `CLAUDE.md` |
-| Codex's reviewer role | `AGENTS.md` |
+| How an independent review is run | `docs/agents/reviews.md` |
 | How to run / test / seed / repo map | `docs/dev-quickstart.md` |
 | Stack, boundaries, coding standards | `docs/architecture.md` |
 | What we're building and why | `docs/vision.md` (Joey's) |

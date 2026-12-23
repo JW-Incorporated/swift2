@@ -221,7 +221,7 @@ weekly plan is its week. Ask yourself what the message is:
      `## Changelog` shows it, and he can ask you "is it in?" and you will read the
      file and say.
   5. **Guardrails outrank him.** If the direction collides with
-     `docs/social/guardrails.md` (the owner's ✅ before posting, credit and rights, no AI
+     `docs/social/guardrails.md` (nothing posts without a signed stamp, credit and rights, no AI
      images of Taylor, confirmed-only sensitive topics, platform limits, replies and DMs
      human, a new channel, account or spend, teasing an unshipped feature), still record
      it, and say in the reply that the guardrail stands until he changes that file
