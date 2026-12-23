@@ -3,6 +3,7 @@ import { CURRENT_ERA_ID, contentGeneratedAt } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
 import { eraPath, findableEntries } from '@/lib/longlive/findable';
 import { legalSitemapEntries } from '@/lib/longlive/legal';
+import { ON_THIS_DAY_PATH } from '@/lib/longlive/on-this-day-paths';
 import '@/lib/longlive/vault-wiring';
 
 // Closes the #653 gap (Nils, 2026-07-15): sitemap.xml was a 404 in production.
@@ -16,6 +17,8 @@ import '@/lib/longlive/vault-wiring';
 //   generated from, so the sitemap and the routes cannot drift apart. A story
 //   below the indexing floor, a covered one, an alias and a withdrawn name are
 //   never listed.
+// - `/on-this-day` and each `/on-this-day/<month>-<day>` above its indexing
+//   floor (docs/specs/2026-12-23-on-this-day.md §6), from the same list.
 // - `/desk`, `/support`, and the legal pages once counsel has approved them
 //   (#800). While they are drafts they render `noindex`, and listing a
 //   `noindex` URL here would be a contradictory signal.
@@ -43,7 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...findableEntries().map(({ path, lastModified }) => ({
       url: `${CANONICAL_ORIGIN}${path}`,
       lastModified: lastModified ? new Date(`${lastModified}T00:00:00Z`) : undefined,
-      changeFrequency: path === eraPath(CURRENT_ERA_ID) ? ('daily' as const) : ('monthly' as const),
+      // The current era gains stories daily, and the On This Day hub opens on a new date each day.
+      changeFrequency:
+        path === eraPath(CURRENT_ERA_ID) || path === ON_THIS_DAY_PATH
+          ? ('daily' as const)
+          : ('monthly' as const),
       priority: path.startsWith('/era/') ? 0.8 : 0.6,
     })),
     ...['desk', 'support'].map((path) => ({

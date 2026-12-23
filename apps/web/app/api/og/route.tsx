@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server';
 
 import { DEFAULT_OG_COPY, renderOgCard, type OgCardCopy } from '@/lib/longlive/og-card';
+import { dayPageModel, findDay } from '@/lib/longlive/on-this-day';
+import { HUB_OG_COPY, dayOgCopy } from '@/lib/longlive/on-this-day-meta';
 import { resolveShareTarget, type ShareParams } from '@/lib/longlive/share-target';
 import { trustedClientIp } from '@/lib/longlive/client-ip';
 import { makeRateLimiter } from '@/lib/longlive/rate-limit';
@@ -34,6 +36,13 @@ const limiter = makeRateLimiter({ windowMs: 60_000, max: RENDER_LIMIT_PER_MIN, s
 export const OG_CACHE_CONTROL = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
 
 export function ogCopyForRequest(url: URL): OgCardCopy {
+  // An On This Day page's card (docs/specs/2026-12-23-on-this-day.md): the date, large. Any other
+  // `day` value is the hub's card, never an error.
+  const dayParam = url.searchParams.get('day');
+  if (dayParam !== null) {
+    const day = findDay(dayParam);
+    return day ? dayOgCopy(dayPageModel(day)) : HUB_OG_COPY;
+  }
   const get = (key: keyof ShareParams) => url.searchParams.get(key) ?? undefined;
   const target = resolveShareTarget({
     item: get('item'),

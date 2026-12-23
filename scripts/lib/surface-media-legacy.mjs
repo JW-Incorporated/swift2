@@ -27,7 +27,6 @@ releases/releases.mjs#evermore d5937b6a93cb907a
 releases/releases.mjs#fearless-taylors-version f9970cbe1d75573b
 releases/releases.mjs#red-taylors-version fb6bdb8520d5ba6f
 releases/releases.mjs#midnights 0d83cad5daca7e25
-releases/releases.mjs#midnights-3am-edition 04a293a397ee640d
 releases/releases.mjs#lover-live-from-paris 4de2956e459c6276
 releases/releases.mjs#midnights-the-til-dawn-edition d7388ae7605f82d5
 releases/releases.mjs#speak-now-taylors-version 531cd5049fd25618
