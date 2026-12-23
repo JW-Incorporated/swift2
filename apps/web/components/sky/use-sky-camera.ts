@@ -30,6 +30,8 @@ export interface CameraEvents {
   onHover: (point: [number, number] | null) => void;
   /** The view crossed between "the whole galaxy" and "zoomed in". */
   onZoomed: (zoomed: boolean) => void;
+  /** The visitor moved the view themselves: a drag, a pinch, the wheel, a double tap. Not a flight. */
+  onHand: () => void;
 }
 
 export interface Camera {
@@ -139,6 +141,7 @@ export function useSkyCamera(
       cancelAnimationFrame(flight.current);
       const box = canvas.getBoundingClientRect();
       const factor = Math.exp(-e.deltaY * (pinch ? 0.012 : 0.0018));
+      handlers.current.onHand();
       moved(zoomAt(view.current, size.current, e.clientX - box.left, e.clientY - box.top, factor));
     };
     canvas.addEventListener('wheel', onWheel, { passive: false });
@@ -196,8 +199,10 @@ export function useSkyCamera(
               after.y,
               after.gap / before.gap,
             );
+            handlers.current.onHand();
             moved(panBy(zoomedIn, size.current, after.x - before.x, after.y - before.y));
           } else if (press.current.moved > TAP_SLOP || e.pointerType === 'mouse') {
+            handlers.current.onHand();
             moved(panBy(view.current, size.current, x - held.x, y - held.y));
           }
         },
@@ -217,6 +222,7 @@ export function useSkyCamera(
         },
         onDoubleClick(e) {
           const [x, y] = local(e);
+          handlers.current.onHand();
           flyTo(zoomAt(view.current, size.current, x, y, 2.2), 320);
         },
       },

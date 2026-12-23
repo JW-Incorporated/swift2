@@ -100,6 +100,8 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
       onChange: requestDraw,
       onTap,
       onZoomed: setZoomed,
+      // The era in the address is where a link or a chip flew to; a view moved by hand is not it.
+      onHand: () => setEra(undefined),
       onHover(point) {
         const cam = cameraRef.current;
         const star =
@@ -152,7 +154,9 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     arrived.current = true;
     readFonts(fontProbe.current);
     const asked = parseSkyHash(window.location.hash);
-    if (asked.layer) turnOn(asked.layer);
+    const layer = asked.layer;
+    const noThread = layer?.kind === 'thread' && !data.threads.some((t) => t.id === layer.id);
+    if (layer && !noThread) turnOn(layer);
     const star = asked.star ? starBySlug(data, asked.star) : -1;
     const flown = asked.era ? data.eras.find((e) => e.id === asked.era) : undefined;
     const { size } = camera;
@@ -163,8 +167,8 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
       setEra(flown.id);
       camera.flyTo(viewOn(size.current, flown.cx, flown.cy, ERA_ZOOM), 900);
     }
-    // A link to a star or an era this sky does not have says so, and is not kept.
-    setLost(Boolean((asked.star && star < 0) || (asked.era && star < 0 && !flown)));
+    // A link to a star, an era or a thread this sky does not have says so, and is not kept.
+    setLost(Boolean(noThread || (asked.star && star < 0) || (asked.era && star < 0 && !flown)));
     setReady(true);
   }, [camera, data, readFonts, turnOn]);
 
@@ -182,6 +186,13 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     camera.reset();
     setEra(undefined);
   }, [camera]);
+  const zoom = useCallback(
+    (factor: number) => {
+      camera.zoomBy(factor);
+      setEra(undefined);
+    },
+    [camera],
+  );
 
   const step = useCallback(
     (by: -1 | 1) => {
@@ -201,8 +212,8 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     if (e.target !== e.currentTarget) return;
     if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === '+' || e.key === '=') camera.zoomBy(1.7);
-    else if (e.key === '-') camera.zoomBy(1 / 1.7);
+    else if (e.key === '+' || e.key === '=') zoom(1.7);
+    else if (e.key === '-') zoom(1 / 1.7);
     else if (e.key === '0') home();
     else if (e.key === 'Escape') clear();
     else return;
@@ -246,13 +257,7 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
           style={{ touchAction: zoomed ? 'none' : 'pan-y' }}
           {...camera.handlers}
         />
-        <SkyTools
-          zoomed={zoomed}
-          saving={saving}
-          onZoom={camera.zoomBy}
-          onReset={home}
-          onSave={save}
-        />
+        <SkyTools zoomed={zoomed} saving={saving} onZoom={zoom} onReset={home} onSave={save} />
       </div>
       <div className="mt-3 hidden lg:block">{eras}</div>
     </>
@@ -265,8 +270,8 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
           data-sky-lost
           className="mb-3 rounded-lg border border-[color:var(--era-line)] px-4 py-3 text-sm text-[color:var(--era-ink-soft)]"
         >
-          That link points to a star this sky does not have. Every story is still here: pick a star,
-          or find it in the list under the sky.
+          That link points to something this sky does not have. Every story is still here: pick a
+          star, or find it in the list under the sky.
         </p>
       )}
       <SkyCard
