@@ -5,27 +5,31 @@ import { SiteAnalytics } from '@/components/SiteAnalytics';
 import fontManifest from '@swift2/ui/fonts/fonts.manifest.json';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/longlive/home-meta';
 import { inAppPlatformFromUserAgent } from '@/lib/longlive/in-app';
+import { SITE_NAME } from '@/lib/longlive/page-meta';
 import { WebHostProvider } from '@/lib/host-adapter-provider';
 import '@/lib/longlive/vault-wiring';
 import '@swift2/ui/fonts/fonts.web.css';
 import './globals.css';
 
-// metadataBase + alternates.canonical close part of the #653 SEO gap
-// (Nils, 2026-07-15): with no canonical tag, Google had no signal for which
-// URL is authoritative between www.longlivets.com and the redirecting bare
-// domain (docs/deploy.md — www is the real production host).
+// metadataBase closes part of the #653 SEO gap (Nils, 2026-07-15): every
+// page's canonical resolves against www.longlivets.com, the real production
+// host (docs/deploy.md), not the redirecting bare domain.
+//
+// No address here. Whatever this object says is inherited by every page that
+// does not replace it, so it must be true of all of them. It used to carry
+// the home page's canonical and og:url (`/`): `/support` and `/desk` then
+// told Facebook they were the home page, and a page with no canonical of its
+// own named the home page as its canonical. The home page states its own
+// address in `app/page.tsx`; `app/page-metadata.test.ts` holds every page.
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.longlivets.com'),
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: 'Long Live',
     description: 'Step into any era of Taylor Swift’s career and discover the lore.',
     type: 'website',
-    url: '/',
+    siteName: SITE_NAME,
   },
   twitter: {
     card: 'summary_large_image',

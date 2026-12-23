@@ -687,6 +687,14 @@ Rules that must survive edits:
   its own client JS, and `scripts/check-bundle-size.test.ts` names the
   import that reached a barrel.
 - **Baked data only.** No database, network or model call in the render.
+- **Every page states its own address.** The root layout's metadata has no
+  canonical and no `og:url`, because every page that does not replace them
+  inherits them; the home page sets its own in `app/page.tsx`. A new plain
+  page uses `pageMetadata()` (`lib/longlive/page-meta.ts`); a page with a
+  card of its own spells out `openGraph` and `twitter` whole, as the era
+  and story routes do (Next merges them shallowly). `app/page-metadata.test.ts`
+  walks every `page.tsx` and fails one whose canonical or `og:url` is not
+  itself.
 - **One list of pages.** `findablePaths()` feeds the sitemap and the
   uniqueness and completeness tests. Add a page kind there, not in the
   sitemap.
