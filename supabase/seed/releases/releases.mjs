@@ -7,6 +7,12 @@
 // reliability 2 (wiki) per the audit §5 rubric — fine for uncontested
 // public-record discography data; contested claims would need stronger.
 //
+// Release days were re-checked on 2026-12-23 against press, the label or the
+// selling store. What was checked, and the two days no source settles, are in
+// _day-check.mjs beside this file: the On This Day pages print a release only
+// from there (docs/specs/2026-12-23-on-this-day.md §11). Change a releaseDate
+// here and the build stops until _day-check.mjs agrees.
+//
 // Then run:  npm run db:seed:releases
 
 const wiki = (article, title, notes) => ({
@@ -702,7 +708,8 @@ export default {
       eraSlug: 'midnights',
       kind: 'deluxe',
       title: 'Midnights (3am Edition)',
-      releaseDate: '2022-10-22',
+      // 3 a.m. Eastern on October 21, three hours after the standard album: the same day, not the next one.
+      releaseDate: '2022-10-21',
       label: 'Republic',
       trackCount: 20,
       parentReleaseSlug: 'midnights',
@@ -729,6 +736,16 @@ export default {
         'Dear Reader',
       ],
       note: 'Announced at literally 3am the night of release: seven more songs from the Midnights sessions — the "special very chaotic surprise" she had teased, which she called "3am tracks".',
+      media: [
+        {
+          kind: 'oembed',
+          rights: 'platform_tos',
+          provider: 'youtube',
+          post_url: 'https://www.youtube.com/watch?v=iFX6_9h7th0',
+          oembed_fetched_at: '2026-12-23',
+          attribution: 'Taylor Swift — official YouTube channel (the official lyric video for the first of the seven 3am tracks)',
+        },
+      ],
       sources: [
         wiki('Midnights', 'Midnights', '3am Edition date + added tracks documented in the album article'),
         press(

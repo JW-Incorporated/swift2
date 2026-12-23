@@ -57,6 +57,10 @@ export const SYNC_TARGETS = [
     sync: 'scripts/sync-longlive-era-secrets.mjs',
     out: `${GENERATED_DIR}/era-secrets.generated.ts`,
   },
+  {
+    sync: 'scripts/sync-longlive-on-this-day.mjs',
+    out: `${GENERATED_DIR}/on-this-day-ledger.generated.ts`,
+  },
   { sync: 'scripts/sync-song-moods.mjs', out: `${GENERATED_DIR}/song-moods.generated.ts` },
   { sync: 'scripts/sync-clownbot-lore.mjs', out: `${GENERATED_DIR}/clownbot-lore.generated.ts` },
   { sync: 'scripts/sync-longlive-merch.mjs', out: `${GENERATED_DIR}/merch.generated.ts` },

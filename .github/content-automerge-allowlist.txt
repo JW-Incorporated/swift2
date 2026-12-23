@@ -253,6 +253,7 @@ packages/
 !apps/web/lib/longlive/theories.generated.ts
 !apps/web/lib/longlive/videos.generated.ts
 !apps/web/lib/longlive/era-secrets.generated.ts
+!apps/web/lib/longlive/on-this-day-ledger.generated.ts
 !apps/web/lib/longlive/song-moods.generated.ts
 !apps/web/lib/longlive/clownbot-lore.generated.ts
 !apps/web/lib/longlive/merch.generated.ts
