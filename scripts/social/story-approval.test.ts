@@ -36,8 +36,9 @@ const LATE = '2027-03-13T13:00:01.000Z';
 const judged = (item: Story, at = ON_TIME, score = 5) => ({ ...item, critique: { ...(item.critique as object), judge: buildJudgeRecord({ model: 'm', scores: { onVoice: score, specific: 5, formula: 5, notEmbarrassed: 5 }, body: judgedContent(item), at } as never) } }) as Story;
 type Message = { content: string; embeds: { description: string }[] };
 const build = (item: object, now = ON_TIME) => buildApprovalPrompt({ number: 9, url: 'u' } as never, [{ file: FILE, ...item }] as never, { headSha: SHA, now: new Date(now) } as never) as unknown as Message[];
+/** Stamped the day before the story goes out. Stamped by the real clock, every one of these is "approved after the story had expired" from the story's own day on. */
 const signed = (item: Story) => {
-  const unsigned = { ...shownStamp(item), by: SOCIAL_APPROVERS[0], at: new Date().toISOString(), pr: 1, message: 'm', sha: SHA, contentHash: contentHash(item) };
+  const unsigned = { ...shownStamp(item), by: SOCIAL_APPROVERS[0], at: new Date(Date.parse(item.scheduledAt) - 86_400_000).toISOString(), pr: 1, message: 'm', sha: SHA, contentHash: contentHash(item) };
   return { ...item, approval: { ...unsigned, sig: signApproval(unsigned, KEY) } } as Story;
 };
 

@@ -13,6 +13,21 @@ const MARKER_RE = /^retired: judge refused after one rewrite \(rescue (\d{4}-\d{
 
 export const rescueMarker = (day) => `${RETIRED_PREFIX} judge refused after one rewrite (rescue ${day})`;
 
+/**
+ * The reel lane's marker (docs/decisions.md 2026-12-23): a held planner's reel that new words cannot mend is closed and
+ * the reel planner makes another piece. Deliberately NOT `retired:`: the piece gives its place back and gets no
+ * second try with the same film (formats/history.mjs tidiedAway), and Tree's refusedToday never reads it.
+ */
+export const REEL_WORKFLOW = 'social-reel-planner.yml';
+export const isReelDraftRef = (ref) => /^tree\/draft\/reel-[A-Za-z0-9._-]+$/.test(ref ?? '');
+const REPLACED_RE = /^replaced: held reel closed for another piece \(rescue (\d{4}-\d{2}-\d{2})\)\s*$/;
+export const replaceMarker = (day) => `replaced: held reel closed for another piece (rescue ${day})`;
+/** Closed (unmerged) reel drafts whose trusted close comment carries the replacement marker for `day`. */
+export function replacedOn(closedPrs, day) {
+  const marked = (c) => TREE_DISPATCHERS.includes(c?.author?.login) && REPLACED_RE.exec(String(c.body ?? '').split('\n')[0])?.[1] === day;
+  return (closedPrs ?? []).filter((pr) => isReelDraftRef(pr.headRefName) && (pr.comments ?? []).some(marked));
+}
+
 /** Untrusted text made safe for a public comment and the model's inputs: no markup, links or @-mentions, capped. */
 export function sanitize(text, cap) {
   return String(text ?? '')

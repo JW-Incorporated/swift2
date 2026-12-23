@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, openerContextFor, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
+import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, openerContextFor, readReasons, rewriteItem, summaryLine, validateRewrite } from './rewrite-drafts.mjs';
 import { judgeItem, judgedThisRun } from './judge-drafts.mjs';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
@@ -195,27 +195,53 @@ describe('rewriteItem', () => {
     expect(checkJudge(pass2, { required: true }).join(' ')).toContain('formula is 3, needs 4');
   });
 
-  it('spends the rewrite only once: a second attempt on the same draft is refused by critique.rewrite', async () => {
+  // docs/decisions.md 2026-12-23: two rewrites in the life of a draft, counted in the committed file, never a third.
+  it('spends the rewrite twice and no more: the third attempt is refused by critique.rewrite.round', async () => {
+    const refuse = async () => ({ status: 'ok', data: scored({ onVoice: 3 }) });
     const failed = await judged({ onVoice: 3 });
-    const { item: rewritten } = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: 'a genuinely different caption about that bridge 😭', changes: 'x' } }), now });
-    const again = (await judgeItem(rewritten, { claude: async () => ({ status: 'ok', data: scored({ onVoice: 3 }) }), now })).item;
+    const { item: first } = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: 'a genuinely different caption about that bridge 😭', changes: 'x' } }), now });
+    expect(first.critique.rewrite.round).toBe(1);
+    const again = (await judgeItem(first, { claude: refuse, now })).item;
+    const second = await rewriteItem(again, { claude: async () => ({ status: 'ok', data: { body: 'ten minutes of that bridge and i am not well, the scarf is on the story page', changes: 'y' } }), now });
+    expect(second.outcome.status).toBe('ok');
+    expect(second.item.critique.rewrite).toMatchObject({ round: 2, fromBodyHash: bodyHash(again.body) });
+    expect(second.item.critique.judge).toBeUndefined();
+    const held = (await judgeItem(second.item, { claude: refuse, now })).item;
     let calls = 0;
-    const second = await rewriteItem(again, { claude: async () => { calls += 1; return { status: 'ok', data: { body: 'another', changes: '' } }; }, now });
-    expect(second.outcome).toMatchObject({ status: 'skipped' });
-    expect(second.outcome.reason).toContain('one-rewrite cap');
+    const third = await rewriteItem(held, { claude: async () => { calls += 1; return { status: 'ok', data: { body: 'another', changes: '' } }; }, now });
+    expect(third.outcome).toMatchObject({ status: 'skipped' });
+    expect(third.outcome.reason).toContain('cap is spent');
     expect(calls).toBe(0);
-    expect(second.item.body).toBe(again.body);
+    expect(third.item.body).toBe(held.body);
+    // Still held, and the bar still says so: the last pass is a refusal, never a pass by attrition.
+    expect(checkJudge(held, { required: true }).join(' ')).toContain('onVoice is 3, needs 4');
   });
 
   it('keeps the original caption when the rewrite is unusable or the call is unavailable', async () => {
     const failed = await judged({ onVoice: 3 });
     const rejected = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: failed.body, changes: '' } }), now });
-    expect(rejected.outcome.status).toBe('rejected');
-    expect(rejected.item).toEqual(failed);
+    expect(rejected.outcome).toMatchObject({ status: 'rejected', counted: true });
+    // The words and the judge's record stand; the try is counted (docs/decisions.md 2026-12-23), and nothing else changes.
+    expect(rejected.item).toEqual({ ...failed, critique: { ...failed.critique, rewrite: { round: 1, discarded: 1 } } });
+    expect(summaryLine('a.json', rejected.outcome)).toMatch(/rewrite DISCARDED, the original caption stands and the try counts \(/);
+    // Two thrown-away tries are the cap: no third call is made for this draft, in this run or a later one.
+    const again = await rewriteItem(rejected.item, { claude: async () => ({ status: 'ok', data: { body: failed.body, changes: '' } }), now });
+    expect(again.item.critique.rewrite).toEqual({ round: 2, discarded: 2 });
+    const third = await rewriteItem(again.item, { claude: async () => { throw new Error('no call expected'); }, now });
+    expect(third.outcome).toMatchObject({ status: 'skipped', reason: 'already rewritten 2 times: the rewrite cap is spent' });
+    expect(third.item).toBe(again.item);
+    const unusable = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { nothing: true } }), now });
+    expect(unusable.outcome).toMatchObject({ status: 'invalid', counted: true });
+    expect(unusable.item.critique.rewrite).toEqual({ round: 1, discarded: 1 });
 
     const unavailable = await rewriteItem(failed, { claude: async () => ({ status: 'unavailable', reason: 'limit' }), now });
     expect(unavailable.outcome).toEqual({ status: 'unavailable', reason: 'limit' });
-    expect(unavailable.item).toEqual(failed);
+    expect(unavailable.item).toBe(failed); // a try the model never answered is not counted
+    expect(summaryLine('a.json', unavailable.outcome)).not.toContain('the try counts');
+    // Nor is the model call's own "invalid": bad arguments, or output of the CLI that was no JSON. Nothing was answered.
+    const unread = await rewriteItem(failed, { claude: async () => ({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' }), now });
+    expect(unread.outcome).toEqual({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' });
+    expect(unread.item).toBe(failed);
   });
 
   it('never rewrites a caption that cleared the bar', async () => {
@@ -269,7 +295,7 @@ describe('sibling similarity', () => {
     const r = await rewriteItem(failed, { siblingBody: igBody, claude: async () => { calls += 1; return { status: 'ok', data: { body: near, changes: '' } }; }, now });
     expect(calls).toBe(2);
     expect(r.outcome.status).toBe('rejected');
-    expect(r.item).toEqual(failed);
+    expect(r.item).toEqual({ ...failed, critique: { ...failed.critique, rewrite: { round: 1, discarded: 1 } } });
   });
 
   it('without a sibling there is one call and no sibling block', async () => {
@@ -321,10 +347,33 @@ describe('opener rules in the rewrite loop', () => {
     const failed = await failedX();
     const r = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: bad, changes: '' } }), now });
     expect(r.outcome.status).toBe('rejected');
-    expect(r.item).toEqual(failed);
     expect(r.item.body).toBe(failed.body);
-    expect(r.item.critique.judge).toBeTruthy();
-    expect(r.item.critique.rewrite).toBeUndefined();
+    expect(r.item.critique.judge).toEqual(failed.critique.judge);
+    expect(r.item.critique.rewrite).toEqual({ round: 1, discarded: 1 });
+  });
+});
+
+describe('readReasons: the reasons of every pass, and of a draft that was already held', () => {
+  const files: Record<string, string> = {
+    held: JSON.stringify({ 'a.json': { reasons: { onVoice: 'read back from the PR' } }, 'b.json': { reasons: { formula: 'a stock closer' } } }),
+    empty: '{}',
+    pass2: JSON.stringify({ 'a.json': { reasons: { formula: 'from pass 2' }, peer: { engaging: 'small story' } } }),
+    list: '[1, 2]',
+  };
+  const read = (p: string) => { if (!(p in files)) throw new Error('ENOENT'); return files[p]; };
+  it('takes the last file that names a draft, whole, and keeps the others', () => {
+    const warned: string[] = [];
+    expect(readReasons(['held', 'empty', 'pass2'], { read, warn: (m: string) => warned.push(m) })).toEqual({
+      'a.json': { reasons: { formula: 'from pass 2' }, peer: { engaging: 'small story' } },
+      'b.json': { reasons: { formula: 'a stock closer' } },
+    });
+    expect(warned).toEqual([]);
+  });
+  it('an unreadable file costs its reasons and never the rewrite', () => {
+    const warned: string[] = [];
+    expect(readReasons(['gone', 'list', 'held'], { read, warn: (m: string) => warned.push(m) })).toEqual(JSON.parse(files.held));
+    expect(warned).toHaveLength(1);
+    expect(readReasons([], { read })).toEqual({});
   });
 });
 
