@@ -28,7 +28,8 @@
 // BASE ref (this trusted copy) and feeds it the PR head's file contents as data
 // (never executing PR code) — same `pull_request_target`-safe pattern as
 // scripts/social/check-drafts.mjs. Pure functions are exported for the unit
-// test; `main()` reads a `--manifest` JSON array of repo-relative paths.
+// test; `main()` reads a `--manifest` JSON array of repo-relative paths, each
+// under `--root`: a directory OUTSIDE this checkout (lib/pr-data-root.mjs: why).
 //
 // WIDENED (#3180, found during the #1969 investigation): the original secret
 // detection only matched the literal substring `process.env.NAME` /
@@ -38,9 +39,10 @@
 // DESTRUCTURES_PROCESS_ENV and processEnvImportAliases below.
 
 import { readFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { runMain } from './lib/cli.mjs';
+import { rootProblem, underRoot } from './lib/pr-data-root.mjs';
 
 /**
  * Code-file extensions we inspect for server markers. Anything else (JSON, MD,
@@ -225,16 +227,21 @@ export function scanFiles(files) {
   return out;
 }
 
-async function run() {
-  const argv = process.argv.slice(2);
-  const i = argv.indexOf('--manifest');
-  if (i === -1 || !argv[i + 1]) {
-    console.error('usage: automerge-content-guard.mjs --manifest <json-array-of-paths>');
+/** The checkout this script runs from: the trusted one. */
+export const TRUSTED_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const argValue = (argv, flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
+
+export async function run(argv = process.argv.slice(2), { trusted = TRUSTED_ROOT } = {}) {
+  const manifest = argValue(argv, '--manifest');
+  const root = argValue(argv, '--root');
+  const badArgs = manifest ? rootProblem(root, trusted) : 'usage: --root <dir-outside-this-checkout> --manifest <json-array-of-paths>';
+  if (badArgs) {
+    console.error(`automerge-content-guard: ${badArgs}`);
     return 2;
   }
   let paths;
   try {
-    const raw = await readFile(argv[i + 1], 'utf8');
+    const raw = await readFile(manifest, 'utf8');
     paths = JSON.parse(raw);
     if (!Array.isArray(paths) || paths.some((p) => typeof p !== 'string')) {
       throw new Error('manifest must be a JSON array of path strings');
@@ -253,7 +260,9 @@ async function run() {
       continue;
     }
     try {
-      files.push({ path: p, content: await readFile(p, 'utf8') });
+      const full = underRoot(root, p);
+      if (!full) throw new Error('the path leaves --root');
+      files.push({ path: p, content: await readFile(full, 'utf8') });
     } catch (err) {
       console.error(`automerge-content-guard: could not read ${p}: ${err.message ?? err}`);
       return 2;
@@ -285,8 +294,7 @@ async function main() {
   }
 }
 
-const invokedDirectly =
-  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 if (invokedDirectly) {
   runMain(main, { name: 'automerge-content-guard' });
 }

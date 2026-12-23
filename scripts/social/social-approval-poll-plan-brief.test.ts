@@ -112,7 +112,7 @@ function makeExecGh(byPr: Record<number, { state?: string; files?: Array<{ path:
     if (args[0] === 'pr' && args[1] === 'view') {
       const n = Number(args[2]);
       const cfg = (state[n] ??= { state: 'OPEN', files: [], comments: [], commentAuthors: [] });
-      if (args.includes('headRefOid,headRefName,state,number')) return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: `tree/plan/${n}`, state: cfg.state, number: n });
+      if (args.includes('headRefOid,headRefName,state,number,isCrossRepository')) return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: `tree/plan/${n}`, state: cfg.state, number: n, isCrossRepository: false });
       if (args.includes('files')) return JSON.stringify({ files: cfg.files });
       if (args.includes('comments')) {
         return JSON.stringify({ comments: cfg.comments.map((body, i) => ({ body, author: { login: cfg.commentAuthors[i] ?? BOT_LOGIN } })) });

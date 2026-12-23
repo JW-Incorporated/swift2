@@ -75,7 +75,7 @@ async function poll(item: object, messages: Message[], { git = makeFakeGit({ tre
   const execGh = (args: string[]) => {
     if (args[1] === 'merge') merged.push(args);
     if (args[1] !== 'view') return '';
-    return JSON.stringify(args.includes('files') ? { files: [{ path: FILE }] } : { headRefOid: SHA, headRefName: 'tree/draft/x', state: 'OPEN', number: 9 });
+    return JSON.stringify(args.includes('files') ? { files: [{ path: FILE }] } : { headRefOid: SHA, headRefName: 'tree/draft/x', state: 'OPEN', number: 9, isCrossRepository: false });
   };
   const list = messages.flatMap(({ id = MESSAGE, target = FILE, files = video(), reply, minute = 0 }) => [
     { id, webhook_id: '999999999999999999', timestamp: `2026-12-13T00:${String(minute).padStart(2, '0')}:00Z`, content: `Draft\nref: PR #9 · ${SHA} · ${target}`, attachments: files },
