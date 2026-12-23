@@ -6,7 +6,11 @@
 # after, when it is time for it, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
 # becomes ONE draft PR on a tree/draft/ branch, where the judge and the owner's approval take over.
 # When the reel planner has finished, its reels become drafts the same way (job `reels`): only then
-# is a reel's video put into the store, which is public.
+# is a reel's video put into the store, which is public. The reel planner starts that pass itself, by
+# dispatch (mode `reels`, with its run id). GitHub sends no `workflow_run` for a run that the home clock
+# started, so until 2026-12-23 a reel made in the morning waited two to four hours for the late cron run
+# to bring its draft, and one draft opened after its own posting time. `workflow_run` stays as the second
+# way in, and as the daily new try for a reel that still waits for its caption.
 # A piece whose caption passed no check WAITS: it gets no draft, the run ends red and says why, and the next run
 # tries again. A story has no caption and never waits.
 #
@@ -35,10 +39,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'rehearse: make the pieces and only upload them. make, second: what the schedule does in the morning and again before noon'
+        description: 'rehearse: make the pieces and only upload them. make, second: what the schedule does in the morning and again before noon. reels: open the drafts of the new reels'
         type: choice
-        options: [rehearse, make, second]
+        options: [rehearse, make, second, reels]
         default: rehearse
+      run:
+        description: 'reels only: the id of the reel planner run that hands its new reel over. Empty reads the runs of the last four days.'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -50,7 +58,7 @@ env:
   SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
 
 concurrency:
-  group: social-format-planner-${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode == 'rehearse' && 'rehearse' || 'make' }}
+  group: social-format-planner-${{ (github.event_name == 'workflow_run' || inputs.mode == 'reels') && 'reels' || inputs.mode == 'rehearse' && 'rehearse' || 'make' }}
   cancel-in-progress: false
 
 jobs:
@@ -113,9 +121,10 @@ jobs:
           if-no-files-found: ignore
 
   # Which of the reel planner's new reels may become drafts. Only of a real run, "(make)", that ended well:
-  # what a failed one made is not remembered there and is made again.
+  # what a failed one made is not remembered there and is made again. Started by the reel planner's own
+  # hand-over (dispatch, mode `reels`) or, for a run that the cron started, by its end (`workflow_run`).
   reels:
-    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success' && endsWith(github.event.workflow_run.display_title, '(make)')
+    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' && inputs.mode == 'reels' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success' && endsWith(github.event.workflow_run.display_title, '(make)'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -126,7 +135,9 @@ jobs:
       ids: ${{ steps.reels.outputs.ids }}
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ github.event.workflow_run.id }}
+      # A run that has ended (workflow_run), or the one that hands its reel over and is still open (dispatch).
+      RUN_ID: ${{ github.event.workflow_run.id || inputs.run }}
+      HANDED: ${{ github.event_name == 'workflow_dispatch' && inputs.run || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-repo
@@ -142,6 +153,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pieces"
+          # A run id that came by dispatch is checked here, because that run is still open and GitHub has no
+          # verdict on it yet: it must be a real run on main whose job `make` ended well. Anything else is not read.
+          if [ -n "$HANDED" ]; then
+            REAL=''
+            MADE=''
+            if [[ "$HANDED" =~ ^[0-9]+$ ]]; then
+              REAL=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$HANDED" --jq 'select(.path == ".github/workflows/social-reel-planner.yml" and .head_branch == "main" and (.display_title | endswith("(make)"))) | .id' || true)
+              MADE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$HANDED/jobs" --jq '.jobs[] | select(.name == "make") | .conclusion' || true)
+            fi
+            if [ "$REAL" != "$HANDED" ] || [ "$MADE" != success ]; then
+              echo "::warning::social-format-planner: the run that was handed over is not a real reel planner run with a finished reel; only the runs of the last four days are read."
+              RUN_ID=''
+            fi
+          fi
           SINCE=$(date -u -d '4 days ago' +%F)
           RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/social-reel-planner.yml/runs?branch=main&status=success&per_page=50&created=%3E%3D$SINCE" \
             --jq '.workflow_runs[] | select((.head_repository.full_name | ascii_downcase) == (env.GITHUB_REPOSITORY | ascii_downcase)) | select(.display_title | endswith("(make)")) | .id')
@@ -273,7 +298,7 @@ jobs:
         run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name captioned --dir "$RUNNER_TEMP/pieces"
 
       - name: ffprobe, which checks a reel before it is stored
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || inputs.mode == 'reels'
         run: |
           set -euo pipefail
           if ! command -v ffprobe >/dev/null; then
