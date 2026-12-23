@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ERAS } from '@swift2/experience';
 import { SiteFooter } from '@swift2/ui/reader/legal/SiteFooter';
 import { useAppState } from '@swift2/ui/reader/store/index';
-import { eraPath } from '@/lib/longlive/findable-paths';
+import { SKY_PATH, eraPath } from '@/lib/longlive/findable-paths';
 import { ON_THIS_DAY_PATH } from '@/lib/longlive/on-this-day-paths';
 
 /**
@@ -48,6 +48,16 @@ export function HomeFooter() {
           </Link>
         ))}
       </nav>
+      {/* The way from the home page to the Sky (docs/specs/2026-12-23-the-sky.md), for people and crawlers. */}
+      <p className="mx-auto mt-3 max-w-4xl px-9 text-center text-xs">
+        <Link
+          href={SKY_PATH}
+          prefetch={false}
+          className="py-1.5 text-[color:var(--era-ink-soft)] underline underline-offset-4 transition-opacity hover:text-[color:var(--era-ink)]"
+        >
+          The Sky: every story as a star
+        </Link>
+      </p>
     </SiteFooter>
   );
 }
