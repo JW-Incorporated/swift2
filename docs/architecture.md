@@ -321,11 +321,13 @@ on by default for any user-scoped table.
   imports there), not just aspirational.
 - Conventional-commit style: `feat(vault): …`, `fix(web): …`, `docs: …`.
 - Branch per task (`feature/<name>`, `fix/<name>`); never commit to `main`
-  directly — CI (`ci.yml` job `build`, plus `build-full`/`build-content`) is
+  directly — CI (`ci.yml` job `build`, plus `build-full` + `test`, or `build-content`) is
   the reviewer for most of what lands on the automation side; see
   `docs/AUTOMATION.md`.
 - Automated tests for every feature; `npm run test` (vitest) full suite
-  green before "done."
+  green before "done." A test takes its clock from the caller (`now`): CI runs
+  the suite a second time 400 days ahead (`npm run check:time-bombs`), and a
+  test that passes only because of today's date fails there.
 - **Media & content sourcing** (full policy + rationale: `docs/decisions.md`,
   2026-07-09 "no rules against hosting photos"):
   - **Text:** original summaries in our own words + links; never paste

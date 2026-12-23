@@ -29,6 +29,7 @@ import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
 import { MAX_APPROVE_ATTEMPTS, failedAttempts, isMachineryCommit, isStampRevert } from './lib/machinery-commits.mjs';
 import { judgedContent, strictReview } from './lib/reel-item.mjs';
+import { needsRescue } from './lib/rescue-plan.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
 export const JUDGE_WORKFLOW = 'social-draft-judge.yml';
@@ -112,27 +113,9 @@ export function readQueueItem(ghApi, repo, file, sha) {
   }
 }
 
-/** The run-name social-draft-judge.yml gives a dispatched judge run (pinned against the workflow text). */
-export function judgeRunTitle(pr) {
-  return `social-draft-judge pr=${pr}`;
-}
+import { judgeRunTitle, runsForHead } from './lib/judge-runs.mjs';
 
-/**
- * The judge runs that count for this PR's head: created after the head commit, not a
- * pull_request_target `startup_failure` (the blocked start, #7355), and either a dispatch titled
- * for this PR or a pull_request_target run on this PR's head branch. Calibration runs and runs
- * for other PRs never count. A dispatched run that fails to start counts as a failed attempt,
- * so the two-runs-per-head cap holds.
- */
-export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
-  return judgeRuns.filter(
-    (run) =>
-      !(run?.event === 'pull_request_target' && run?.conclusion === 'startup_failure') &&
-      Date.parse(run?.created_at ?? '') > committedAt &&
-      ((run?.event === 'workflow_dispatch' && run?.display_title === judgeRunTitle(pr)) ||
-        (run?.event === 'pull_request_target' && run?.head_branch === headRef)),
-  );
-}
+export { judgeRunTitle, runsForHead };
 
 /**
  * Does this PR need a judge run? `resolve` passes; the head commit is not the machinery's own; a
@@ -142,8 +125,10 @@ export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
  * A stamp-revert head is the one machinery head that still needs the judge: nothing is judged on it, but that run
  * alone sends approval again or says the draft is held (approve-retry.mjs). Cancelled, it stranded the draft
  * (PR #7964, run 50962684620), so the same run cap covers it: none running or succeeded, two in all.
+ * `rescue` (docs/decisions.md 2026-12-23): our own judge commit is also taken when a file on it holds a held verdict that
+ * a rewrite can still answer, on a piece that can still go out at `now` (lib/rescue-plan.mjs). That run rewrites and judges only what it changed; the same run cap holds.
  */
-export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
+export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [], rescue = true, now = Date.now() }) {
   let draft = false;
   const skip = (reason, n = pr) => ({ pr: String(n), decision: 'skip', reason, draft });
   const r = resolveTarget({ repo, pr, ghApi });
@@ -158,17 +143,19 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   // The one exception to the machinery-head skip: a strict piece judged before the facts check existed (social-draft-judge.yml allows it too).
   const machinery = isMachineryCommit({ email: head?.commit?.author?.email, subject });
   const reverted = isStampRevert(head);
-  if (machinery && !reverted && !(JUDGE_COMMIT_RE.test(subject) && items.some(needsFactsJudge))) return skip('machinery-head', r.pr);
+  // Only on our own judge commit: on any other head the judge would score the held words a second time.
+  const mend = rescue && machinery && JUDGE_COMMIT_RE.test(subject) ? files.filter((f, i) => needsRescue(items[i], { now })) : [];
+  if (machinery && !reverted && !(JUDGE_COMMIT_RE.test(subject) && (items.some(needsFactsJudge) || mend.length > 0))) return skip('machinery-head', r.pr);
   if (files.length === 0) return skip('no-queue-files', r.pr);
   const unjudged = files.filter((f, i) => !hasCurrentJudgeRecord(items[i]) || needsFactsJudge(items[i]));
-  if (!reverted && unjudged.length === 0) return skip('already-judged', r.pr);
+  if (!reverted && unjudged.length === 0 && mend.length === 0) return skip('already-judged', r.pr);
   const committedAt = Date.parse(head?.commit?.committer?.date ?? '');
   if (!Number.isFinite(committedAt)) return skip('no-commit-date', r.pr);
   const counted = runsForHead(judgeRuns, { pr: r.pr, headRef: r.headRef, committedAt });
   if (counted.some((run) => run?.status !== 'completed')) return skip('judge-in-flight', r.pr);
   if (counted.length >= 2) return skip('judge-attempts-spent', r.pr);
   if (counted.length === 1 && ['success', 'skipped'].includes(counted[0]?.conclusion)) return skip('judge-ran-after-head', r.pr);
-  if (!reverted) return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
+  if (!reverted) return { pr: r.pr, decision: 'needs-judge', reason: unjudged.length ? `unjudged=${unjudged.length}` : `rescue=${mend.length}`, draft };
   const attempts = failedAttempts(listPages(ghApi, `repos/${repo}/pulls/${r.pr}/commits`));
   return { pr: r.pr, decision: 'needs-judge', reason: `${attempts < MAX_APPROVE_ATTEMPTS ? 'approve-retry' : 'approve-held'} attempts=${attempts}/${MAX_APPROVE_ATTEMPTS}`, draft };
 }
@@ -179,7 +166,7 @@ const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ig
  * One line per open Tree draft PR; with `dispatch`, labels each one decidePr marks `draft` that
  * lacks DRAFT_LABEL (a failure is a warning), then starts the judge for at most MAX_DISPATCHES.
  */
-export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, log = console.log }) {
+export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, log = console.log, rescue = true, now = Date.now() }) {
   const open = listPages(ghApi, `repos/${repo}/pulls?state=open`).filter((p) => isTreeDraftRef(p?.head?.ref));
   const result = { decisions: [], labelled: [], dispatched: [], errors: 0 };
   if (open.length === 0) {
@@ -190,7 +177,7 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
   for (const p of open) {
     let d;
     try {
-      d = decidePr({ repo, pr: String(p.number), ghApi, judgeRuns });
+      d = decidePr({ repo, pr: String(p.number), ghApi, judgeRuns, rescue, now });
     } catch (err) {
       d = { pr: String(p.number), decision: 'skip', reason: 'api-error', error: true, detail: String(err?.message ?? err) };
     }
@@ -290,7 +277,8 @@ async function main(argv) {
     console.log(`judge-target: ${drafts.length} draft(s) in other open draft PRs`);
     return 0;
   }
-  const res = sweep({ repo, dispatch: argv.includes('--dispatch') });
+  // vars.SOCIAL_RESCUE_ENABLED, as the rescue job reads it: only exactly "false" switches the pick-up of held drafts off.
+  const res = sweep({ repo, dispatch: argv.includes('--dispatch'), rescue: process.env.RESCUE_ENABLED !== 'false' });
   return res.errors > 0 ? 1 : 0;
 }
 

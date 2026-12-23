@@ -15,7 +15,9 @@ describe('parity freeze-date preload', () => {
         '-e',
         'console.log(JSON.stringify([Date.now(), new Date().toISOString(), new Date("2020-02-03T00:00:00Z").getTime(), new Date(5) instanceof Date]))',
       ],
-      { encoding: 'utf-8' },
+      // Its own preload only: a preload handed down by the parent (scripts/check-time-bombs.mjs moves the
+      // clock with one) would wrap this one and move the pinned time.
+      { encoding: 'utf-8', env: { ...process.env, NODE_OPTIONS: '' } },
     );
     expect(JSON.parse(out)).toEqual([FIXED_TIME.getTime(), FIXED_TIME.toISOString(), Date.parse('2020-02-03T00:00:00Z'), true]);
   });

@@ -11,8 +11,12 @@ import { seriesReel } from './series.mjs';
 
 const ids = Object.keys(SERIES);
 let archive: Awaited<ReturnType<typeof loadArchive>>;
+// A day the series runs on. A chapter that has not ended is counted to `today`, and without one to the real
+// clock: the words of rel-kelce are true only up to 2027-09-23, so every test here that does not name its day
+// would turn red on 2027-09-24. The tests about that day name it themselves.
+const TODAY = '2026-12-21';
 beforeAll(async () => {
-  archive = await loadArchive();
+  archive = { ...(await loadArchive()), today: TODAY };
 }, 60_000);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Reel = any;

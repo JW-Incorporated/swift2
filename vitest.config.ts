@@ -40,5 +40,13 @@ export default defineConfig({
     ],
     testTimeout: 30000,
     hookTimeout: 30000,
+    // On GitHub, print what a test wrote only when that test failed. The code under test writes
+    // GitHub's own `::error::` and `::warning::` lines, and from a passing test's fixture they
+    // became annotations on the run: six red errors and five warnings on a GREEN build (run
+    // 51124314549: "a-ig.json has been blocked for 2548d", "chat-poll: gh down"), sharing the ten
+    // an annotation list shows with the real failures of a red one. The log of one red run was
+    // 7,772 lines, of them 1,614 blocks of such output and two failed tests (run 51350506346).
+    // Locally nothing changes.
+    ...(process.env.GITHUB_ACTIONS ? { silent: 'passed-only' as const } : {}),
   },
 });

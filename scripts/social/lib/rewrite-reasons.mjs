@@ -48,6 +48,25 @@ export function peerHolds(item, full = {}) {
     .map((f) => ({ check: f.check, why: f.why, reason: f.check === 'facts' ? SPECIFIC_ONLY_NOTE : clean(full?.[f.check]) }));
 }
 
+/** The strict judge listed a statement it could not find in the sources (docs/decisions.md 2026-12-23): rewritten, from the sources only. */
+export const factsUnsupported = (judge) => judge?.review?.facts?.supported === false;
+/** What the rewriter is told then. It cannot change a film or a slide, so a statement that is only there stays the judge's to refuse. */
+export const UNSUPPORTED_NOTE = 'the judge could not find this in the sources. Take every such statement out of the caption, or say only what the sources state. Use ONLY facts that the story sources, the film\'s own words or the slides give you, and put no other claim in its place. The film and the slides cannot change.';
+
+/**
+ * What the REWRITE is told of the peer review: peerHolds, and a strict piece's unsupported fact as well. Only the
+ * rewriters read this. peerHolds keeps its meaning for the readers that ask "was it refused for its words" (the
+ * same-day rescue, formats/history.mjs scoredTooLow): an unsupported fact may sit in the film, where no new words reach it.
+ */
+export function rewriteHolds(item, full = {}) {
+  const holds = peerHolds(item, full);
+  const judge = item?.critique?.judge;
+  if (!judge?.review || !factsUnsupported(judge) || !strictReview(item)) return holds;
+  const failed = failedPeerChecks(judge, { strict: true });
+  const facts = failed.find((f) => f.check === 'facts');
+  return facts && !failed.some((f) => f.check === 'duplicate') ? [...holds, { check: 'facts', why: facts.why, reason: UNSUPPORTED_NOTE }] : holds;
+}
+
 /** One line per hold for the rewriter's <judge> block. */
 export const peerHoldLines = (holds) => holds.map((h) => (h.check === 'facts' ? `peer review, facts: ${clean(h.why)}. ${h.reason}` : `peer review, ${h.check}: ${clean(h.why)}${h.reason && !h.why.includes(h.reason) ? `. The reviewer wrote: ${h.reason}` : ''}`));
 

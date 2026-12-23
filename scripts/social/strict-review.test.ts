@@ -168,7 +168,8 @@ describe('the judge asks for the facts of such a piece, and only of such a piece
     const peer = { posted: [OLD], queued: [], name: 'twelve-worlds' };
     const review = await peerReviewItem(item, { peer, facts: { supported: false, unsupported: 'x' }, claude: vi.fn(async () => ({ status: 'ok', data: { sameAsPast: false, sameAsPast_reason: '', engaging: 4, engaging_reason: '', swiftieVoice: 5, swiftieVoice_reason: '', speaksAsTaylor: false } })) as never } as never);
     expect(review).toMatchObject({ status: 'ok', record: { facts: { supported: false, unsupported: 'x' } } });
-    const done = await judgeItem(item as never, { claude: vi.fn() as never, reelJudge: async () => ({ status: 'ok', scores: SCORES, reasons: {}, facts: FACTS_OK }), peer: { ...peer, posted: [{ ...OLD, sources: ['red-era-opens'], postedAt: '2026-12-20T00:00:00Z' }] } } as never);
+    // Judged two days after the twin went out: by the real clock the twin leaves the duplicate window one day, and the peer review is asked instead.
+    const done = await judgeItem(item as never, { claude: vi.fn() as never, reelJudge: async () => ({ status: 'ok', scores: SCORES, reasons: {}, facts: FACTS_OK }), now: () => new Date('2026-12-22T00:00:00Z'), peer: { ...peer, posted: [{ ...OLD, sources: ['red-era-opens'], postedAt: '2026-12-20T00:00:00Z' }] } } as never);
     expect(done.outcome.status).toBe('ok');
     expect((done.item as { critique: { judge: { review: { duplicateHit: string; facts: unknown } } } }).critique.judge.review).toMatchObject({ duplicateHit: expect.any(String), facts: FACTS_OK });
   });
