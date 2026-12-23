@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 85
+Stories: 86
+
+## Taylor Swift Featured on Sports Illustrated Cover
+
+- first seen: 2026-12-23 11:27 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been featured on the cover of Sports Illustrated, though details on the catch are not provided in the snippet.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/taylor-swift-makes-sports-illustrated-100259584.html
+
+## Taylor Swift Donates Cash to Stadium Workers
+
+- first seen: 2026-12-23 11:27 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made headlines by distributing cash to workers at a stadium, showcasing her generosity and support for those behind the scenes.
+- sources:
+  - [unverified] FOX 8 News — https://fox8.com/news/taylor-swift-hands-out-cash-to-stadium-workers/
 
 ## Taylor Swift Reportedly Gave Cash Gifts to Stadium Employees
 
@@ -723,11 +739,3 @@ Stories: 85
 - summary: As Taylor Swift embarks on her campaign for Oscar consideration, criticism surrounding her efforts has increased. The discourse highlights the dedication she has shown in her pursuit of the prestigious award.
 - sources:
   - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/ive-never-seen-a-musician-work-harder-for-an-oscar-criticism-mounts-for-taylor-swift-amidst-awards-push.html
-
-## Stars, Including Taylor Swift, Inspire Winter Wardrobe Updates
-
-- first seen: 2026-12-20 11:21 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift and other celebrities, including Glenn Close, have inspired new styling ideas for winter wardrobe staples. This article discusses different ways to incorporate these stars' fashion choices into everyday wear.
-- sources:
-  - [established] People — https://people.com/best-celebrity-outfits-this-week-12-20-12266339
