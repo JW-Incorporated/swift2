@@ -11,10 +11,11 @@
 
 ## Where the authority lives
 
-`CLAUDE.md` is the operating manual and outranks this file. There is no
-external orchestration layer — live task state and team coordination live in
-GitHub Issues/PRs (see `CLAUDE.md` § WORKING MEMORY). The durable reference
-docs `CLAUDE.md` points at:
+`CLAUDE.md` is the operating manual and outranks this file. Its kit-v3.2
+orchestration layer (restored 2026-08-23, `CLAUDE.md` § ORCHESTRATION LAYER)
+keeps per-session working memory in `STATE.md` and the one current task in
+`PLAN.md`; team coordination and shared task state live in GitHub Issues/PRs.
+The durable reference docs `CLAUDE.md` points at:
 
 | Doc | What it settles |
 |---|---|
@@ -26,7 +27,7 @@ docs `CLAUDE.md` points at:
 | `docs/roadmap.md` | Roadmap and who owns what |
 | `docs/decisions.md` | Anything expensive to reverse. Append BEFORE implementing |
 | `docs/definition-of-done.md` | The long form of CLAUDE.md § Definition of done |
-| `docs/AUTOMATION.md` | **What runs automatically and why** — index of all 54 self-firing routines (27 GitHub Actions workflows, 24 Claude desk routines, the product's Vercel cron, 2 Dependabot schedules) plus the 11 manual-dispatch workflows. Read before touching anything scheduled. Its 2026-08-31 audit is split into `docs/automation/doc-quality-2026-08-31.md` (per-routine doc quality + stale references) and `docs/automation/review-2026-08-31.md` (efficiency review + recommendations) |
+| `docs/AUTOMATION.md` | **What runs automatically and why** — the lanes, the paused lanes and their switches, the home clock, and a row per workflow for about half of them (the complete list of clock jobs is `scripts/watchdog/cadence-registry.json`). Read before touching anything scheduled. Its 2026-08-31 audit is split into `docs/automation/doc-quality-2026-08-31.md` (per-routine doc quality + stale references) and `docs/automation/review-2026-08-31.md` (efficiency review + recommendations) |
 | `docs/agents/runners.md` | Scheduled runners — cadences + live trigger IDs; account policy resolved 2026-08-31 (D1=B) to Joey's account, matching the live fleet |
 | `docs/agents/reviews.md` | How a session runs an independent review (fresh Claude agent, different model; replaced Codex 2026-12-12) |
 | `docs/research/reddit-read.md` | When a local session may read Reddit with the shared `reddit-read` tool (interactive research only, threads are leads not sources), and where it must never go: CI, routines, the paused community lanes, the social queue |
@@ -93,19 +94,19 @@ docs `CLAUDE.md` points at:
 
 | Path | Responsibility |
 |------|----------------|
-| `.claude/settings.json` | Tracked. Permissions, two hooks, statusline |
+| `.claude/settings.json` | Tracked. Permissions, four hooks (`triage.sh`, `checkpoint-gate.sh`, `guard.sh`, `post-edit.sh`), statusline |
 | `.claude/hooks/guard.sh` | `PreToolUse` (Bash) — deterministic deny list, incl. social real-send + the shared-checkout session lock |
 | `.claude/hooks/post-edit.sh` | `PostToolUse` (Edit/Write) — **auto-format deliberately OFF here**; read the comment before enabling |
 | `.claude/statusline.sh` | Model, context %, usage-limit gauge, branch |
-| `.claude/agents/*.md` | scout, researcher, grunt — capability only, no orchestration authority |
+| `.claude/agents/*.md` | scout, researcher, grunt, executor, reviewer, architect (`CLAUDE.md` § ORCHESTRATION LAYER says when each is used) — capability only, no orchestration authority |
 | `.claude/commands/` | Project slash commands (design-debate, marketing) |
+| `.claude/skills/` | debug-protocol, human-actions, pause, prompting-bot1, repowise-setup, use-quen |
 | `CLAUDE.md` | Project operating manual — the whole contract |
 | `MOODBOT.md` | The mood-bot contract (landed on `main` via #2184). Durable lessons from it are in `docs/engineering-lessons.md` |
-| `HUMAN-ACTIONS.md` | **Everything waiting on Joey.** Any session that opens it reconciles it: file non-`OPEN` items into DONE with a date, keep the number. `SKIP` is final — never re-raise |
+| `HUMAN-ACTIONS.md` | **Everything waiting on Joey**, format v2 (`.claude/skills/human-actions/SKILL.md`): being in the file means open, there is no status field. An item moves to `HUMAN-ACTIONS-DONE.md` only by his `done`/`skip` reply, his word in chat, or a passing `ha verify` check, never by an agent's own judgment. `SKIP` is final — never re-raise |
 | `docs/handoff/2026-08-19-paused-work.md` | Read-only snapshot of the work paused at the 2026-08-19 migration |
 | `docs/archive/kit-v3-2026-08-19/` | The retired kit-v3 framework, verbatim (`STATE.md`, `PLAN.md`, hooks, agents, pause skill) |
 | `scripts/watchdog/karen-post-repair-check.mjs` | Self-limiting: Karen ran after the repair? Auto-closes 2026-08-22 |
-| `scripts/watchdog/news-worker-rotation-check.mjs` | Self-limiting: first news-worker run after the key rotation. Same expiry |
 | `scripts/watchdog/cron-maxage-hours.mjs` | Derives per-workflow cadence maxage-hours from a `routine-*.yml`'s own cron, (tree-overhaul #4117 task A1); since 2026-12-22 the numbers live in `cadence-registry.json` and this is its test's floor |
 | `scripts/watchdog/push-dispatch-heartbeat.mjs` (+ `.test.ts`) | Reads the push dispatch heartbeat from `ops_switches`; no row is pre-live/quiet, stale and DB-unknown states alert through `watchdog.yml` |
 | `scripts/watchdog/check-posting-gap.mjs` (+ `.test.ts`) | Social posting-gap library (#5881): `isFrozen` and `readPostedTimestamps`, used by other checks. Its daily 48h `watchdog.yml` step was retired 2026-12-21 for `check-social-silence.mjs` (one outage, one page); the CLI is no longer run |
@@ -120,6 +121,7 @@ docs `CLAUDE.md` points at:
 | `scripts/watchdog/cadence-registry.json`, `check-cadence.mjs` (+ `.test.ts`) | The ONE list of jobs that run on a clock (2026-12-22): each scheduled workflow and home-clock row declares `maxAgeHours` (or `unwatched` with a reason) and what tells someone when it is green but made nothing (`output`). `watchdog.yml` runs `check-cadence.mjs --alerts` on every trigger; `marjorie-status.yml` runs `--only watchdog.yml` as the watchdog's own heartbeat. The test fails CI when a scheduled workflow or clock row has no entry |
 | `scripts/watchdog/check-main-red.mjs` (+ `.test.ts`) | `Watchdog: main is red`: the newest finished CI run (`ci.yml`, the whole run) of a push to main failed. Hourly in `watchdog.yml`, pages the owner at once (unrouted title), closes itself on green |
 | `scripts/automerge-keepup.mjs` (+ `.test.ts`, `automerge-keepup-hold.test.ts`) | Which open PRs `auto-merge-keepup.yml` refreshes against main, and the same-file hold (2026-12-22): a PR waits one pass for an older PR that changes one of its files and is about to land; a PR whose `build` failed holds nobody, and nobody is held twice in 45 minutes (`holdDecision`, `buildFailed`) |
+| `scripts/check-doc-drift.mjs` (+ `.test.ts`), `scripts/lib/doc-drift-rules.mjs` | `npm run check:doc-drift`, in CI on every PR (2026-12-23): in CLAUDE.md, MAP.md, the role and index docs, `.claude/**` and every prompt file a workflow runs, a backticked repo path must exist (MAP.md: the first cell of a row), no line may use a term a decision retired (`RETIRED_TERMS`: add one entry in the PR that records the decision), every `prompt_file:` exists, every `npm run <name>` is a script in some `package.json`, every workflow has a row in `docs/AUTOMATION.md` or sits in a baseline that only shrinks, and no `*.bak*` copy sits beside an instruction file. A finding prints `check file:line detail`; fix the doc, or record the reason in the rules file |
 | `scripts/ops/workflows-parse.test.ts` | Parses every `.github/workflows/*.yml` and local action as strict YAML (duplicate keys are errors, 2026-12-22 red main) and checks each loads as a workflow; also refuses a job with `always()` in a group that cancels superseded runs |
 | `scripts/ops/wall-clock.mjs`, `wall-clock-allowlist.json`, `wall-clock.test.ts` | Counts reads of the real clock (`Date.now()`, `new Date()`) that a caller cannot replace, under `scripts/social`, `scripts/ops`, `scripts/watchdog`; each file is held to its 2026-12-22 number, which only goes down (#7989) |
 | `scripts/ops/clock-routines-bots.test.ts` | Every job that calls `routine-template.yml` sets `allowed_bots: github-actions`, routines start only from a clock or a dispatch, and claude-code-action is used directly in two files only (#7981) |
@@ -131,12 +133,13 @@ docs `CLAUDE.md` points at:
 | `scripts/parity/size-check.mjs` (+ `.test.ts`) | OTA size budget: fails CI on >15% growth of the mobile export vs `e2e/parity/size-baseline.json` (`--update` rewrites it; see docs/mobile-release.md) |
 | `.claude/hooks/guard.test.sh` | Minimal shell fixture asserting guard.sh's deny patterns actually block (task A5) |
 
-**Retired 2026-08-19 (kit-v3):** `STATE.md`, `PLAN.md`, `PLANtemplate.md`,
-`docs/OPERATINGMANUAL.md`, `hooks/triage.sh`, `hooks/checkpoint-gate.sh`,
-`agents/{architect,executor,reviewer}.md`, `skills/pause/`. All archived, not
-deleted. **Removed 2026-08-22 (AI Dev OS):** `.claude/rules/`, the migration
-inventory doc, the `.gitattributes` rules pin — see `docs/decisions.md`.
-Live task state lives in GitHub Issues/PRs.
+**Live again since 2026-08-23 (kit-v3.2, `docs/decisions.md`):** `STATE.md`,
+`PLAN.md`, `hooks/triage.sh`, `hooks/checkpoint-gate.sh`,
+`agents/{architect,executor,reviewer}.md` and `skills/pause/`, after their
+2026-08-19 retirement; the kit-v3 originals stay in
+`docs/archive/kit-v3-2026-08-19/`. **Removed 2026-08-22 (AI Dev OS):**
+`.claude/rules/`, the migration inventory doc, the `.gitattributes` rules
+pin — see `docs/decisions.md`.
 
 ## The longlive reader (`apps/web`) — read `docs/longlive-experience.md` first
 
@@ -361,20 +364,20 @@ file by mistake — the names are easy to confuse.
 |---|---|
 | `apps/web/lib/longlive/mood-prompt.ts` | **The classifier prompt, extracted from code so wording is editable without touching request logic.** Carries the permissiveness rules and the "always score at least one axis" guarantee |
 | `apps/web/lib/longlive/mood-client.ts` | The ONE model call (`claude-sonnet-5`, forced `record_mood` tool, thinking disabled). `cache_control` present but a no-op below the 1024-token minimum |
-| `apps/web/lib/longlive/mood-match.ts` | Deterministic matcher over precomputed vectors + era diversity. **Bereavement gate at :40-48 is issue #1984 — never weaken** |
+| `packages/experience/src/mood-match.ts` | Deterministic matcher over precomputed vectors + era diversity (moved to the headless core, OS-024). **The bereavement gate (`MoodQuery.bereavement`, `BEREAVEMENT_SLUGS`) is issue #1984 — never weaken** |
 | `apps/web/lib/longlive/mood-keywords.ts` | Degraded-path lexicon, used when no `ANTHROPIC_API_KEY` (the normal local state). **~440 lines — over the 300 cap BEFORE this workstream touched it.** Splitting it is its own task; do not bundle that into a feature PR |
 | `apps/web/lib/longlive/mood-safety.ts` | Crisis detection + all user-facing copy. **Copy is founder-gated** (`docs/content-ops/mood-chat-safety-language.md`) |
 | `apps/web/lib/longlive/mood-usage.ts` | 200/day cap, per cold start. No kill switch exists (unlike Clownbot's) |
 | `supabase/seed/song-moods/*.mjs` | **HAND-AUTHORED SOURCE**, one file per era. `_example.mjs` is the template, `README.md` the rules. All 8 axes required per song, `useCase` ≤60 chars each, `oneLiner` ≤160. **NO LYRICS EVER** — the generator rejects any line break and it is a P0 redline |
 | `scripts/sync-song-moods.mjs` | Merges track seeds + mood seeds → the generated catalogue. Validates ranges, lengths, slugs; fails the build on a bad entry. Run via `npm run sync:content`, checked by `npm run check:generated` |
-| `apps/web/lib/longlive/song-moods.generated.ts` | **GENERATED, never hand-edited.** 8 axes + energy/valence per song |
+| `apps/web/lib/longlive/song-moods.generated.ts` | **GENERATED, never hand-edited, git-ignored** (written by `npm run sync:content`). 8 axes + energy/valence per song |
 | `apps/web/app/api/mood/route.ts` | The endpoint. Per-IP limit 15/60s in-process; `refusal` vs `unclear` distinction at :222 vs :239 is load-bearing |
 | `apps/web/components/longlive/MoodChat.tsx` | Free-text box; renders structured JSON, never markdown |
 | `apps/web/components/longlive/MoodSongCard.tsx` | One song card; the sentence is `pick.oneLiner`, not model prose |
 | `apps/web/lib/longlive/mood-battery.ts` | The 10 acceptance cases as typed data, imported by the route tests |
 | `scripts/check-mood-battery.mjs` | **Live** battery against a real `POST /api/mood` + real key — the only thing that exercises model judgment. `npm run dev --workspace @swift2/web -- -p 3100` first. **Port 3100, never 3000** (an agent killed Joey's server there). Case list is mirrored from `mood-battery.ts`; edit both |
 | `MOODBOT.md` | How to add songs / re-score moods |
-| `apps/web/lib/longlive/mood-intents.ts` | Hand-checked preferred/excluded song policies for companionship, everyday work stress, and bare fatigue |
+| `packages/experience/src/mood-intents.ts` | Hand-checked preferred/excluded song policies for companionship, everyday work stress, and bare fatigue |
 
 Casual-language guardrails (#1985/#1986/#1988) live across
 `mood-keywords.ts` and `mood-match.ts`: the lexicon recognizes the ticket's
@@ -952,7 +955,7 @@ One UI PR3 (2026-10-04) deleted the legacy native UI this section describes (Hom
 | `apps/web/lib/longlive/reader-extensions-equivalence.test.tsx` | WP2.2-E: provider data === direct imports, mood ranking identical over all starters/axes, merch markup independent of songMoods | |
 | `apps/web/lib/longlive/reader-partial-equivalence.test.tsx` | Proof of premise only: SSR of `ReaderRoot` is byte-identical with the full baked corpus vs the current era alone (ERAS kept whole); control renders a different era and must differ. Guards any future lazy-corpus change | No product change rides on it; see docs/decisions.md 2026-10-02 (baked on the web) |
 | `apps/mobile/dom/reader/shims/fill-extensions.ts` | DOM host mirror: merch shim + `setDefaultSongCatalogue` poured only by `loadReader` (call-time require), apart from core `fill`; `snapshot.ts` hashes only after `attachExtensions` | |
-| `apps/web/lib/longlive/{baked-modules,baked-modules-full,reader-snapshot-provider}.ts(x)` | `bakedModules()` = CORE only (no merch/moods; the root client component must not import them) feeds `fromBakedCore`; `bakedModulesFull()` adds them for `parity-probe`/tests (`fromBaked`, hashable). `hashSnapshot` throws on a core-only snapshot | No module singleton; probe hash must equal `fixture.json`; `scripts/perf/snapshot-build.ts` is the 15 ms median gate |
+| `apps/web/lib/longlive/{baked-modules,baked-modules-full,reader-snapshot-provider}.ts(x)` | `bakedModules()` = CORE only (no merch/moods; the root client component must not import them) feeds `fromBakedCore`; `bakedModulesFull()` adds them for `parity-probe`/tests (`fromBaked`, hashable). `hashSnapshot` throws on a core-only snapshot | No module singleton; probe hash must equal `fixture.json`; `e2e/perf/snapshot-build.spec.ts` is the 15 ms median gate |
 | `apps/web/lib/longlive/reader-c2-equivalence.test.tsx` | WP2.2-C2: `useReader()` accessors equal the module accessors for the C2 call sites | MomentDetail, ThreadsTimeline, ProposalThread read `useReader()`; `related.resolveRelatedMoments` takes a REQUIRED lookup (client-only helper). EntryDetail, RunwayThread, EraSecretCard also on `useReader()` (new core queries `contentForThreadInRange`, `contentForThreadInEra`, `songTargetOf`, `resolveEraSecretLink`, equal to the web modules in queries.test). Left for C3: `share-payload`/`share-card-spec` + OverlayNav, TopBar, TheoryGuide, ShareImageMenu |
 | `apps/web/lib/longlive/render-with-reader.tsx` | Test helper `renderWithReader(ui)`: RTL `render` under `WebReaderSnapshotProvider`; any test rendering a `useReader()` component (incl. `AppProvider`) uses it | WP2.2-C1 migrated EraSection, TimelineScrubber, YourLongLiveCard, Crossings (threadPoints) and the store to `useReader()`; `threadsInEra`/`threadCrossings` still injected (no query yet) |
 | `apps/web/lib/longlive/search-golden.fixture.json` | Frozen era/egg/thread search results from the deleted web index builder; `search.ts` is now only the engine re-exports | Content-independent groups only, so content PRs do not move it |

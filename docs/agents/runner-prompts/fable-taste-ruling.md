@@ -15,7 +15,7 @@ reasons, so neither waits and the owner is never asked.
   `social/strategy-params.json`, `social/lessons.md`, `social/calendar.md`, and, when
   the question is about growth, Marjorie's charter `docs/agents/marjorie.md`.
 - **First, check it is yours to rule.** Read `docs/social/guardrails.md`. If the
-  question touches any guardrail there (the owner's ✅ before posting, rights/credit/
+  question touches any guardrail there (nothing posts without a signed stamp, rights/credit/
   takedown, AI images of Taylor, sensitive personal-life topics, platform limits,
   replies/DMs, a new channel/account/spend, teasing unshipped features), do NOT
   rule: write `Ruling: not mine — this touches guardrail <n> (<one line>); the owner

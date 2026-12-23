@@ -1,11 +1,19 @@
 # AUTOMATION.md — everything that runs by itself
 
-**Read this first for anything scheduled.** The index of every automated
-routine keeping longlivets.com running: *what runs, when, why, and where its
+**Read this first for anything scheduled.** The index of the automated
+routines keeping longlivets.com running: *what runs, when, why, and where its
 real documentation lives*. It duplicates none of that documentation and
 overrides none of it — [`CLAUDE.md`](../CLAUDE.md) is the authoritative
 operating manual, and where two docs conflict this file says so rather than
 picking a winner.
+
+**It does not list every workflow.** The complete list of every job that runs
+on a clock is `scripts/watchdog/cadence-registry.json`, which CI holds to the
+workflow files. On 2026-12-23, 64 of the 143 workflow files had no row here
+(every `routine-*.yml` desk is in Tier 2 under its desk name only);
+`npm run check:doc-drift` lists them (`AUTOMATION_UNDESCRIBED` in
+`scripts/lib/doc-drift-rules.mjs`), fails a PR that adds a workflow without a
+row, and lets that list only shrink.
 
 - Owner: the repo (any desk may propose changes by PR).
 - Last full audit: **2026-08-31**, written up in two companion files so this
