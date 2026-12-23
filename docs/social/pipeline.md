@@ -462,12 +462,13 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      lead, its on-screen text), her own name, an everyday word (one the archive writes in small letters, or one of
      `captions/everyday-words.mjs`), or a title of hers, an award show or a venue that the sources state, so that
      no new person comes in, by first name or surname; every number, month and weekday is in its sources or on its
-     screen ("twice" needs a 2 there); nothing of three words or more is quoted that neither the piece nor the
-     sources hold; "about" only means "roughly", points at the site's own things, or follows think/talk/know with
+     screen ("twice" needs a 2 there); nothing of three words or more is quoted that the piece did not have (the
+     sources do not count for that: they quote lyric lines too); "about" only means "roughly", points at the site's own things, or follows think/talk/know with
      the piece's own work behind it; none of
      the listed words about a break-up, blame, feelings, an ex or whom a song is about appears; "Blank Spaces" is
      only the timeline's name and "gap" is not said; and the links, the tags and everything `checkReelDraft` asks
-     hold. The eleven approved series captions are a fixture that must pass (`by-hand-rules.test.ts`). The full
+     hold. The eleven approved series captions are a fixture (`by-hand-rules.test.ts`): 11 of 11 pass against
+     themselves, 10 of 11 as new words. The full
      list, and what is left for the judge, is in the decision.
    - **A draft that is already held is picked up** by the judge sweep while a rewrite can still answer its hold
      (`needsRescue`: a signed, held verdict on the current words, not a duplicate, rewrites left, and a piece that

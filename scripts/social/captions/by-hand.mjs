@@ -98,7 +98,7 @@ async function surroundings() {
 
 /**
  * Why this lead may not replace the old one; empty means it may. `allowed.numbers` are the numbers of the sources and
- * the screen, `allowed.reference` the sources' text (for a month, a count, a title, an award show, a quoted line). A
+ * the screen, `allowed.reference` the sources' text (for a month, a count, a title, an award show). A
  * person is allowed by the piece alone: the old lead and the on-screen text. `around.archive` and `around.titles` default to the site's own stories and her titles.
  */
 export async function byHandFindings(item, lead, { ending, allowed = {}, around = {}, check = checkReelDraft, file }) {

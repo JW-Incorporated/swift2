@@ -18,8 +18,9 @@
 //             of a range of places they state ("Nos. 2 through 107" are 106; never a range of years). A month and a weekday are treated the same way,
 //             and so is a one-word count: "twice" needs the word or a 2 in the sources, "half" needs the word.
 //   quotes    a run of three or more words in quotation marks, or set off with * _ `, must already stand in the
-//             piece or word for word in its sources (the sources quote what people said; the repo stores no
-//             lyric). So code refuses the form a lyric takes; a title is written without quotes.
+//             piece: its old lead or its on-screen text. Never because the sources hold it: stored stories and
+//             their summaries quote lyric lines too, and code cannot tell a lyric from what somebody said. So
+//             code refuses the form a lyric takes; a title is written without quotes.
 //
 // Then two lists of what may not be written, because meaning cannot be listed as allowed words:
 //   PRIVATE   a break-up, blame, falling in love, hurt feelings, a rumour, whom a song is about or was written for.
@@ -141,11 +142,14 @@ export function numberFindings(lead, allowed) {
 }
 
 const QUOTED = [/["«„‹]([^"«»„‹›\n]+)["»›]/g, /(?<![\p{L}\p{N}])'((?:[^'\n]|(?<=\p{L})'(?=\p{L}))+)'(?![\p{L}\p{N}])/gu, /(?<![\p{L}\p{N}])([*_`])([^*_`\n]+)\1(?![\p{L}\p{N}])/gu];
-/** A run of three or more words in quotation marks, or set off with * _ `, that neither the piece nor its sources hold word for word: the form a lyric takes. */
-export function quoteFindings(lead, piece, reference = '') {
-  const have = flat(piece) + flat(reference);
+/**
+ * A run of three or more words in quotation marks, or set off with * _ `, that the piece does not already hold: the
+ * form a lyric takes. The sources do not open this: the stored stories quote lyric lines as well as what people said.
+ */
+export function quoteFindings(lead, piece) {
+  const have = flat(piece);
   const runs = QUOTED.flatMap((re) => [...plain(lead).matchAll(re)].map((m) => m.at(-1).trim())).filter((q) => tokensOf(q).length >= 3 && !have.includes(flat(q)));
-  return runs.length ? [`rewrite: ${list(runs)} is quoted and is not in the old caption, on screen or in the sources; quote nothing, and never a lyric (a song's title is written without quotes).`] : [];
+  return runs.length ? [`rewrite: ${list(runs)} is quoted and is not in the old caption or on screen; quote nothing, and never a lyric (a song's title is written without quotes).`] : [];
 }
 
 const NUMBER = /^(?:\d[\d.,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|half)$/;
@@ -229,5 +233,5 @@ export function seriesFindings(lead, piece) {
 export function ruleFindings(lead, { piece, reference = '', numbers = new Set(), archive = [], titles = [] }) {
   const counted = new Set([...numbers, ...spans(`${reference}\n${proseOf(piece)}`)]);
   const stated = statedIn(lead, { piece, reference, titles }).names;
-  return [...wordFindings(lead, { piece, reference, numbers: counted, archive, titles }), ...numberFindings(lead, counted), ...quoteFindings(lead, piece, reference), ...aboutFindings(lead, stated), ...privateFindings(lead, stated), ...seriesFindings(lead, piece)];
+  return [...wordFindings(lead, { piece, reference, numbers: counted, archive, titles }), ...numberFindings(lead, counted), ...quoteFindings(lead, piece), ...aboutFindings(lead, stated), ...privateFindings(lead, stated), ...seriesFindings(lead, piece)];
 }

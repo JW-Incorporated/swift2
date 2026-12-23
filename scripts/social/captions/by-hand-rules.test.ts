@@ -118,7 +118,10 @@ describe('the code checks on a rewritten lead', () => {
       ['but no count from a range of years', 'seven years with joe alwyn', '', /the number 7 is in none/],
       ['an award show the sources name', 'six years with joe alwyn, and then the acms', 'She sang at the ACMs in 2007.', null],
       ['but not an award show they do not name', 'six years with joe alwyn, and then the acms', '', /names "acms"/],
-      ['what somebody said, word for word in the sources', 'six years, and she said "hi, i\'m taylor." the nerve', 'She walked up and said "Hi, I\'m Taylor"; he shook her hand.', null],
+      // The stored stories quote lyric lines as well as what people said, and code cannot tell the two apart.
+      ['a quoted run because the sources quote it: a lyric-like line', 'six years, and "the lanterns burned all summer long" says it all', 'The story quotes the bridge: "The lanterns burned all summer long."', /"the lanterns burned all summer long" is quoted and is not in the old caption or on screen/],
+      ['the same line set off with stars', 'six years, and *the lanterns burned all summer long* says it all', 'The story quotes the bridge: "The lanterns burned all summer long."', /"the lanterns burned all summer long" is quoted/],
+      ['what somebody said, quoted from the sources', 'six years, and she said "hi, i\'m taylor." the nerve', 'She walked up and said "Hi, I\'m Taylor"; he shook her hand.', /"hi, i'm taylor." is quoted and is not in the old caption or on screen/],
       ['a song written for a show', 'six years, and she wrote it alone for her talent show', '', null],
       ['but not for a person', 'six years, and she wrote it alone for joe alwyn', '', /"wrote it alone for joe" speaks of/],
       ['a break-up behind a dash that is no hyphen', 'six years with joe alwyn, before the break\u2011up', '', /"break-up" speaks of/],
@@ -149,7 +152,10 @@ describe('the list of everyday words', () => {
 // The eleven series captions that were approved and staged (social/scheduled on 2026-12-23), kept here as they stood.
 // The second review of this guard found that it refused six of them as new words and four of them even against
 // themselves: a guard that refuses approved captions spends a held reel's two tries on good rewrites. Each must pass
-// both ways, with the sources read as the rewrite step reads them (the stored stories and the chapter's own text).
+// against itself, which is how a real rewrite meets the guard (the old caption is part of the piece): 11 of 11. As new
+// words, with nothing of the old caption to lean on, 10 of 11 pass. The one that does not quotes what she said to Tim
+// McGraw, and a quoted run comes from the piece only, never from the sources (they quote lyric lines too); that
+// refusal is wanted and is pinned here. The sources are read as the rewrite step reads them.
 describe('the series captions that were approved', () => {
   type Approved = { reelId: string; mediaKind: string; body: string; onScreenText: string[]; sources: string[] };
   const approved = JSON.parse(readFileSync(new URL('./approved-series-captions.fixture.json', import.meta.url), 'utf8')) as Approved[];
@@ -158,8 +164,16 @@ describe('the series captions that were approved', () => {
     expect(approved.map(({ reelId }) => reelId.replace(/^blank-spaces-|-\d{4}-\d{2}-\d{2}$/g, ''))).toEqual(['rel-alwyn', 'rel-gyllenhaal', 'rel-harris', 'rel-jonas', 'rel-kelce', 'rel-styles', 'single-2010', 'single-2011', 'single-2013', 'single-2023', 'single-early']);
   });
 
+  /** As new words: what the guard still says. Only a quoted run that the film and the old caption do not hold. */
+  const AS_NEW: Record<string, RegExp[]> = { 'blank-spaces-single-early-2027-01-22': [/^rewrite: "hi, i'm taylor\." is quoted and is not in the old caption or on screen/] };
+
+  it('pass as new words in 10 of 11 cases', () => {
+    expect(approved.filter(({ reelId }) => !AS_NEW[reelId])).toHaveLength(10);
+    expect(Object.keys(AS_NEW).every((id) => approved.some(({ reelId }) => reelId === id))).toBe(true);
+  });
+
   for (const item of approved) {
-    it(`accepts ${item.reelId}: against itself, and as new words for the same film`, async () => {
+    it(`accepts ${item.reelId} against itself${AS_NEW[item.reelId] ? ', and refuses only its quoted line as new words' : ', and as new words for the same film'}`, async () => {
       const reference = [await readSources(item.sources), ownerOnlyProof(item as never)].filter(Boolean).join('\n\n');
       const allowed = { numbers: new Set(numbersIn(proseOf([item.onScreenText.join('\n'), reference].join('\n')))), reference };
       const { lead, ending } = splitEnding(item.body);
@@ -168,7 +182,10 @@ describe('the series captions that were approved', () => {
       expect(await byHandFindings(item as never, lead, more)).toEqual(['rewrite: the caption came back unchanged.']);
       // As new words: the old lead held nothing but the same links, so nothing comes from it.
       const before = { ...item, body: `${linksOf(lead).map((link: string) => `on ${link}`).join(' ') || 'see it'}\n\nplain words stand here\n\n${ending}` };
-      expect(await byHandFindings(before as never, lead, more)).toEqual([]);
+      const fresh = await byHandFindings(before as never, lead, more);
+      const wanted = AS_NEW[item.reelId] ?? [];
+      expect(fresh).toHaveLength(wanted.length);
+      wanted.forEach((finding, i) => expect(fresh[i]).toMatch(finding));
     });
   }
 });
