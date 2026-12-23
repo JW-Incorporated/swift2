@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-23 — The Sky: a new page, `/sky`, that draws the whole vault as one galaxy
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; a new product page, so recorded before the code; reversible, see below).** The site gains one page, `/sky`, where every story with a page is a star on one spiral arm (2006 at the centre, today at the edge), each era is a stretch of the arm in its own colour, and the vault's own links are drawn over it: related stories as strings, a thread's stories as a constellation, each clue and its payoff as an arc (The Decode), the Clue Web's links between eggs, and "your day" (every story dated on a chosen month and day, in any year). Every star's card links to that story's page. Spec: `docs/specs/2026-12-23-the-sky.md`.
+
+**Why.** The vault holds more than 800 sourced stories and the only ways to see them are a scroll and a search box. Nothing shows the size and shape of the whole career at once, and nothing on the site is a picture a fan would make their own and post. This is both, and every tap on it ends on a story page, which is the page search engines and shares land on.
+
+- **Additive.** The reader is not changed. The ways in are links: one line in the website-only home footer, one on each era page, one on each story page, one on `/blank-spaces`, and the sitemap.
+- **Nothing new is sourced or said.** Every star, line and label is data the vault already holds. The page prints no lyric: a clue's quoted line and a story's summary (which may quote one) are never sent to it. It shows no photograph. It says fan-made on the page, in the saved picture and on the link preview. A sub-confirmed story wears its qualifier wherever its headline prints; an unconfirmed clue or egg says "Fan theory".
+- **No per-visitor work and no new cost.** The model is built from baked data; `/sky/data` is a static JSON response; the link preview is a static image. No database, network or model call. No new dependency: the galaxy is one 2D canvas, in a chunk the page loads only when the stage is near the viewport, and the page stays inside the 150 KB budget.
+- **It is a findable page**, so it follows those rules (`docs/longlive-experience.md` §7b): its own canonical and `og:url`, `prefetch={false}`, and a server-rendered list of every story by era for a visitor without scripts, a screen reader and a crawler.
+
+**Alternatives considered:** a force-directed "Mastermind map" of every connection (needs a layout library or a slow simulation on a phone, and with 600 links it reads as a hairball: the spiral gives every star a meaning for where it sits, its date); a zoomable river of eras (a timeline again, which the reader already is); a new mode inside the reader (it would add to the 4 MB reader bundle and rearrange the reader, which this work was told not to do); SVG with one element per star (about 850 nodes plus 600 lines is slow to pan on a phone; one canvas is not).
+
+**Reversing it:** delete `apps/web/app/sky/`, `apps/web/components/sky/` and `apps/web/lib/longlive/sky*.ts(x)`, and take out the five links and the `findableEntries()` line. Nothing else reads them, no data is written and no address that existed before changes.
+
+---
+
 ## 2026-12-21 — A new story is a new seed file; the era file takes no new rows
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-21, "for all errors ensure they cannot ever recur"; a data layout, so recorded before the code; reversible, see below).** `supabase/seed/content/` keeps one era file per era (`<era>.mjs`) and gains story files beside it: `<era>.<YYYY-MM-DD>-<name>.mjs`, same shape (`{ eraSlug, items: [ … ] }`). Whoever adds a story writes a new story file. An era file may have its rows changed or removed, never added to. The same goes for the Vault Run's list of live items it has dealt with: each new line is its own file, `supabase/seed/live-items-reviewed/<YYYY-MM-DD>-<first 8 characters of the item id>.txt`, and `live-items-reviewed.txt` stays as the record up to today. (One file per day was the first draft; review found that two PRs opened on the same day would both create it, which git cannot merge.)
