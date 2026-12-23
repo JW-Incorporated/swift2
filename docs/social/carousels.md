@@ -19,6 +19,7 @@ A cover, one fact per slide with its date, and a last slide with a question and 
 **What this does not catch, and only the judge and the person who approves can:** a sentence that uses the right names and numbers in a wrong way, when both are in the same story or in different parts of the sentence ("17 songs, and then Tokyo"); a lowercase name that the archive has never written, or one that is also an ordinary word (red, will, jack in a box); a claim made without one of the listed words ("nobody has topped it since"); a claim that one story makes about something else than the caption does; and whether bound quotes really say what the claim says. The judge sees all slides, the caption, the quotes and the whole stories. It has never scored a real carousel.
 
 - Slides run from the oldest story to the newest.
+- **A carousel that counts days** ("Day Math", [`day-math.md`](day-math.md)) has one more slide, `count`, right before the end, and may then have four slides instead of five. Its number is in no story: code computes it from the stories' dates and `dayMathIssues` computes it again in this same check. It has its own builder (`scripts/social/daymath/build.mjs`) and its own switch.
 
 ## Making one
 

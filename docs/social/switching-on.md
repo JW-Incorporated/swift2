@@ -14,9 +14,10 @@ Go from top to bottom. Nothing is posted before step 5, and then only what the o
 | 4 | **Allow the kinds.** `"reel"`, `"carousel"`, `"story"` in `media.allowedKinds` of `social/strategy-params.json`, with the reason in `why`. One at a time is fine | 3 | The PR is on `main` and its checks were green |
 | 5 | **Open the lanes of the poster.** `SOCIAL_VIDEO_ENABLED` for reels, `SOCIAL_CAROUSEL_ENABLED`, `SOCIAL_STORIES_ENABLED` | 2, 3 and the kind from 4 | The next `social-poster` run is green. With nothing in the queue nothing else happens |
 | 6 | **Let stories and carousels choose themselves, and open the drafts of reels.** `SOCIAL_FORMAT_PLANNER_ENABLED` | At least one lane from 5. A kind whose lane is off is not made | After the runs at 09:17 and 11:47 UTC: a `tree/draft/*` PR with the label `social-draft`, then the owner's message. Many days have no story; that is meant so |
+| 6a | **Optional: Day Math.** `SOCIAL_DAY_MATH_ENABLED` ([`day-math.md`](day-math.md)) | 6 and the carousel lane from 5. For one a week also `carousels.maxPerPlatformPerWeek` at 2, which is the owner's call | A `tree/draft/carousel-daymath-<day>` PR the day before a milestone day. Most days have none |
 | 7 | **Let reels make themselves.** `SOCIAL_REEL_PLANNER_ENABLED` | 6 and the reel lane from 5. Otherwise it makes none | The run after 08:52 UTC says "One may be due", and its reel becomes a draft PR when it is over |
 
-The switches of 5 to 7 are repo variables, on only when exactly `true`. Set them with `node scripts/ops/set-switch.mjs <NAME> true --reason "..."` and put the line it writes into `docs/ops/switch-ledger.md` on `main`: the watchdog counts silence from there.
+The switches of 5 to 7 (6a too) are repo variables, on only when exactly `true`. Set them with `node scripts/ops/set-switch.mjs <NAME> true --reason "..."` and put the line it writes into `docs/ops/switch-ledger.md` on `main`: the watchdog counts silence from there.
 
 ### Step 2: the upload rehearsal
 
