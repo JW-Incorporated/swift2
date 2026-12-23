@@ -332,9 +332,18 @@ describe('after a refusal of the judge', () => {
     const pass2 = await judgeItem(item as never, { reelJudge } as never) as unknown as { item: { critique: { judge: object } }; outcome: { status: string } };
     expect(reelJudge).toHaveBeenCalledTimes(1);
     expect(pass2.outcome.status).toBe('ok');
-    const second = await direct(pass2.item, claude);
-    expect(second.outcome).toMatchObject({ status: 'skipped', reason: expect.stringContaining('once') });
+    // A second rewrite is allowed (docs/decisions.md 2026-12-23) and counted; a third is not.
+    expect((item.captionBy.afterJudge as { round: number }).round).toBe(1);
+    const spent = { ...pass2.item, captionBy: { ...(pass2.item as unknown as typeof item).captionBy, afterJudge: { round: 2 } } };
+    const third = await direct(spent, claude);
+    expect(third.outcome).toMatchObject({ status: 'skipped', reason: expect.stringContaining('cap is spent') });
     expect(claude).toHaveBeenCalledTimes(1);
+  });
+  it('counts the second rewrite of a planner\'s piece in captionBy.afterJudge.round', async () => {
+    const once = (() => { const r = refused(); return { ...r, captionBy: { ...r.captionBy, afterJudge: { fromBodyHash: 'sha256:old', failed: ['onVoice'] } } }; })();
+    const r = await direct(once, vi.fn().mockResolvedValue(answer(good)));
+    expect(r.outcome.status).toBe('ok');
+    expect(r.item.captionBy.afterJudge).toMatchObject({ round: 2 });
   });
   it('keeps the old caption after two bad tries, and asks nobody when the pictures were refused', async () => {
     const claude = vi.fn().mockResolvedValue(answer(bad));
@@ -346,11 +355,35 @@ describe('after a refusal of the judge', () => {
     expect((await direct(before, never, { onVoice: 'noSiteError failed: a login wall' })).outcome.reason).toContain('pictures');
     expect(never).not.toHaveBeenCalled();
   });
+  it('counts a try whose captions the checks threw away, and none that the model never answered (docs/decisions.md 2026-12-23)', async () => {
+    const before = refused();
+    // The model answered twice and nothing passed: the old words and the judge's record stand, the try is counted.
+    const thrown = await again(before, vi.fn().mockResolvedValue(answer(bad)));
+    expect(thrown.outcome).toMatchObject({ status: 'rejected', counted: true });
+    expect(thrown.item).toMatchObject({ body: 'the old words', critique: { judge }, captionBy: { afterJudge: { round: 1, discarded: 1 } } });
+    // After a second one the piece is spent, so its maker is asked for another one instead of a third try.
+    const twice = await again(thrown.item, vi.fn().mockResolvedValue(answer(bad)));
+    expect(twice.item).toMatchObject({ captionBy: { afterJudge: { round: 2, discarded: 2 } } });
+    const never = vi.fn();
+    expect((await again(twice.item, never)).outcome.reason).toContain('cap is spent');
+    expect(never).not.toHaveBeenCalled();
+    // The model is down, or the piece could not be read: no try was made, nothing is counted, the draft is as it came.
+    const down = await again(before, vi.fn().mockResolvedValue({ status: 'unavailable', reason: 'limit' }));
+    expect(down.outcome).toMatchObject({ status: 'unavailable', reason: expect.stringContaining('did not answer') });
+    expect(down.item).toBe(before);
+    // Output of the CLI that was no JSON, twice: the model answered nothing that could be read.
+    const garbled = await again(before, vi.fn().mockResolvedValue({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' }));
+    expect(garbled.outcome.status).toBe('unavailable');
+    expect(garbled.item).toBe(before);
+    const unread = await rewriteItem(before as never, { claude: never, reasons: { onVoice: 'a narrator talks' }, now: () => new Date('2026-12-14T10:00:00Z'), captionContext: { around: async () => { throw new Error('no archive'); }, brief: async () => brief } } as never) as unknown as { item: object; outcome: { status: string } };
+    expect(unread.outcome).toMatchObject({ status: 'unavailable', reason: 'no archive' });
+    expect(unread.item).toBe(before);
+    expect(never).not.toHaveBeenCalled();
+  });
   it('the rewrite step of the judge takes only a planner\'s piece with a written caption this way', async () => {
     const never = vi.fn();
     expect((await again(refused({ captionBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
-    expect((await again(refused({ madeBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
-    expect((await again((() => { const r = refused(); return { ...r, captionBy: { ...r.captionBy, afterJudge: {} } }; })(), never)).outcome.reason).toContain('once');
+    expect((await again((() => { const r = refused(); return { ...r, captionBy: { ...r.captionBy, afterJudge: { round: 2 } } }; })(), never)).outcome.reason).toContain('cap is spent');
     expect(never).not.toHaveBeenCalled();
   });
   describe('a strict piece held on the facts check (docs/decisions.md 2026-12-21)', () => {
@@ -384,20 +417,25 @@ describe('after a refusal of the judge', () => {
       // unsupported with specific 4 is not a specific-only hold, whatever its text says
       expect(peerHolds(strict(rev({ supported: false, unsupported: 'judge specific 4/5, needs 5' })) as never)).toEqual([]);
     });
-    it('is not rewritten when a fact is unsupported or the facts were never checked', async () => {
+    // docs/decisions.md 2026-12-23: an unsupported fact is mended, from the sources only. Facts nobody checked are judged first.
+    it('is rewritten when a fact is unsupported, told to take it out and to use only the sources', async () => {
+      const claude = vi.fn().mockResolvedValue(answer(good));
+      const r = await again(strict(rev({ supported: false, unsupported: 'the date' })), claude, {});
+      expect(r.outcome).toMatchObject({ status: 'ok', failed: ['peer review facts'] });
+      expect(claude.mock.calls[0][0].user).toMatch(/peer review, facts: unsupported: the date[\s\S]*could not find this in the sources[\s\S]*ONLY facts/);
+    });
+    it('is not rewritten when the facts were never checked', async () => {
       const never = vi.fn();
-      for (const facts of [{ supported: false, unsupported: 'the date' }, undefined]) {
-        const r = await again(strict(rev(facts as never)), never, {});
-        expect(r.outcome).toMatchObject({ status: 'skipped', reason: 'no failing judge record to rewrite from' });
-      }
+      const r = await again(strict(rev(undefined as never)), never, {});
+      expect(r.outcome).toMatchObject({ status: 'skipped', reason: 'no failing judge record to rewrite from' });
       expect(never).not.toHaveBeenCalled();
     });
-    it('is not rewritten when it is a duplicate, and not a second time', async () => {
+    it('is not rewritten when it is a duplicate, and not a third time', async () => {
       const never = vi.fn();
       const dup = strict(rev({ supported: true, unsupported: '' }, { duplicateHit: 'same source as a posted one', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null }));
       expect((await again(dup, never, {})).outcome.status).toBe('skipped');
-      const spent = (() => { const r = strict(rev({ supported: true, unsupported: '' })) as { captionBy: object }; return { ...r, captionBy: { ...r.captionBy, afterJudge: {} } }; })();
-      expect((await again(spent, never, {})).outcome.reason).toContain('once');
+      const spent = (() => { const r = strict(rev({ supported: true, unsupported: '' })) as { captionBy: object }; return { ...r, captionBy: { ...r.captionBy, afterJudge: { round: 2 } } }; })();
+      expect((await again(spent, never, {})).outcome.reason).toContain('cap is spent');
       expect(never).not.toHaveBeenCalled();
     });
   });

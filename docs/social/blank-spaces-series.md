@@ -68,6 +68,23 @@ stretch has the same shape: how long, and what she made or released in it.
   feels, one song from the card and one moment from a stored story of those months, in the
   first person. No "the site files", "in those months" or "the bar shows", and no list of
   tour facts. The length may appear once, in passing, and must agree with the film.
+- **When the reviewer holds a series reel** (2026-12-23, `docs/decisions.md`): the film stays
+  as it is and the caption is written again by the judge workflow, at most twice, and judged
+  again at the same strict bar each time (`scripts/social/captions/by-hand.mjs`). Only the
+  lines before the fixed ending change; the page line, the fan-made label and the tags are
+  put back by code. The rules above bind the rewrite, and code throws one away before the
+  judge sees it (`scripts/social/captions/by-hand-rules.mjs`) unless: every word is one the
+  caption or the on-screen text already has, her own name, an everyday word, or a title of
+  hers, an award show or a venue that the sources state (so nobody new is named, by first
+  name or by surname); every number, month,
+  weekday and one-word count ("twice", "half", "decade") is in the chapter's sources or on
+  screen; nothing of three words or more is in quotation marks; "about" only means "roughly" or follows think/talk/know with the
+  piece's own work behind it ("i think about that number"); none of the listed words about a break-up,
+  blame, feelings, an ex or whom a song is about appears; "Blank Spaces" is only the name of
+  the whole map (never singular, never "a/this/her blank spaces", never "the blank spaces
+  between"; "our blank spaces timeline" is right); and "gap" is not said. A try that is thrown away counts as one of the two. What
+  code cannot see (a lyric without quotation marks, a name that is also an everyday word)
+  is the strict judge's to refuse. The approved caption is still what the reel opens with.
 - A story's other photo is shown by its library id (`picture`), never by changing the
   story's card. A tall photo may be shown whole (`whole: true`), so the card's crop does
   not cut off her face; a wide one is not, since the card would leave a gap under it.

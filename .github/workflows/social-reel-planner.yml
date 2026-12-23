@@ -15,7 +15,12 @@
 #
 # SAFE TO REPEAT. The cron and the home clock (scripts/ops/clock-table.json) both
 # start it. Runs wait for each other, and a day that has made its piece makes no
-# second one. That is decided before anything is installed.
+# second one. That is decided before anything is installed. One exception
+# (docs/decisions.md 2026-12-23): when the judge workflow's same-day rescue
+# closed the draft of today's piece (a held reel that new words cannot mend;
+# its `replaced:` comment, planner/due.mjs replacedToday) and started this
+# workflow (mode make), the day gets ONE more piece (MADE_A_DAY). The closed
+# piece never returns, and a draft a person closed opens nothing.
 #
 # OFF unless the repo variable SOCIAL_REEL_PLANNER_ENABLED is exactly `true`, for
 # the cron, the clock and `make` by hand alike. Even then it makes nothing while no

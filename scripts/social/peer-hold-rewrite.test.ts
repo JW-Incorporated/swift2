@@ -93,7 +93,7 @@ describe('the rewrite pass on a peer-review hold', () => {
     const claude = async () => { throw new Error('no call expected'); };
     expect((await rewriteItem(draft(review()), { claude, now })).outcome).toMatchObject({ status: 'skipped', reason: 'no failing judge record to rewrite from' });
     const spent = draft(NOT_ENGAGING);
-    (spent.critique as Record<string, unknown>).rewrite = { model: JUDGE_MODEL };
+    (spent.critique as Record<string, unknown>).rewrite = { model: JUDGE_MODEL, round: 2 };
     expect((await rewriteItem(spent, { claude, now })).outcome).toMatchObject({ status: 'skipped', reason: expect.stringMatching(/cap is spent/) });
   });
 
@@ -115,12 +115,13 @@ describe('the rewrite pass on a peer-review hold', () => {
 });
 
 describe('the same-day rescue on a peer-review hold', () => {
-  it('counts a draft held on engaging or voice as refused, and still leaves a duplicate and a pass alone', () => {
+  it('counts a draft held on engaging or voice as refused, a repeat too (docs/decisions.md 2026-12-23), and leaves a pass alone', () => {
     const at = (data: Record<string, unknown>) => refusedItems([{ path: 'social/queue/a.json', data }]);
     expect(at(draft(NOT_ENGAGING))).toEqual([{ file: 'a.json', campaign: 'launch:story-pages:day4', platform: 'x', scheduledAt: '2026-12-20T22:00:00Z', below: ['peer review engaging'] }]);
     expect(at(draft(review({ voice: 3 })))[0].below).toEqual(['peer review voice']);
     expect(at(draft(review()))).toEqual([]);
-    expect(at(draft(review({ duplicateHit: 'same source "x" as queued other', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null })))).toEqual([]);
+    // A repeat is redrafted as another story: the line Tree reads back says so.
+    expect(at(draft(review({ duplicateHit: 'same source "x" as queued other', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null })))[0].below).toEqual(['peer review duplicate (take another story)']);
     const unsigned = draft(NOT_ENGAGING);
     (unsigned.critique.judge as Record<string, unknown>).sig = '';
     expect(at(unsigned)).toEqual([]);

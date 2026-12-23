@@ -57,4 +57,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          # Exactly "false" stops the pick-up of drafts that are already held (docs/decisions.md 2026-12-23); the judging of new drafts is untouched.
+          RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}
         run: node scripts/social/judge-target.mjs sweep --repo "$GITHUB_REPOSITORY" --dispatch
