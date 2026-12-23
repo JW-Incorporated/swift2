@@ -1,0 +1,130 @@
+{
+  "mediaKind": "reel",
+  "reelId": "clue-fearless-vault-scramble-2026",
+  "format": "clue-file",
+  "targets": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-24T20:00:00Z",
+  "title": "The Fearless vault scramble",
+  "body": "a vault video full of scrambled letters is my ideal kind of evening\nwhoever solved the Fearless tracklist before the official reveal deserves a plaque\n\nhttps://www.longlivets.com/era/fearless\nfan-made video #taylorswift #swifties",
+  "media": [
+    "/social/library/reels/clue-fearless-vault-scramble-2026.jpg"
+  ],
+  "video": {
+    "sha256": "d85ededf0adf7d46588f208bd3c240f856be1939fec90bf07674ab34ba05a49c",
+    "bytes": 7853208,
+    "durationSec": 13.7,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "she scrambled the letters",
+    "VAULT TRACKS",
+    "fans had to decode it",
+    "VAULT TRACKS",
+    "the unreleased tracks",
+    "one day later",
+    "she showed the full list",
+    "unscramble it before the end",
+    "VAULT TRACKS",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 2.6,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "she scrambled the letters"
+      ]
+    },
+    {
+      "at": 2.6,
+      "until": 4.3,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "fans had to decode it"
+      ]
+    },
+    {
+      "at": 4.3,
+      "until": 6,
+      "shows": "a clue and what it meant",
+      "stories": [],
+      "words": [
+        "the unreleased tracks"
+      ]
+    },
+    {
+      "at": 6,
+      "until": 7.7,
+      "shows": "the tile of an era",
+      "stories": [],
+      "words": [
+        "one day later"
+      ]
+    },
+    {
+      "at": 7.7,
+      "until": 9.4,
+      "shows": "a clue and what it meant",
+      "stories": [],
+      "words": [
+        "she showed the full list"
+      ]
+    },
+    {
+      "at": 9.4,
+      "until": 12,
+      "shows": "a drawn card",
+      "stories": [],
+      "words": [
+        "unscramble it before the end"
+      ]
+    },
+    {
+      "at": 12,
+      "until": 13.7,
+      "shows": "a clue and what it meant",
+      "stories": [],
+      "words": [
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "clue-fearless-vault-scramble"
+  ],
+  "campaign": "reel:clue",
+  "why": "Made by the reel planner: clue, told as \"script: callback\".",
+  "madeWith": {
+    "structure": "script",
+    "order": "callback",
+    "opening": "clue-letters",
+    "mood": "bank.mournful-cello-and-piano",
+    "track": "bank.mournful-cello-and-piano.16",
+    "feeling": 0,
+    "ask": 1,
+    "sign": 15,
+    "question": 115,
+    "eras": [
+      "fearless"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-23T16:06:15.630Z",
+    "tries": 1,
+    "bodyHash": "sha256:ef6856664d1536055bee7829c6f2da522dacf7d4a126493ec40eae7e8fae0078"
+  },
+  "madeBy": "planner"
+}
