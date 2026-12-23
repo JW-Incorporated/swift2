@@ -31,14 +31,14 @@ const signed = (item: Record<string, unknown>) => {
   return { ...item, approval: { ...unsigned, sig: signApproval(unsigned, KEY) } };
 };
 type Message = { content: string; embeds: { description: string }[] };
-const build = (item: Record<string, unknown>) => {
+const build = (item: Record<string, unknown>, now?: Date) => {
   const critique = { judge: buildJudgeRecord({ model: 'm', scores: {}, body: judgedContent(item), at: '' } as never) };
-  return buildApprovalPrompt({ number: 9, url: 'u' } as never, [{ file: FILE, ...item, critique }] as never, { headSha: SHA } as never) as unknown as Message[] & { skipped: unknown[] };
+  return buildApprovalPrompt({ number: 9, url: 'u' } as never, [{ file: FILE, ...item, critique }] as never, { headSha: SHA, ...(now && { now }) } as never) as unknown as Message[] & { skipped: unknown[] };
 };
 
 it('shows the caption, the times, the claims with their quotes, the stories and the alt texts', () => {
   const item = carouselItem({ claims: CLAIMS, scheduledAt: '2026-12-20T18:00:00Z', expiresAt: '2026-12-22T18:00:00Z', timing: 'dated' });
-  const [{ content, embeds: [{ description }] }] = build(item);
+  const [{ content, embeds: [{ description }] }] = build(item, new Date('2026-12-20T12:00:00Z')); // fixed dates need a fixed clock, or the draft expires
   expect(content).toBe(`CAROUSEL, 5 pictures, for instagram, facebook\nGoes out in the first free slot from <t:1797789600:f>. Valid until <t:1797962400:f>; after that it is never posted.\n\`\`\`\n${item.body}\n\`\`\``);
   expect(description).toContain('Claim "first", backed by: "opens in Omaha", "a free set", "kicks off"');
   expect(description).toContain('[vault-a](https://www.longlivets.com/?item=vault-a)');
