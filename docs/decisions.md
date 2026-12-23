@@ -7,6 +7,26 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-23 — A daily game at /daily: Long Story Short
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; a product addition, so recorded before the code; reversible, see below).** The website gets a daily game at `/daily`. Five moments from the vault are shown out of order; the player puts them in order, earliest first, in four tries, and can share a grid of squares that gives nothing away. Spec: `docs/specs/2026-12-23-daily-game.md`.
+
+**Why.** The site gives a fan a reason to visit when there is news and no reason to come back tomorrow. A daily puzzle with a streak is that reason, and a square grid ending in a link is the share format people already know. It reuses the vault as it stands (660 stories qualify today), so it needs no new content, and every finished game ends on five links into story pages.
+
+- **No lyrics, by construction.** There is no lyric mode. A headline is a card only if everything it quotes is a song or album title from the track guide; code cannot tell a quoted remark from a quoted line, so anything else is left out.
+- **Confirmed only.** A card is a story with a page, a source, no "unconfirmed" label and a date the vault states. The game states nothing the vault does not.
+- **No server state, no model.** A day's puzzle is a pure function of the day and the baked vault, the same for everyone. The record lives in one localStorage key on the device and is disclosed in the privacy policy. The cost-discipline rule (no per-user LLM call in a request path) is untouched.
+- **The day is the player's own calendar day.** The server sends the puzzles for the four UTC days around now and the browser picks. A new puzzle at local midnight is what a streak needs; the price is that two fans in different timezones are on different puzzle numbers for a few hours.
+- **The streak counts days finished, not days won.** One hard Sunday must not end a habit.
+- **Named after a song title** (evermore, track 12), as Blank Spaces is. One constant, `DAILY_GAME_NAME`.
+- **Website only for now, and outside the shared reader.** Nothing in `packages/ui` changed but the privacy copy, so the parity gate has nothing new to compare.
+
+**Alternatives considered:** guess the era from three clues (twelve answers: too few to stay fresh, and the clues would have to be written); "which came first" pairs (a coin toss teaches less than an ordering, and has no grid to share); a clue-pair decoder (the clue pairs are few, and many lean on lyrics); placing one card at a time on a timeline (no multi-row grid, so a weaker share). Picking the day's five by shuffling the pool with a seeded generator was rejected for a ranking by hash: a shuffle redraws every future puzzle each time a story is added.
+
+**Reversing it:** delete `app/daily`, `components/daily`, the three `lib/longlive/daily-game*` files, the four invite lines and the `/daily` entry in `findableEntries()`, and take the localStorage line back out of the privacy copy. Nothing else reads them. A player's key is left on their device, unread.
+
+---
+
 ## 2026-12-21 — A new story is a new seed file; the era file takes no new rows
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-21, "for all errors ensure they cannot ever recur"; a data layout, so recorded before the code; reversible, see below).** `supabase/seed/content/` keeps one era file per era (`<era>.mjs`) and gains story files beside it: `<era>.<YYYY-MM-DD>-<name>.mjs`, same shape (`{ eraSlug, items: [ … ] }`). Whoever adds a story writes a new story file. An era file may have its rows changed or removed, never added to. The same goes for the Vault Run's list of live items it has dealt with: each new line is its own file, `supabase/seed/live-items-reviewed/<YYYY-MM-DD>-<first 8 characters of the item id>.txt`, and `live-items-reviewed.txt` stays as the record up to today. (One file per day was the first draft; review found that two PRs opened on the same day would both create it, which git cannot merge.)
