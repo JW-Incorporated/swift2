@@ -383,7 +383,7 @@ jobs:
           # that changed scripts/automerge-content-guard.mjs (or scripts/lib/cli.mjs,
           # which it imports) had its own copy RUN by the `node` line below: code
           # from any fork, in a pull_request_target job (security sweep 2026-12-23,
-          # pinned by scripts/automerge-content-guard.test.ts). Nothing from the PR
+          # pinned by scripts/automerge-guard-code-job.test.ts). Nothing from the PR
           # may be written under $GITHUB_WORKSPACE in this job. $RUNNER_TEMP is
           # empty at the start of every job, so the directory is always new.
           PR_HEAD_DIR="$RUNNER_TEMP/pr-head"
