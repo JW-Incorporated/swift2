@@ -776,10 +776,25 @@ everything in §7b applies. Its own rules:
   (static), the server list (`skyList()`) walks the same stories in the same
   order, and the link preview (`sky-card.tsx`) draws the same stars. A new
   layer is added to the model first.
-- **No lyric and no summary reaches the page.** A clue's `line` is not in
-  `SkyClue`, and a star carries its tags and source count (`starFacts`), not
-  its summary, because a summary may quote. `sky.test.ts` holds both. Do not
-  add a field that carries her words.
+- **No quotation reaches the page, so no lyric can.** Code cannot tell a
+  lyric from any other quotation, so nothing the Sky sends or prints holds a
+  quotation of three words or more unless it is exactly a song or album name
+  in the track guide (`lib/longlive/sky-words.ts`). A clue's `line` and
+  `what`, an egg's `detail` and a story's summary are not sent at all. A
+  headline, a clue's title and `connection`, an egg's label, a tag and a
+  thread's name are sent with each quotation replaced by “…” (or, when the
+  headline was only a quotation, by a line built from data). `buildSky()`
+  throws if one is left, and `components/sky/sky-quotes.test.tsx` scans
+  every string of `/sky/data`, the page HTML, the metadata, every card and
+  the saved picture's words. Any new text field goes through `withoutQuotes`
+  or `quietTitle` in `sky.ts`; do not add one that carries her words, and do
+  not add a hand-kept list of allowed quotations.
+- **A date is printed as the vault words it.** A star carries `l` (the
+  story's `dateLabel`) and that is the only date a card or a list prints;
+  `d` only places the star in time. When the label does not name a day
+  ("Spring 2007", "August 2016", stored as the 1st) the star is flagged `r`:
+  `starsOnDay` never finds it, a clue never names it as "a story from
+  around then", and the server list prints it without a `<time>`.
 - **A star's place is its date, and it does not move.** The arm is shared
   between eras by story count and length in time (`eraShares`); inside an era
   a star sits by date and by rank (`eraAnchors`), across the arm by a hash of
@@ -791,16 +806,21 @@ everything in §7b applies. Its own rules:
   star's link is `/story/<slug>`.
 - **Qualifiers.** A sub-confirmed story is labelled in the card, in every list
   of stars, in the server list and in the labels drawn on the canvas. A clue
-  pair or an egg that is not confirmed says "Fan theory".
+  pair or an egg that is not confirmed says "Fan theory" on its card, is
+  drawn dashed (a clue's arc, a line to an unconfirmed egg) or faded with a
+  dashed edge (an egg), and a saved picture of either layer says "dashed =
+  fan theory". Nothing confirmed is drawn dashed, so the key stays true.
 - **The page ships almost nothing until the sky is near.** `SkyStage` is the
   only client code in the page's own bundle; it imports `SkyCanvas` and
   fetches `/sky/data` when the stage is within 400 px of the viewport. Do not
   import `@swift2/experience` (the barrel) from anything under
   `components/sky/` that the canvas loads: it is not tree-shaken.
 - **A frame is drawn only when asked for** (`use-sky-painter.ts`): the view
-  moved, the pick changed, a layer is drawing itself out, or the 120 ms
-  twinkle ticks while the canvas is on screen and the tab is visible. With
-  reduced motion nothing moves on its own. The backing store is capped at
+  moved, the pick changed, a layer is drawing itself out, or the twinkle
+  ticks (four times a second). The twinkle has no timer while the canvas is
+  off screen (an `IntersectionObserver`), the tab is hidden, or nothing has
+  touched the sky for 20 seconds; any input wakes it. With reduced motion
+  nothing moves on its own. The backing store is capped at
   twice the CSS size.
 - **Scroll is the page's until the visitor zooms.** At the whole-galaxy view
   the canvas is `touch-action: pan-y` and the wheel scrolls the page (Ctrl or
@@ -809,10 +829,17 @@ everything in §7b applies. Its own rules:
   phone.
 - **The saved picture** (`sky-export.ts`) is drawn by the same `drawScene` and
   always carries `Fan-made · longlivets.com/sky`. It is made without an
-  `await` before `navigator.share`, which iOS requires.
+  `await` before `navigator.share`, which iOS requires. A day's picture says
+  "within N days of" when the day was widened.
+- **The link preview** (`sky-card.tsx`) is drawn with flat discs, not
+  gradients, and `route.test.ts` holds it under 300 KB. It grows with the
+  vault: when the test trips, lower `HAZE` or `HALO`.
 - **Links in.** `skyStarPath`, `skyEraPath`, `skyThreadPath`
   (`findable-paths.ts`). The view rides after `#`, so every one is the same
-  page with the same canonical; `parseSkyHash` reads it.
+  page with the same canonical; `parseSkyHash` reads it and `skyHash`
+  writes it back (star, layer, or the era flown to). The address is written
+  only after the link's own view has landed, and a link to a star or era the
+  sky does not have shows one line saying so.
 
 ### Casual-language guardrails
 
