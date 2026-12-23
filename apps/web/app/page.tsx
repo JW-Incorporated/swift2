@@ -16,6 +16,11 @@ import type { ShareParams } from '@/lib/longlive/share-target';
 // `parent`. Home's og:title/twitter:title follow the document title.
 type PageSearchParams = ShareParams;
 
+// The home page's own address. It is stated here and not in the root layout,
+// where every other page would inherit it (`app/layout.tsx`). Every deep link
+// serves the same shell, so the canonical is `/` for all of them.
+const HOME_PATH = '/';
+
 export async function generateMetadata(
   { searchParams }: { searchParams: Promise<PageSearchParams> },
   parent: ResolvingMetadata,
@@ -25,18 +30,20 @@ export async function generateMetadata(
   const siteTitle = typeof resolved.title === 'string' ? resolved.title : resolved.title?.absolute;
   const target = await resolveShareTargetWithLive(params);
 
+  const alternates = { canonical: HOME_PATH };
   if (!target) {
-    if (!siteTitle) return {};
+    const title = siteTitle ? { title: siteTitle } : {};
     return {
-      openGraph: { ...resolved.openGraph, title: siteTitle } as Metadata['openGraph'],
-      twitter: { ...resolved.twitter, title: siteTitle } as Metadata['twitter'],
+      alternates,
+      openGraph: { ...resolved.openGraph, ...title, url: HOME_PATH } as Metadata['openGraph'],
+      twitter: { ...resolved.twitter, ...title } as Metadata['twitter'],
     };
   }
 
   // og:url is the shared target itself, so Facebook/LinkedIn do not fold a
-  // moment share into the home card. `alternates.canonical` stays `/` (from
-  // the layout): every deep link serves the same shell, so a per-query
-  // canonical would read as duplicate pages.
+  // moment share into the home card. The canonical stays `/`: every deep
+  // link serves the same shell, so a per-query canonical would read as
+  // duplicate pages.
   const images = target.imageUrl
     ? [{ url: target.imageUrl, alt: target.imageAlt }]
     : [{ url: `/api/og?${target.param}`, ...OG_IMAGE_SIZE, alt: target.imageAlt }];
@@ -44,6 +51,7 @@ export async function generateMetadata(
   return {
     title,
     description: target.description,
+    alternates,
     openGraph: { ...resolved.openGraph, title, description: target.description, url: target.path, images } as Metadata['openGraph'],
     twitter: { ...resolved.twitter, title, description: target.description, images } as Metadata['twitter'],
   };

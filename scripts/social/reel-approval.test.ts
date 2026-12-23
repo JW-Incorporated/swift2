@@ -211,13 +211,14 @@ describe('the message to the owner', () => {
   const draft = () => ({ file: FILE, ...reelItem() });
   /** With the judge's scores for exactly this reel, as its commit on the draft branch leaves it. */
   const judged = (d: object) => ({ ...d, critique: { judge: buildJudgeRecord({ model: 'm', scores: {}, body: judgedContent(d as never), at: '' } as never) } });
-  const build = (d: object = draft(), ready = judged(d)) => buildApprovalPrompt(PR as never, [ready] as never, { headSha: SHA } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
+  const build = (d: object = draft(), ready = judged(d), now?: Date) => buildApprovalPrompt(PR as never, [ready] as never, { headSha: SHA, ...(now && { now }) } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
   const discord = (size = REEL_BYTES.length) => vi.fn<(url: string, init: { body: FormData }) => Promise<Response>>(async () => Response.json({ id: '1', embeds: [{}], attachments: [{ filename: reelAssetName(reelItem()), size }] }));
   const send = (messages: unknown, fetchImpl: unknown, download = async () => REEL_BYTES) => sendApprovalPrompt(messages as never, { webhook: 'https://discord/w', fetchImpl, download } as never);
 
   it('holds the video itself, the platforms, the times, the stories and the whole caption, bound to this file and commit', async () => {
     const at = '2026-12-20T18:00:00Z';
-    const messages = build({ ...draft(), scheduledAt: at, timing: 'news' });
+    const d = { ...draft(), scheduledAt: at, timing: 'news' };
+    const messages = build(d, judged(d), new Date('2026-12-20T12:00:00Z')); // fixed dates need a fixed clock, or the draft expires
     const t = Date.parse(at) / 1000;
     expect(messages[0].content).toBe(`REEL, 15 s, for instagram, facebook, tiktok\nGoes out in the first free slot from <t:${t}:f>. Valid until <t:${t + 48 * 3600}:f>; after that it is never posted.\n\`\`\`\n${reelItem().body}\n\`\`\``);
     expect(messages[0].embeds[0]).toMatchObject({ description: 'Made from: [red-era-opens](https://www.longlivets.com/?item=red-era-opens), [tloas-cover](https://www.longlivets.com/?item=tloas-cover)' });

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { EVENT_WORKFLOW, FORMATS, LOOK_BACK_DAYS, SELF_REPORTED, TITLES, fetchState, formatOfBranch, formatOfRecord, formatVerdict, main, readPosted, switchedOnAt } from './check-format-output.mjs';
 import { QUIET_DAYS as FORMAT_PLANNER_QUIET } from './check-format-planner.mjs';
+import { verdictMarker } from '../social/lib/judge-verdict.mjs';
 import { QUIET_DAYS as REEL_PLANNER_QUIET } from './check-reel-planner.mjs';
 // @ts-expect-error plain .mjs module, no type declarations
 import { matchAlertTitle } from '../marjorie/lib/alert-router.mjs';
@@ -151,6 +152,46 @@ describe('switchedOnAt, readPosted, fetchState', () => {
     expect(asked[1]).toEqual(expect.arrayContaining(['--workflow', EVENT_WORKFLOW]));
     expect(() => fetchState({ run: () => '{}', now: NOW })).toThrow('no list');
   });
+  it('reads the judge\'s last word on each draft for the funnel, and goes on without it when that cannot be read', () => {
+    const asked: string[] = [];
+    // Only the judge's own comments count, and of those the last pass.
+    const marker = (ok: boolean) => verdictMarker(1, [{ file: 'social/queue/a.json', ok, holds: ok ? [] : ['peer:engaging'], why: ok ? '' : 'x' }]);
+    const answers = () => [{ user: { login: 'someone' }, created_at: ago(0.5), body: marker(true) }, { user: { login: 'github-actions[bot]' }, created_at: ago(1), body: marker(false) }];
+    const run = (fail: boolean) => (args: string[]) => {
+      if (args[0] !== 'api') return args[0] === 'pr' ? JSON.stringify([{ ...pr('tree/draft/reel-a', 1, 'OPEN'), number: 8010 }, { ...pr('tree/draft/else', 1), number: 1 }]) : '[]';
+      asked.push(args[1]);
+      if (fail) throw new Error('gh api failed: HTTP 502\nmore');
+      return JSON.stringify(answers());
+    };
+    const state = fetchState({ run: run(false), now: NOW, repo: 'o/r', log: () => {} });
+    expect(state.verdicts).toEqual([{ pr: 8010, file: 'social/queue/a.json', ok: false, holds: ['peer:engaging'], why: 'x' }]);
+    // One call per draft it has listed already, and none for a branch of no lane.
+    expect(asked).toEqual(['repos/o/r/issues/8010/comments?per_page=100']);
+    const reel = verdict('reel', { ...state, posted: [{ ...post('reel', 1, 'r'), platform: 'tiktok' }, { ...post('reel', 1, 'r'), platform: 'instagram' }] });
+    expect(reel.detail).toEqual([
+      'Pieces published, by platform: Instagram 1, Facebook 0, TikTok 1, YouTube 0.',
+      'Judge and peer review: 1 of these drafts judged, 0 passed, 1 held in whole or in part.',
+      'Held on (drafts per check): peer review: engaging 1.',
+      "Open with a hold as the judge's last word, so they will not post as they stand: #8010.",
+    ]);
+    const said: string[] = [];
+    const without = fetchState({ run: run(true), now: NOW, repo: 'o/r', log: (line: string) => said.push(line) });
+    expect(without).toMatchObject({ prs: [{ number: 8010 }, { number: 1 }], verdicts: null });
+    expect(said).toEqual(["format-output: the judge's verdicts were not read (gh api failed: HTTP 502); the funnel goes without them"]);
+    expect(verdict('reel', without).detail.at(-1)).toBe('What the judge decided could not be read this time.');
+    expect(fetchState({ run: run(false), now: NOW, repo: '', log: () => {} }).verdicts).toBeNull();
+  });
+  it('a post on TikTok or YouTube is shown under the funnel and is not what the alarm counts', () => {
+    const only = (platform: string) => [{ ...post('reel', 1, 'r'), platform }];
+    const prs = [pr('tree/draft/reel-a', 1)];
+    for (const platform of ['tiktok', 'youtube']) {
+      const v = verdict('reel', { prs, posted: only(platform) });
+      expect(v.lines).toEqual([expect.stringContaining('0 published in the last 7 days')]);
+      expect(v.body).toContain(`\n\n- ${v.detail[0]}\n\nThis alert closes itself`);
+      expect(v.detail[0]).toMatch(platform === 'tiktok' ? /TikTok 1, YouTube 0/ : /TikTok 0, YouTube 1/);
+    }
+    expect(verdict('reel', { prs, posted: only('instagram') })).toMatchObject({ state: 'clear', body: '' });
+  });
   it('tells a run that declined from one that owed a draft, by Tree\'s own comment on the intake issue after the run began', () => {
     const title = (n: number) => `Tree event draft · intake #${n}`;
     const runs = [
@@ -212,6 +253,10 @@ describe('main', () => {
     // A standing alert is not commented again every day, as with the silence alarms.
     expect(envs.every((e) => e.ALERT_IF_OPEN === 'skip')).toBe(true);
     expect(envs.every((e) => !('FREEZE_READ_TOKEN' in e))).toBe(true);
+    // The daily log is where the funnel stands when nothing is wrong: a line per format, with its platforms.
+    const said: string[] = [];
+    go({ log: (line: string) => said.push(line) });
+    expect(said.find((line) => line.startsWith('format-output: reel clear'))).toContain('1 published. Pieces published, by platform: Instagram 1, Facebook 0, TikTok 0, YouTube 0.');
   });
   it('counts a post that is only on the ledger overlay', () => {
     const extra = path.join(root, 'overlay');
@@ -221,7 +266,7 @@ describe('main', () => {
     calls.length = 0;
     go({ env: { ...ON, SILENCE_EXTRA_POSTED: path.join(root, 'missing') } });
     expect(calls).toContain(`open:${TITLES.story}`);
-    expect(readPosted(extra).get('s--instagram.json')).toMatchObject({ format: 'story' });
+    expect(readPosted(extra).get('s--instagram.json')).toMatchObject({ format: 'story', platform: 'instagram' });
   });
   it('what it cannot read touches no format alert, opens the one about itself and fails', () => {
     // It says so itself and tells the workflow step it did, so that step does not open the same title again.

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { retiredComment } from '../retire-stale-drafts.mjs';
 import { JUDGE_DIMENSIONS } from './judge-rubric.mjs';
+import { buildReviewRecord } from './peer-review.mjs';
+import { REEL_TARGETS } from './reel-item.mjs';
 import { mergeParams } from './strategy-params.mjs';
 import { weekBlock } from './week-funnel.mjs';
 
@@ -92,6 +94,41 @@ describe('the weekly block', () => {
   it('does not count a closed draft as approved, even when its item carries an approval', () => {
     const { block } = setUp({ drafts: [{ ref: 'reel-closed', state: 'CLOSED', item: reel('closed', approval) }] });
     expect(block()).toContain('Reels: 1 made, 1 passed the judge, 0 approved, 0 posted');
+  });
+
+  // The peer review is the gate since 2026-12-17. Until 12-23 this block read the four scores and little else.
+  it('a piece the peer review holds has not passed, is not "on the way", and its reason is named', () => {
+    const reviewed = (over: object, facts?: object, scores = {}) => {
+      const item = judge();
+      return { critique: { judge: { ...item.critique.judge, scores: { ...item.critique.judge.scores, ...scores }, review: buildReviewRecord({ model: { sameAsPast: false, engaging: 5, voice: 5, speaksAsTaylor: false, notes: {}, ...over }, facts }) } } };
+    };
+    const repeat = { critique: { judge: { ...judge().critique.judge, review: buildReviewRecord({ hit: 'same source "s" as queued another-draft' }) } } };
+    const { block } = setUp({
+      drafts: [
+        { ref: 'reel-fine', state: 'OPEN', item: reel('fine', reviewed({})) },
+        { ref: 'reel-dull', state: 'OPEN', item: reel('dull', reviewed({ engaging: 3 })) },
+        { ref: 'reel-again', state: 'OPEN', item: reel('again', repeat) },
+        { ref: 'reel-nearly', state: 'OPEN', item: reel('nearly', { claims: [], ...reviewed({}, { supported: true }, { specific: 4 }) }) },
+        { ref: 'reel-unbacked', state: 'CLOSED', item: reel('unbacked', { claims: [], ...reviewed({ voice: 3 }, { supported: false, unsupported: 'x' }) }), tidied: true },
+        { ref: 'reel-both', state: 'OPEN', item: reel('both', reviewed({}, undefined, { onVoice: 3 })) },
+      ],
+    });
+    expect(block().split('\n').slice(2)).toEqual([
+      'Reels: 6 made, 1 passed the judge, 0 approved, 0 posted, 1 still on the way',
+      '- Turned down or not sent: "dull" (the judge: a fan would scroll past it); "again" (the judge: tells a story another post already has); "nearly" (the judge: not specific enough for a piece nobody ticks); "both" (the judge: does not sound like a fan); "unbacked" (the judge: does not sound like a fan, a fact is not backed up by its sources)',
+    ]);
+  });
+
+  it('names every platform a reel can go to: a YouTube Short is not "undefined"', () => {
+    const { block } = setUp({
+      drafts: [{ ref: 'reel-short', item: reel('short', approval) }],
+      posted: REEL_TARGETS.filter((p: string) => p !== 'tiktok').map((p: string) => out(reel('short'), p)),
+      failed: [{ ...reel('short'), platform: 'tiktok', failedAt: '2026-12-11T18:00:00Z', failureReason: 'stale: 49h' }, { ...reel('other'), platform: 'youtube', failedAt: '2026-12-11T18:00:00Z', failureReason: 'failed 3 time(s)' }],
+    });
+    const text = block();
+    expect(text).not.toContain('undefined');
+    expect(text).toContain('[Instagram](https://example.com/instagram), [Facebook](https://example.com/facebook), [YouTube](https://example.com/youtube)');
+    expect(text).toContain('"other", not on YouTube (the platform did not take it)');
   });
 
   it('gives no link to a story, which is gone after a day', () => {

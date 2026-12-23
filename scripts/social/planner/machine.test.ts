@@ -22,8 +22,29 @@ describe('social-reel-planner.yml', () => {
   it('makes nothing for keeps unless its switch is exactly true, and only on main; a rehearsal may run on a branch', () => {
     expect(flow.jobs.make.if).toBe(`vars.${SWITCH} == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (inputs.mode == 'rehearse')`);
     expect(flow.jobs.plan.if).toBe("github.ref == 'refs/heads/main' && inputs.mode == 'plan'");
-    expect(Object.keys(flow.jobs)).toEqual(['make', 'plan']);
+    expect(Object.keys(flow.jobs)).toEqual(['make', 'draft', 'plan']);
     expect(flow.concurrency).toEqual({ group: "social-reel-planner${{ inputs.mode == 'rehearse' && '-rehearsal' || '' }}", 'cancel-in-progress': false });
+  });
+
+  // GitHub sends no `workflow_run` for a run the home clock started. Until 2026-12-23 that event was the only way a
+  // reel got its draft: five of five clock-made reels waited 2 to 4 hours for the late cron run (#8017 past its own time).
+  it('tells the format planner itself that a reel waits, with a token that can start a workflow and nothing else', () => {
+    const { draft, make } = flow.jobs;
+    const may = (handed: string, mode: string, ref = 'refs/heads/main') => Boolean(new Function('needs', 'inputs', 'github', `return ${draft.if}`)({ make: { outputs: { handed } } }, { mode }, { ref }));
+    expect([may('success', 'make'), may('success', ''), may('skipped', 'make'), may('failure', 'make'), may('success', 'rehearse'), may('success', 'make', 'refs/heads/x')]).toEqual([true, true, false, false, false, false]);
+    expect(draft.needs).toBe('make');
+    expect(make.outputs).toEqual({ handed: '${{ steps.hand.outcome }}' });
+    expect(steps.find((s) => s.id === 'hand').name).toBe('Hand the piece over');
+    expect(draft.permissions).toEqual({ actions: 'write' });
+    expect(draft['continue-on-error']).toBe(true);
+    expect(JSON.stringify(draft)).not.toMatch(/secrets\.|"uses"/);
+    const [{ run, env }] = draft.steps;
+    expect(env).toEqual({ GH_TOKEN: '${{ github.token }}' });
+    expect(run).toContain('gh workflow run social-format-planner.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=reels -f run="$GITHUB_RUN_ID"');
+    // What it sends is what the other workflow takes.
+    const { inputs } = parse(read('.github/workflows/social-format-planner.yml')).on.workflow_dispatch;
+    expect([...run.matchAll(/-f (\w+)=/g)].map((m: string[]) => m[1])).toEqual(Object.keys(inputs));
+    expect(inputs.mode.options).toContain('reels');
   });
 
   it('is called "(make)" when it is a real run, and never for a plan or a rehearsal', () => {
@@ -52,9 +73,13 @@ describe('social-reel-planner.yml', () => {
     expect(stepOf('Hand the piece over').if).toContain("(inputs.mode == 'rehearse' || steps.remember.outcome == 'success')");
   });
 
-  it('cannot post or push: no secret, no environment, only reading', () => {
-    expect(code).not.toMatch(/environment:|post-queue|social-tree-approve|APPROVAL|secrets\.|commit-and-pr|gh pr|git push/);
-    for (const job of Object.values<Loose>(flow.jobs)) expect(Object.values(job.permissions)).toEqual(['read', 'read', 'read']);
+  it('cannot post or push: no secret, no environment, and the jobs that run this repo\'s code only read', () => {
+    expect(code).not.toMatch(/environment:|post-queue|social-poster|social-tree-approve|APPROVAL|secrets\.|commit-and-pr|gh pr|git push/);
+    const { draft, ...ownCode } = flow.jobs;
+    for (const job of Object.values<Loose>(ownCode)) expect(Object.values(job.permissions)).toEqual(['read', 'read', 'read']);
+    // The one job that may start a workflow checks nothing out and runs one fixed command (the test above).
+    expect(draft.steps).toHaveLength(1);
+    expect(code.match(/gh workflow run \S+/g)).toEqual(['gh workflow run social-format-planner.yml']);
   });
 });
 

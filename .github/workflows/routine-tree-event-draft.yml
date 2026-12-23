@@ -8,9 +8,9 @@
 # issue (scripts/social/lib/event-dispatch.mjs), so it cannot loop or pile up.
 #
 # The run drafts ONE IG+X pair for that one event, or declines with a reason.
-# It opens an ordinary social-draft PR: the founder's own ✅ in #longlive-tree is
-# still the only approval (RULINGS-SOCIAL-2 B1) and this workflow never stamps,
-# merges or posts anything. Same three-job shape as routine-tree-daily-draft.yml:
+# It opens an ordinary social-draft PR: the judge's peer review clears it through
+# social-tree-approve.yml (docs/decisions.md 2026-12-17) and this workflow never
+# stamps, merges or posts anything. Same three-job shape as routine-tree-daily-draft.yml:
 # `prepare` (read-only pre-compute + the issue text), `run` (the agent),
 # `receipt` (a failed run leaves a summary and one deduped issue).
 name: routine-tree-event-draft
