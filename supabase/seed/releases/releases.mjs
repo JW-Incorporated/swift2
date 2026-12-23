@@ -743,7 +743,7 @@ export default {
           provider: 'youtube',
           post_url: 'https://www.youtube.com/watch?v=iFX6_9h7th0',
           oembed_fetched_at: '2026-12-23',
-          attribution: 'Taylor Swift — official YouTube channel (the official video for the 3am Edition\'s opening track)',
+          attribution: 'Taylor Swift — official YouTube channel (the official lyric video for the 3am Edition\'s opening track)',
         },
       ],
       sources: [
