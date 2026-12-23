@@ -7,12 +7,16 @@ import type { Camera } from './use-sky-camera';
 
 // When the Sky draws (docs/specs/2026-12-23-the-sky.md). A frame is drawn only when one is asked
 // for: the view moved, the pick changed, a layer is drawing itself out, or the slow twinkle ticks.
-// Nothing is drawn while the canvas is off screen or the tab is hidden, and nothing moves on its
-// own for a visitor who asked for less motion.
+// The twinkle has no timer at all while the canvas is off screen, the tab is hidden, or nobody
+// has touched the sky for a while, and nothing moves on its own for a visitor who asked for less
+// motion.
 
 /** How long a layer's lines take to draw themselves out. */
 const GROW_MS = 1500;
-const TWINKLE_MS = 120;
+/** The twinkle is slow, so four frames a second carry it. */
+const TWINKLE_MS = 250;
+/** With no input for this long the stars hold still: an open tab left alone costs nothing. */
+const REST_MS = 20_000;
 
 /** The part of a frame React decides. */
 export type Shown = Pick<Scene, 'layer' | 'lit' | 'path' | 'dim' | 'selected' | 'related' | 'pick'>;
@@ -38,6 +42,9 @@ export function useSkyPainter(
   const grow = useRef(1);
   const growing = useRef(0);
   const frame = useRef(0);
+  const twinkle = useRef(0);
+  const inView = useRef(false);
+  const touched = useRef(0);
   const fonts = useRef({ heading: 'serif', body: 'sans-serif' });
 
   /** The frame as it stands, for the screen or for the saved picture. */
@@ -67,9 +74,30 @@ export function useSkyPainter(
     drawScene(ctx, next);
   }, [cameraRef, canvasRef, scene]);
 
-  const requestDraw = useCallback(() => {
+  const queue = useCallback(() => {
     if (!frame.current) frame.current = requestAnimationFrame(draw);
   }, [draw]);
+
+  const rest = useCallback(() => {
+    clearInterval(twinkle.current);
+    twinkle.current = 0;
+  }, []);
+
+  /** Something happened: the stars twinkle again, until REST_MS passes with nothing more. */
+  const wake = useCallback(() => {
+    touched.current = performance.now();
+    if (still || twinkle.current || !inView.current || document.visibilityState !== 'visible')
+      return;
+    twinkle.current = window.setInterval(() => {
+      if (performance.now() - touched.current > REST_MS) rest();
+      else queue();
+    }, TWINKLE_MS);
+  }, [queue, rest, still]);
+
+  const requestDraw = useCallback(() => {
+    wake();
+    queue();
+  }, [queue, wake]);
 
   const show = useCallback(
     (next: Shown) => {
@@ -125,18 +153,32 @@ export function useSkyPainter(
   );
 
   useEffect(() => {
-    if (still) return;
-    const twinkle = setInterval(() => {
-      const box = canvasRef.current?.getBoundingClientRect();
-      const inView = box && box.bottom > 0 && box.top < window.innerHeight;
-      if (inView && document.visibilityState === 'visible') requestDraw();
-    }, TWINKLE_MS);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const seen = (now: boolean) => {
+      inView.current = now;
+      if (now) wake();
+      else rest();
+    };
+    const watcher =
+      typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver((entries) => seen(entries.some((e) => e.isIntersecting)))
+        : null;
+    if (watcher) watcher.observe(canvas);
+    else seen(true);
+    const onVisibility = () => (document.visibilityState === 'visible' ? wake() : rest());
+    document.addEventListener('visibilitychange', onVisibility);
+    canvas.addEventListener('pointermove', wake, { passive: true });
     return () => {
-      clearInterval(twinkle);
+      watcher?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('pointermove', wake);
+      rest();
       cancelAnimationFrame(frame.current);
+      frame.current = 0;
       growing.current++;
     };
-  }, [canvasRef, requestDraw, still]);
+  }, [canvasRef, rest, wake]);
 
   return { scene, requestDraw, show, setHover, growIn, readFonts };
 }
