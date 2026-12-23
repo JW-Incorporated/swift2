@@ -25,7 +25,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, SLUG_TO_ERA_ID, esc } from './lib/longlive-sync-shared.mjs';
 import { runMain } from './lib/cli.mjs';
-import { assertLedgerAgreesWithStories, loadStories } from './lib/on-this-day-guard.mjs';
+import { EXCEPTIONS_FILE, assertLedgerAgreesWithStories, loadExceptions, loadStories } from './lib/on-this-day-guard.mjs';
 
 const TOURS_FILE = path.join(ROOT, 'supabase', 'seed', 'tours', 'tours.mjs');
 const RELEASES_FILE = path.join(ROOT, 'supabase', 'seed', 'releases', 'releases.mjs');
@@ -207,6 +207,7 @@ async function main() {
     releases: (Array.isArray(releases) ? releases : []).map((r) => ({ title: r?.title, date: printed.get(trimmed(r?.title)) ?? null })),
     nights: ledger.nights,
     stories: await loadStories(STORIES_DIR),
+    exceptions: await loadExceptions(path.join(ROOT, EXCEPTIONS_FILE)),
   });
   await writeFile(OUT_FILE, renderModule(ledger), 'utf-8');
   const held = (Array.isArray(releases) ? releases : []).filter((r) => !printed.has(trimmed(r?.title))).map((r) => r.slug);

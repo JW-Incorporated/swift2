@@ -17,7 +17,9 @@
 //            tour has no night there on the story's own day.
 // Announcements sit weeks before a release and are outside the window. A
 // story inside it that really is another event (an announcement the night
-// before, a rehearsal) goes in DIFFERENT_EVENT with the reason.
+// before, a rehearsal) goes in the exceptions file with the reason:
+// supabase/seed/releases/_on-this-day-exceptions.mjs. It is a seed file, so
+// clearing a story is a content change, not a change to this code.
 //
 // What it cannot see: a story that does not name the release or city in its
 // title, a story filed under another category, and two sources that are both
@@ -30,8 +32,14 @@ import { pathToFileURL } from 'node:url';
 export const RELEASE_WINDOW_DAYS = 3;
 export const TOUR_WINDOW_DAYS = 2;
 
-/** Story slug -> why it is a different event from the ledger row it sits next to. */
-export const DIFFERENT_EVENT = new Map([]);
+/** Where a story that is a different event from the ledger row beside it is listed, with the reason. */
+export const EXCEPTIONS_FILE = 'supabase/seed/releases/_on-this-day-exceptions.mjs';
+
+/** The exceptions that count, slug -> reason: an entry with no reason in words clears nothing. */
+export function exceptionMap(exceptions) {
+  const entries = exceptions instanceof Map ? [...exceptions] : Object.entries(exceptions ?? {});
+  return new Map(entries.filter(([slug, reason]) => slug && typeof reason === 'string' && reason.trim()));
+}
 
 const DAY_MS = 86_400_000;
 const pad = (n) => String(n).padStart(2, '0');
@@ -64,7 +72,8 @@ const gapDays = (a, b) => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(
  * they name. `releases` is every release `{ title, date }`; `date` is null for
  * one kept off the date pages, which still claims its own title.
  */
-export function releaseConflicts(releases, stories, allowed = DIFFERENT_EVENT) {
+export function releaseConflicts(releases, stories, exceptions) {
+  const allowed = exceptionMap(exceptions);
   const named = (Array.isArray(releases) ? releases : [])
     .filter((r) => words(r?.title).trim())
     .map((r) => ({ ...r, key: words(r.title) }))
@@ -87,7 +96,8 @@ export function releaseConflicts(releases, stories, allowed = DIFFERENT_EVENT) {
 }
 
 /** Tour stories that name a city or venue the ledger has the tour in within two days, but not on the story's day. */
-export function tourConflicts(nights, stories, allowed = DIFFERENT_EVENT) {
+export function tourConflicts(nights, stories, exceptions) {
+  const allowed = exceptionMap(exceptions);
   const rows = (Array.isArray(nights) ? nights : []).map((n) => ({ ...n, cityKey: words(n.city), venueKey: words(n.venue) }));
   const out = [];
   for (const story of Array.isArray(stories) ? stories : []) {
@@ -117,17 +127,22 @@ export function describeConflict(c) {
 }
 
 /** Throws when the ledger and the stories disagree. The message says what to do. */
-export function assertLedgerAgreesWithStories({ releases, nights, stories }) {
-  const conflicts = [...releaseConflicts(releases, stories), ...tourConflicts(nights, stories)];
+export function assertLedgerAgreesWithStories({ releases, nights, stories, exceptions }) {
+  const conflicts = [...releaseConflicts(releases, stories, exceptions), ...tourConflicts(nights, stories, exceptions)];
   if (conflicts.length === 0) return;
   throw new Error(
     [
       `On This Day: the vault dates ${conflicts.length === 1 ? 'one event' : `${conflicts.length} events`} two ways.`,
       ...conflicts.map((c) => `  - ${describeConflict(c)}`),
       'Check the cited sources and fix whichever date is wrong (supabase/seed/releases, supabase/seed/tours or the story).',
-      'If they are two different events, add the story slug and the reason to DIFFERENT_EVENT in scripts/lib/on-this-day-guard.mjs.',
+      `If they are two different events, add the story slug and the reason to ${EXCEPTIONS_FILE}.`,
     ].join('\n'),
   );
+}
+
+/** The exceptions file's entries, as written. */
+export async function loadExceptions(file) {
+  return (await import(pathToFileURL(file).href)).default ?? {};
 }
 
 /** Every story row in supabase/seed/content, the fields this check reads. */

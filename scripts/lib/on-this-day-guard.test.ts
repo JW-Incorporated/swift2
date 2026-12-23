@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  EXCEPTIONS_FILE,
   assertLedgerAgreesWithStories,
+  exceptionMap,
+  loadExceptions,
   loadStories,
   releaseConflicts,
   storyDay,
@@ -12,6 +16,7 @@ import { buildReleases, buildTourNights } from '../sync-longlive-on-this-day.mjs
 import tourSeed from '../../supabase/seed/tours/tours.mjs';
 import releaseSeed from '../../supabase/seed/releases/releases.mjs';
 import dayCheck from '../../supabase/seed/releases/_day-check.mjs';
+import seedExceptions from '../../supabase/seed/releases/_on-this-day-exceptions.mjs';
 
 // The check that stops the build when the date ledger and a vault story date
 // one event two ways (docs/specs/2026-12-23-on-this-day.md §11).
@@ -69,7 +74,7 @@ describe('releaseConflicts', () => {
     const dayBefore = story({ slug: 'eve', title: 'Red: the listening party', year: 2012, month: 10, day: 21 });
     expect(releaseConflicts(RELEASES, [announced, music, undated])).toEqual([]);
     expect(releaseConflicts(RELEASES, [dayBefore])).toHaveLength(1);
-    expect(releaseConflicts(RELEASES, [dayBefore], new Map([['eve', 'a party the night before']]))).toEqual([]);
+    expect(releaseConflicts(RELEASES, [dayBefore], { eve: 'a party the night before' })).toEqual([]);
   });
 
   it('does not judge a release that is kept off the date pages, but still lets it claim its title', () => {
@@ -113,7 +118,37 @@ describe('assertLedgerAgreesWithStories', () => {
         stories: [story({ slug: 'three-am', title: 'Midnights (3am Edition) surprises fans' })],
       });
     expect(run).toThrow(/story "three-am".*filed on 2022-10-21.*Midnights \(3am Edition\) 2022-10-22/s);
-    expect(run).toThrow(/DIFFERENT_EVENT/);
+    expect(run).toThrow(/supabase\/seed\/releases\/_on-this-day-exceptions\.mjs/);
+    expect(run).not.toThrow(/scripts\/lib/);
+  });
+
+  it('clears a release story one day off the ledger by an exception entry alone', () => {
+    const check = (exceptions?: Record<string, unknown>) => () =>
+      assertLedgerAgreesWithStories({
+        releases: RELEASES,
+        nights: [],
+        stories: [story({ slug: 'eve', title: 'Red: the listening party', year: 2012, month: 10, day: 21 })],
+        exceptions,
+      });
+    expect(check()).toThrow(/story "eve"/);
+    expect(check({})).toThrow(/story "eve"/);
+    expect(check({ eve: 'A listening party the night before the album came out.' })).not.toThrow();
+  });
+
+  it('clears a tour story one day off the ledger the same way', () => {
+    const nights = [{ date: '2010-02-06', tour: 'Fearless Tour', city: 'Sydney', venue: 'Acer Arena' }];
+    const landed = story({ slug: 'landed', title: 'Touching down in Sydney', category: 'tour', year: 2010, month: 2, day: 5 });
+    const check = (exceptions?: Record<string, unknown>) => () => assertLedgerAgreesWithStories({ releases: [], nights, stories: [landed], exceptions });
+    expect(check()).toThrow(/story "landed".*2010-02-05.*Sydney.*2010-02-06/s);
+    expect(check({ landed: 'She landed the day before the first show.' })).not.toThrow();
+  });
+
+  it('does not let an entry with no reason, or one for another story, clear anything', () => {
+    const stories = [story({ slug: 'eve', title: 'Red: the listening party', year: 2012, month: 10, day: 21 })];
+    for (const exceptions of [{ eve: '' }, { eve: '   ' }, { eve: true }, { other: 'A different story.' }]) {
+      expect(() => assertLedgerAgreesWithStories({ releases: RELEASES, nights: [], stories, exceptions })).toThrow(/story "eve"/);
+    }
+    expect([...exceptionMap({ eve: 'why', blank: '' }).keys()]).toEqual(['eve']);
   });
 
   it('passes on the real seeds: no release or tour night contradicts a vault story', async () => {
@@ -121,11 +156,47 @@ describe('assertLedgerAgreesWithStories', () => {
     expect(stories.length).toBeGreaterThan(800);
     const printed = new Map(buildReleases(releaseSeed.releases, dayCheck).map((r) => [r.title, r.date]));
     const releases = releaseSeed.releases.map((r: { title: string }) => ({ title: r.title, date: printed.get(r.title) ?? null }));
-    expect(() => assertLedgerAgreesWithStories({ releases, nights: buildTourNights(tourSeed.tours), stories })).not.toThrow();
+    const nights = buildTourNights(tourSeed.tours);
+    const exceptions = await loadExceptions(path.resolve(__dirname, '../..', EXCEPTIONS_FILE));
+    expect(exceptions).toEqual(seedExceptions);
+    expect(exceptionMap(exceptions).size).toBe(Object.keys(seedExceptions).length);
+    expect(() => assertLedgerAgreesWithStories({ releases, nights, stories, exceptions })).not.toThrow();
+    // Stories that sit a day or three from a release or a show, and are about something else: they pass with no
+    // exception because they are filed as music or a sighting, and would need one if filed as a release or a tour.
+    const nearDate = [
+      'taking-over-times-square-on-good-morning-america-one-day-after-red',
+      'on-kimmel-three-days-after-evermore-how-the-secret-held',
+      'touching-down-in-sydney-for-the-tours-australian-leg',
+    ].map((slug) => stories.find((s) => s.slug === slug));
+    for (const s of nearDate) expect(s?.category, s?.slug).toMatch(/^(music|sighting)$/);
+    expect([...releaseConflicts(releases, nearDate), ...tourConflicts(nights, nearDate)]).toEqual([]);
+    const refiled = [
+      ...releaseConflicts(releases, nearDate.map((s) => ({ ...s, category: 'release' }))),
+      ...tourConflicts(nights, nearDate.map((s) => ({ ...s, category: 'tour' }))),
+    ];
+    expect(refiled.map((c) => c.slug).sort()).toEqual(nearDate.map((s) => s?.slug).sort());
     // The check has something to chew on: release stories do name ledger releases.
     const sameDay = stories.filter(
       (s) => s.category === 'release' && releases.some((r: { title: string; date: string | null }) => r.date === storyDay(s) && words(s.title).includes(words(r.title))),
     );
     expect(sameDay.length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe('the exceptions file', () => {
+  it('is a seed file the loaders skip and a content pull request may change', () => {
+    expect(path.basename(EXCEPTIONS_FILE).startsWith('_')).toBe(true);
+    const lines = readFileSync(path.resolve(__dirname, '../../.github/content-automerge-allowlist.txt'), 'utf8')
+      .split(/\r?\n/)
+      .filter((line) => line && !line.startsWith('#'));
+    const denied = lines.filter((line) => line.startsWith('!')).map((line) => line.slice(1));
+    expect(lines.some((line) => !line.startsWith('!') && EXCEPTIONS_FILE.startsWith(line))).toBe(true);
+    expect(denied.some((prefix) => EXCEPTIONS_FILE.startsWith(prefix))).toBe(false);
+  });
+
+  it('gives a reason in words for every story it clears', () => {
+    for (const [slug, reason] of Object.entries(seedExceptions as Record<string, unknown>)) {
+      expect(typeof reason === 'string' && reason.trim().length > 10, slug).toBe(true);
+    }
   });
 });
