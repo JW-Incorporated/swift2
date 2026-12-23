@@ -12,8 +12,8 @@ Step 2 — filter, still no reasoning:
 - If NEW is empty → reply exactly "Stream 3 radar: no new comments" and STOP. Do not read docs/kevin.md. Do not open any thread. End the run.
 
 Step 3 — ONLY if NEW is non-empty, NOW load Kevin: read docs/kevin.md (Stream 3 › "Stream 3 comment radar" + invariant 7). For each NEW comment, read its thread (`gh issue view <n> --comments` or `gh pr view <n> --comments`) and act per the charter's radar behavior table — SURFACE ONLY, never auto-code:
-- PR review finding (approve / changes-requested / issue list) on an open PR → post or refresh a single pinned `Kevin Review Radar — <today>` issue (label `kevin-radar`; create the label if missing) summarizing the finding, which PR, a direct link, and "needs Wyatt / in-session dev pass" if it is actionable code review.
-- Comment answering an open "decisions needed" item on a phased-plan/triage post → update that plan/triage entry to record the decision and mark it ready-to-build for Wyatt.
+- PR review finding (approve / changes-requested / issue list) on an open PR → post or refresh a single pinned `Kevin Review Radar — <today>` issue (label `kevin-radar`; create the label if missing) summarizing the finding, which PR, a direct link, and "needs Joey / in-session dev pass" if it is actionable code review.
+- Comment answering an open "decisions needed" item on a phased-plan/triage post → update that plan/triage entry to record the decision and mark it ready-to-build.
 - Else → note it under the radar issue.
 Then append the handled comment IDs to the radar issue's `<!-- seen: ... -->` marker.
 
