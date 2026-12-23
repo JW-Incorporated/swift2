@@ -27,6 +27,14 @@ so far".
 
 Stories: 87
 
+## Taylor Swift and Selena Gomez Discuss Future Parenting Plans
+
+- first seen: 2026-12-23 02:16 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Selena Gomez have expressed their desire to raise children together, according to a report by Daily Mail.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16368647/Taylor-Swift-Selena-Gomez-babies-timeline.html
+
 ## Taylor Swift Reacts to Travis Kelce's Performance in Chiefs' Loss
 
 - first seen: 2026-12-23 00:46 UTC | category: relationship | importance: 6
@@ -738,12 +746,3 @@ Stories: 87
 - summary: Parade Magazine lists the 10 best Taylor Swift songs that delve into themes of heartbreak, showcasing both devastating goodbyes and bittersweet memories.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/entertainment/10-best-taylor-swift-songs-about-heartbreak
-
-## Travis Kelce and Taylor Swift Spotted Together Following Comments
-
-- first seen: 2026-12-20 01:47 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Travis Kelce and Taylor Swift were seen together after remarks about pregnancy emerged. The public appearance ignites further interest in their relationship.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/20/taylor-swift-and-travis-kelce-ditch-the-hiding-game-as-couple-enjoys-carefree-rolls-royce-ride-around-kansas-city-video.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-step-005850992.html
