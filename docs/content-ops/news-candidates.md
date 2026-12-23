@@ -27,6 +27,14 @@ so far".
 
 Stories: 89
 
+## Taylor Swift Reportedly Gave Cash Gifts to Stadium Employees
+
+- first seen: 2026-12-23 06:18 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: After the Kansas City Chiefs' loss to the New England Patriots, Taylor Swift is reported to have provided cash gifts to employees at the Chiefs stadium. This gesture was noted in a recent Bleacher Report article.
+- sources:
+  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25548425-taylor-swift-reportedly-gave-cash-gifts-chiefs-stadium-employees-after-loss-vs-patriots
+
 ## Taylor Swift Gifts Christmas Presents to Arrowhead Stadium Announcer Crew
 
 - first seen: 2026-12-23 05:09 UTC | category: business | importance: 5
@@ -38,10 +46,11 @@ Stories: 89
 ## Taylor Swift Donates Cash to Arrowhead Stadium Workers
 
 - first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
+  - [unverified] Yahoo — https://uk.sports.yahoo.com/news/taylor-swift-spreads-christmas-cheer-052638534.html
 
 ## Taylor Swift Donates Cash Gifts to Arrowhead Stadium Crew Workers
 
@@ -754,11 +763,3 @@ Stories: 89
 - summary: A mansion once owned by Taylor Swift during her '1989' era has been sold for nearly double the price she received when she sold it. The transaction was reported quietly, highlighting the property’s increased value.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-former-1989-era-052719592.html
-
-## Insider Predicts Announcement on Taylor Swift and Travis Kelce Baby Rumors in January
-
-- first seen: 2026-12-20 05:48 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: New rumors about Taylor Swift and Travis Kelce expecting a baby have emerged, with an insider suggesting an announcement could be made in January. The speculation has sparked interest among fans and media alike.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/expect-it-to-be-announced-in-january-taylor-swift-and-travis-kelce-baby-rumors-take-new-turn-as-insider-predicts-january-reveal-12488923
