@@ -52,7 +52,11 @@ concurrency:
 
 jobs:
   notify-new:
-    if: github.event_name == 'pull_request_target'
+    # Same repo only. This repo is public and pull_request_target starts for anyone's fork with no approval, so
+    # without this any GitHub user could put their own caption and picture in the owner's approval channel under
+    # our webhook's name, and a ✅ or ❌ there used to make social-approval-poll push the fork's commits into a
+    # branch of this repo (social-approval-poll.mjs refuses a fork too). Pinned by social-approval-fork-guard.test.ts.
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -189,7 +193,8 @@ jobs:
           # same population auto-merge-content.yml's SOCIAL APPROVAL GATE
           # declines. `gh pr list` alone can't filter by changed path, so
           # each candidate's files are checked individually below.
-          OPEN=$(gh pr list --repo "$REPO" --base main --state open --limit 200 --json number,url,headRefOid,headRefName --jq '.[] | [.number, .url, .headRefOid, .headRefName] | @tsv')
+          # Never a fork's PR: same rule as notify-new above.
+          OPEN=$(gh pr list --repo "$REPO" --base main --state open --limit 200 --json number,url,headRefOid,headRefName,isCrossRepository --jq '.[] | select(.isCrossRepository == false) | [.number, .url, .headRefOid, .headRefName] | @tsv')
           if [ -n "$ONLY_PR" ]; then
             OPEN=$(awk -F '\t' -v pr="$ONLY_PR" '$1 == pr' <<<"$OPEN")
             [ -n "$OPEN" ] || { echo "::error::no open PR with that number against main" >&2; exit 1; }

@@ -65,7 +65,7 @@ describe('social-video-render.yml', () => {
   it('uses the existing PAT by name on the PR step only, and never arms auto-merge', () => {
     const secrets = code.split('\n').filter((line) => line.includes('secrets.'));
     expect(secrets).toEqual(['          token: ${{ secrets.SOCIAL_POSTER_PAT }}']);
-    expect(code).toContain('uses: peter-evans/create-pull-request@v8');
+    expect(code).toMatch(/uses: peter-evans\/create-pull-request@[0-9a-f]{40} # v8\./); // a commit, never a tag (check-workflow-security.mjs)
     expect(code).not.toMatch(/gh pr merge|auto-merge|automerge/);
     expect(code).not.toMatch(/post-queue|delete-media|social-poster/);
   });

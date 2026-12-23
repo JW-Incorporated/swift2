@@ -62,6 +62,7 @@
     "check:workflow-deps": "node scripts/check-workflow-deps.mjs",
     "check:workflow-entries": "node scripts/check-workflow-entries.mjs",
     "check:time-bombs": "node scripts/check-time-bombs.mjs",
+    "check:workflow-security": "node scripts/check-workflow-security.mjs",
     "check:doc-drift": "node scripts/check-doc-drift.mjs",
     "check:migrations-rerun": "node scripts/check-migrations-rerun.mjs",
     "ops:turn-ledger": "node scripts/routines/turn-ledger.mjs",

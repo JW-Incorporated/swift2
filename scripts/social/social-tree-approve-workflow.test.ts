@@ -113,7 +113,8 @@ describe('social-tree-approve.yml', () => {
 
 describe('social-approval-notify.yml — H4: tree/draft/* PRs KEEP their ✅ prompt for now', () => {
   it('notify-new has no tree/draft skip', () => {
-    expect(notify).toContain("    if: github.event_name == 'pull_request_target'\n");
+    // The only condition besides the event is "the head is in this repo" (no fork: social-approval-fork-guard.test.ts).
+    expect(notify).toContain("    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository\n");
     expect(notify).not.toMatch(/startsWith\(github\.event\.pull_request\.head\.ref/);
   });
 
