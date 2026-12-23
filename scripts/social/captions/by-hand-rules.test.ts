@@ -3,11 +3,14 @@
 // this guard got eight rewrites past it ("the song about travis", "harry and taylor", a quoted lyric, ...). Each of
 // them is refused below, and a set of good rewrites is accepted beside them, so the guard is not one that refuses
 // everything.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { numbersIn } from '../lib/carousel-words.mjs';
+import { ownerOnlyProof } from '../lib/owner-only-proof.mjs';
+import { readSources } from '../lib/reel-judge.mjs';
 import { RELATIONSHIPS } from '../../../supabase/seed/lenses/relationships.mjs';
-import { byHandFindings } from './by-hand.mjs';
-import { EVERYDAY, PRIVATE } from './by-hand-rules.mjs';
+import { byHandFindings, linksOf, splitEnding } from './by-hand.mjs';
+import { EVERYDAY, PRIVATE, proseOf } from './by-hand-rules.mjs';
 
 describe('the code checks on a rewritten lead', () => {
   const item = { reelId: 'x', mediaKind: 'reel', body: 'six years with joe alwyn.\n\nlonglivets.com/blank-spaces\n\n#taylorswift', critique: {}, onScreenText: ['2016 to 2023', 'Joe Alwyn', 'Blank Spaces'] };
@@ -42,7 +45,7 @@ describe('the code checks on a rewritten lead', () => {
     ['a number spelled out', 'seven years with joe alwyn', /the number 7 is in none/],
     ['a month the sources do not give', 'they met in november 2016', /"november" is a date/],
     ['"about him"', 'the lover era was really all about him', /"about him" says what or whom/],
-    ['a song written for somebody', 'six years and she wrote the whole album for him', /"wrote the whole album for" speaks of/],
+    ['a song written for somebody', 'six years and she wrote the whole album for him', /"wrote the whole album for him" speaks of/],
     ['whom a song is about, by a detour', 'six years with joe alwyn. the song about this one is so good', /"song about" speaks of/],
     ['how it ended', 'six years, then it all fell apart', /"fell apart" speaks of/],
     ['an ex', 'so who was the ex before these six years', /"ex" speaks of/],
@@ -91,6 +94,45 @@ describe('the code checks on a rewritten lead', () => {
     const onScreen = { ...item, onScreenText: [...item.onScreenText, 'Next: Travis Kelce'] };
     expect(await byHandFindings(onScreen as never, 'six years with joe alwyn, then travis kelce', { ending: 'longlivets.com/blank-spaces\n\n#taylorswift', allowed, around: {}, check: async () => [], file: 'x.json' } as never)).toEqual([]);
   });
+
+  // What the second review asked to let through, each beside the thing it must not open the door to.
+  describe('what the sources may carry in, and what stays out', () => {
+    const told = (lead: string, extra = '') => {
+      const more = `${reference} ${extra}`;
+      return byHandFindings(item as never, lead, { ending: 'longlivets.com/blank-spaces\n\n#taylorswift', allowed: { numbers: new Set(numbersIn(`${item.onScreenText.join('\n')}\n${more}\nsix`)), reference: more }, around: {}, check: async () => [], file: 'x.json' } as never) as Promise<string[]>;
+    };
+    const cases: Array<[string, string, string, RegExp | null]> = [
+      ['the series by its name, in front of "timeline"', 'six years on our blank spaces timeline', '', null],
+      ['the series by its name, as hers', "six years on taylor's blank spaces page", '', null],
+      ['but not as stretches that are hers', 'six years, and her blank spaces got shorter', '', /"her blank spaces got" treats a blank space as a stretch/],
+      ['a word all in capitals, when the small word is fine', 'SIX years with joe alwyn. six!!', '', null],
+      ['but no name in capitals', 'six years with joe alwyn, then TRAVIS', '', /names "travis"/],
+      ['"twice" when the sources count two', 'six years with joe alwyn, and it won twice', 'It won two awards that night.', null],
+      ['but not when they count nothing of the kind', 'six years with joe alwyn, and it won twice', 'It won awards that night.', /"twice" is a date, a length or a count/],
+      ['thinking about a song the sources file here', 'six years, and i think about cruel summer a lot', '', null],
+      ['thinking about a number', 'six years with joe alwyn and i still think about that number', '', null],
+      ['but never thinking about a person', 'six years, and i think about joe alwyn a lot', '', /"about joe alwyn" says what or whom/],
+      ['nor about him', 'six years, and i still think about him', '', /"about him" says what or whom/],
+      ['nor what a song is about, behind "i think"', "six years, and i think it's about that night", '', /"about that night" says what or whom/],
+      ['a count of places the sources give as a range', 'six years, and it outsold the next 106 albums', 'It outsold the Nos. 2 through 107 albums combined.', null],
+      ['but no count from a range of years', 'seven years with joe alwyn', '', /the number 7 is in none/],
+      ['an award show the sources name', 'six years with joe alwyn, and then the acms', 'She sang at the ACMs in 2007.', null],
+      ['but not an award show they do not name', 'six years with joe alwyn, and then the acms', '', /names "acms"/],
+      ['what somebody said, word for word in the sources', 'six years, and she said "hi, i\'m taylor." the nerve', 'She walked up and said "Hi, I\'m Taylor"; he shook her hand.', null],
+      ['a song written for a show', 'six years, and she wrote it alone for her talent show', '', null],
+      ['but not for a person', 'six years, and she wrote it alone for joe alwyn', '', /"wrote it alone for joe" speaks of/],
+      ['a break-up behind a dash that is no hyphen', 'six years with joe alwyn, before the break\u2011up', '', /"break-up" speaks of/],
+      ['a break-up behind a character nobody sees', 'six years with joe alwyn, before the break\u00adup', '', /"breakup" speaks of/],
+      ['an ordinary word the archive only has in a title', 'six years with joe alwyn, which i had totally forgotten', '', null],
+    ];
+    for (const [what, lead, extra, finding] of cases) {
+      it(`${finding ? 'refuses' : 'accepts'} ${what}`, async () => {
+        const findings = await told(lead, extra);
+        if (finding) expect(findings.join(' ; ')).toMatch(finding);
+        else expect({ lead, findings }).toEqual({ lead, findings: [] });
+      });
+    }
+  });
 });
 
 // everyday-words.mjs lets a word into a rewrite that the piece does not have. A name there would let that person in.
@@ -102,4 +144,31 @@ describe('the list of everyday words', () => {
     expect([...EVERYDAY].filter((w) => !/^[a-z']+$/.test(w))).toEqual([]);
     for (const name of ['will', 'mark', 'grace', 'rose', 'jack', 'drew', 'max', 'hope', 'faith', 'joy', 'dean', 'chase', 'miles', 'frank', 'bill', 'april', 'june', 'august']) expect(EVERYDAY.has(name), name).toBe(false);
   });
+});
+
+// The eleven series captions that were approved and staged (social/scheduled on 2026-12-23), kept here as they stood.
+// The second review of this guard found that it refused six of them as new words and four of them even against
+// themselves: a guard that refuses approved captions spends a held reel's two tries on good rewrites. Each must pass
+// both ways, with the sources read as the rewrite step reads them (the stored stories and the chapter's own text).
+describe('the series captions that were approved', () => {
+  type Approved = { reelId: string; mediaKind: string; body: string; onScreenText: string[]; sources: string[] };
+  const approved = JSON.parse(readFileSync(new URL('./approved-series-captions.fixture.json', import.meta.url), 'utf8')) as Approved[];
+
+  it('are all eleven', () => {
+    expect(approved.map(({ reelId }) => reelId.replace(/^blank-spaces-|-\d{4}-\d{2}-\d{2}$/g, ''))).toEqual(['rel-alwyn', 'rel-gyllenhaal', 'rel-harris', 'rel-jonas', 'rel-kelce', 'rel-styles', 'single-2010', 'single-2011', 'single-2013', 'single-2023', 'single-early']);
+  });
+
+  for (const item of approved) {
+    it(`accepts ${item.reelId}: against itself, and as new words for the same film`, async () => {
+      const reference = [await readSources(item.sources), ownerOnlyProof(item as never)].filter(Boolean).join('\n\n');
+      const allowed = { numbers: new Set(numbersIn(proseOf([item.onScreenText.join('\n'), reference].join('\n')))), reference };
+      const { lead, ending } = splitEnding(item.body);
+      const more = { ending, allowed, around: {}, check: async () => [], file: `${item.reelId}.json` } as never;
+      // Every word is already in the piece: the only thing to say is that nothing changed.
+      expect(await byHandFindings(item as never, lead, more)).toEqual(['rewrite: the caption came back unchanged.']);
+      // As new words: the old lead held nothing but the same links, so nothing comes from it.
+      const before = { ...item, body: `${linksOf(lead).map((link: string) => `on ${link}`).join(' ') || 'see it'}\n\nplain words stand here\n\n${ending}` };
+      expect(await byHandFindings(before as never, lead, more)).toEqual([]);
+    });
+  }
 });
