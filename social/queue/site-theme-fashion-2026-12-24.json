@@ -130,5 +130,32 @@
     "tries": 1,
     "bodyHash": "sha256:8b0e19509beb389c72ead5bbc08d05990b8721bbc6699a08f9f403449293c29b"
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T20:23:47.042Z",
+      "bodyHash": "sha256:5f65cf95931e74228ed2f24f3b2c4a3fac72db0ba6011dbc7828353f9d44a7ac",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the Eras Tour film premiere, the blue Oscar de la Renta gown or Beyoncé. The past posts ar…",
+          "engaging": "Fans love the Taylor and Beyoncé premiere reunion and the blue floral gown, and saying the dress was the best part of a…",
+          "voice": "It's lowercase, opinionated and focused on a specific outfit, which reads like a real fan. The phrase \"the one reason i…"
+        }
+      },
+      "sig": "502d7f3f016853f3ece70521bad357f7f1d41e6fd84ca6d1ab47627a99ddced7"
+    }
+  }
 }
