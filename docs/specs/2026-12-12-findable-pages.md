@@ -191,7 +191,7 @@ Every findable page has a self-referencing canonical. Query links (`/?era=`, `/?
 
 One JSON-LD block per page, from authored data only, through the single `JsonLd` component (the reviewed sink in `apps/web/lib/no-html-sink.test.ts`), with the request nonce.
 
-Era page: `CollectionPage` (`about` a `MusicAlbum` by Taylor Swift, `isPartOf` the `WebSite`) and a `BreadcrumbList`. Story page: `Article` with `headline` (labelled per §5.2), `datePublished` and `dateModified` only when the moment has a `publishedOn` (the event date is not a publication date), `image` when an established moment has a real photo, `author` as the Long Live `Organization`, `isPartOf` and a `BreadcrumbList`. No `NewsArticle`, no ratings.
+Era page: `CollectionPage` (`about` a `MusicAlbum` by Taylor Swift, `isPartOf` the `WebSite`) and a `BreadcrumbList`. Story page: `Article` with `headline` (labelled per §5.2), `datePublished` and `dateModified` only when the moment has a `publishedOn` (the event date is not a publication date), `image` when an established moment has a real photo, `author` as the Long Live `Organization`, `isPartOf` and a `BreadcrumbList`. No `NewsArticle`, no ratings. Blank Spaces (2026-12-23): `CollectionPage`, `about` Taylor Swift as a `Person`, and the `BreadcrumbList` the page prints; nobody on the timeline is listed as a person. Site-wide, from the root layout: `WebSite` and `Organization`, whose `sameAs` is the footer's own social links (`SITE_JSON_LD` in `lib/longlive/home-meta.ts`).
 
 ### 6.3 Share images
 
