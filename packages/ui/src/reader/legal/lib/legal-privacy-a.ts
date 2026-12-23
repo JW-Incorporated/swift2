@@ -153,18 +153,19 @@ export const PRIVACY_SECTIONS_A: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: "The site sets no cookies of its own, except the one described in the Clownbot section above, and only once that feature's memory system is switched on. It does keep two small entries in your browser's local storage (in the app, a small file on your device instead). We never receive them and never send them to anyone else; in the app, your phone's own iCloud or Google backup may include that file:",
+        text: "The site sets no cookies of its own, except the one described in the Clownbot section above, and only once that feature's memory system is switched on. It does keep a few small entries in your browser's local storage (in the app, a small file on your device instead). We never receive them and never send them to anyone else; in the app, your phone's own iCloud or Google backup may include that file:",
       },
       {
         kind: 'list',
         items: [
           'A record of what you have explored — the moments you have opened, the Easter eggs you have read, the clue trails you have started, and anything you have favourited — so your progress and favourites are still there when you come back.',
           'A flag remembering that you have already seen the swipe-between-songs hint on a song page, so it is not shown to you twice.',
+          'On the website, the daily game (Long Story Short): your board for the day and your record (days played, days solved and your streak), so the game is where you left it and your streak carries on.',
         ],
       },
       {
         kind: 'p',
-        text: "Clearing your browser's site data for this site (or, in the app, clearing the app's data) erases both on that device, which resets your progress and your favourites; a copy in your own phone backup, if any, is yours to manage. Nothing else is affected, because we hold no copy.",
+        text: "Clearing your browser's site data for this site (or, in the app, clearing the app's data) erases all of them on that device, which resets your progress, your favourites and your game record; a copy in your own phone backup, if any, is yours to manage. Nothing else is affected, because we hold no copy.",
       },
     ],
   },
