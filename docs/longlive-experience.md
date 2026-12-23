@@ -669,7 +669,8 @@ Rules that must survive edits:
   `docs/specs/2026-12-23-daily-game.md`): five vault moments to put in date
   order. Its words are server HTML; the board (`components/daily/DailyGame.tsx`)
   is the one client component, and it is the only page here that keeps state
-  (one localStorage key). Story, era and Blank Spaces pages each carry one
+  (one localStorage key). The page is sent sealed days, never an answer
+  (`lib/longlive/daily-game-seal.ts`). Story, era and Blank Spaces pages each carry one
   `DailyGameInvite` card; it prints nothing of the day's puzzle.
 - **The indexing floor is `isIndexableStory`** (a source and 250 characters).
   Below it a page is `noindex, follow` and out of the sitemap; nothing else on
