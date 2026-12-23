@@ -1,0 +1,78 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-3614962b3be7",
+  "media": [
+    "/social/library/photos/press-3614962b3be7.jpg"
+  ],
+  "mediaCredit": "via Deccan Chronicle",
+  "mediaSource": "https://www.deccanchronicle.com/entertainment/hollywood/taylor-swift-set-to-return-to-cma-awards-stage-as-performer-after-13-years-2004293",
+  "altText": [
+    "Taylor Swift singing into a blue jeweled microphone with her hair swinging out behind her and one hand held open, in a blue and gold sequined bodysuit and a gold chain necklace, against a dark stage."
+  ],
+  "scheduledAt": "2026-12-23T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:arrowhead-crew-christmas-gifts-2026-12-23",
+  "body": "a whole announcer crew at Arrowhead got Christmas cash from Taylor after the Patriots game and i'm so happy for them 🥹 she thanked them for their work all season, per People. (pic is from the Eras Tour, not monday) https://www.longlivets.com/?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8051: after the Chiefs vs. Patriots Monday Night Football game at Arrowhead Stadium (Mon Dec 21, 2026), Taylor gave the announcer-booth crew Christmas cash gifts. Sources read: Bleacher Report (Dec 22, 2026, citing People: cash gifts to crew workers in the announcer's booth after the 23-20 loss, she thanked the workers for their efforts throughout the season) and Complex (People reported she was observed handing out presents; a venue worker shared a colleague's text that she \"blessed the crew with some Christmas gifts\"). The dollar amount is left out (sources disagree on what \"$800 bills\" means). Photo is an Eras Tour stage shot, not from this game. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Opens on the fan's warmth, then the one checkable detail: Monday's Chiefs-Patriots game, the Arrowhead announcer booth, gifts and a thank-you for the season, attributed to People. No amount, since the sources disagree on it.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T15:55:11.852Z",
+      "bodyHash": "sha256:be353c2453481d7bb4aed9f9f154c835dd30ef38bf40f5c66b67340ef9eb4ef6",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Taylor giving Christmas cash to the Arrowhead announcer crew. The past posts are about Ran…",
+          "engaging": "Fans love a generous Taylor story, and this one is timely for Christmas and NFL season. Most fans would like or share i…",
+          "voice": "It's lowercase and warm, with the 🥹 and \"i'm so happy for them\", and the honest photo note feels fan-like. It's a litt…"
+        }
+      },
+      "sig": "26a5d0b67fc36c3d9473ac2f68ab9b83788d27d5ea3852520a208ffbf5cd7ae2"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-23T20:02:48.248Z",
+    "pr": 8054,
+    "message": "social-tree-approve run 51425697229",
+    "contentHash": "sha256:9f52c531b71bfb1076ec00d34594c82148a2143fdace45a06c7ef46bb4077852",
+    "mediaDigest": "sha256:3a315554cf69c15272f86d5e7beb7706e7b07c5fbab106c934529965b6be1a82",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:8687094fe0cbc49ef43a1379393165879ef7208b490d254c806ace5052923432",
+    "sig": "hmac-sha256:2b0903a42d4c1c4a96f81bdde1bbb44c0c79fe4bd315dd7c31cec25758d064b0"
+  },
+  "postedAt": "2026-12-23T21:19:55.566Z",
+  "platformPostId": "2135847975431635237",
+  "url": "https://x.com/longlivetscom/status/2135847975431635237"
+}
