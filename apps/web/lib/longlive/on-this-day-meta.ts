@@ -115,7 +115,8 @@ const crumb = (position: number, name: string, path: string) => ({
 /** schema.org data for a date page: the page, its breadcrumb trail and the stories it lists. */
 export function dayPageJsonLd(model: DayPageModel, meta: DayPageMeta): Record<string, unknown> {
   const url = `${CANONICAL_ORIGIN}${meta.path}`;
-  const moments = model.years.flatMap((row) => row.moments);
+  // Search data gets the same rule as the description: a headline that quotes anything stays on the page only.
+  const moments = model.years.flatMap((row) => row.moments).filter((moment) => !QUOTED.test(moment.title));
   return {
     '@context': 'https://schema.org',
     '@graph': [

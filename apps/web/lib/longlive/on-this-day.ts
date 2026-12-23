@@ -127,8 +127,12 @@ const entriesOf = (b: DayBucket) => b.moments.length + b.nights.length + b.relea
 const WEIGHT = { defining: 2, notable: 1 } as const;
 const weight = (m: DayMoment) => (m.significance ? WEIGHT[m.significance] : 0);
 
-/** A date page is indexed from this many entries up, and only with a sourced moment among them. */
-export const MIN_INDEXABLE_ENTRIES = 3;
+/**
+ * A date page is indexed from this many vault stories up. Tour nights and
+ * releases are on the page but do not count: a page that is one ledger row
+ * and nothing to read is thin, however many rows it has.
+ */
+export const MIN_INDEXABLE_STORIES = 2;
 
 export function dayCount(day: DayRef): DayCount {
   return { day, entries: entriesOf(INDEX.get(day.slug) as DayBucket) };
@@ -184,7 +188,7 @@ export function dayPageModel(day: DayRef): DayPageModel {
     previous: shiftDay(day, -1),
     next: shiftDay(day, 1),
     nearest: entryCount > 0 ? {} : { before: nearestWith(day, -1), after: nearestWith(day, 1) },
-    indexable: entryCount >= MIN_INDEXABLE_ENTRIES && bucket.moments.length > 0,
+    indexable: bucket.moments.length >= MIN_INDEXABLE_STORIES,
   };
 }
 

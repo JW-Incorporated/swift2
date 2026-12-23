@@ -87,6 +87,15 @@ describe('YourDayPanel', () => {
     expect(panel().getByText(/Taylor has not been your age yet\./)).toBeInTheDocument();
   });
 
+  it('never gives the year field a name, in either form, so no request can carry it', () => {
+    mount('june-14');
+    expect(panel().getByLabelText('Birth year (optional)')).not.toHaveAttribute('name');
+    cleanup();
+    store({ month: 3, day: 2 });
+    mount('march-2');
+    expect(panel().getByLabelText('Birth year (optional)')).not.toHaveAttribute('name');
+  });
+
   it('ignores a year that is not one, or is in the future', () => {
     mount('june-14');
     fireEvent.change(panel().getByLabelText('Birth year (optional)'), { target: { value: '2099' } });

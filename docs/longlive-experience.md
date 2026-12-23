@@ -669,8 +669,10 @@ Rules that must survive edits:
 - **`/on-this-day` and `/on-this-day/<month>-<day>`** file the vault by calendar
   date (`docs/specs/2026-12-23-on-this-day.md`): every day-dated story, tour
   night and release of a date, in any year. A story known only to the month is
-  never placed on a date (`momentDay`). A date page is indexed from three
-  entries up with at least one story (`MIN_INDEXABLE_ENTRIES`). A visitor can
+  never placed on a date (`momentDay`). A date page is indexed from two
+  stories up; tour nights and releases do not count (`MIN_INDEXABLE_STORIES`).
+  The ledger build fails when a release or tour date contradicts a vault story
+  about the same event (`scripts/lib/on-this-day-guard.mjs`). A visitor can
   save a birthday: it stays in `localStorage`, and the two personal facts (the
   era they were born in, the era Taylor was in at their age) are worked out in
   the browser from the era start dates. Every day-dated story page links to

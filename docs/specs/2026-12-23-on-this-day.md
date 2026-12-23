@@ -51,15 +51,15 @@ So the bet has to work with no followers, add addresses a search engine can rank
 
 ## 5. Rules
 
-- Confirmed vault data only. Moments come from `supabase/seed/content/**`, tour nights from `supabase/seed/tours/tours.mjs`, releases from `supabase/seed/releases/releases.mjs`. A moment known only to the month is never placed on a date.
-- No lyrics, no pictures of Taylor, labelled fan-made, never in her voice. A date page prints a moment's summary only when the summary quotes nothing (`QUOTED`): a quoted line may be a lyric, and these pages put no lyric on a new address. Such a moment keeps its headline and its link. A headline that quotes a line is never used in a search description.
-- The birthday never leaves the browser. It is stored in `localStorage`, and the page says so.
+- Confirmed vault data only. Moments come from `supabase/seed/content/**`, tour nights from `supabase/seed/tours/tours.mjs`, releases from `supabase/seed/releases/releases.mjs`. A moment known only to the month is never placed on a date. How the ledger dates are checked is §11.
+- No lyrics, no pictures of Taylor, labelled fan-made, never in her voice. A date page prints a moment's summary only when the summary quotes nothing (`QUOTED`): a quoted line may be a lyric, and these pages put no lyric on a new address. Such a moment keeps its headline and its link. A headline that quotes a line is never used in a search description or in the page's structured data (JSON-LD).
+- The birthday never leaves the browser. It is stored in `localStorage`, and the page says so. The birth-year fields have no `name`, so a form that falls back to a plain submit has no year to send.
 - No model call and no database read. Pages render from baked data, like the era pages.
 - The reader at `/` is not changed. It gains one footer link.
 
 ## 6. Indexing
 
-- A date page is indexable, and listed in the sitemap, when it holds at least three entries (moments, tour nights and releases together) and at least one moment. Thinner pages render `noindex, follow`.
+- A date page is indexable, and listed in the sitemap, when it holds at least two vault stories (`MIN_INDEXABLE_STORIES`). Tour nights and releases are printed but do not count toward the bar: a page of ledger rows with nothing to read is thin. Thinner pages render `noindex, follow`. (Review of 2026-12-23 raised this from "three entries with at least one story".)
 - The hub is indexable. Titles are unique: "<Month> <day> in Taylor Swift history — Long Live".
 - Story pages link to their date page, which gives each date page inbound links from the stories it lists.
 
@@ -84,6 +84,9 @@ So the bet has to work with no followers, add addresses a search engine can rank
 | `apps/web/lib/longlive/on-this-day.ts` | Page models, metadata, structured data, indexing floor |
 | `apps/web/lib/longlive/your-day.ts` | The born-in and at-your-age facts. Pure, clock injected |
 | `apps/web/lib/longlive/on-this-day-ledger.generated.ts` | Tour nights and releases by date, written at build time by `scripts/sync-longlive-on-this-day.mjs` |
+| `scripts/lib/on-this-day-guard.mjs` | The build check of §11: ledger dates against the vault's own stories |
+| `supabase/seed/releases/_day-check.mjs` | The day of each release, the source that states it, and the two days no source settles (§11) |
+| `supabase/seed/releases/releases.mjs`, `supabase/seed/tracks/midnights.mjs`, `scripts/lib/surface-media-legacy.mjs` | The 3am Edition corrected to October 21, 2022 in the release row and its seven tracks; the row gains media, so its text-only pin is removed |
 | `apps/web/app/on-this-day/page.tsx`, `apps/web/app/on-this-day/[day]/page.tsx` | The two routes |
 | `apps/web/components/findable/OnThisDayHub.tsx`, `OnThisDayPage.tsx`, `YourDayPanel.tsx`, `BirthdayPicker.tsx` | The pages and the two client islands |
 | `apps/web/app/api/og/route.tsx` | `?day=` preview card |
@@ -98,6 +101,19 @@ So the bet has to work with no followers, add addresses a search engine can rank
 
 ## 10. Not in this change
 
+- Napster Live and Lover (Live from Paris) on a date page: see §11.
+
 - The `on-this-day` reel format and the `on_this_day` push notification still link to the reader. Pointing them at the date page is a one-line follow-up for the owners of those lanes.
 - An embeddable "today" widget.
 - An email or push reminder on the fan's birthday.
+
+## 11. Where the ledger dates come from, and how they are checked
+
+A date page states a day as fact, so a wrong day in the seed becomes a wrong page. Review of 2026-12-23 found one: the seed dated Midnights (3am Edition) October 22, 2022, while it came out at 3 a.m. Eastern on October 21 and the vault's own story about it says so.
+
+- **Releases.** Every release day was re-checked on 2026-12-23 against press, the label or the store that sold it, not Wikipedia alone. The result is `supabase/seed/releases/_day-check.mjs`: per release, the day, the source that states it and what that page says. A date page prints a release only from there and cites that source. A release with no entry is not printed, and the build stops when an entry and the seed's `releaseDate` disagree, so a date cannot change without being checked again. (It is a file beside the seed, not new fields on the rows, because the media rule pins the text-only release rows by hash: an edited row must gain media. The one row that had to change, the 3am Edition, gained the official video of its opening track.)
+- **Days no source settles.** An entry marked `unconfirmed` (the reason, in words) keeps a release off the date pages. Two carry it: Napster Live (only the Wikipedia discography gives a day; the listing it cites does not) and Lover (Live from Paris) (Billboard reports the vinyl going on sale February 13, 2023; Wikipedia dates the release February 14).
+- **Tour nights.** The per-city ledger was copied from each tour's Wikipedia "Tour dates" table, so a night cites that table. The tours' press sources are about staging and gross, not single nights, and are not cited for a night. On 2026-12-23 all 594 nights matched the current tables by date, city and venue, and a random sample of 22 was checked against press, the promoter or trade itineraries.
+- **The build check** (`scripts/lib/on-this-day-guard.mjs`, run by the ledger script in `prebuild`). The build stops when the ledger and a vault story date one event two ways. It is exact about what that means: a story filed as a release whose title names the release, within three days of the ledger date but not on it; or a story filed as a tour story whose title names a city or venue the tour played within two days, when the tour has no night there on the story's day. A story inside the window that is truly another event is listed in `DIFFERENT_EVENT` with the reason.
+- **What the check cannot see.** A story that does not name the release or city in its title, a story filed under another category, and a day that both the seed and its source get wrong. Those stay with the source check above; a new release or tour needs the same check when it is added.
+

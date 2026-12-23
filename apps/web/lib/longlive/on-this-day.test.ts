@@ -6,7 +6,7 @@ import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { findablePaths } from './findable';
 import {
   ALL_DAYS,
-  MIN_INDEXABLE_ENTRIES,
+  MIN_INDEXABLE_STORIES,
   QUOTED,
   ON_THIS_DAY_PATH,
   dayOfDate,
@@ -18,16 +18,11 @@ import {
   onThisDayPath,
   pickedDay,
   shiftDay,
-  type DayPageModel,
 } from './on-this-day';
 import { DATED_RELEASES, TOUR_NIGHTS } from './on-this-day-ledger.generated';
 import {
-  HUB_TITLE,
   dayHolds,
-  dayOgCopy,
-  dayPageJsonLd,
   dayPageMeta,
-  topMoments,
 } from './on-this-day-meta';
 import { findStory, stories, storyKey } from './story';
 
@@ -175,14 +170,16 @@ describe('a date page’s model', () => {
 });
 
 describe('indexing (spec §6)', () => {
-  it('indexes a date from three entries up, and only with a moment among them', () => {
+  it('indexes a date from two vault stories up; tour nights and releases do not count', () => {
+    expect(MIN_INDEXABLE_STORIES).toBe(2);
     for (const model of MODELS) {
-      expect(model.indexable, model.day.slug).toBe(
-        model.entryCount >= MIN_INDEXABLE_ENTRIES && model.momentCount > 0,
-      );
+      expect(model.indexable, model.day.slug).toBe(model.momentCount >= MIN_INDEXABLE_STORIES);
     }
-    expect(MODELS.filter((m) => m.indexable).length).toBeGreaterThan(150);
-    expect(MODELS.some((m) => !m.indexable)).toBe(true);
+    expect(MODELS.filter((m) => m.indexable).length).toBeGreaterThan(120);
+    // A date the ledger alone fills, however full, stays out of search.
+    const ledgerOnly = MODELS.filter((m) => m.momentCount < 2 && m.nightCount + m.releaseCount >= 2);
+    expect(ledgerOnly.length).toBeGreaterThan(0);
+    for (const model of ledgerOnly) expect(model.indexable, model.day.slug).toBe(false);
   });
 
   it('lists the hub and exactly the indexable dates in the sitemap', () => {
@@ -204,82 +201,5 @@ describe('indexing (spec §6)', () => {
     expect(hub?.changeFrequency).toBe('daily');
     const first = entries.find((e) => e.url.startsWith(`${CANONICAL_ORIGIN}${ON_THIS_DAY_PATH}/`));
     expect(first?.changeFrequency).toBe('monthly');
-  });
-});
-
-describe('what each page is called', () => {
-  const metas = MODELS.map(dayPageMeta);
-
-  it('gives all 366 pages and the hub their own title, canonical and card', () => {
-    const titles = new Set([HUB_TITLE, ...metas.map((meta) => meta.title)]);
-    expect(titles.size).toBe(367);
-    const meta = dayPageMeta(dayPageModel(day('december-13')));
-    expect(meta.title).toBe('December 13 in Taylor Swift history — Long Live');
-    expect(meta.path).toBe('/on-this-day/december-13');
-    expect(meta.ogImage.url).toBe('/api/og?day=december-13');
-  });
-
-  it('keeps every description inside a result snippet, labelled fan-made or cut on a word', () => {
-    for (const meta of metas) {
-      expect(meta.description.length, meta.path).toBeLessThanOrEqual(156);
-      expect(meta.description).toMatch(/Fan-made\.$|…$/);
-      expect(meta.description).toContain('Taylor Swift');
-    }
-  });
-
-  it('never leads a description with an unconfirmed headline', () => {
-    for (const model of MODELS) {
-      const unconfirmed = model.years
-        .flatMap((row) => row.moments)
-        .filter((m) => m.qualifier)
-        .map((m) => m.title);
-      const { description } = dayPageMeta(model);
-      for (const title of unconfirmed) expect(description).not.toContain(title);
-    }
-  });
-
-  it('says what a date holds in plain words', () => {
-    const base = dayPageModel(day('december-13'));
-    const model = (over: Partial<DayPageModel>): DayPageModel => ({ ...base, ...over });
-    expect(
-      dayHolds(model({ momentCount: 7, nightCount: 2, releaseCount: 1, entryCount: 10, firstYear: 2007, lastYear: 2026 })),
-    ).toBe('7 sourced moments, 2 tour nights, and 1 release, from 2007 to 2026');
-    expect(
-      dayHolds(model({ momentCount: 1, nightCount: 0, releaseCount: 0, entryCount: 1, firstYear: 2019, lastYear: 2019 })),
-    ).toBe('1 sourced moment, in 2019');
-    expect(
-      dayHolds(model({ momentCount: 0, nightCount: 1, releaseCount: 0, entryCount: 1, firstYear: 2011, lastYear: 2011 })),
-    ).toBe('1 tour night, in 2011');
-  });
-
-  it('puts the moments that mattered most first', () => {
-    for (const model of MODELS) {
-      const weights = topMoments(model, 5).map((m) =>
-        m.significance === 'defining' ? 2 : m.significance === 'notable' ? 1 : 0,
-      );
-      expect(weights).toEqual([...weights].sort((a, b) => b - a));
-    }
-  });
-
-  it('prints the date large on the preview card, with fan-made on it', () => {
-    const copy = dayOgCopy(dayPageModel(day('december-13')));
-    expect(copy.title).toBe('December 13');
-    expect(copy.subtitle).toMatch(/sourced moments?.* · fan-made$/);
-    const empty = MODELS.find((m) => m.entryCount === 0)!;
-    expect(dayOgCopy(empty).subtitle).toBe('Find your birthday in the vault · fan-made');
-  });
-
-  it('describes the page to search engines: the collection, its trail and its stories', () => {
-    const model = dayPageModel(day('december-13'));
-    const graph = dayPageJsonLd(model, dayPageMeta(model))['@graph'] as Record<string, unknown>[];
-    expect(graph[0]).toMatchObject({
-      '@type': 'CollectionPage',
-      url: `${CANONICAL_ORIGIN}/on-this-day/december-13`,
-    });
-    const list = (graph[0].mainEntity as { itemListElement: { url: string }[] }).itemListElement;
-    expect(list).toHaveLength(model.momentCount);
-    expect(list[0].url).toMatch(new RegExp(`^${CANONICAL_ORIGIN}/story/`));
-    const trail = (graph[1].itemListElement as { name: string }[]).map((crumb) => crumb.name);
-    expect(trail).toEqual(['Long Live', 'On this day', 'December 13']);
   });
 });

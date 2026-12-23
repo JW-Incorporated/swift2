@@ -33,11 +33,14 @@ const soft = 'text-sm leading-relaxed text-[color:var(--era-ink-soft)]';
 const quiet = `rounded-sm text-sm underline underline-offset-4 text-[color:var(--era-ink-soft)] hover:text-[color:var(--era-ink)] ${focusRing}`;
 const field = `h-12 w-28 rounded-full border border-[color:var(--era-line)] bg-transparent px-4 text-base ${focusRing}`;
 
+const YEAR_FIELD_ID = 'your-day-year';
+
 function YearField({ id }: { id: string }) {
   return (
     <label htmlFor={id} className="flex flex-col gap-1 text-xs text-[color:var(--era-ink-soft)]">
       Birth year (optional)
-      <input id={id} name="year" type="text" inputMode="numeric" maxLength={4} placeholder="1994" className={field} />
+      {/* No name: a form that falls back to a plain submit has no year to send. */}
+      <input id={id} type="text" inputMode="numeric" maxLength={4} placeholder="1994" className={field} />
     </label>
   );
 }
@@ -76,7 +79,8 @@ export function YourDayPanel({
 
   const claim = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const year = readYear(new FormData(event.currentTarget).get('year'), today.year);
+    const input = event.currentTarget.elements.namedItem(YEAR_FIELD_ID);
+    const year = readYear(input instanceof HTMLInputElement ? input.value : null, today.year);
     save({ month: day.month, day: day.day, ...(year ? { year } : {}) });
   };
 
@@ -90,7 +94,7 @@ export function YourDayPanel({
           Taylor was at your age.
         </p>
         <form onSubmit={claim} className="mt-4 flex flex-wrap items-end gap-3">
-          <YearField id="your-day-year" />
+          <YearField id={YEAR_FIELD_ID} />
           <button type="submit" className={buttonLink}>
             It’s my birthday
           </button>
@@ -182,7 +186,7 @@ export function YourDayPanel({
 
       {!birth && (
         <form onSubmit={claim} className="mt-4 flex flex-wrap items-end gap-3">
-          <YearField id="your-day-year" />
+          <YearField id={YEAR_FIELD_ID} />
           <button type="submit" className={`${quiet} min-h-12`}>
             Add my birth year
           </button>
