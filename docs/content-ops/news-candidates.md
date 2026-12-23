@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 87
+Stories: 88
+
+## Taylor Swift Donates Cash to Arrowhead Stadium Workers
+
+- first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
+
+## Taylor Swift Donates Cash Gifts to Arrowhead Stadium Crew Workers
+
+- first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: After the Chiefs game, Taylor Swift surprised the crew workers at Arrowhead Stadium by giving them cash gifts, showing her appreciation for their hard work. This gesture highlights her generosity towards those behind the scenes.
+- sources:
+  - [established] People — https://people.com/taylor-swift-surprises-workers-with-cash-gifts-after-chiefs-game-12408505
 
 ## Taylor Swift and Selena Gomez Discuss Future Parenting Plans
 
@@ -738,11 +754,3 @@ Stories: 87
 - summary: New rumors about Taylor Swift and Travis Kelce expecting a baby have emerged, with an insider suggesting an announcement could be made in January. The speculation has sparked interest among fans and media alike.
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/expect-it-to-be-announced-in-january-taylor-swift-and-travis-kelce-baby-rumors-take-new-turn-as-insider-predicts-january-reveal-12488923
-
-## Top 10 Taylor Swift Songs Focused on Heartbreak Explored
-
-- first seen: 2026-12-20 03:42 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Parade Magazine lists the 10 best Taylor Swift songs that delve into themes of heartbreak, showcasing both devastating goodbyes and bittersweet memories.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/entertainment/10-best-taylor-swift-songs-about-heartbreak
