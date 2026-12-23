@@ -475,8 +475,8 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      that was on when the comment was written, `fromJudgeRun`, which is why the comment ends with a run line),
      keeps every current and signed record in pass 1 instead of judging it again (`--signed-only`, listed with
      `--kept-out`), rewrites, and judges what changed. The sign step proves the signature of every kept record
-     before it signs anything (`--verify-kept`): one that is not this workflow's fails the run, and nothing is
-     pushed, sent to approval or rescued. A kept record is never signed again; `social-tree-approve.yml` verifies
+     that is still in its file before it signs anything (`--verify-kept`): one that is not this workflow's fails
+     the run, and nothing is pushed, sent to approval or rescued. A kept record is never signed again; `social-tree-approve.yml` verifies
      every signature as before.
      Still at most two judge runs for a head commit. `SOCIAL_RESCUE_ENABLED=false` switches this pick-up off (and
      the `rescue` job, as before); the two tries inside a run stay.

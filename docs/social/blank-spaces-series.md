@@ -75,9 +75,9 @@ stretch has the same shape: how long, and what she made or released in it.
   put back by code. The rules above bind the rewrite, and code throws one away before the
   judge sees it (`scripts/social/captions/by-hand-rules.mjs`) unless: every word is one the
   caption or the on-screen text already has, her own name, an everyday word or a stated
-  title of hers (so nobody new is named, by first name or by surname); every number, month
-  and weekday is in the chapter's sources or on screen; nothing of three words or more is in
-  quotation marks; "about" only means "roughly"; none of the listed words about a break-up,
+  title of hers (so nobody new is named, by first name or by surname); every number, month,
+  weekday and one-word count ("twice", "half", "decade") is in the chapter's sources or on
+  screen; nothing of three words or more is in quotation marks; "about" only means "roughly"; none of the listed words about a break-up,
   blame, feelings, an ex or whom a song is about appears; "Blank Spaces" is only the name of
   the whole map (never singular, never "a/this/her blank spaces", never "the blank spaces
   between"); and "gap" is not said. A try that is thrown away counts as one of the two. What

@@ -12,16 +12,19 @@
 //             word for word.
 //   capitals  a word with a capital letter must already be in the piece, whatever its case there. "I" is fine.
 //   numbers   every number, spelled out or in digits, is in the piece's sources or on its screen. A month, a weekday
-//             and a word for a length ("decade", "dozen") are treated the same way.
-//   quotes    a quoted run of three or more words must already stand in the piece. Code knows no lyric (the repo
-//             stores none), so it refuses the form a lyric takes; a title is written without quotes.
+//             and a one-word length or count ("decade", "dozen", "twice", "half") are treated the same way.
+//   quotes    a run of three or more words in quotation marks, or set off with * _ `, must already stand in the
+//             piece. Code knows no lyric (the repo stores none), so it refuses the form a lyric takes; a title is
+//             written without quotes.
 //
 // Then two lists of what may not be written, because meaning cannot be listed as allowed words:
-//   PRIVATE   a break-up, blame, falling in love, hurt feelings, whom a song is about or was written for. "about" is allowed only
-//             before a number or a length ("about six years") and before this/that/it/how/time/to or "the <thing of
-//             the site>"; any other "about" is refused.
+//   PRIVATE   a break-up, blame, falling in love, hurt feelings, a rumour, whom a song is about or was written for.
+//             "about" is allowed only before a number or a length ("about six years", "about how long") and
+//             before it/time/to, and before this/that/the followed by nothing or by a thing of the site; any other
+//             "about" is refused.
 //   series    "Blank Spaces" is the name of the whole timeline: never singular unless the piece already writes the
-//             song's title, never after a/this/her/two/each and the like, never as things that last or lie between.
+//             song's title, never after a/this/her/two/each and the like, never as things that last or lie between
+//             or that are "in her" life.
 //             And never "gap" or "gaps", unless the piece already says so: the series is not about the gaps.
 //
 // What is left for the judge, and said so in the decision: a name that is also an everyday word ("rose"), a lyric
@@ -40,8 +43,8 @@ const SELF = new Set(['taylor', 'swift', 'swiftie', 'swifties']);
 const PARTNER = new Set(RELATIONSHIPS.flatMap(({ name }) => String(name ?? '').toLowerCase().split(/\s+/)).filter(Boolean));
 /** Months and weekdays: a date is a fact, so it comes from the sources or the screen like a number. */
 const CALENDAR = new Set('january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday'.split(' '));
-/** A length in one word: a fact like a number. */
-const QUANTITY = new Set(['decade', 'decades', 'dozen', 'dozens', 'century', 'centuries', 'fortnight']);
+/** A length or a count in one word that numbersIn does not read: a fact like a number. */
+const QUANTITY = new Set(['decade', 'decades', 'dozen', 'dozens', 'century', 'centuries', 'fortnight', 'twice', 'thrice', 'couple', 'half', 'double', 'triple', 'quarter']);
 /** "may" and "march" are also everyday words. */
 const ALSO_A_WORD = new Set(['may', 'march']);
 
@@ -87,7 +90,7 @@ export function wordFindings(lead, { piece, reference = '', archive = [], titles
   const named = new Set(names.flatMap((n) => n.split(' ')));
   for (const raw of tokensOf(proseOf(lead))) {
     const w = bare(raw);
-    if (!w || /^\d/.test(w) || have.has(w)) continue;
+    if (!w || /^\d+(?:s|st|nd|rd|th)?$/.test(w) || have.has(w)) continue;
     if (/\p{Lu}/u.test(raw) && !/^I(?:'(?:m|ve|d|ll))?$/.test(raw)) capitals.push(raw);
     else if (fine(w) || named.has(w)) continue;
     else if (PARTNER.has(w)) names.push(w);
@@ -97,7 +100,7 @@ export function wordFindings(lead, { piece, reference = '', archive = [], titles
   return [
     ...(capitals.length ? [`rewrite: ${list(capitals)} is written with a capital; write lower case, and give a capital only to a word the old caption or the film already has.`] : []),
     ...(names.length ? [`rewrite: it names ${list(names)}, whom or which the piece did not name; a name comes only from the old caption or the on-screen text.`] : []),
-    ...(dates.length ? [`rewrite: ${list(dates)} is a date or a length that is in none of the piece's sources and not on its screen.`] : []),
+    ...(dates.length ? [`rewrite: ${list(dates)} is a date, a length or a count that is in none of the piece's sources and not on its screen.`] : []),
     ...(unknown.length ? [`rewrite: ${list(unknown)} is neither in the piece nor an everyday word of the site (a name?); name nobody new and say it in plainer words.`] : []),
   ];
 }
@@ -108,11 +111,11 @@ export function numberFindings(lead, allowed) {
   return extra.length ? [`rewrite: the number ${extra.join(', ')} is in none of the piece's sources and not on its screen.`] : [];
 }
 
-const QUOTED = [/["«]([^"«»\n]+)["»]/g, /(?<![\p{L}\p{N}])'((?:[^'\n]|(?<=\p{L})'(?=\p{L}))+)'(?![\p{L}\p{N}])/gu];
-/** A quoted run of three or more words that the piece does not already hold: the form a lyric takes. */
+const QUOTED = [/["«„‹]([^"«»„‹›\n]+)["»›]/g, /(?<![\p{L}\p{N}])'((?:[^'\n]|(?<=\p{L})'(?=\p{L}))+)'(?![\p{L}\p{N}])/gu, /(?<![\p{L}\p{N}])([*_`])([^*_`\n]+)\1(?![\p{L}\p{N}])/gu];
+/** A run of three or more words in quotation marks, or set off with * _ `, that the piece does not already hold: the form a lyric takes. */
 export function quoteFindings(lead, piece) {
   const have = flat(piece);
-  const runs = QUOTED.flatMap((re) => [...plain(lead).matchAll(re)].map((m) => m[1].trim())).filter((q) => tokensOf(q).length >= 3 && !have.includes(flat(q)));
+  const runs = QUOTED.flatMap((re) => [...plain(lead).matchAll(re)].map((m) => m.at(-1).trim())).filter((q) => tokensOf(q).length >= 3 && !have.includes(flat(q)));
   return runs.length ? [`rewrite: ${list(runs)} is quoted and is not in the old caption or on screen; quote nothing, and never a lyric (a song's title is written without quotes).`] : [];
 }
 
@@ -124,7 +127,7 @@ function aboutFindings(lead) {
   const bad = [];
   for (const m of plain(proseOf(lead)).toLowerCase().matchAll(/\babout\b(?: +([\p{L}\p{N}']+))?(?: +([\p{L}\p{N}']+))?/gu)) {
     const [, next = '', after = ''] = m;
-    const ok = NUMBER.test(next) || ((next === 'a' || next === 'an') && LENGTH.test(after)) || ['it', 'how', 'time', 'to'].includes(next) || (['this', 'that', 'the'].includes(next) && (after === '' || OF_THE_SITE.test(after)));
+    const ok = NUMBER.test(next) || ((next === 'a' || next === 'an') && LENGTH.test(after)) || ['it', 'time', 'to'].includes(next) || (next === 'how' && /^(?:long|many|much|short|few)$/.test(after)) || (['this', 'that', 'the'].includes(next) && (after === '' || OF_THE_SITE.test(after)));
     if (!ok) bad.push(m[0].trim());
   }
   return bad.length ? [`rewrite: ${list(bad)} says what or whom something is about; "about" may only mean "roughly" ("about six years") or point at the site's own things.`] : [];
@@ -138,6 +141,7 @@ export const PRIVATE = new RegExp(`\\b(?:${[
   `${BREAK}[ -]?ups?`, 'breakups?', `${BREAK} (?:it|things) off`, 'split(?:s|ting)?(?:[ -]up)?', 'part(?:ed|ing|s)? ways', 'call(?:s|ed|ing)? it (?:off|quits)', 'ended (?:it|things)', 'end(?:s|ing)? things',
   'dump(?:ed|s|ing)?', 'cheat(?:ed|ing|s|er|ers)?', 'affairs?', 'unfaithful', 'infidelity', 'betray(?:ed|s|ing|al|als)?', 'ghost(?:ed|ing)', 'left (?:her|him)', 'walk(?:ed|s|ing)? (?:away|out)',
   'mov(?:e|ed|es|ing) on from', '(?:she|he|they) moved on', 'rebounds?', 'got away', 'meant to be', '(?:in|out of) love', 'love of (?:her|his) life', 'soul ?mates?', 'love (?:letters?|songs?) (?:to|for|about)', 'f(?:a|e)ll(?:s|ing)? (?:out|apart)', 'divorc\\w*', 'drama', 'messy', 'toxic', 'scandal\\w*', 'feud\\w*',
+  'rumou?r\\w*', 'alleged\\w*', 'reportedly', 'supposedly', 'secretly', 'gossip\\w*', 'pregnan\\w*', 'hook(?:ed|ing|s)? up', 'flings?', 'slept',
   'at fault', 'faults?', 'blam(?:e|ed|es|ing)', 'guilty', 'because of (?:him|her|them)', 'why (?:it|they|she|he|things) (?:ended|began|started|left|broke|split|fell|did|didn\'t)',
   `heart[ -]?(?:break|breaks|breaking|broken|ache)`, `${BREAK} (?:her|his|their|my|your|our|a|the) hearts?`, 'hearts? (?:was |were |is |are |got |gets )?(?:broken|shattered|crushed)',
   'hurt(?:s|ing)?', 'devastat\\w*', 'miserable', 'lonel(?:y|iness)', 'happ(?:y|ier|iest) (?:with|together)', 'griev\\w*', 'mourn\\w*', 'regret\\w*', 'bitter(?:ness)?', 'jealous\\w*', 'resent\\w*', 'revenge', 'aveng\\w*',
@@ -161,6 +165,8 @@ export function seriesFindings(lead, piece) {
     const [whole, before = '', plural, after = ''] = m;
     if ((!plural && !titled) || BEFORE.test(before.toLowerCase()) || /'s$/.test(before) || (plural && AFTER.test(after.toLowerCase()))) bad.push(whole.trim());
   }
+  const within = /\bblank[ -]spaces +(?:in|during|through|throughout|across|from) +(?:her|his|their|taylor'?s?|a|each|every)\b/i.exec(plain(proseOf(lead)));
+  if (within) bad.push(within[0]);
   const gap = /\bgaps?\b/i.test(plain(piece)) ? null : /\bgaps?\b/i.exec(plain(proseOf(lead)));
   return [
     ...(bad.length ? [`rewrite: ${list(bad)} treats a blank space as a stretch of her life; "Blank Spaces" is only the name of the site's whole timeline.`] : []),

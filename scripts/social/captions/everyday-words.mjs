@@ -28,7 +28,7 @@ export const EVERYDAY = new Set(`
   stunned stunning super surprised sweet tall tidy tight tiny tired unbelievable unexpected unfair unhinged unreal upside usual weird wide wild wonderful worth
   calmest coziest softest sweetest sweeter boldest shiniest oldest longest shortest biggest smallest loudest quietest fastest slowest neatest wildest rawest straighter
   admit adore adores agree answer appreciate ask assume bet bless blink blinked bookmark bookmarked bother bothered breathe breathing bring browse browsing built
-  check checked checking click clicked clicks clock clocked clocking compare compared count counted counting counts dare decide decided dig digging double doubt
+  check checked checking click clicked clicks clock clocked clocking compare compared count counted counting counts dare decide decided dig digging doubt
   dragging eat eating enjoy enjoyed enjoying excuse expect explain figure figured finish finished fit fits fitting flip flipping follow forget forgot forgotten
   gasp gasped glance glanced grab grabbed guess guessed guessing hop hype hyping imagine imagined jump jumped kidding laugh laughed laughing
   line lined listing measure measured melt melting mention need needing notice noticed owning pause paused peek pick picked plot plotting point pointed pop pops
@@ -45,7 +45,7 @@ export const EVERYDAY = new Set(`
   proof prologue puzzle question questions quiz rabbit recap receipt receipts reminder row rows rundown saga scale screen screens screenshot shape sheet sheets
   shock size sizes spreadsheet stack starter stat stats story sum surprise symbol symbols tab tabs theorists thing things thrill thumb thumbs tile tiles
   timeline timelines tip total typo vibe vibes web whole width wonder zero
-  lowercase continuous static content onward highkey lowkey halfway meanwhile nonstop sideways twice thrice maybe perhaps please
+  lowercase continuous static content onward highkey lowkey halfway meanwhile nonstop sideways maybe perhaps please
   spaces closets booklets vaults dusk rail fence fray puddle butterflies humans
   payoffs scrub rust bridging milling gawk boot raid ages surgical struts fistful gospel lapped fishing marvelous unflinching welcoming greats flown inlaid
   redefines lottery tearing outpaced fool moderating application interviewing mug fires snags smack derivative knitwear turreted racetrack romanticizes romanticizing

@@ -355,6 +355,27 @@ describe('after a refusal of the judge', () => {
     expect((await direct(before, never, { onVoice: 'noSiteError failed: a login wall' })).outcome.reason).toContain('pictures');
     expect(never).not.toHaveBeenCalled();
   });
+  it('counts a try whose captions the checks threw away, and none that the model never answered (docs/decisions.md 2026-12-23)', async () => {
+    const before = refused();
+    // The model answered twice and nothing passed: the old words and the judge's record stand, the try is counted.
+    const thrown = await again(before, vi.fn().mockResolvedValue(answer(bad)));
+    expect(thrown.outcome).toMatchObject({ status: 'rejected', counted: true });
+    expect(thrown.item).toMatchObject({ body: 'the old words', critique: { judge }, captionBy: { afterJudge: { round: 1, discarded: 1 } } });
+    // After a second one the piece is spent, so its maker is asked for another one instead of a third try.
+    const twice = await again(thrown.item, vi.fn().mockResolvedValue(answer(bad)));
+    expect(twice.item).toMatchObject({ captionBy: { afterJudge: { round: 2, discarded: 2 } } });
+    const never = vi.fn();
+    expect((await again(twice.item, never)).outcome.reason).toContain('cap is spent');
+    expect(never).not.toHaveBeenCalled();
+    // The model is down, or the piece could not be read: no try was made, nothing is counted, the draft is as it came.
+    const down = await again(before, vi.fn().mockResolvedValue({ status: 'unavailable', reason: 'limit' }));
+    expect(down.outcome).toMatchObject({ status: 'unavailable', reason: expect.stringContaining('did not answer') });
+    expect(down.item).toBe(before);
+    const unread = await rewriteItem(before as never, { claude: never, reasons: { onVoice: 'a narrator talks' }, now: () => new Date('2026-12-14T10:00:00Z'), captionContext: { around: async () => { throw new Error('no archive'); }, brief: async () => brief } } as never) as unknown as { item: object; outcome: { status: string } };
+    expect(unread.outcome).toMatchObject({ status: 'unavailable', reason: 'no archive' });
+    expect(unread.item).toBe(before);
+    expect(never).not.toHaveBeenCalled();
+  });
   it('the rewrite step of the judge takes only a planner\'s piece with a written caption this way', async () => {
     const never = vi.fn();
     expect((await again(refused({ captionBy: undefined }), never)).outcome.reason).toContain('not rewritten here');

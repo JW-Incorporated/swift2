@@ -25,7 +25,7 @@ export const JUDGE_COMMENT_AUTHOR = 'github-actions[bot]';
 export const JUDGE_WORKFLOW_PATH = '.github/workflows/social-draft-judge.yml';
 /** The line social-draft-judge.yml puts last in its comment: the run that wrote it. */
 export const runMark = (runId) => `<!-- social-draft-judge run ${runId} -->`;
-const RUN_MARK = /^<!-- social-draft-judge run (\d{1,20}) -->[ \t]*\r?$/m;
+const RUN_MARK = /^<!-- social-draft-judge run (\d{1,20}) -->[ \t]*\r?$/gm;
 /** Judge comments from before the run line existed carry none; one written from this moment on must. Compared with GitHub's own `created_at`, never with a clock here. */
 export const RUN_MARK_SINCE = Date.parse('2026-12-25T00:00:00Z');
 const SLACK_MS = 120_000;
@@ -74,7 +74,8 @@ export function fromJudgeRun(comment, { repo, gh }) {
   const body = String(comment?.body ?? '');
   if (comment?.user?.login !== JUDGE_COMMENT_AUTHOR || !/^## Independent social judge /m.test(body)) return false;
   const at = Date.parse(comment.created_at);
-  const id = RUN_MARK.exec(body)?.[1];
+  // The workflow writes its line last, under everything a model wrote, so the last one is its own.
+  const id = [...body.matchAll(RUN_MARK)].at(-1)?.[1];
   if (!id) return at < RUN_MARK_SINCE;
   try {
     const run = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${id}`]));

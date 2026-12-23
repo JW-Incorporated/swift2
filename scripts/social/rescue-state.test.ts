@@ -63,6 +63,13 @@ describe('rescue-state: the reasons of a draft that is already held', () => {
     expect(runMark(501)).toBe('<!-- social-draft-judge run 501 -->');
   });
 
+  it('reads the run line the workflow wrote last, whatever stands above it', () => {
+    const ok = (c: unknown) => fromJudgeRun(c as never, { repo: 'o/r', gh: github([]).gh });
+    // A run line higher up (a model's words, or a quoted comment) names a run that is no judge run: the last line decides.
+    expect(ok(bot(`${comment}\n${runMark(999)}\n${runMark(501)}`))).toBe(true);
+    expect(ok(bot(`${comment}\n${runMark(501)}\n${runMark(999)}`))).toBe(false);
+  });
+
   it('leaves out what another workflow wrote as the same bot, even with the judge\'s heading and a run line', () => {
     const ok = (c: unknown, runs?: Record<string, unknown>) => fromJudgeRun(c as never, { repo: 'o/r', gh: github([], runs).gh });
     expect(ok(bot(marked))).toBe(true);

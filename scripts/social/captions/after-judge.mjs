@@ -41,17 +41,21 @@ export async function rewriteAfterJudge(item, { reasons = {}, peer = [], claude 
   if (rewritesSpent(item) >= MAX_REWRITES) return same('skipped', `already rewritten ${MAX_REWRITES} times: the rewrite cap is spent`);
   if (heldOnPictures(item, reasons)) return same('skipped', 'the judge refused the pictures, and no caption mends that');
   let written;
+  // A try counts once the model has answered (rewrite-drafts.mjs counts `rejected` and `invalid`). While it has said
+  // nothing, because it is down, capped, or the piece could not be read, no try was made: `unavailable`.
+  let answered = false;
   try {
     const with_ = await around(now().getTime());
     written = await writeCaption(await brief(item, with_), {
       ...with_, claude, now: now().getTime(), name: item.reelId ?? item.pieceId, tries: TRIES, budget: budgetOf(0, TRIES),
       judged: { body: item.body, reasons: [...failed.map((d) => `${d} ${scores[d]} of 5: ${reasons[d] ?? 'no reason given'}`), ...peerHoldLines(peer)] },
       check: async (body) => (isCarouselItem(item) ? carouselFactIssues({ ...item, body }, with_.archive) : []),
+      onAnswer: () => { answered = true; },
     });
   } catch (err) {
-    return same('invalid', err.message);
+    return same(answered ? 'invalid' : 'unavailable', err.message);
   }
-  if (written.status !== 'ok') return same('rejected', written.why);
+  if (written.status !== 'ok') return same(answered ? 'rejected' : 'unavailable', written.why);
   const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed: [...failed, ...peer.map(peerHoldName)], round: rewritesSpent(item) + 1 } } });
   delete next.critique; // its scores were for the old words
   return { item: next, outcome: { status: 'ok', failed: [...failed, ...peer.map(peerHoldName)], changes: 'a new caption for the same pictures' } };
