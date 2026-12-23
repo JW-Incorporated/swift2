@@ -41,6 +41,9 @@ Workflow + decision authority live in `CLAUDE.md`; stack rationale in
 npm run typecheck        # all workspaces
 npm run lint             # eslint (web + mobile lint themselves)
 npm run test             # vitest
+npm run check:time-bombs # the same suite with the clock moved 400 days ahead: a test that is green only
+                         # because of today's date fails. One file: npm run check:time-bombs -- -- <file>
+                         # (never while another vitest run is going in this checkout)
 npm run build --workspace @swift2/web
 ```
 **CI gates — safe, no prod (these must pass; CI runs them):**

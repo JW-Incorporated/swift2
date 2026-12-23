@@ -103,7 +103,8 @@ describe('the words', () => {
 describe('the draft gates and the judge', () => {
   let root: string;
   const params = mergeParams({ media: { allowedKinds: ['photo', 'story'] } });
-  const check = async (item: Story, options = {}) => (await checkStoryDraft({ file: `${item.pieceId}.json`, data: item }, { allQueue: [], allFailed: [], params, root, archive: archive(), ...options } as never)).join('\n');
+  /** Checked the day before the story goes out: by the real clock it is "too late" from its own day on. */
+  const check = async (item: Story, options = {}) => (await checkStoryDraft({ file: `${item.pieceId}.json`, data: item }, { allQueue: [], allFailed: [], params, root, archive: archive(), now: Date.parse(AT) - 86_400_000, ...options } as never)).join('\n');
   beforeEach(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'story-'));
     await mkdir(path.join(root, 'apps/web/public/social/library/stories'), { recursive: true });
