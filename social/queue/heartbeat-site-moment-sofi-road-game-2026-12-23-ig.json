@@ -1,0 +1,37 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3-ig45",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-23T22:00:00Z",
+  "campaign": "heartbeat:site-moment:sofi-road-game:2026-12-23",
+  "body": "the coziest thing i've seen all month 🏈 a whole friend group squeezed into one box on a Thursday night: Taylor, Dakota Johnson, Alana Haim and MGK\n\nand i'm so happy she was on the road for this one! the Rams were hosting the Chiefs, and it was the first Chiefs away game she'd made it to since the AFC Championship back in January of 2024\n\ni'm also very normal about the sweater!! an oversized white knit with the team name in cursive, vintage from Westside Storey in Kansas City\n\nthe photo is her on that same SoFi stage in 2023, folklore set, blue gown, and i like picturing her back in that building as a fan\n\nphoto: Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nthe whole night is here: https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "News reserve #2 (Wed 12-23), drafted as the calendar's named fallback: the one uncovered event (#8034, a New Heights episode where Tom Cruise talks about watching football with Taylor) is an unverified RSS lead nobody has watched, so it can't be sourced. Redraft of PR #8044's Instagram half, which the judge held at onVoice 3 for a news-recap middle (dates, games, gala logistics): the gala, the date and the score are cut and every paragraph stays first person. Every fact is on the linked story (Dec. 3, 2026, Thursday Night Football, Chiefs at the Rams at SoFi; box with Alana Haim, Dakota Johnson, MGK; first Chiefs road game since the AFC Championship on Jan. 28, 2024; oversized white knit sweater with the team name in cursive, vintage from Westside Storey; sources Billboard + The Hollywood Reporter). The photo is the Wikimedia Commons shot of the Eras Tour folklore set in Inglewood, 2023, and the Inglewood Eras shows were at SoFi Stadium. Nothing about marriage or family.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on how cozy a friend-group night at a football game is and stays a fan talking the whole way: the box, the first road game since January 2024, the cursive vintage sweater. The 2023 SoFi stage photo earns its place, same building.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 2
+  }
+}
