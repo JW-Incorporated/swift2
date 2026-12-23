@@ -1,0 +1,74 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "folklore-inglewood-2023-3-ig45",
+  "media": [
+    "/social/library/photos/taylor-folklore-inglewood-2023-3-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53108933272).jpg",
+  "altText": [
+    "Taylor Swift in a long pale-blue gown singing into a microphone during the folklore set of the Eras Tour, Inglewood 2023, under soft stage light."
+  ],
+  "scheduledAt": "2026-12-23T22:00:00Z",
+  "campaign": "heartbeat:site-moment:sofi-road-game:2026-12-23",
+  "body": "the coziest thing i've seen all month 🏈 a whole friend group squeezed into one box on a Thursday night: Taylor, Dakota Johnson, Alana Haim and MGK\n\nand i'm so happy she was on the road for this one! the Rams were hosting the Chiefs, and it was the first Chiefs away game she'd made it to since the AFC Championship back in January of 2024\n\ni'm also very normal about the sweater!! an oversized white knit with the team name in cursive, vintage from Westside Storey in Kansas City\n\nthe photo is her on that same SoFi stage in 2023, folklore set, blue gown, and i like picturing her back in that building as a fan\n\nphoto: Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nthe whole night is here: https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "News reserve #2 (Wed 12-23), drafted as the calendar's named fallback: the one uncovered event (#8034, a New Heights episode where Tom Cruise talks about watching football with Taylor) is an unverified RSS lead nobody has watched, so it can't be sourced. Redraft of PR #8044's Instagram half, which the judge held at onVoice 3 for a news-recap middle (dates, games, gala logistics): the gala, the date and the score are cut and every paragraph stays first person. Every fact is on the linked story (Dec. 3, 2026, Thursday Night Football, Chiefs at the Rams at SoFi; box with Alana Haim, Dakota Johnson, MGK; first Chiefs road game since the AFC Championship on Jan. 28, 2024; oversized white knit sweater with the team name in cursive, vintage from Westside Storey; sources Billboard + The Hollywood Reporter). The photo is the Wikimedia Commons shot of the Eras Tour folklore set in Inglewood, 2023, and the Inglewood Eras shows were at SoFi Stadium. Nothing about marriage or family.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on how cozy a friend-group night at a football game is and stays a fan talking the whole way: the box, the first road game since January 2024, the cursive vintage sweater. The 2023 SoFi stage photo earns its place, same building.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:17:14.598Z",
+      "bodyHash": "sha256:a570c9c02767ec3ccb7d3e339e2a160e8461fde30d437f21217bc6bb29587a47",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover this. They're about the SCL nomination, the Billboard year-end chart, the End Game thread …",
+          "engaging": "A suite full of famous friends (Dakota, Alana, MGK), her first away game in almost two years, and a vintage sweater fan…",
+          "voice": "It's lowercase and warm, and \"i'm also very normal about the sweater!!\" is a real fan in-joke. Small details like the c…"
+        }
+      },
+      "sig": "f65b0d7149c21760cc860c1166184a66bbca565e73b62fe9448ee08499f001d5"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-23T11:20:09.736Z",
+    "pr": 8047,
+    "message": "social-tree-approve run 51319191050",
+    "contentHash": "sha256:60ce3786aea55e7352ad77987906b38ebab8ea5e36477075592be5ccf0387384",
+    "mediaDigest": "sha256:1b3e870475084750993d4eef429bb850407d63d31c64e568e4ffc29816901718",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:cc3d78205d03ee0cc9e8a11b7918c81da647fabb6d57b09e3d1243145eb8f899",
+    "sig": "hmac-sha256:650795a9232f933b31fddc822bd728c4a9173c108dd3b89e2cff4b0840697de2"
+  }
+}
