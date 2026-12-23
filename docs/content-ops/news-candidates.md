@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 84
+Stories: 88
+
+## Taylor Swift Reacts to Travis Kelce's Performance in Chiefs' Loss
+
+- first seen: 2026-12-23 00:46 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's reaction to Travis Kelce's performance in the Chiefs' game against the Patriots sparked discussions on social media. Her support for Kelce continues to be a topic of interest among fans and media alike.
+- sources:
+  - [unverified] ClutchPoints — https://clutchpoints.com/nfl/kansas-city-chiefs/chiefs-news-taylor-swift-reaction-travis-kelce-misfire-patriots-loss-viral
+
+## Examining the Controversy Surrounding Taylor Swift Coverage
+
+- first seen: 2026-12-23 00:46 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: An article discusses the challenges faced by a writer who produced a critical piece about Taylor Swift, detailing the backlash and reactions. The report highlights the ongoing scrutiny and media attention Swift commands.
+- sources:
+  - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/vanity-fair-writer-fled-home-over-taylor-swift-hit-piece-backlash/news-story/83d2f0794e6b9dfd1831222bdaf18417
+
+## Influential 80s Rock Band's Founding Bassist Passes Away at 74
+
+- first seen: 2026-12-23 00:46 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The founding bassist of a notable 80s rock band, who was admired by Taylor Swift and The 1975, has died at the age of 74. This loss is felt deeply across the music community that cherished his contributions.
+- sources:
+  - [unverified] VICE — https://www.vice.com/en/article/founding-bassist-of-influential-80s-rock-band-beloved-by-taylor-swift-and-the-1975-dies-at-74/
+
+## Choreographer Comments on Taylor Swift's Pregnancy Rumors
+
+- first seen: 2026-12-23 00:46 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's choreographer has addressed the ongoing pregnancy rumors surrounding the singer, stating that they cannot provide any details on the matter. The comments come amid increasing speculation about Taylor's personal life.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-awkwardly-addresses-235240469.html
 
 ## Taylor Swift Attends Chiefs Game in Baggy Jacket
 
