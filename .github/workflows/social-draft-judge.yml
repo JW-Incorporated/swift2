@@ -525,16 +525,24 @@ jobs:
           echo "refused=true" >> "$GITHUB_OUTPUT"
       # One "held back: <check>, <why>" line per post that failed the peer review or the scores, with what the rescue
       # does next (lib/rescue-plan.mjs afterHold); the rescue job may close the PR right after.
-      # A rescue run that changed nothing has nothing new to say: the line went out with the run that held it.
+      # A run that picked a held draft up again and changed nothing is the last one for that commit (the sweep starts
+      # no second): it says so (--last), so the last word on a draft that stays held is never silence. The judge's
+      # reasons of this run tell a hold on the film from one on the words.
       - name: Tell the approval channel what the peer review held back
-        if: steps.verdict.outputs.refused == 'true' && (steps.pin.outputs.rescue != 'true' || steps.push.outputs.pushed == 'true')
+        if: steps.verdict.outputs.refused == 'true'
         continue-on-error: true
         env:
           SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+          LAST: ${{ steps.pin.outputs.rescue == 'true' && steps.push.outputs.pushed != 'true' }}
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" --held "${FILES[@]}"
+          MORE=()
+          if [ "$LAST" = "true" ]; then MORE+=(--last); fi
+          for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do
+            if [ -s "$RUNNER_TEMP/$f" ]; then MORE+=(--reasons "$RUNNER_TEMP/$f"); fi
+          done
+          node scripts/social/withheld-notice.mjs --repo "$REPO" --pr "$PR" "${MORE[@]}" --held "${FILES[@]}"
       # One refused pair must not strand the pairs that cleared (2026-12-21, #7897). Only after the final
       # verdict refused something AND at least one pair cleared every judge and peer-review check: the refused
       # pairs' files leave this PR (scripts/social/drop-refused-pairs.mjs; kept files are untouched, still carrying

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
 import { judgedContent } from './lib/reel-item.mjs';
-import { MAX_REWRITES, heldAsRepeat, heldOnPictures, needsRescue, remedyOf, rewritesSpent, writerOf } from './lib/rescue-plan.mjs';
+import { MAX_REWRITES, afterHold, heldAsRepeat, heldOnPictures, needsRescue, remedyOf, rewritesSpent, writerOf } from './lib/rescue-plan.mjs';
 import { UNSUPPORTED_NOTE, peerHolds, rewriteHolds } from './lib/rewrite-reasons.mjs';
 
 type Item = Record<string, unknown>;
@@ -133,5 +133,25 @@ describe('rewritesSpent: the count lives in the committed file', () => {
     expect(rewritesSpent({ critique: { rewrite: { round: 1 } }, captionBy: { afterJudge: { round: 2 } } })).toBe(2);
     // Nothing a draft writes there lowers the count below one.
     for (const round of [0, -3, 1.5, '2', null]) expect(rewritesSpent(photo({ critique: { v: 1, rewrite: { round } } }))).toBe(1);
+  });
+});
+
+describe('afterHold: the last word on a held draft, for the approval channel', () => {
+  it('says what happens next for every remedy, and nothing for a draft that is not held', () => {
+    const words = judged(photo(), { scores: { formula: 3 } });
+    expect(afterHold(words)).toBe('It gets new words and is judged again');
+    // The run that picked it up again changed nothing, and no further run comes for that commit.
+    expect(afterHold(words, { last: true })).toBe('No rewrite of it passed the checks, so it stays held as it is');
+    const spent = judged(photo({ critique: { v: 1, rewrite: { round: MAX_REWRITES } } }), { scores: { formula: 3 } });
+    expect(afterHold(spent)).toBe('Still held after 2 rewrites, so it is not rewritten again');
+    expect(afterHold(spent, { last: true })).toBe(afterHold(spent));
+    const repeat = judged(photo(), { rev: review({ duplicateHit: 'same source "x" as queued other', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null }) });
+    expect(afterHold(repeat)).toBe('New words do not make a repeat another post, so it is not rewritten');
+    const film = judged(planned(), { scores: { notEmbarrassed: 1 } });
+    expect(afterHold(film, { reasons: { notEmbarrassed: 'framesReadable failed: the last card is cut off' } })).toBe('The film or the picture itself was refused, and new words do not mend that');
+    expect(afterHold(judged({ mediaKind: 'story', body: '', madeBy: 'planner', slides: [], sources: [] }, { scores: { formula: 2 } }))).toBe('Nothing can write this kind of post again, so it stays held');
+    // Not held, or no verdict the sign step signed: nothing is promised.
+    expect(afterHold(judged(photo()))).toBeNull();
+    expect(afterHold(judged(photo(), { scores: { formula: 3 }, sig: '' }))).toBeNull();
   });
 });

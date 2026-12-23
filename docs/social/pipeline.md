@@ -480,11 +480,13 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
        second try with the same film (`formats/place.mjs`), and Tree's `refusedToday` never reads it.
      - **Everything else** (an event pair, a carousel, a daily story, a reel made by hand): nothing can make
        another one the same day. The job changes nothing and says why; the draft stays held.
-   - **Loud when it fails:** the held-back line in the approval channel (once: a pick-up run that changed nothing
-     does not repeat it), every pass in the PR comment, and the pass-rate alarm, which counts the last verdict.
+   - **Loud when it fails:** the held-back line in the approval channel after every run that leaves the draft
+     refused, every pass in the PR comment, and the pass-rate alarm, which counts the last verdict. A pick-up run
+     that changed nothing is the last run for that commit (the sweep starts no second after a finished one), and
+     its line says so: "No rewrite of it passed the checks, so it stays held as it is" (`--last`).
      The line ends with what happens next (`lib/rescue-plan.mjs` `afterHold`): new words and another verdict,
-     or "Still held after 2 rewrites, so it is not rewritten again", or that a repeat or this kind of post is not
-     rewritten. A photo post that only the scores refused gets the line too (it had none).
+     or "Still held after 2 rewrites, so it is not rewritten again", or that a repeat, a refused film or this kind of post is not
+     rewritten (the run's own reasons go to the notice with `--reasons`). A photo post that only the scores refused gets the line too (it had none).
    - **Cost:** at most 2 writer calls a rewrite and 2 judge calls for each accepted rewrite, so at most 8 Opus
      calls more for a held draft in its life, plus at most 4 writer calls when the sweep picks it up once more.
    **Every verdict is counted** (2026-12-22). The judge's comment on the PR ends each pass with one line of data,

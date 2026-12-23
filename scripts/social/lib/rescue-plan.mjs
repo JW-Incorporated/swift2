@@ -107,11 +107,14 @@ export function remedyOf(item, { reasons = {}, signed = true } = {}) {
 
 /**
  * For the held-back line in the approval channel: what the same-day rescue does with this hold, in one plain sentence,
- * or null when the draft holds no signed, held verdict. The last word on a draft is never silence.
+ * or null when the draft holds no signed, held verdict. The last word on a draft is never silence. `reasons` are the
+ * judge's written reasons by dimension, when the run has them: they tell a hold on the film from one on the words.
  */
-export function afterHold(item) {
-  const { remedy, cause } = remedyOf(item);
-  if (remedy === 'rewrite') return 'It gets new words and is judged again';
+export function afterHold(item, { reasons = {}, last = false } = {}) {
+  const { remedy, cause } = remedyOf(item, { reasons });
+  // `last`: the run that picked this held draft up again changed nothing, and no further run comes for this commit.
+  if (remedy === 'rewrite') return last ? 'No rewrite of it passed the checks, so it stays held as it is' : 'It gets new words and is judged again';
+  if (cause === 'pictures') return 'The film or the picture itself was refused, and new words do not mend that';
   if (cause === 'rewrites-spent') return `Still held after ${MAX_REWRITES} rewrites, so it is not rewritten again`;
   if (cause === 'duplicate') return 'New words do not make a repeat another post, so it is not rewritten';
   if (cause === 'no-writer') return 'Nothing can write this kind of post again, so it stays held';

@@ -165,6 +165,10 @@ describe('the held-back notice and the other open drafts', () => {
     const scored = (over: Record<string, unknown> = {}) => ({ ...ITEM, ...over, critique: { ...(over.critique as object), judge: { ...low, review: PASS, sig: signJudge({ ...low, review: PASS }, FILE, JKEY) } } });
     expect(line(scored())).toBe('`a-x` in PR #77, held back: scores, formula 3, needs 4. It gets new words and is judged again. <https://github.com/JW-Incorporated/swift2/pull/77>');
     expect(line(scored({ critique: { rewrite: { round: 2 } } }))).toContain('held back: scores, formula 3, needs 4. Still held after 2 rewrites, so it is not rewritten again.');
+    // The run that picked a held draft up again and changed nothing says that this is where it ends.
+    const lastLine = (item: Record<string, unknown>, reasons?: Record<string, string>) => heldBackLines('JW-Incorporated/swift2', 77, [{ name: 'a-x', item, reasons }], { last: true })[0].split('\n')[0];
+    expect(lastLine(held)).toBe('`a-x` in PR #77, held back: engaging, 2/5, needs 4. No rewrite of it passed the checks, so it stays held as it is. <https://github.com/JW-Incorporated/swift2/pull/77>');
+    expect(lastLine(spent)).toContain('Still held after 2 rewrites, so it is not rewritten again.');
     // An unsigned record is no verdict: the check is named, and nothing is promised.
     const unsigned = { ...held, critique: { judge: { ...held.critique.judge, sig: '' } } };
     expect(line(unsigned)).toBe('`a-x` in PR #77, held back: engaging, 2/5, needs 4. <https://github.com/JW-Incorporated/swift2/pull/77>');

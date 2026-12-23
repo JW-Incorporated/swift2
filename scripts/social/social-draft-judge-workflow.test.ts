@@ -106,8 +106,15 @@ describe('social-draft-judge.yml', () => {
     expect(wf.match(/if \[ "\$RESCUE" = 'true' \]; then ALREADY="\$RUNNER_TEMP\/all-files\.json"; fi/g)).toHaveLength(2);
     expect(wf).toContain(`if [ "$RESCUE" = 'true' ]; then KEEP=(--already "$RUNNER_TEMP/all-files.json"); fi`);
     expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(3);
-    // A rescue run that changed nothing does not say "held back" a second time.
-    expect(wf).toContain("if: steps.verdict.outputs.refused == 'true' && (steps.pin.outputs.rescue != 'true' || steps.push.outputs.pushed == 'true')");
+    // A rescue run that changed nothing is the last run for that commit, and its line says so; the reasons of the run go with it.
+    const tell = wf.slice(wf.indexOf('name: Tell the approval channel what the peer review held back'), wf.indexOf('name: Drop the refused pairs'));
+    expect(tell).toContain("if: steps.verdict.outputs.refused == 'true'\n");
+    expect(tell).toContain("LAST: ${{ steps.pin.outputs.rescue == 'true' && steps.push.outputs.pushed != 'true' }}");
+    expect(tell).toContain('if [ "$LAST" = "true" ]; then MORE+=(--last); fi');
+    expect(tell).toContain('for f in judge-reasons-0.json judge-reasons.json judge-reasons-2.json; do');
+    expect(tell).toContain('withheld-notice.mjs --repo "$REPO" --pr "$PR" "${MORE[@]}" --held "${FILES[@]}"');
+    // It holds the channel's webhook and no signing key, and never dispatches anything.
+    expect(tell).not.toMatch(/SOCIAL_JUDGE_KEY|gh workflow run|CLAUDE_CODE_OAUTH_TOKEN/);
   });
 
   it('runs the rewrite only on a refusal, and only when a rewrite was actually produced', () => {
