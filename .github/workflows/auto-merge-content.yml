@@ -339,8 +339,9 @@ jobs:
     steps:
       # BASE ref (main) — the trusted checkout. The guard SCRIPT that runs is
       # ours, never the PR's. The PR's changed code is pulled below as raw bytes
-      # via the read-only Contents API and only ever READ by the script, never
-      # imported or executed — the same rule the enable job documents for itself.
+      # via the read-only Contents API into a directory outside this checkout and
+      # only ever READ by the script, never imported or executed — the same rule
+      # the enable job documents for itself.
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -376,20 +377,30 @@ jobs:
           CODE=$(printf '%s\n' "$ALL" | awk -F'\t' '$1 != "removed" {print $2}' | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
           if [ -z "$CODE" ]; then emit ok; exit 0; fi
 
-          # Overlay each changed code file's PR-head bytes onto this trusted
-          # checkout, as data. `set -e`-style failure via `|| fail_broken`.
+          # Each changed code file's PR-head bytes go into a directory of their
+          # own, OUTSIDE this trusted checkout, and are only ever read from there
+          # (`--root`). They used to be written over the checkout itself, so a PR
+          # that changed scripts/automerge-content-guard.mjs (or scripts/lib/cli.mjs,
+          # which it imports) had its own copy RUN by the `node` line below: code
+          # from any fork, in a pull_request_target job (security sweep 2026-12-23,
+          # pinned by scripts/automerge-content-guard.test.ts). Nothing from the PR
+          # may be written under $GITHUB_WORKSPACE in this job. $RUNNER_TEMP is
+          # empty at the start of every job, so the directory is always new.
+          PR_HEAD_DIR="$RUNNER_TEMP/pr-head"
+          mkdir "$PR_HEAD_DIR" || fail_broken "could not create a clean directory for the PR's files"
           while IFS= read -r f; do
             [ -z "$f" ] && continue
-            mkdir -p "$(dirname "$f")"
+            case "$f" in /*|../*|*/../*|*/..|..) fail_broken "refusing suspicious path: $f" ;; esac
+            mkdir -p "$PR_HEAD_DIR/$(dirname "$f")"
             gh api -H "Accept: application/vnd.github.raw" \
-              "repos/$REPO/contents/$f?ref=$SHA" > "$f" \
+              "repos/$REPO/contents/$f?ref=$SHA" > "$PR_HEAD_DIR/$f" \
               || fail_broken "could not fetch $f"
           done <<<"$CODE"
 
-          printf '%s\n' "$CODE" | jq -R -s -c 'split("\n") | map(select(length > 0))' > /tmp/code-files.json
+          printf '%s\n' "$CODE" | jq -R -s -c 'split("\n") | map(select(length > 0))' > "$RUNNER_TEMP/code-files.json"
 
           rc=0
-          node scripts/automerge-content-guard.mjs --manifest /tmp/code-files.json || rc=$?
+          node scripts/automerge-content-guard.mjs --root "$PR_HEAD_DIR" --manifest "$RUNNER_TEMP/code-files.json" || rc=$?
           if [ "$rc" -eq 0 ]; then emit ok
           elif [ "$rc" -eq 1 ]; then emit server_code
           else fail_broken "guard script errored (rc=$rc)"; fi
