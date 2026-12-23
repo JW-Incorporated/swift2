@@ -82,11 +82,12 @@ describe('findable pages: sitemap completeness', () => {
   const urls = sitemap().map((entry) => entry.url);
 
   it('lists every findable path exactly once, and one per era', () => {
-    // The eras come first, then the Blank Spaces timeline, then On This Day (on-this-day.test.ts);
-    // the story pages after them are checked in story.test.ts.
+    // The eras come first, then the Blank Spaces timeline, the Sky, then On This Day
+    // (on-this-day.test.ts); the story pages after them are checked in story.test.ts.
     expect(findablePaths().slice(0, ERAS.length)).toEqual(ERAS.map((era) => eraPath(era.id)));
     expect(findablePaths()[ERAS.length]).toBe('/blank-spaces');
-    const rest = findablePaths().slice(ERAS.length + 1);
+    expect(findablePaths()[ERAS.length + 1]).toBe('/sky');
+    const rest = findablePaths().slice(ERAS.length + 2);
     const dates = rest.filter((path) => path.startsWith('/on-this-day'));
     expect(rest.slice(0, dates.length)).toEqual(dates);
     expect(rest.slice(dates.length).every((path) => path.startsWith('/story/'))).toBe(true);
