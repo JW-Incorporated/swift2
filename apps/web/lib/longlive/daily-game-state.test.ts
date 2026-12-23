@@ -1,0 +1,249 @@
+import { describe, expect, it } from 'vitest';
+
+import { addDays } from './daily-game';
+import {
+  alreadyTried,
+  currentStreak,
+  dayStatus,
+  emptyStats,
+  openDay,
+  parseSave,
+  submitTry,
+  swapCards,
+  type DailyPuzzle,
+  type DailySave,
+} from './daily-game-state';
+
+const DAY = '2027-01-06';
+
+function puzzle(day = DAY): DailyPuzzle {
+  return {
+    day,
+    number: 15,
+    difficulty: 'medium',
+    cards: ['a', 'b', 'c', 'd', 'e'].map((slug) => ({
+      slug,
+      title: `Moment ${slug.toUpperCase()}`,
+      tag: 'Music',
+      dateLabel: 'October 27, 2014',
+      eraName: '1989',
+      href: `/story/${slug}`,
+      theme: { '--era-bg': '#101820', '--era-accent': '#7fb8e6' },
+    })),
+    start: ['c', 'a', 'e', 'b', 'd'],
+  };
+}
+
+const fresh = (day = DAY): DailySave => openDay({ v: 1, stats: emptyStats() }, puzzle(day));
+
+/** Put the board in `order` (swaps only, as a player would) and submit it. */
+function play(save: DailySave, order: string[]): DailySave {
+  let progress = save.progress!;
+  for (let i = 0; i < order.length; i += 1) {
+    const from = progress.order.indexOf(order[i]!);
+    progress = swapCards(progress, i, from);
+  }
+  expect(progress.order).toEqual(order);
+  return submitTry({ ...save, progress });
+}
+
+const ANSWER = ['a', 'b', 'c', 'd', 'e'];
+
+describe('a day’s board', () => {
+  it('opens on the shuffled start, with every try left', () => {
+    const save = fresh();
+    expect(save.progress?.order).toEqual(['c', 'a', 'e', 'b', 'd']);
+    expect(dayStatus(save.progress!)).toMatchObject({
+      rows: [],
+      done: false,
+      solved: false,
+      triesLeft: 4,
+    });
+  });
+
+  it('keeps the board the device already holds for the day, whatever the server sends later', () => {
+    const started = play(fresh(), ['a', 'c', 'b', 'd', 'e']);
+    const redrawn = { ...puzzle(), start: ['e', 'd', 'c', 'b', 'a'] };
+    expect(openDay(started, redrawn)).toBe(started);
+  });
+
+  it('starts a new board on a new day and keeps the record', () => {
+    const done = play(fresh(), ANSWER);
+    const next = openDay(done, puzzle(addDays(DAY, 1)));
+    expect(next.progress?.puzzle.day).toBe(addDays(DAY, 1));
+    expect(next.progress?.guesses).toEqual([]);
+    expect(next.stats).toEqual(done.stats);
+  });
+
+  it('swaps two cards, and ignores a swap that makes no sense', () => {
+    const { progress } = fresh();
+    expect(swapCards(progress!, 0, 4).order).toEqual(['d', 'a', 'e', 'b', 'c']);
+    expect(swapCards(progress!, 2, 2)).toBe(progress);
+    expect(swapCards(progress!, -1, 2)).toBe(progress);
+    expect(swapCards(progress!, 0, 5)).toBe(progress);
+  });
+
+  it('locks a card the last try put in place', () => {
+    const save = play(fresh(), ['a', 'c', 'b', 'e', 'd']);
+    const status = dayStatus(save.progress!);
+    expect(status.rows).toEqual([['hit', 'near', 'near', 'near', 'near']]);
+    expect(status.locked).toEqual([true, false, false, false, false]);
+    expect(swapCards(save.progress!, 0, 1)).toBe(save.progress);
+    expect(swapCards(save.progress!, 1, 2).order).toEqual(['a', 'b', 'c', 'e', 'd']);
+  });
+
+  it('will not spend a try on an order already tried', () => {
+    const once = play(fresh(), ['a', 'c', 'b', 'e', 'd']);
+    expect(alreadyTried(once.progress!)).toBe(true);
+    expect(submitTry(once)).toBe(once);
+    expect(dayStatus(once.progress!).triesLeft).toBe(3);
+  });
+
+  it('is solved by the right order, and then takes no more tries or moves', () => {
+    const won = play(play(fresh(), ['a', 'c', 'b', 'e', 'd']), ANSWER);
+    const status = dayStatus(won.progress!);
+    expect(status).toMatchObject({ solved: true, done: true, tries: 2 });
+    expect(submitTry(won)).toBe(won);
+    expect(swapCards(won.progress!, 0, 1)).toBe(won.progress);
+  });
+
+  it('ends after four tries without a solve', () => {
+    let save = fresh();
+    for (const order of [
+      ['b', 'a', 'd', 'c', 'e'],
+      ['c', 'a', 'b', 'd', 'e'],
+      ['b', 'c', 'a', 'd', 'e'],
+      ['a', 'c', 'b', 'd', 'e'],
+    ]) {
+      save = play(save, order);
+    }
+    expect(dayStatus(save.progress!)).toMatchObject({
+      solved: false,
+      done: true,
+      tries: null,
+      triesLeft: 0,
+    });
+    expect(save.stats).toMatchObject({ played: 1, wins: 0, streak: 1 });
+  });
+});
+
+describe('the record', () => {
+  it('counts a finished day once, with the tries it took', () => {
+    const won = play(play(fresh(), ['a', 'c', 'b', 'e', 'd']), ANSWER);
+    expect(won.stats).toEqual({
+      played: 1,
+      wins: 1,
+      dist: [0, 1, 0, 0],
+      streak: 1,
+      best: 1,
+      lastDay: DAY,
+    });
+    expect(play(fresh(), ['a', 'c', 'b', 'e', 'd']).stats.played).toBe(0);
+  });
+
+  it('grows the streak on consecutive days, win or lose, and restarts it after a missed day', () => {
+    let save = play(fresh(), ANSWER);
+    save = openDay(save, puzzle(addDays(DAY, 1)));
+    for (const order of [
+      ['b', 'a', 'd', 'c', 'e'],
+      ['c', 'a', 'b', 'd', 'e'],
+      ['b', 'c', 'a', 'd', 'e'],
+      ['a', 'c', 'b', 'd', 'e'],
+    ]) {
+      save = play(save, order);
+    }
+    expect(save.stats).toMatchObject({ played: 2, wins: 1, streak: 2, best: 2 });
+    save = play(openDay(save, puzzle(addDays(DAY, 2))), ANSWER);
+    expect(save.stats).toMatchObject({ streak: 3, best: 3 });
+    // Day 3 is missed.
+    save = play(openDay(save, puzzle(addDays(DAY, 4))), ANSWER);
+    expect(save.stats).toMatchObject({
+      played: 4,
+      wins: 3,
+      streak: 1,
+      best: 3,
+      dist: [3, 0, 0, 0],
+    });
+  });
+
+  it('shows the streak as alive today and tomorrow, and gone after that', () => {
+    const { stats } = play(fresh(), ANSWER);
+    expect(currentStreak(stats, DAY)).toBe(1);
+    expect(currentStreak(stats, addDays(DAY, 1))).toBe(1);
+    expect(currentStreak(stats, addDays(DAY, 2))).toBe(0);
+    expect(currentStreak(stats, addDays(DAY, 400))).toBe(0);
+    expect(currentStreak(emptyStats(), DAY)).toBe(0);
+  });
+});
+
+describe('what storage holds', () => {
+  it('round-trips a day in progress', () => {
+    const save = play(fresh(), ['a', 'c', 'b', 'e', 'd']);
+    expect(parseSave(JSON.stringify(save))).toEqual(save);
+  });
+
+  it('reads anything unreadable as an empty record, and never throws', () => {
+    const empty = { v: 1, stats: emptyStats() };
+    for (const raw of [
+      null,
+      undefined,
+      '',
+      'not json',
+      '[]',
+      '42',
+      '{"v":2}',
+      '{"v":1,"stats":"x"}',
+    ]) {
+      expect(parseSave(raw)).toEqual(empty);
+    }
+  });
+
+  it('drops a board that does not add up, and keeps the record beside it', () => {
+    const save = play(fresh(), ANSWER);
+    const broken = (change: (copy: DailySave) => void) => {
+      const copy = JSON.parse(JSON.stringify(save)) as DailySave;
+      change(copy);
+      return parseSave(JSON.stringify(copy));
+    };
+    const cases = [
+      broken((c) => void c.progress!.order.pop()),
+      broken((c) => void (c.progress!.order[0] = 'zzz')),
+      broken((c) => void (c.progress!.order[0] = c.progress!.order[1]!)),
+      broken((c) => void c.progress!.guesses.push(ANSWER, ANSWER, ANSWER, ANSWER)),
+      broken((c) => void (c.progress!.puzzle.day = 'tomorrow')),
+      broken((c) => void c.progress!.puzzle.cards.pop()),
+    ];
+    for (const parsed of cases) {
+      expect(parsed.progress).toBeUndefined();
+      expect(parsed.stats).toEqual(save.stats);
+    }
+  });
+
+  it('only ever restores a link to a story page, and only colour values', () => {
+    const save = fresh();
+    const withCard = (card: Record<string, unknown>) => {
+      const copy = JSON.parse(JSON.stringify(save));
+      Object.assign(copy.progress.puzzle.cards[0], card);
+      return parseSave(JSON.stringify(copy)).progress;
+    };
+    expect(withCard({ href: 'https://evil.example/x' })).toBeUndefined();
+    expect(withCard({ href: 'javascript:alert(1)' })).toBeUndefined();
+    expect(withCard({ href: '/story/../api/x' })).toBeUndefined();
+    const themed = withCard({
+      theme: {
+        '--era-bg': '#000',
+        '--era-accent': 'url(https://evil.example)',
+        color: 'red',
+        '--era-ink': 'red;x:y',
+      },
+    });
+    expect(themed?.puzzle.cards[0]?.theme).toEqual({ '--era-bg': '#000' });
+  });
+
+  it('resets a record that does not add up', () => {
+    const save = play(fresh(), ANSWER);
+    const copy = JSON.parse(JSON.stringify(save));
+    copy.stats.streak = -3;
+    expect(parseSave(JSON.stringify(copy)).stats).toEqual(emptyStats());
+  });
+});
