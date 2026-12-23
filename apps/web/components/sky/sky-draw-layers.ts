@@ -2,10 +2,14 @@ import { GOLD, NIGHT, bowed, diamond, rgba } from './sky-paint';
 import type { Brush } from './sky-scene';
 
 // The lines and marks of the Sky's layers (docs/specs/2026-12-23-the-sky.md): strings, a
-// constellation, The Decode's arcs and diamonds, The Clue Web's dotted links and rings.
+// constellation, The Decode's arcs and diamonds, The Clue Web's links and rings.
 
 const BLUE = '#9fc4f0';
 const PICKED = '#fff6dc';
+/** An unconfirmed egg: how faint its fill and its edge are, and the dashes of that edge. */
+const THEORY_FILL = 0.3;
+const THEORY_EDGE = 0.75;
+const THEORY_DASH = [3, 2.5];
 
 /** Lines go under the stars they join. Leaves the context adding light, for the stars. */
 export function drawLines({ ctx, scene, at, cx, cy }: Brush): void {
@@ -59,14 +63,16 @@ export function drawLines({ ctx, scene, at, cx, cy }: Brush): void {
     ctx.setLineDash([]);
   }
   if (scene.layer === 'eggs') {
-    ctx.setLineDash([2, 5]);
     data.eggLinks.forEach((link, i) => {
       if (i / data.eggLinks.length > scene.grow) return;
       const a = data.eggs[link.a]!;
       const b = data.eggs[link.b]!;
       const picked =
         scene.pick?.kind === 'egg' && (scene.pick.index === link.a || scene.pick.index === link.b);
-      ctx.strokeStyle = picked ? PICKED : rgba(GOLD, scene.pick ? 0.25 : 0.6);
+      // A line to a fan theory is dashed, like the theory itself; between confirmed eggs it is solid.
+      const theory = !a.confirmed || !b.confirmed;
+      ctx.setLineDash(theory ? [2, 5] : []);
+      ctx.strokeStyle = picked ? PICKED : rgba(GOLD, scene.pick ? 0.25 : theory ? 0.6 : 0.45);
       ctx.lineWidth = picked ? 2.2 : 1.3;
       ctx.beginPath();
       bowed(ctx, ...at(a.x, a.y), ...at(b.x, b.y), cx, cy);
@@ -111,13 +117,18 @@ export function drawMarks({ ctx, scene, at, scale }: Brush): void {
     data.eggs.forEach((egg, i) => {
       const picked = scene.pick?.kind === 'egg' && scene.pick.index === i;
       const [x, y] = at(egg.x, egg.y);
+      const colour = egg.kind === 'payoff' ? GOLD : BLUE;
       ctx.beginPath();
       ctx.arc(x, y, (picked ? 7 : 5) * Math.min(1.6, Math.sqrt(scale)), 0, 2 * Math.PI);
-      ctx.fillStyle = egg.kind === 'payoff' ? GOLD : NIGHT;
-      ctx.strokeStyle = egg.kind === 'payoff' ? GOLD : BLUE;
+      // A fan theory is faded and its edge is dashed; a confirmed egg is solid.
+      ctx.fillStyle =
+        egg.kind !== 'payoff' ? NIGHT : egg.confirmed ? GOLD : rgba(GOLD, THEORY_FILL);
+      ctx.strokeStyle = egg.confirmed ? colour : rgba(colour, THEORY_EDGE);
+      ctx.setLineDash(egg.confirmed ? [] : THEORY_DASH);
       ctx.lineWidth = 1.8;
       ctx.fill();
       ctx.stroke();
     });
+    ctx.setLineDash([]);
   }
 }
