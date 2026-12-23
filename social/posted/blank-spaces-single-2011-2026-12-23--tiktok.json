@@ -1,11 +1,6 @@
 {
   "mediaKind": "reel",
   "reelId": "blank-spaces-single-2011-2026-12-23",
-  "targets": [
-    "instagram",
-    "facebook",
-    "tiktok"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-23T20:00:00Z",
   "title": "Eighteen months on her own",
@@ -99,5 +94,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:0d518c80c44e9855575e47654f33fc37e5fd559e00a6ff6705872a17603791cd",
     "sig": "hmac-sha256:42de7a438efdb12c71a0a1783cbceb4db370ab6bf9edd90be8684f843dfeb8dc"
-  }
+  },
+  "platform": "tiktok",
+  "postedAt": "2026-12-23T22:29:52.690Z",
+  "platformPostId": "6b2c4b69f27b2f4bd34b2a05",
+  "url": "https://www.tiktok.com/@long.live.taylor2/video/7722630314903751950"
 }
