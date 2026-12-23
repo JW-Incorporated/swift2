@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 88
+Stories: 86
 
 ## Taylor Swift's Nashville Kitchen Design Features Brick, Wood, and Gold
 
@@ -43,14 +43,6 @@ Stories: 88
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-fuels-pregnancy-rumors-in-festive-red-coat-at-chiefs-game
 
-## Taylor Swift Surprises Arrowhead Workers with Holiday Gifts
-
-- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has surprised workers at Arrowhead Stadium with holiday gifts, spreading cheer during the festive season. The gesture highlights her ongoing connection with fans and local communities.
-- sources:
-  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swift-gifts-arrowhead-workers-holiday-surprise/
-
 ## Taylor Swift Surprises Arrowhead Stadium Staff with Gifts on Game Day
 
 - first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
@@ -58,6 +50,14 @@ Stories: 88
 - summary: An employee from Arrowhead Stadium has disclosed that Taylor Swift surprised the staff with gifts during game day. The gesture highlights her thoughtfulness towards those working at the venue.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74780791/taylor-swift-gift-arrowhead-stadium-staff/
+
+## Taylor Swift Surprises Arrowhead Workers with Holiday Gifts
+
+- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has surprised workers at Arrowhead Stadium with holiday gifts, spreading cheer during the festive season. The gesture highlights her ongoing connection with fans and local communities.
+- sources:
+  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swift-gifts-arrowhead-workers-holiday-surprise/
 
 ## Taylor Swift's Generous Gesture After Kelce Game Attracts Attention
 
@@ -102,13 +102,14 @@ Stories: 88
 ## Taylor Swift Donates Cash to Arrowhead Stadium Workers
 
 - first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-big-lead-289607885/5086403931538-taylor-swift-gifts-arrowhead-stadium-workers-amazing-christmas-surprise
   - [unverified] Page Six — https://pagesix.com/2026/12/23/entertainment/taylor-swift-surprises-arrowhead-stadium-staff-with-generous-holiday-gifts-after-chiefs-loss/
   - [unverified] Yahoo — https://uk.sports.yahoo.com/news/taylor-swift-spreads-christmas-cheer-052638534.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-generous-christmas-gifts-154540894.html
 
 ## Taylor Swift Donates Cash Gifts to Arrowhead Stadium Crew Workers
 
@@ -740,19 +741,3 @@ Stories: 88
 - summary: A significant event took place as the Steelers game occurred during a Taylor Swift concert, creating a memorable night for fans in attendance. Local news highlights the unique overlap of these two events.
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/gridiron-heroics-316411403/5081638533327-steelers-game-at-the-taylor-swift-concert-best-night-ever
-
-## Vanity Fair Writer Leaves Home After Taylor Swift Fan Harassment Reported
-
-- first seen: 2026-12-20 15:09 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A Vanity Fair writer allegedly left their home at 2 A.M. following reports of harassment from Taylor Swift fans. The incident highlights the impact of fan behavior on media personnel.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/vanity-fair-writer-reportedly-left-140244013.html
-
-## Writer Discusses Experience After Criticism of Taylor Swift
-
-- first seen: 2026-12-20 15:09 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A writer of a piece criticizing Taylor Swift shares her challenging experiences following the article. The coverage highlights the backlash she faced related to her comments on Swift.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-hit-piece-writer-nightmare/
