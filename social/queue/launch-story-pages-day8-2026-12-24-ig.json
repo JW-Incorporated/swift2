@@ -32,6 +32,31 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:17:46.230Z",
+      "bodyHash": "sha256:da08792f8ece537195b06beeb889c37e38b5e54e553520a195d81d6ac1ef803a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the eight Wembley nights or the solo-artist record. They cover the Billboard year-end char…",
+          "engaging": "Breaking a record Michael Jackson held for 36 years is a proud moment fans love to share. Florence walking out for the …",
+          "voice": "It's lowercase and warm, with personal reactions like \"chest go tight\" and handing the moment out \"like a business card…"
+        }
+      },
+      "sig": "66d05ba7ef72ad197cb990116710bb03cd20eec1c1372522e7a6cd3466e57e4d"
+    }
   }
 }

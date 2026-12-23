@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-24T22:00:00Z",
   "campaign": "launch:story-pages:day8",
-  "body": "Aug. 20, 2024 at Wembley is the one i keep texting people 🥹 night EIGHT of one tour, more than any solo artist ever played there, and i still tear up typing that. it has its own page now, so the group chat is getting the link from here on https://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "the Wembley night i keep texting people is Aug. 20, 2024 🥹 night EIGHT of one tour, more than any solo artist ever played there, and typing it still wrecks me. were you at any of the eight? tell me your night. this page is my go-to link now https://www.longlivets.com/story/eight-nights-at-wembley-more-than-any-solo-artist-ever?utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "launch:story-pages day +8, the callback beat (Thu 12-24 22:00Z). This X half is the one the judge cleared on PR #8044 (4/4/5/4), with one clause trimmed for length (\"i still tear up typing that\"); only the Instagram sibling was held. No reply is quoted. The Aug. 20 record-setting night, her telling the crowd she was the first solo artist to play Wembley eight times on a single tour, and the 36-year mark (Michael Jackson's seven shows on the 1988 Bad Tour) are on the linked story, sourced to The Hollywood Reporter. The photo is a credited press shot of Taylor on stage, not from Wembley, and the caption does not say it is. Feature gets one clause (L005). X written first, as its own post.",
   "critique": {
     "v": 1,
@@ -32,6 +32,37 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-23T11:18:28.620Z",
+      "fromBodyHash": "sha256:6670e2f11f5ac6c6b3feb81bb787bf0fbdcb26836753433b987ea66004dcc78e",
+      "changes": "The peer reviewer gave engagement a 3 and said the caption needed a hook and ended on a bare link push. I fixed that by asking fans directly whether they were at any of the eight nights and which one. That gives people a reason to reply without adding any new facts. The question comes near the end, so it doesn't open the post on a quiz. I also changed the last line so the link reads as my personal \"go-to\" page instead of a push.\n\nThe opening is new (\"the Wembley night i keep texting people\"), so the post no longer starts on the date. Everything else is the same: the date, the night-eight record claim, the link with its UTM tags, one emoji, the lowercase first-person tone, and no em dashes. That keeps the four dimensions that already passed.\n\nThe wording and structure are still well apart from the Instagram version. It comes to about 265 weighted characters, counting the link as 23, which is under the 280 limit."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T11:18:38.602Z",
+      "bodyHash": "sha256:955246c94f1c9197df8be3e2a41141efc2b5a124f751a6b3cc2de8883f5c1f1a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the eight Wembley nights. They're about Back to December, Patient Zero trending in Austral…",
+          "engaging": "A record night plus a direct question (\"tell me your night\") is likely to get people who went, especially UK fans, to r…",
+          "voice": "It's lowercase, emotional and specific (night EIGHT, the 🥹), so it sounds like a real fan. A couple of phrases feel sl…"
+        }
+      },
+      "sig": "7979038294d8c1e5907341c8a8f02d49cd2b4cfb80864560944113a559d64ab4"
+    }
   }
 }
