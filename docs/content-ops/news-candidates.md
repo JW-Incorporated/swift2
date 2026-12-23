@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 98
+
+## Taylor Swift Wears $4,150 Jacket Igniting Baby Speculations
+
+- first seen: 2026-12-23 21:29 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen in a $4,150 jacket, which has led to rumors about a potential pregnancy right before Christmas.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-4-150-jacket-204555863.html
+
+## Top Wine Culture Moments of 2026 Highlighted
+
+- first seen: 2026-12-23 21:29 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Wine Spectator reviews the most notable wine-related pop culture moments of 2026, showcasing its relevance in entertainment and lifestyle.
+- sources:
+  - [unverified] Wine Spectator — https://www.winespectator.com/articles/the-top-wine-pop-culture-moments-of-2026
 
 ## Taylor Swift Surprises Arrowhead Stadium Staff with Cash Gifts
 
