@@ -19702,6 +19702,16 @@ export default {
       moment: {
         context:
           '"Patient Zero" rose three spots to No. 10 on Billboard\'s Pop Airplay chart dated Oct. 31, 2026, and that gave Taylor her 30th top 10 on the list. It tied her with Rihanna for the most in the chart\'s history. The two are also level on total appearances, with 52 songs each on the 40-position survey.\n\nThe No. 1 record is hers alone. She has 16 Pop Airplay leaders, three more than Bruno Mars in second place. Her first top 10 there came back in February 2008, when "Teardrops on My Guitar" reached No. 7.\n\nPop Airplay started in October 1992 and counts weekly plays on nearly 150 U.S. mainstream top 40 radio stations. By then "Patient Zero" had already spent its first three weeks at No. 1 on the Hot 100 before it reached the top 10 at pop radio.',
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/09/02-taylor-swift-tloas-encore-billboard-1800.jpg?w=1024',
+            focalPoint: '62% 22%',
+            credit: 'Billboard',
+            caption:
+              'Taylor in a promotional image for The Life of a Showgirl: The Encore, the expanded edition that carries "Patient Zero."',
+            kind: 'primary',
+          },
+        ],
         sources: [
           {
             outlet: 'Billboard',
@@ -19807,6 +19817,16 @@ export default {
       moment: {
         context:
           'Five months on, the wedding guests are still mostly keeping quiet, but former NFL quarterback Ryan Fitzpatrick had one more story. On Late Night with Seth Meyers on Thursday, Dec. 10, Meyers held up a photo of him arriving at Madison Square Garden in July in a black suit, a green tie and a top hat. Neither man said the bride\'s or groom\'s name. "The celebrity wedding," Fitzpatrick said.\n\nDid the hat get compliments? "The paparazzi said I looked like a leprechaun," he said. Inside, he spotted Tom Hanks and Rita Wilson coming toward him, and thought Hanks knew who he was. "So he comes up and I\'m like, \'Yeah, I played for nine teams, I was a journeyman,\'" he remembered. Hanks had another subject: "Hey, uh, that top hat? That\'s a huge faux pas at a wedding. That\'s reserved for the groom." Then Hanks moved on. Fitzpatrick still isn\'t sure Hanks knew who he was, but he\'s sure Hanks didn\'t like the hat. He had first told the story on his "Fitz & Whit" podcast in August; on Late Night it got a bigger room.',
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/Ryan-fitzpatrick-seth-meyers-swift-wedding-2026-billboard-1800.jpg?w=1024',
+            focalPoint: '18% 28%',
+            credit: 'Late Night with Seth Meyers / Billboard',
+            caption:
+              'Ryan Fitzpatrick (left) talks about his top hat on Late Night with Seth Meyers, Dec. 10, 2026.',
+            kind: 'primary',
+          },
+        ],
         sources: [
           {
             outlet: 'Late Night with Seth Meyers (YouTube)',
