@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, openerContextFor, readReasons, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
+import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, openerContextFor, readReasons, rewriteItem, summaryLine, validateRewrite } from './rewrite-drafts.mjs';
 import { judgeItem, judgedThisRun } from './judge-drafts.mjs';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
@@ -220,12 +220,24 @@ describe('rewriteItem', () => {
   it('keeps the original caption when the rewrite is unusable or the call is unavailable', async () => {
     const failed = await judged({ onVoice: 3 });
     const rejected = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: failed.body, changes: '' } }), now });
-    expect(rejected.outcome.status).toBe('rejected');
-    expect(rejected.item).toEqual(failed);
+    expect(rejected.outcome).toMatchObject({ status: 'rejected', counted: true });
+    // The words and the judge's record stand; the try is counted (docs/decisions.md 2026-12-23), and nothing else changes.
+    expect(rejected.item).toEqual({ ...failed, critique: { ...failed.critique, rewrite: { round: 1, discarded: 1 } } });
+    expect(summaryLine('a.json', rejected.outcome)).toMatch(/rewrite DISCARDED, the original caption stands and the try counts \(/);
+    // Two thrown-away tries are the cap: no third call is made for this draft, in this run or a later one.
+    const again = await rewriteItem(rejected.item, { claude: async () => ({ status: 'ok', data: { body: failed.body, changes: '' } }), now });
+    expect(again.item.critique.rewrite).toEqual({ round: 2, discarded: 2 });
+    const third = await rewriteItem(again.item, { claude: async () => { throw new Error('no call expected'); }, now });
+    expect(third.outcome).toMatchObject({ status: 'skipped', reason: 'already rewritten 2 times: the rewrite cap is spent' });
+    expect(third.item).toBe(again.item);
+    const unusable = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { nothing: true } }), now });
+    expect(unusable.outcome).toMatchObject({ status: 'invalid', counted: true });
+    expect(unusable.item.critique.rewrite).toEqual({ round: 1, discarded: 1 });
 
     const unavailable = await rewriteItem(failed, { claude: async () => ({ status: 'unavailable', reason: 'limit' }), now });
     expect(unavailable.outcome).toEqual({ status: 'unavailable', reason: 'limit' });
-    expect(unavailable.item).toEqual(failed);
+    expect(unavailable.item).toBe(failed); // a try the model never answered is not counted
+    expect(summaryLine('a.json', unavailable.outcome)).not.toContain('the try counts');
   });
 
   it('never rewrites a caption that cleared the bar', async () => {
@@ -279,7 +291,7 @@ describe('sibling similarity', () => {
     const r = await rewriteItem(failed, { siblingBody: igBody, claude: async () => { calls += 1; return { status: 'ok', data: { body: near, changes: '' } }; }, now });
     expect(calls).toBe(2);
     expect(r.outcome.status).toBe('rejected');
-    expect(r.item).toEqual(failed);
+    expect(r.item).toEqual({ ...failed, critique: { ...failed.critique, rewrite: { round: 1, discarded: 1 } } });
   });
 
   it('without a sibling there is one call and no sibling block', async () => {
@@ -331,10 +343,9 @@ describe('opener rules in the rewrite loop', () => {
     const failed = await failedX();
     const r = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: bad, changes: '' } }), now });
     expect(r.outcome.status).toBe('rejected');
-    expect(r.item).toEqual(failed);
     expect(r.item.body).toBe(failed.body);
-    expect(r.item.critique.judge).toBeTruthy();
-    expect(r.item.critique.rewrite).toBeUndefined();
+    expect(r.item.critique.judge).toEqual(failed.critique.judge);
+    expect(r.item.critique.rewrite).toEqual({ round: 1, discarded: 1 });
   });
 });
 

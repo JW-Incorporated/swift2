@@ -12,7 +12,9 @@
 //   daily   tree/draft/<date>: as above, now also when the peer review held the post as a repeat (Tree drafts another story);
 //   reel    tree/draft/reel-<id> made by the reel planner: when new words cannot mend it (lib/rescue-plan.mjs remedyOf says
 //           `replace`: a repeat, the film itself, or still held after its rewrites) the PR is closed with a `replaced:`
-//           marker and social-reel-planner.yml is dispatched once (mode make), which makes the next piece of its plan;
+//           marker and social-reel-planner.yml is dispatched once (mode make), which makes the next piece of its plan.
+//           The same when the run that picked a held reel up again could make no rewrite at all (--last): the sweep
+//           starts no other run for that commit, so waiting would leave the reel held until its deadline;
 //   others  (an event pair, a carousel, a story, a reel made by hand): nothing can make another one the same day. The
 //           refusal says so; the held-back line in the approval channel has already named the check and the reason.
 //
@@ -21,7 +23,7 @@
 // tomorrow, a Tree-authored open social-draft PR on a daily tree/draft/<date> branch (never an event draft), and a SIGNED below-bar judge
 // record on its head. A rescue draft that is refused too is left open exactly as before.
 //
-//   node scripts/social/rescue-refused-draft.mjs --pr N [--repo O/N] [--summary file]... [--apply]
+//   node scripts/social/rescue-refused-draft.mjs --pr N [--repo O/N] [--summary file]... [--last] [--apply]
 // Env: FREEZE (vars.SOCIAL_FREEZE), RESCUE_ENABLED (vars.SOCIAL_RESCUE_ENABLED), GH_TOKEN for gh.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
@@ -104,12 +106,16 @@ export function closeComment(day, refused, reasons) {
 
 /**
  * A planner's reel that new words cannot mend: `{ held: [{ file, id, cause, why }] }`, or `{ refuse }`. `summaries` are
- * the judge's own summaries of this run; its reasons tell a hold on the film from one on the words.
+ * the judge's own summaries of this run; its reasons tell a hold on the film from one on the words. `last`: this run
+ * picked the held draft up again and pushed nothing, and no other run comes for this commit; a rewrite that was still
+ * open is then one nobody will make, and the reel is replaced like any other that new words did not mend.
  */
-export function reelPlan(items, summaries = []) {
+export function reelPlan(items, summaries = [], { last = false } = {}) {
   if (items.length === 0 || items.some(({ data }) => !data || typeof data !== 'object')) return { refuse: 'the queue file of this reel cannot be read on the PR head' };
   const detail = reasonsFromComments(summaries);
-  const rows = items.map(({ path: file, data }) => ({ file: path.basename(file), id: data?.reelId, ...remedyOf(data, { reasons: detail[path.basename(file)]?.reasons ?? {} }) }));
+  const rows = items
+    .map(({ path: file, data }) => ({ file: path.basename(file), id: data?.reelId, ...remedyOf(data, { reasons: detail[path.basename(file)]?.reasons ?? {} }) }))
+    .map((r) => (last && r.remedy === 'rewrite' ? { ...r, remedy: 'replace', cause: 'no-rewrite-made', why: `no rewrite could be made (${r.why})` } : r));
   if (rows.some((r) => r.remedy === 'rewrite')) return { refuse: 'a rewrite can still answer the hold; the judge sweep picks this draft up again' };
   if (!items.every(({ data }) => isReelItem(data) && plannerMade(data))) return { refuse: 'this reel was made by hand (the series), and nothing can make another one the same day; it stays held and the held-back line names why' };
   const held = rows.filter((r) => r.remedy === 'replace');
@@ -119,7 +125,7 @@ export function reelPlan(items, summaries = []) {
 export function replaceComment(day, held) {
   return [
     replaceMarker(day),
-    'The independent judge held this reel and new words cannot mend it (a repeat of another post, the film itself, or still held after its rewrites), so this draft is closed unmerged and the reel planner is started once more today, to make the next piece of its plan (one replacement per UTC day). This piece does not come back. Housekeeping, not a rejection by a person:',
+    'The independent judge held this reel and new words did not mend it (a repeat of another post, the film itself, still held after its tries at a rewrite, or no rewrite could be made), so this draft is closed unmerged and the reel planner is started once more today, to make the next piece of its plan (one replacement per UTC day). This piece does not come back. Housekeeping, not a rejection by a person:',
     ...held.map((h) => `- ${sanitize(h.id, 120)}: ${sanitize(h.cause, 30)}${h.why ? `. Judge: ${sanitize(h.why, 300)}` : ''}`),
   ].join('\n');
 }
@@ -156,7 +162,7 @@ const eligibility = (p) => {
  * Decides (and, with `apply`, performs) one rescue. `runGh(args) -> stdout` is injected. Returns
  * `{ action: 'rescue' | 'refuse', reason?, body?, applied }`. Every refusal is a normal outcome.
  */
-export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summaries = [], apply = false }) {
+export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summaries = [], apply = false, last = false }) {
   const day = utcDay(nowMs);
   if (enabled === 'false') return refuse('SOCIAL_RESCUE_ENABLED is false');
   if (freezeActive(freeze)) return refuse(`SOCIAL_FREEZE is set ("${freeze}")`);
@@ -175,7 +181,7 @@ export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summ
   if (reel) {
     // A run that picked a held draft up again judged nothing anew, so its summaries hold no reason: the judge's own
     // earlier comments do. Unreadable comments leave only the summaries, and a hold nobody can name closes nothing.
-    const plan = reelPlan(items, [...earlierReasons(runGh, repo, pr), ...summaries]);
+    const plan = reelPlan(items, [...earlierReasons(runGh, repo, pr), ...summaries], { last });
     if (plan.refuse) return refuse(plan.refuse);
     body = replaceComment(day, plan.held);
   } else {
@@ -245,7 +251,7 @@ async function main() {
   const nowMs = flag('--now') ? Date.parse(flag('--now')) : Date.now();
   let result;
   try {
-    result = rescue(run, { repo, pr, nowMs, freeze: process.env.FREEZE ?? '', enabled: process.env.RESCUE_ENABLED ?? '', summaries, apply });
+    result = rescue(run, { repo, pr, nowMs, freeze: process.env.FREEZE ?? '', enabled: process.env.RESCUE_ENABLED ?? '', summaries, apply, last: argv.includes('--last') });
   } catch (err) {
     console.error(`::error::${err.message}`);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `rescue-refused-draft: ${err.message}\n`);

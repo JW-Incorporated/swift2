@@ -17,7 +17,9 @@
 // The cap (MAX_REWRITES in lib/rescue-plan.mjs, two) lives in the committed
 // file as `critique.rewrite.round`, or `captionBy.afterJudge.round` for a
 // planner's piece, so a re-triggered workflow run cannot spend a third rewrite
-// on the same draft. A reel made by hand is written again by
+// on the same draft. A try whose words the checks threw away counts too
+// (spendRewrite): the file gets the count and keeps its caption and its judge
+// record. A reel made by hand is written again by
 // captions/by-hand.mjs, a planner's piece by captions/after-judge.mjs.
 //
 // Needs CLAUDE_CODE_OAUTH_TOKEN (never read or printed here).
@@ -50,7 +52,7 @@ import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { mayRewrite, rewriteAfterJudge } from './captions/after-judge.mjs';
 import { mayRewriteByHand, rewriteByHand } from './captions/by-hand.mjs';
-import { MAX_REWRITES, heldAsRepeat, rewritesSpent } from './lib/rescue-plan.mjs';
+import { MAX_REWRITES, heldAsRepeat, rewritesSpent, spendRewrite } from './lib/rescue-plan.mjs';
 import { PEER_RUBRIC, peerHoldLines, peerHoldName, rewriteHolds } from './lib/rewrite-reasons.mjs';
 import { findSibling, loadOpenerHistory, openerContextFor, readPosted, readReasons, summaryLine } from './lib/rewrite-run.mjs';
 
@@ -165,12 +167,22 @@ export async function validateRewrite(item, candidate, { posted = [], now = Date
   return findings.filter((f) => !isWarningFinding(f));
 }
 
+/** A try the model answered and nothing could be kept of. It counts like one that was kept (lib/rescue-plan.mjs spendRewrite). */
+const THROWN_AWAY = new Set(['rejected', 'invalid']);
+
 /**
  * One rewrite pass over a parsed draft. Returns `{ item, outcome }`; `item`
  * carries the new `body` and `critique.rewrite`, with the stale
- * `critique.judge` removed, only when the outcome is `ok`.
+ * `critique.judge` removed, only when the outcome is `ok`. After a try that
+ * was thrown away it carries the old words, the old judge record and one more
+ * try on its count (`outcome.counted`); in every other case it is the draft as it came.
  */
-export async function rewriteItem(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {}, byHandContext = {} } = {}) {
+export async function rewriteItem(item, options = {}) {
+  const tried = await tryRewrite(item, options);
+  return THROWN_AWAY.has(tried.outcome.status) ? { item: spendRewrite(item), outcome: { ...tried.outcome, counted: true } } : tried;
+}
+
+async function tryRewrite(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {}, byHandContext = {} } = {}) {
   const judge = item?.critique?.judge;
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
@@ -264,11 +276,11 @@ async function main() {
       openerContext: openerContextFor(history, items),
       recentIg: history.recentIg,
     });
-    if (outcome.status === 'ok') {
+    if (next !== item) {
       items.set(file, next);
       writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
-      rewritten.push(file);
     }
+    if (outcome.status === 'ok') rewritten.push(file);
     lines.push(summaryLine(base, outcome));
   }
   const summary = `## Rewrite pass (${model})\n\n${lines.join('\n')}\n`;

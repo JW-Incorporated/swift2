@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
 import { judgedContent } from './lib/reel-item.mjs';
-import { MAX_REWRITES, afterHold, heldAsRepeat, heldOnPictures, needsRescue as needsRescueAt, remedyOf, rewritesSpent, stillInTime, writerOf } from './lib/rescue-plan.mjs';
+import { MAX_REWRITES, afterHold, heldAsRepeat, heldOnPictures, needsRescue as needsRescueAt, remedyOf, rewritesSpent, spendRewrite, stillInTime, writerOf } from './lib/rescue-plan.mjs';
+import { PEER_REVIEW_VERSION } from './lib/peer-review.mjs';
 import { UNSUPPORTED_NOTE, peerHolds, rewriteHolds } from './lib/rewrite-reasons.mjs';
 
 type Item = Record<string, unknown>;
@@ -62,6 +63,20 @@ describe('remedyOf: every way a draft is held, and what it gets', () => {
     expect(remedyOf(judged(photo(), { rev: review({ sameAsPast: true, notes: { duplicate: 'the same story as Tuesday' } }) }))).toMatchObject({ remedy: 'replace', cause: 'duplicate', why: 'the same story as Tuesday' });
   });
 
+  it('a peer review of another version is no finding of a repeat, and no verdict the rescue acts on', () => {
+    expect(review().v).toBe(PEER_REVIEW_VERSION);
+    for (const v of [PEER_REVIEW_VERSION + 1, 0, undefined, '1']) {
+      // failedPeerChecks says "no peer review on record" on every check for such a record, duplicate included.
+      const old = judged(photo(), { scores: { formula: 2 }, rev: review({ v, duplicateHit: 'same source "x" as queued other' }) });
+      expect(heldAsRepeat(old)).toBeNull();
+      expect(remedyOf(old)).toEqual({ remedy: 'none', cause: 'no-verdict', why: '' });
+      expect(needsRescue(old)).toBe(false);
+      expect(afterHold(old)).toBeNull();
+      // The gate does not move: such a record still clears nothing.
+      expect(checkJudge(old as never, { required: true, requireReview: true })).not.toEqual([]);
+    }
+  });
+
   it('the pictures themselves (a frame that cannot be read, a site error, text that is not on screen): another piece', () => {
     for (const why of ['framesReadable failed: the text is cut off', 'onScreenTextMatches failed: the film says something else', 'noSiteError failed: a login wall']) {
       const held = judged(planned(), { scores: { notEmbarrassed: 1 } });
@@ -97,7 +112,7 @@ describe('remedyOf: every way a draft is held, and what it gets', () => {
     const spentPlanner = judged(planned({ captionBy: { ...(planned().captionBy as Item), afterJudge: { round: 2 } } }), { scores: { formula: 3 } });
     const spentByHand = judged(byHand({ critique: { v: 1, rewrite: { round: 2 } } }), { rev: review({ engaging: 3 }) });
     for (const held of [spentPhoto, spentPlanner, spentByHand]) {
-      expect(remedyOf(held)).toEqual({ remedy: 'replace', cause: 'rewrites-spent', why: 'still held after 2 rewrites' });
+      expect(remedyOf(held)).toEqual({ remedy: 'replace', cause: 'rewrites-spent', why: 'still held after 2 tries at a rewrite' });
       expect(needsRescue(held)).toBe(false);
       // And the bar still says no: nothing passes by running out of attempts.
       expect(checkJudge(held as never, { required: true, requireReview: true })).not.toEqual([]);
@@ -137,6 +152,30 @@ describe('rewritesSpent: the count lives in the committed file', () => {
     // Nothing a draft writes there lowers the count below one.
     for (const round of [0, -3, 1.5, '2', null]) expect(rewritesSpent(photo({ critique: { v: 1, rewrite: { round } } }))).toBe(1);
   });
+
+  it('counts a try that was thrown away where the count is read, and leaves the words and the verdict alone', () => {
+    for (const make of [photo, byHand, planned]) {
+      const held = judged(make(), { scores: { onVoice: 3 } });
+      const once = spendRewrite(held as never) as Item;
+      expect(rewritesSpent(once)).toBe(1);
+      expect(once.body).toBe(held.body);
+      expect((once.critique as Item).judge).toEqual((held.critique as Item).judge);
+      expect(remedyOf(once)).toMatchObject({ remedy: 'rewrite' });
+      const twice = spendRewrite(once as never) as Item;
+      expect(rewritesSpent(twice)).toBe(MAX_REWRITES);
+      expect(remedyOf(twice)).toMatchObject({ remedy: 'replace', cause: 'rewrites-spent' });
+      expect(needsRescue(twice)).toBe(false);
+      expect(checkJudge(twice as never, { required: true, requireReview: true })).not.toEqual([]);
+    }
+    // A planner's critique holds the judge's record and nothing else: its count sits in captionBy.
+    const p = spendRewrite(judged(planned(), { scores: { onVoice: 3 } }) as never) as Item;
+    expect((p.captionBy as Item).afterJudge).toEqual({ round: 1, discarded: 1 });
+    expect((p.critique as Item).rewrite).toBeUndefined();
+    expect(writerOf(p as never)).toBe('planner');
+    // After a rewrite that was kept, a thrown-away one adds to it and keeps the note of the first.
+    const kept = photo({ critique: { v: 1, rewrite: { model: 'm', fromBodyHash: 'h', round: 1 } } });
+    expect((spendRewrite(kept as never).critique as Item).rewrite).toEqual({ model: 'm', fromBodyHash: 'h', round: 2, discarded: 1 });
+  });
 });
 
 describe('afterHold: the last word on a held draft, for the approval channel', () => {
@@ -144,9 +183,9 @@ describe('afterHold: the last word on a held draft, for the approval channel', (
     const words = judged(photo(), { scores: { formula: 3 } });
     expect(afterHold(words)).toBe('It gets new words and is judged again');
     // The run that picked it up again changed nothing, and no further run comes for that commit.
-    expect(afterHold(words, { last: true })).toBe('No rewrite of it passed the checks, so it stays held as it is');
+    expect(afterHold(words, { last: true })).toBe('No rewrite of it could be made this time, so it stays held as it is');
     const spent = judged(photo({ critique: { v: 1, rewrite: { round: MAX_REWRITES } } }), { scores: { formula: 3 } });
-    expect(afterHold(spent)).toBe('Still held after 2 rewrites, so it is not rewritten again');
+    expect(afterHold(spent)).toBe('Still held after 2 tries at new words, so it is not rewritten again');
     expect(afterHold(spent, { last: true })).toBe(afterHold(spent));
     const repeat = judged(photo(), { rev: review({ duplicateHit: 'same source "x" as queued other', sameAsPast: null, engaging: null, voice: null, speaksAsTaylor: null }) });
     expect(afterHold(repeat)).toBe('New words do not make a repeat another post, so it is not rewritten');

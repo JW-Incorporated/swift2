@@ -63,7 +63,7 @@ export function summaryLine(file, outcome) {
   const note = (text) => oneLine(text, NOTE_MAX);
   if (outcome.status === 'ok') return `- \`${file}\`: rewritten (was below 4 on ${outcome.failed.join(', ')}) — ${note(outcome.changes) || 'no note'}`;
   if (outcome.status === 'skipped') return `- \`${file}\`: not rewritten (${note(outcome.reason)})`;
-  return `- \`${file}\`: rewrite DISCARDED, the original caption stands (${note(outcome.reason)})`;
+  return `- \`${file}\`: rewrite DISCARDED, the original caption stands${outcome.counted ? ' and the try counts' : ''} (${note(outcome.reason)})`;
 }
 
 /**

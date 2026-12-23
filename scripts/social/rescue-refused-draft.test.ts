@@ -21,7 +21,7 @@ const queueItem = (over: Record<string, unknown> = {}) => ({ platform: 'instagra
 const comment = (body: string, login = 'sffan15-sys') => ({ author: { login }, body });
 const closedPr = (over: Record<string, unknown> = {}) => ({ number: 7272, closedAt: '2026-12-02T12:30:00Z', headRefName: 'tree/draft/2026-12-02', comments: [comment(`${rescueMarker('2026-12-02')}\ntext`)], ...over });
 
-function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unknown[]; comments?: unknown[]; headAfter?: string; failClose?: boolean; failDelete?: boolean; failDispatch?: boolean; refGone?: boolean } = {}) {
+function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unknown[]; comments?: unknown[]; runs?: Record<string, unknown>; headAfter?: string; failClose?: boolean; failDelete?: boolean; failDispatch?: boolean; refGone?: boolean } = {}) {
   const calls: string[][] = [];
   let views = 0;
   const run = (args: string[]) => {
@@ -43,6 +43,11 @@ function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unkn
     }
     if (args[0] === 'api' && args[1].includes('/pulls/7291/files')) return JSON.stringify([{ filename: 'social/queue/a.json' }, { filename: 'apps/web/public/x.jpg' }]);
     if (args[0] === 'api' && args[1].includes('/issues/7291/comments')) return JSON.stringify(o.comments ?? []);
+    if (args[0] === 'api' && args[1].includes('/actions/runs/')) {
+      const found = o.runs?.[args[1].split('/').at(-1) as string];
+      if (!found) throw new Error('gh: Not Found (HTTP 404)');
+      return JSON.stringify(found);
+    }
     if (args[0] === 'api' && args[1].includes('/contents/')) return JSON.stringify({ content: Buffer.from(JSON.stringify(o.item ?? queueItem())).toString('base64') });
     if (args[0] === 'pr' && args[1] === 'list') return JSON.stringify(o.closed ?? []);
     return '';
@@ -329,12 +334,21 @@ describe('another piece when new words cannot mend the hold (docs/decisions.md 2
     const film = go(fakeGh({ pr: reelPr(), item: reel({}, { notEmbarrassed: 1 }) }), { summaries: [SUMMARY] });
     expect(film.action).toBe('rescue');
     expect(film.body).toContain('- clue-fearless-vault-scramble-2026: pictures. Judge: framesReadable failed: the last card is cut off');
-    // A run that picked the held draft up again has no reason of its own: the judge's earlier comment has it, and only the bot's counts.
-    const bot = (login: string) => [{ user: { login }, body: SUMMARY }];
-    expect(go(fakeGh({ pr: reelPr(), item: reel({}, { notEmbarrassed: 1 }), comments: bot('github-actions[bot]') })).body).toContain('pictures. Judge: framesReadable failed');
-    expect(go(fakeGh({ pr: reelPr(), item: reel({}, { notEmbarrassed: 1 }), comments: bot('mallory') })).reason).toMatch(/a rewrite can still answer the hold/);
+    // A run that picked the held draft up again has no reason of its own: the judge's earlier comment has it. Only a
+    // comment of the judge workflow counts: by the bot, naming a run that GitHub says is a run of that workflow and
+    // that was running when the comment was written (rescue-state.mjs fromJudgeRun).
+    const RUN = { path: '.github/workflows/social-draft-judge.yml', status: 'completed', created_at: '2026-12-02T12:00:00Z', updated_at: '2026-12-02T12:10:00Z' };
+    const bot = (login: string, body = `${SUMMARY}\n<!-- social-draft-judge run 501 -->`, created_at = '2026-12-02T12:08:00Z') => [{ user: { login }, body, created_at }];
+    const filmHeld = (comments: unknown[], runs: Record<string, unknown> = { 501: RUN }) => go(fakeGh({ pr: reelPr(), item: reel({}, { notEmbarrassed: 1 }), comments, runs }));
+    expect(filmHeld(bot('github-actions[bot]')).body).toContain('pictures. Judge: framesReadable failed');
+    expect(filmHeld(bot('mallory')).reason).toMatch(/a rewrite can still answer the hold/);
+    // Another workflow's comment as the same bot: no run line, a run of another workflow, or written when no judge run was on.
+    expect(filmHeld(bot('github-actions[bot]', SUMMARY, '2026-12-26T12:08:00Z')).reason).toMatch(/a rewrite can still answer the hold/);
+    expect(filmHeld(bot('github-actions[bot]'), { 501: { ...RUN, path: '.github/workflows/check-drafts.yml' } }).reason).toMatch(/a rewrite can still answer the hold/);
+    expect(filmHeld(bot('github-actions[bot]', undefined, '2026-12-02T15:00:00Z')).reason).toMatch(/a rewrite can still answer the hold/);
+    expect(filmHeld(bot('github-actions[bot]'), {}).reason).toMatch(/a rewrite can still answer the hold/);
     const spent = go(fakeGh({ pr: reelPr(), item: spentReel() }));
-    expect(spent.body).toContain('- clue-fearless-vault-scramble-2026: rewrites-spent. Judge: still held after 2 rewrites');
+    expect(spent.body).toContain('- clue-fearless-vault-scramble-2026: rewrites-spent. Judge: still held after 2 tries at a rewrite');
     expect(reelPlan([{ path: 'social/queue/a.json', data: spentReel() }]).held).toHaveLength(1);
     expect(reelPlan([{ path: 'social/queue/a.json', data: null }]).refuse).toMatch(/cannot be read/);
     expect(reelPlan([]).refuse).toMatch(/cannot be read/);
@@ -344,6 +358,17 @@ describe('another piece when new words cannot mend the hold (docs/decisions.md 2
     const g = fakeGh({ pr: reelPr(), item: reel({}, { formula: 3 }) });
     expect(go(g, { apply: true })).toMatchObject({ action: 'refuse', reason: expect.stringContaining('a rewrite can still answer the hold') });
     expect(writes(g)).toEqual([]);
+    // But not for ever. The run that picked the held reel up again and pushed nothing (--last: the model did not answer)
+    // is the last one for that commit, so the reel is replaced instead of waiting held until its deadline.
+    const end = fakeGh({ pr: reelPr(), item: reel({}, { formula: 3 }) });
+    const r = go(end, { apply: true, last: true });
+    expect(r).toMatchObject({ action: 'rescue', applied: true, started: 'social-reel-planner.yml' });
+    expect(r.body).toContain('- clue-fearless-vault-scramble-2026: no-rewrite-made. Judge: no rewrite could be made (formula 3)');
+    expect(reelPlan([{ path: 'social/queue/a.json', data: reel({}, { formula: 3 }) }], [], { last: true }).held).toMatchObject([{ remedy: 'replace', cause: 'no-rewrite-made' }]);
+    // A pass stays a pass and a reel made by hand stays held, whatever the flag says.
+    expect(go(fakeGh({ pr: reelPr(), item: reel() }), { last: true }).reason).toMatch(/no signed judge record on the PR head holds this reel/);
+    const hand = reel({ madeBy: undefined, captionBy: undefined }, { formula: 3 });
+    expect(go(fakeGh({ pr: reelPr('tree/draft/reel-blank-spaces-single-2011-2026-12-23'), item: hand }), { last: true }).reason).toMatch(/made by hand/);
     expect(go(fakeGh({ pr: reelPr(), item: reel() })).reason).toMatch(/no signed judge record on the PR head holds this reel/);
     const unsigned = reel({}, {}, REPEAT);
     (unsigned.critique.judge as Record<string, unknown>).sig = '';
