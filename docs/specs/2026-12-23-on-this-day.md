@@ -1,0 +1,102 @@
+# On This Day: every date of the year gets a page, and yours is your birthday
+
+Status: built with this spec on `fable/create-wild`. Decision record: `docs/decisions.md` 2026-12-23.
+Owner instruction (2026-12-23): "allow fable to be creative. do cool stuff". This is the wildcard growth bet.
+
+## 1. The bet in one paragraph
+
+The vault is filed by era. This files it a second way, by calendar date. `/on-this-day/december-13` lists everything in the vault that happened on a December 13, in any year: sourced moments, tour nights and releases. There is one page for each of the 366 dates, plus a hub at `/on-this-day` that opens on today's date. A fan types in a birthday and gets their own page, "your Taylor day", with two extra facts worked out on their device: which era they were born in, and what era Taylor was in at the age they are now. Nothing new is sourced. Every line comes from data the vault already holds.
+
+## 2. Why this, from the recorded numbers
+
+All figures are from `social/metrics/**` and `docs/strategy/growth-strategy.md` (week ending 2026-12-20).
+
+- **Social has no audience to seed a share from.** Instagram 4 followers, X 1, Facebook 11, flat for twelve weeks. 93 posts earned 8 likes. Still posts reach 0 or 1 accounts.
+- **Search is the one channel that grew.** Visitors went 25 to 99 in a week, and Google and Facebook links brought it. Five of the ten most-visited pages were `/story/` pages. Search Console shows 1,820 impressions and 3 clicks in three months, with story pages ranking 5 to 8.
+- **The strategy's own first bet is findable pages**, and its quarter target is 100 weekly visitors and 50 search pageviews a week.
+- **Nothing brings a visitor back.** No return-visit number is recorded, and the site has no reason to look different tomorrow unless news breaks.
+
+So the bet has to work with no followers, add addresses a search engine can rank, and give a reason to return. A date page does all three: it is a new address for a query people type every day of the year ("Taylor Swift on this day", "what happened December 13 Taylor Swift"), it changes daily, and each one links to the story pages that already rank but do not get clicked.
+
+## 3. Alternatives considered
+
+| Idea | Why it lost |
+|---|---|
+| 2026 Wrapped cards | One page, relevant for about ten days, and it needs an audience to share to. We have 16 followers in total. It also is not really "Wrapped": we hold no per-fan data, so it would be her year, which the Showgirl era page already tells. |
+| "Which era are you" quiz | The answer-to-era mapping would be invented, not a vault fact. Quiz-first was deferred on 2026-07-15, and it sits next to the daily game another agent owns. This spec gets a personal era result from a fact instead: the era Taylor was in at your age. |
+| Embeddable widget for fan sites | Needs other sites to adopt it, and we have no channel to reach them. It also means loosening the frame-ancestors header, a security change for an unproven return. Worth revisiting once date pages exist, since "today in Taylor history" is the natural thing to embed. |
+| A "today in history" card inside the reader | The reader is pixel-compared against the app on every PR. A new card there is a redesign of a shared surface. The hub page plus links gets the same content in front of people without touching it. |
+
+## 4. What a visitor sees
+
+**`/on-this-day`** (the hub)
+- Today's date, with the moments from that date and a link to its page. The server uses the UTC date. If the visitor's own date differs, a line offers their date too.
+- "Find your Taylor day": pick a month and a day, and optionally a birth year. It opens that date's page and remembers the birthday in this browser only.
+- The whole year: twelve months of day links, so every date page is one click from the hub and a crawler can reach all 366.
+
+**`/on-this-day/<month>-<day>`** (a date page, for example `/on-this-day/december-13`)
+- A heading, "December 13 in Taylor Swift history", and one line counting what the page holds.
+- Moments grouped by year, oldest first. Each shows its era, its headline as a link to `/story/<slug>`, and its summary. A sub-confirmed moment carries the same "Unconfirmed" chip it has everywhere else.
+- Tour nights on that date (city and venue, from the tour ledger) and releases on that date.
+- The page wears the theme of the era with the most moments on that date.
+- "Your Taylor day" panel. If this is the saved birthday: the born-in fact, the at-your-age fact, a link to the year they were born when the vault has a moment from that exact day, a share button and a "forget my birthday" button. Otherwise: "Is this your birthday?" and a link to the hub.
+- The day before and the day after.
+- A date with nothing in the vault says so and points to the nearest dates that have something. The birthday panel still works there.
+
+**The two personal facts** (worked out in the browser from the era windows and her birth date, both already in the vault)
+- Born: "You were born in her Fearless era", or "Taylor was 7 when you were born", or "You were 12 when Taylor was born".
+- At your age: "At your age, Taylor was in her Red era (March 2013)", or "her debut album was still 2 years away", or "Taylor has not been your age yet".
+
+**Sharing.** The share button sends the date page's own link with one line of text. The link carries the month and day only, never the birth year. Each date page has its own preview card.
+
+## 5. Rules
+
+- Confirmed vault data only. Moments come from `supabase/seed/content/**`, tour nights from `supabase/seed/tours/tours.mjs`, releases from `supabase/seed/releases/releases.mjs`. A moment known only to the month is never placed on a date.
+- No lyrics, no pictures of Taylor, labelled fan-made, never in her voice.
+- The birthday never leaves the browser. It is stored in `localStorage`, and the page says so.
+- No model call and no database read. Pages render from baked data, like the era pages.
+- The reader at `/` is not changed. It gains one footer link.
+
+## 6. Indexing
+
+- A date page is indexable, and listed in the sitemap, when it holds at least three entries (moments, tour nights and releases together) and at least one moment. Thinner pages render `noindex, follow`.
+- The hub is indexable. Titles are unique: "<Month> <day> in Taylor Swift history — Long Live".
+- Story pages link to their date page, which gives each date page inbound links from the stories it lists.
+
+## 7. Acceptance criteria
+
+1. All 366 date pages return 200, including `february-29`. Any other name under `/on-this-day/` is a real 404.
+2. A date page lists exactly the vault moments with that month and day and day-level precision, grouped by year, each linking to a story page that exists.
+3. Tour nights and releases on the page match the seed files for that date.
+4. The sitemap lists the hub and every indexable date page, and no thin one.
+5. The hub shows today's date and all 366 day links.
+6. With a birthday saved, the matching date page shows the personal panel. The born and at-your-age facts are correct for a fan born before Taylor, between 1989 and the debut, and in each era. Tests inject the clock.
+7. "Forget my birthday" removes it.
+8. Pages read correctly with JavaScript off (the panel becomes a link to the hub).
+9. Works at 390 px and 1280 px with an empty console.
+10. Typecheck, lint, the web tests and the bundle budget pass.
+
+## 8. Files
+
+| File | What |
+|---|---|
+| `apps/web/lib/longlive/on-this-day-paths.ts` | Date slugs and the 366-day calendar. No dependencies, safe for client code |
+| `apps/web/lib/longlive/on-this-day.ts` | Page models, metadata, structured data, indexing floor |
+| `apps/web/lib/longlive/your-day.ts` | The born-in and at-your-age facts. Pure, clock injected |
+| `apps/web/lib/longlive/on-this-day-ledger.generated.ts` | Tour nights and releases by date, written at build time by `scripts/sync-longlive-on-this-day.mjs` |
+| `apps/web/app/on-this-day/page.tsx`, `apps/web/app/on-this-day/[day]/page.tsx` | The two routes |
+| `apps/web/components/findable/OnThisDayHub.tsx`, `OnThisDayPage.tsx`, `YourDayPanel.tsx`, `BirthdayPicker.tsx` | The pages and the two client islands |
+| `apps/web/app/api/og/route.tsx` | `?day=` preview card |
+| `apps/web/app/sitemap.ts`, `components/findable/HomeFooter.tsx`, `StoryPage.tsx`, `SiteHeader` | Entry points |
+
+## 9. How we will know
+
+- Search Console: impressions and clicks on `/on-this-day/` URLs, four weeks after the sitemap is picked up.
+- Vercel Analytics: pageviews on `/on-this-day/*`, and how many of those visitors go on to a `/story/` page.
+- A win is date pages bringing 10 or more search pageviews a week by 2027-01-31, a fifth of the strategy's search target.
+
+## 10. Not in this change
+
+- The `on-this-day` reel format and the `on_this_day` push notification still link to the reader. Pointing them at the date page is a one-line follow-up for the owners of those lanes.
+- An embeddable "today" widget.
+- An email or push reminder on the fan's birthday.

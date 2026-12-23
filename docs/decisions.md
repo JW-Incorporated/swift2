@@ -7,6 +7,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-23 — On This Day: a page for every date of the year, and a birthday that stays in the browser
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-23, "allow fable to be creative. do cool stuff"; a new set of public addresses, so recorded before the code; reversible, see below).** The site gains `/on-this-day` and `/on-this-day/<month>-<day>` for all 366 dates (`/on-this-day/december-13`). A date page lists every vault moment, tour night and release that fell on that date in any year. A fan can save a birthday and get two personal facts on their date page: the era they were born in, and the era Taylor was in at their age. Spec: `docs/specs/2026-12-23-on-this-day.md`.
+
+**Why.** The recorded numbers say social cannot seed anything yet (Instagram 4 followers, X 1, Facebook 11, flat twelve weeks) and that search is the one channel that grew (25 to 99 weekly visitors, five of the top ten pages are story pages, 1,820 search impressions but 3 clicks). Date pages are new addresses for a query typed every day of the year, they give the site a reason to look different tomorrow, and each one links to the story pages that rank but are not clicked.
+
+- **URL shape is permanent once indexed:** lower-case month name, a dash, the day with no leading zero. `february-29` exists. Anything else under `/on-this-day/` is a 404.
+- **Indexing floor:** a date page is in the sitemap when it has at least three entries and at least one moment. Thinner pages render `noindex, follow`.
+- **The birthday is never sent to us.** It is kept in `localStorage` (`longlive.birthday`) and the personal facts are worked out in the browser. A shared link carries the month and day only.
+- **Facts only.** A moment known only to the month is never placed on a date. The personal facts use her birth date and the era windows, both already in the vault. No quiz, no invented mapping.
+- **New build-time artifact:** `apps/web/lib/longlive/on-this-day-ledger.generated.ts` (tour nights and releases by date), written by `scripts/sync-longlive-on-this-day.mjs` in `prebuild` and `sync:content`. Until now tours and releases reached only the database.
+
+**Alternatives considered:** 2026 Wrapped cards (one page, ten days of relevance, needs an audience to share to); a "which era are you" quiz (the mapping would be invented; quiz-first was deferred on 2026-07-15); an embeddable widget (needs adopters we cannot reach and a looser frame-ancestors header); a "today" card inside the reader (the reader is pixel-compared with the app, so a new card there is a redesign).
+
+**Reversing it:** delete the two routes and their components, the sitemap lines and the three links. Nothing else reads them. Indexed date URLs would then 404, so a removal after indexing should redirect them to `/`.
+
+---
+
 ## 2026-12-21 — A new story is a new seed file; the era file takes no new rows
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-21, "for all errors ensure they cannot ever recur"; a data layout, so recorded before the code; reversible, see below).** `supabase/seed/content/` keeps one era file per era (`<era>.mjs`) and gains story files beside it: `<era>.<YYYY-MM-DD>-<name>.mjs`, same shape (`{ eraSlug, items: [ … ] }`). Whoever adds a story writes a new story file. An era file may have its rows changed or removed, never added to. The same goes for the Vault Run's list of live items it has dealt with: each new line is its own file, `supabase/seed/live-items-reviewed/<YYYY-MM-DD>-<first 8 characters of the item id>.txt`, and `live-items-reviewed.txt` stays as the record up to today. (One file per day was the first draft; review found that two PRs opened on the same day would both create it, which git cannot merge.)
