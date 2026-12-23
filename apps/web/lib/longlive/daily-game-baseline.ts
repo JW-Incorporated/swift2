@@ -3,6 +3,11 @@
 // snapshot: never add to it. A story with no stamp that is not in this list was added after the
 // launch without its publish day, and cannot be a card until it has one (daily-game-pool.ts).
 // A name hash is enough: the list only ever answers "was this here at the launch".
+//
+// The name is the story's slug, or its id where it had no slug. A slug never changes. An id
+// follows the headline, so `wasThereAtLaunch` also looks a story up by the old names the story
+// ledger kept for it (`aliases`). A story that is renamed and leaves no alias behind is no
+// longer found here: it is out of the game until it is given a `publishedOn`.
 
 export const DAILY_BASELINE: readonly number[] = [
   2904308, 4624031, 7733709, 17375010, 23843593, 28862490, 31646487, 37864408, 38098768, 39069752,

@@ -65,8 +65,10 @@ The name is the title of a song (evermore, track 12), as Blank Spaces is. It is 
    the day's rule walks the ranking. No randomness, no model, no stored state on a server.
 5. **A story joins a week after it went live, and never unannounced.** A story with a publish day
    (`publishedOn`) can be a card 7 days after it. A story without one counts only if it was in the
-   vault at the launch (`DAILY_BASELINE`, a frozen list); one added later without the stamp stays
-   out until it has it. So nothing published during a day can change that day's puzzle. Because
+   vault at the launch (`DAILY_BASELINE`, a frozen list of the names the stories had then; a
+   renamed story is found by the old names the story ledger keeps, and one renamed with no old
+   name kept drops out until it is stamped); one added later without the stamp stays out until it
+   has it. So nothing published during a day can change that day's puzzle. Because
    stories are ranked, not shuffled, a story that joins changes a later day only if it out-ranks
    one of that day's five.
 6. **No repeats within a fortnight, for a pool that holds still.** Days are grouped in fortnights.
@@ -96,10 +98,12 @@ The name is the title of a song (evermore, track 12), as Blank Spaces is. It is 
 The first build sent the five cards in answer order, with their dates, for four days: anyone who
 opened "view source" could read today's answer and tomorrow's. Review round 1 caught it. Now:
 
-- **The page is sent three sealed days**: yesterday, today and tomorrow by UTC, which are exactly
-  the calendar days that are "today" somewhere on Earth. No later day is sent. Each is one block
-  of scrambled text (`seal`, keyed by the day). The served HTML holds no headline, no date, no
-  era and no story address.
+- **The page is sent only the days that are "today" somewhere on Earth at that moment**
+  (`daysLiveAt`): today by UTC, yesterday until 12:00 UTC, tomorrow from 10:00 UTC. That is two
+  days, or three between 10:00 and 12:00. A day is never sent before it has begun somewhere, and
+  never a day before the launch (so only one puzzle is ever #1). Each is one block of scrambled
+  text (`seal`, keyed by the day). The served HTML holds no headline, no date, no era and no
+  story address.
 - **The browser opens its own day** and holds the five headlines in their shuffled order, with no
   dates. It does not hold the order. It holds one number for each card (`placeCheck`: a hash of
   the card and its true place). A try is marked by hashing each card with the place the player
@@ -174,8 +178,8 @@ Not done here, on purpose: no tab in the reader's bottom bar and nothing in the 
 | `apps/web/lib/longlive/daily-game.ts` (+ test) | The rules: day arithmetic, the week's ramp, the picker, marking a try. Dependency-free; the client imports it. |
 | `apps/web/lib/longlive/daily-game-share.ts` | The result's name and the share text. |
 | `apps/web/lib/longlive/daily-game-seal.ts` (+ test) | Place checks and `seal`/`unseal`: how the answer is kept out of the page. |
-| `apps/web/lib/longlive/daily-game-state.ts` (+ test) · `daily-game-parse.ts` | What the device holds: board, tries, record, streak; `toPuzzle` (hides the answer), `revealOf` (opens it). Pure functions and a never-throwing parser. |
-| `apps/web/lib/longlive/daily-game-pool.ts` (+ `daily-game-pool.test.ts`, `daily-game-sent.test.ts`) · `daily-game-quotes.ts` · `daily-game-baseline.ts` | Server only: which vault stories may be a card, a day's puzzle, the three sealed days the page is sent, the headline quote rule, and the frozen list of stories that were in the vault at the launch. |
+| `apps/web/lib/longlive/daily-game-state.ts` (+ test) · `daily-game-parse.ts` (+ test) · `daily-game.fixture.ts` | What the device holds: board, tries, record, streak; `toPuzzle` (hides the answer), `revealOf` (opens it). Pure functions and a never-throwing parser. |
+| `apps/web/lib/longlive/daily-game-pool.ts` (+ `daily-game-pool.test.ts`, `daily-game-sent.test.ts`) · `daily-game-quotes.ts` · `daily-game-baseline.ts` | Server only: which vault stories may be a card, a day's puzzle, the sealed days the page is sent, the headline quote rule, and the frozen list of stories that were in the vault at the launch. |
 | `apps/web/components/daily/DailyGame.tsx` (+ `DailyGame.test.tsx`, `DailyGame.days.test.tsx`, `daily-test-kit.tsx`) · `DailyCard.tsx` · `DailyResult.tsx` · `marks.tsx` | The board, one card of it, and the result (client). |
 | `apps/web/components/daily/DailyGamePage.tsx` · `DailyGameInvite.tsx` | The server-rendered page around the board, and the card other pages link from. |
 | `apps/web/app/daily/page.tsx` (+ test) · `opengraph-image.tsx` | The route and its share picture. |

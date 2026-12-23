@@ -39,7 +39,11 @@ export function isDayKey(value: unknown): value is string {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && dayNumber(value) > 0;
 }
 
-/** "#12". Never below 1: a device whose clock is set before the launch still gets a puzzle. */
+/**
+ * "#12". Never below 1, for a device whose clock is set before the launch. No day before the
+ * launch has a puzzle of its own (`dailyPuzzle` makes none, and the page is never sent one),
+ * so #1 is one puzzle only: such a device is given the launch day's.
+ */
 export function puzzleNumber(dayKey: string): number {
   return Math.max(1, dayNumber(dayKey) - dayNumber(DAILY_LAUNCH_DAY) + 1);
 }

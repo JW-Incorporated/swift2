@@ -2,6 +2,7 @@ import { confidenceLabel, getEra, type ContentItem } from '@swift2/experience';
 import { themeStyle } from '@swift2/ui/reader/lib/theme';
 import {
   DAILY_CARD_COUNT,
+  DAILY_LAUNCH_DAY,
   addDays,
   hash,
   pickDailyMoments,
@@ -25,7 +26,7 @@ export { quotedSpans, quotesOnlyTitles } from './daily-game-quotes';
 
 // The vault side of Long Story Short (docs/specs/2026-12-23-daily-game.md): which stories may
 // be a card, and the puzzle for a day. Server only: it imports the whole vault, and the page
-// hands the client three sealed days.
+// hands the client the sealed days that are "today" somewhere.
 
 /**
  * A story is held back until it has been live this many days, so a day's pool is settled
@@ -51,16 +52,29 @@ export function datePrecision(dateLabel: string): 'day' | 'month' | undefined {
 const baseline = new Set(DAILY_BASELINE);
 
 /**
+ * Whether a story was in the vault at the launch (`DAILY_BASELINE`). The list holds the name
+ * each story had then: its slug, or its id if it had no slug. A slug is permanent, but an id
+ * follows the headline, so a story is also looked up by its id and by the old names the story
+ * ledger kept for it (`aliases`). A story renamed with no alias left behind drops out of the
+ * list, and out of the game, until it is given a publish day.
+ */
+export function wasThereAtLaunch(item: ContentItem): boolean {
+  return [storyKey(item), item.id, ...(item.aliases ?? [])].some((name) =>
+    baseline.has(hash(name)),
+  );
+}
+
+/**
  * Whether a story has been on the site for a week on `dayKey`. Its publish day (`publishedOn`)
  * says so. A story with no publish day counts only if it was already in the vault when the
- * game launched (`DAILY_BASELINE`): one added later without the stamp stays out until it has
+ * game launched (`wasThereAtLaunch`): one added later without the stamp stays out until it has
  * one, so nothing can join the pool on the day it appears.
  */
 export function isSettled(item: ContentItem, dayKey: string): boolean {
   const settled = addDays(dayKey, -DAILY_SETTLE_DAYS);
   if (item.date > settled) return false;
   if (item.publishedOn !== undefined) return item.publishedOn <= settled;
-  return baseline.has(hash(storyKey(item)));
+  return wasThereAtLaunch(item);
 }
 
 /**
@@ -108,11 +122,15 @@ function toCard(item: ContentItem): AnswerCard {
   };
 }
 
-/** The puzzle for one day, the same for every visitor. Undefined if the vault cannot make one. */
+/**
+ * The puzzle for one day, the same for every visitor. Undefined if the vault cannot make one,
+ * and for any day before the launch: there is no puzzle before #1.
+ */
 export function dailyPuzzle(
   dayKey: string,
   items: ContentItem[] = stories(),
 ): DailyAnswer | undefined {
+  if (dayKey < DAILY_LAUNCH_DAY) return undefined;
   const pick = pickDailyMoments(dailyPool(dayKey, items), dayKey);
   if (!pick) return undefined;
   const bySlug = new Map(items.map((item) => [storyKey(item), item]));
@@ -133,15 +151,29 @@ export function dailyPuzzle(
 const cache = new Map<string, SealedDay | undefined>();
 
 /**
- * What the page sends: one sealed puzzle for each calendar day that is "today" somewhere on
- * Earth at `now` (yesterday, today and tomorrow by UTC). The server cannot know the visitor's
- * timezone, so the browser opens the one for its own day. No later day is sent: a tab left
- * open past a midnight it was not sent the day for asks the player to reload.
+ * The calendar days that are "today" somewhere on Earth at `now`, by UTC date. Timezones run
+ * from UTC-12 to UTC+14, so tomorrow's date has begun somewhere from 10:00 UTC, and yesterday's
+ * is over everywhere from 12:00 UTC. Never a day before the launch.
+ */
+export function daysLiveAt(now: Date): string[] {
+  const today = utcDayKey(now);
+  const hour = now.getUTCHours();
+  return [
+    ...(hour < 12 ? [addDays(today, -1)] : []),
+    today,
+    ...(hour >= 10 ? [addDays(today, 1)] : []),
+  ].filter((day) => day >= DAILY_LAUNCH_DAY);
+}
+
+/**
+ * What the page sends: one sealed puzzle for each day that is "today" somewhere at `now`
+ * (`daysLiveAt`), two or three of them. The server cannot know the visitor's timezone, so the
+ * browser opens the one for its own day. A day is never sent before it has begun somewhere, so
+ * its headlines cannot be read early; a tab left open past a midnight it was not sent the day
+ * for asks the player to reload.
  */
 export function dailySealedWindow(now: Date): SealedDay[] {
-  const today = utcDayKey(now);
-  return [-1, 0, 1].flatMap((offset) => {
-    const day = addDays(today, offset);
+  return daysLiveAt(now).flatMap((day) => {
     if (!cache.has(day)) {
       if (cache.size > 16) cache.clear();
       const answer = dailyPuzzle(day);

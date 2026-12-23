@@ -19,6 +19,7 @@ import {
   isSettled,
   quotedSpans,
   quotesOnlyTitles,
+  wasThereAtLaunch,
 } from './daily-game-pool';
 import { findStory, isIndexableStory, stories, storyKey } from './story';
 import './vault-wiring';
@@ -142,11 +143,18 @@ describe('the daily pool', () => {
       ...old,
       id: 'added-after-launch',
       slug: 'a-story-added-after-the-launch',
+      aliases: undefined,
     };
     expect(storyKey(added)).not.toBe(storyKey(old));
     expect(isSettled(added, day)).toBe(false);
     expect(isDailyCandidate(added, day)).toBe(false);
     expect(isDailyCandidate(added, addDays(day, 400))).toBe(false);
+    // Renamed since the launch, but the story ledger kept its old name: still the same story.
+    const renamed: ContentItem = { ...added, aliases: [storyKey(old)] };
+    expect(wasThereAtLaunch(renamed)).toBe(true);
+    expect(isSettled(renamed, day)).toBe(true);
+    // An id that followed a headline edit, on a story that keeps its slug, changes nothing.
+    expect(wasThereAtLaunch({ ...old, slug: storyKey(old), id: 'a-new-headline' })).toBe(true);
     // With its publish day it joins a week later, and not a day sooner.
     const stamped = { ...added, publishedOn: '2027-06-10' };
     expect(isDailyCandidate(stamped, '2027-06-16')).toBe(false);

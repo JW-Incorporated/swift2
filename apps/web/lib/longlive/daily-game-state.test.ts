@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { addDays } from './daily-game';
-import { revealKey, seal } from './daily-game-seal';
+import { ANSWER, DATES, DAY, answer, fresh, lose, play, puzzle } from './daily-game.fixture';
 import {
   alreadyTried,
   currentStreak,
@@ -15,63 +15,11 @@ import {
   submitTry,
   swapCards,
   toPuzzle,
-  type DailyAnswer,
-  type DailyPuzzle,
   type DailySave,
 } from './daily-game-state';
 
-const DAY = '2027-01-06';
-const ANSWER = ['a', 'b', 'c', 'd', 'e'];
-const DATES = [
-  'June 19, 2006',
-  'November 11, 2008',
-  'October 2010',
-  'October 22, 2012',
-  'October 27, 2014',
-];
-
-/** A day with its answer in the open, as only the server holds it. */
-function answer(day = DAY): DailyAnswer {
-  return {
-    day,
-    number: 15,
-    difficulty: 'medium',
-    cards: ANSWER.map((slug, i) => ({
-      slug,
-      title: `Moment ${slug.toUpperCase()}`,
-      tag: 'Music',
-      dateLabel: DATES[i]!,
-      eraName: `Era ${i + 1}`,
-      href: `/story/${slug}`,
-      theme: { '--era-bg': '#101820', '--era-accent': '#7fb8e6' },
-    })),
-    start: ['c', 'a', 'e', 'b', 'd'],
-  };
-}
-
-/** The same day as a browser holds it. */
-const puzzle = (day = DAY): DailyPuzzle => toPuzzle(answer(day));
-
-const fresh = (day = DAY): DailySave => openDay({ v: 1, stats: emptyStats() }, puzzle(day));
-
-/** Put the board in `order` (swaps only, as a player would) and submit it. */
-function play(save: DailySave, order: string[]): DailySave {
-  let progress = save.progress!;
-  for (let i = 0; i < order.length; i += 1) {
-    const from = progress.order.indexOf(order[i]!);
-    progress = swapCards(progress, i, from);
-  }
-  expect(progress.order).toEqual(order);
-  return submitTry({ ...save, progress });
-}
-
-const LOSING = [
-  ['b', 'a', 'd', 'c', 'e'],
-  ['c', 'a', 'b', 'd', 'e'],
-  ['b', 'c', 'a', 'd', 'e'],
-  ['a', 'c', 'b', 'd', 'e'],
-];
-const lose = (save: DailySave) => LOSING.reduce(play, save);
+// The board, the answer's hiding place and the record. What storage may hold is in
+// daily-game-parse.test.ts. Every day is written out: nothing reads the wall clock.
 
 describe('a day’s board', () => {
   it('opens on the shuffled start, with every try left', () => {
@@ -266,92 +214,5 @@ describe('the record', () => {
     expect(currentStreak(stats, addDays(DAY, 2))).toBe(0);
     expect(currentStreak(stats, addDays(DAY, 400))).toBe(0);
     expect(currentStreak(emptyStats(), DAY)).toBe(0);
-  });
-});
-
-describe('what storage holds', () => {
-  it('round-trips a day in progress', () => {
-    const save = play(fresh(), ['a', 'c', 'b', 'e', 'd']);
-    expect(parseSave(JSON.stringify(save))).toEqual(save);
-  });
-
-  it('reads anything unreadable as an empty record, and never throws', () => {
-    const empty = { v: 1, stats: emptyStats() };
-    for (const raw of [
-      null,
-      undefined,
-      '',
-      'not json',
-      '[]',
-      '42',
-      '{"v":2}',
-      '{"v":1,"stats":"x"}',
-    ]) {
-      expect(parseSave(raw)).toEqual(empty);
-    }
-  });
-
-  it('drops a board that does not add up, and keeps the record beside it', () => {
-    const save = play(fresh(), ANSWER);
-    const broken = (change: (copy: DailySave) => void) => {
-      const copy = JSON.parse(JSON.stringify(save)) as DailySave;
-      change(copy);
-      return parseSave(JSON.stringify(copy));
-    };
-    const cases = [
-      broken((c) => void c.progress!.order.pop()),
-      broken((c) => void (c.progress!.order[0] = 'zzz')),
-      broken((c) => void (c.progress!.order[0] = c.progress!.order[1]!)),
-      broken((c) => void c.progress!.guesses.push(ANSWER, ANSWER, ANSWER, ANSWER)),
-      broken((c) => void (c.progress!.puzzle.day = 'tomorrow')),
-      broken((c) => void c.progress!.puzzle.cards.pop()),
-      broken((c) => void (c.progress!.puzzle.checks = {})),
-      broken((c) => void (c.progress!.puzzle.reveal = '')),
-    ];
-    for (const parsed of cases) {
-      expect(parsed.progress).toBeUndefined();
-      expect(parsed.stats).toEqual(save.stats);
-    }
-  });
-
-  it('only ever opens a link to the card’s own story page, and only colour values', () => {
-    // A reveal sealed with the right key but altered contents, as a tampered device could hold.
-    const revealWith = (change: Record<string, unknown>) => {
-      const cards = answer().cards.map(({ slug, dateLabel, eraName, href, theme }, i) => ({
-        slug,
-        dateLabel,
-        eraName,
-        href,
-        theme,
-        ...(i === 0 ? change : {}),
-      }));
-      const won = play(fresh(), ANSWER);
-      const tampered = seal(cards, revealKey(DAY, ANSWER));
-      return revealOf({ ...won.progress!, puzzle: { ...won.progress!.puzzle, reveal: tampered } });
-    };
-    expect(revealWith({ href: 'https://evil.example/x' })).toBeUndefined();
-    expect(revealWith({ href: 'javascript:alert(1)' })).toBeUndefined();
-    expect(revealWith({ href: '/story/../api/x' })).toBeUndefined();
-    expect(revealWith({ href: '/story/b' })).toBeUndefined();
-    const themed = revealWith({
-      theme: {
-        '--era-bg': '#000',
-        '--era-accent': 'url(https://evil.example)',
-        color: 'red',
-        '--era-ink': 'red;x:y',
-      },
-    });
-    expect(themed?.[0]?.theme).toEqual({ '--era-bg': '#000' });
-    // A reveal that will not open gives nothing, and does not throw.
-    const won = play(fresh(), ANSWER);
-    const junk = { ...won.progress!, puzzle: { ...won.progress!.puzzle, reveal: 'AAAA' } };
-    expect(revealOf(junk)).toBeUndefined();
-  });
-
-  it('resets a record that does not add up', () => {
-    const save = play(fresh(), ANSWER);
-    const copy = JSON.parse(JSON.stringify(save));
-    copy.stats.streak = -3;
-    expect(parseSave(JSON.stringify(copy)).stats).toEqual(emptyStats());
   });
 });

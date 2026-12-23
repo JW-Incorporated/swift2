@@ -64,7 +64,8 @@ test.describe('the daily game', () => {
 
     // While the day is in play, the device holds no date and no story link either.
     const heldEarly = await page.evaluate((key) => localStorage.getItem(key) ?? '', STORAGE_KEY);
-    expect(heldEarly).toContain(titles[0]!.slice(0, 12));
+    // (Compared by a run of plain characters: storage holds JSON, where a quote mark is escaped.)
+    expect(heldEarly).toContain(plainRun(titles[0]!));
     expect(heldEarly).not.toMatch(/\/story\//);
     expect(page.locator('main a[href^="/story/"]')).toHaveCount(0);
 

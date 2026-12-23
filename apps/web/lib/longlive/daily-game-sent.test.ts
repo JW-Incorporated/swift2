@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DAILY_LAUNCH_DAY, addDays } from './daily-game';
-import { dailyPuzzle, dailySealedWindow } from './daily-game-pool';
+import { dailyPuzzle, dailySealedWindow, daysLiveAt } from './daily-game-pool';
 import { dayStatus, openDay, openSealedDay, revealOf, toPuzzle } from './daily-game-state';
 import './vault-wiring';
 
@@ -53,21 +53,41 @@ describe('what a browser is given of a day', () => {
 });
 
 describe('what the page is sent', () => {
-  const now = new Date('2027-03-10T15:30:00Z');
+  // 10:30 UTC: the one stretch of the day when three dates are "today" somewhere.
+  const now = new Date('2027-03-10T10:30:00Z');
+  const sentAt = (iso: string) => dailySealedWindow(new Date(iso)).map((sealed) => sealed.day);
 
   it('is one sealed day for each calendar day that is today somewhere, by the injected clock', () => {
-    expect(dailySealedWindow(now).map((sealed) => sealed.day)).toEqual([
-      '2027-03-09',
-      '2027-03-10',
-      '2027-03-11',
-    ]);
-    expect(dailySealedWindow(now)).toEqual(dailySealedWindow(new Date('2027-03-10T00:00:01Z')));
+    expect(sentAt('2027-03-10T10:30:00Z')).toEqual(['2027-03-09', '2027-03-10', '2027-03-11']);
+    // Before 10:00 UTC tomorrow has begun nowhere; from 12:00 UTC yesterday is over everywhere.
+    expect(sentAt('2027-03-10T00:00:01Z')).toEqual(['2027-03-09', '2027-03-10']);
+    expect(sentAt('2027-03-10T09:59:59Z')).toEqual(['2027-03-09', '2027-03-10']);
+    expect(sentAt('2027-03-10T10:00:00Z')).toEqual(['2027-03-09', '2027-03-10', '2027-03-11']);
+    expect(sentAt('2027-03-10T11:59:59Z')).toEqual(['2027-03-09', '2027-03-10', '2027-03-11']);
+    expect(sentAt('2027-03-10T12:00:00Z')).toEqual(['2027-03-10', '2027-03-11']);
+    expect(sentAt('2027-12-31T23:30:00Z')).toEqual(['2027-12-31', '2028-01-01']);
+    expect(dailySealedWindow(now)).toEqual(dailySealedWindow(new Date('2027-03-10T11:00:00Z')));
   });
 
-  it('covers the calendar day of every timezone, and no day beyond them', () => {
-    // UTC-12 to UTC+14: a visitor's own date is the server's UTC date, the day before or the day after.
-    const days = dailySealedWindow(new Date('2027-12-31T23:30:00Z')).map((sealed) => sealed.day);
-    expect(days).toEqual(['2027-12-30', '2027-12-31', '2028-01-01']);
+  it('holds the calendar day of every timezone at every hour, and no day that has begun nowhere', () => {
+    for (let quarter = 0; quarter < 96; quarter += 1) {
+      const at = new Date(Date.UTC(2027, 2, 10, 0, quarter * 15, 0));
+      // UTC-12 to UTC+14, by the quarter hour: every wall clock on Earth at that instant.
+      const wallDays = new Set<string>();
+      for (let offset = -12 * 60; offset <= 14 * 60; offset += 15) {
+        wallDays.add(new Date(at.getTime() + offset * 60_000).toISOString().slice(0, 10));
+      }
+      expect(daysLiveAt(at), at.toISOString()).toEqual([...wallDays].sort());
+    }
+  });
+
+  it('never holds a day before the launch, so no two puzzles are ever #1', () => {
+    expect(sentAt(`${DAILY_LAUNCH_DAY}T05:00:00Z`)).toEqual([DAILY_LAUNCH_DAY]);
+    expect(sentAt(`${addDays(DAILY_LAUNCH_DAY, -1)}T23:00:00Z`)).toEqual([DAILY_LAUNCH_DAY]);
+    expect(sentAt(`${addDays(DAILY_LAUNCH_DAY, -3)}T12:00:00Z`)).toEqual([]);
+    expect(dailyPuzzle(addDays(DAILY_LAUNCH_DAY, -1))).toBeUndefined();
+    expect(dailyPuzzle(DAILY_LAUNCH_DAY)?.number).toBe(1);
+    expect(dailyPuzzle(addDays(DAILY_LAUNCH_DAY, 1))?.number).toBe(2);
   });
 
   it('opens in the browser as that day’s puzzle', () => {
