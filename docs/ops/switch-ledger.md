@@ -20,3 +20,4 @@ these to `true`; only the owner may lift them.
 | 2026-12-20T23:33:51.522Z | YOUTUBE_ENABLED | (unset) -> true | owner chose direct YouTube upload 2026-12-20; channel Long Live Fan Timeline signed in, secrets set |
 | 2026-12-22T17:24:45.009Z | YOUTUBE_ENABLED | true -> false | owner 2026-12-22: YouTube must post on Marjorie's Google account, not the owner's; off until her channel is signed in |
 | 2026-12-22T18:39:38.304Z | YOUTUBE_ENABLED | false -> true | owner 2026-12-22: YouTube moved to Marjorie's Google account; new channel Long Live Fan Timeline UCnARvC4kh0mFUnsTSbgIeLw signed in, secrets replaced |
+| 2026-12-23T18:45:53.455Z | SOCIAL_DAY_MATH_ENABLED | (unset) -> true | owner 2026-12-23: 'do cool stuff' - Day Math carousel (PR #8067, Opus-reviewed) goes live; weekly carousel cap unchanged at 1 |
