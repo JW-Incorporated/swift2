@@ -336,14 +336,18 @@ describe('another piece when new words cannot mend the hold (docs/decisions.md 2
     expect(film.body).toContain('- clue-fearless-vault-scramble-2026: pictures. Judge: framesReadable failed: the last card is cut off');
     // A run that picked the held draft up again has no reason of its own: the judge's earlier comment has it. Only a
     // comment of the judge workflow counts: by the bot, naming a run that GitHub says is a run of that workflow and
-    // that was running when the comment was written (rescue-state.mjs fromJudgeRun).
+    // that was running when the comment was written (rescue-state.mjs judgeOwn).
     const RUN = { path: '.github/workflows/social-draft-judge.yml', status: 'completed', created_at: '2026-12-02T12:00:00Z', updated_at: '2026-12-02T12:10:00Z' };
     const bot = (login: string, body = `${SUMMARY}\n<!-- social-draft-judge run 501 -->`, created_at = '2026-12-02T12:08:00Z') => [{ user: { login }, body, created_at }];
     const filmHeld = (comments: unknown[], runs: Record<string, unknown> = { 501: RUN }) => go(fakeGh({ pr: reelPr(), item: reel({}, { notEmbarrassed: 1 }), comments, runs }));
     expect(filmHeld(bot('github-actions[bot]')).body).toContain('pictures. Judge: framesReadable failed');
     expect(filmHeld(bot('mallory')).reason).toMatch(/a rewrite can still answer the hold/);
-    // Another workflow's comment as the same bot: no run line, a run of another workflow, or written when no judge run was on.
-    expect(filmHeld(bot('github-actions[bot]', SUMMARY, '2026-12-26T12:08:00Z')).reason).toMatch(/a rewrite can still answer the hold/);
+    // A draft with no run line on it at all was judged before the run line existed: its comment is read as it always was.
+    expect(filmHeld(bot('github-actions[bot]', SUMMARY, '2026-12-02T12:08:00Z')).body).toContain('pictures. Judge: framesReadable failed');
+    // Once the PR has a run line, a comment without one that comes after it is not the workflow's.
+    const first = bot('github-actions[bot]', '## Independent social judge (m) — judge pass 1\n\n- `other.json`: already judged\n<!-- social-draft-judge run 501 -->');
+    expect(filmHeld([...first, ...bot('github-actions[bot]', SUMMARY, '2026-12-02T12:30:00Z')]).reason).toMatch(/a rewrite can still answer the hold/);
+    // Another workflow's comment as the same bot: a run of another workflow, or written when no judge run was on.
     expect(filmHeld(bot('github-actions[bot]'), { 501: { ...RUN, path: '.github/workflows/check-drafts.yml' } }).reason).toMatch(/a rewrite can still answer the hold/);
     expect(filmHeld(bot('github-actions[bot]', undefined, '2026-12-02T15:00:00Z')).reason).toMatch(/a rewrite can still answer the hold/);
     expect(filmHeld(bot('github-actions[bot]'), {}).reason).toMatch(/a rewrite can still answer the hold/);

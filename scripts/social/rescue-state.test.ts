@@ -3,7 +3,7 @@
 // workflow left on the PR. Only a comment of that workflow counts: the repo is public, and other workflows comment as
 // the same bot, so the comment has to name a run that GitHub says is a run of social-draft-judge.yml.
 import { describe, expect, it } from 'vitest';
-import { JUDGE_COMMENT_AUTHOR, JUDGE_WORKFLOW_PATH, RUN_MARK_SINCE, fromJudgeRun, judgeComments, reasonsFromComments, rescueOn, runMark } from './rescue-state.mjs';
+import { JUDGE_COMMENT_AUTHOR, JUDGE_WORKFLOW_PATH, fromJudgeRun, judgeCommentKind, judgeComments, reasonsFromComments, rescueOn, runMark } from './rescue-state.mjs';
 
 describe('rescue-state: the reasons of a draft that is already held', () => {
   const comment = [
@@ -73,7 +73,7 @@ describe('rescue-state: the reasons of a draft that is already held', () => {
   it('leaves out what another workflow wrote as the same bot, even with the judge\'s heading and a run line', () => {
     const ok = (c: unknown, runs?: Record<string, unknown>) => fromJudgeRun(c as never, { repo: 'o/r', gh: github([], runs).gh });
     expect(ok(bot(marked))).toBe(true);
-    // No run line, in a comment written after the run line began.
+    // No run line: not tied to a run. Whether it is read at all is decided by the PR's other comments (below).
     expect(ok(bot(comment))).toBe(false);
     // A run of another workflow, a run GitHub does not know, and a run line that is not a line of its own.
     expect(ok(bot(marked), { 501: { ...RUN, path: '.github/workflows/check-drafts.yml' } })).toBe(false);
@@ -90,12 +90,25 @@ describe('rescue-state: the reasons of a draft that is already held', () => {
     expect(ok(bot(runMark(501)))).toBe(false);
   });
 
-  it('still reads a judge comment from before the run line existed, and none without it from then on', () => {
-    const before = new Date(RUN_MARK_SINCE - 1000).toISOString();
-    const { gh, calls } = github([bot(comment, before), bot(comment, new Date(RUN_MARK_SINCE).toISOString()), bot(comment, undefined, 'mallory')]);
-    expect(judgeComments({ repo: 'o/r', pr: '12', gh })).toEqual([comment]);
-    expect(calls).toHaveLength(1); // no run to look up
-    expect(fromJudgeRun({ user: { login: JUDGE_COMMENT_AUTHOR }, body: comment } as never, { repo: 'o/r', gh })).toBe(false);
+  // No date is written into the code: what counts is read from the PR's own comments, so it holds whenever this lands.
+  it('reads a judge comment without a run line only from before the PR\'s first run line, or on a PR that has none', () => {
+    const old = comment.replace('a stock closer', 'an old reason');
+    const late = comment.replace('a stock closer', 'slipped in later');
+    // A draft judged before the run line existed, and never since: read as it always was, with no run to look up.
+    const legacy = github([bot(old, '2026-12-20T10:00:00Z'), bot(late, '2026-12-20T11:00:00Z', 'mallory')]);
+    expect(judgeComments({ repo: 'o/r', pr: '12', gh: legacy.gh })).toEqual([old]);
+    expect(legacy.calls).toHaveLength(1);
+    expect(judgeCommentKind(bot(old) as never, { repo: 'o/r', gh: legacy.gh })).toBe('plain');
+    // The same draft once the workflow has written a run line: the old comment still counts, a plain one after it does not.
+    const mixed = github([bot(old, '2026-12-20T10:00:00Z'), bot(marked), bot(late, '2026-12-26T12:00:00Z')]);
+    expect(judgeComments({ repo: 'o/r', pr: '12', gh: mixed.gh })).toEqual([old, marked]);
+    // A draft of the new workflow only: a plain comment after its first run line is nobody's.
+    expect(judgeComments({ repo: 'o/r', pr: '12', gh: github([bot(marked), bot(late, '2026-12-26T10:30:00Z')]).gh })).toEqual([marked]);
+    // A run line that cannot be proved is not read, and still ends the time of plain comments: it can only make this stricter.
+    const unproved = github([bot(old, '2026-12-20T10:00:00Z'), bot(`${comment}\n${runMark(999)}`, '2026-12-21T10:00:00Z'), bot(late, '2026-12-22T10:00:00Z')]);
+    expect(judgeComments({ repo: 'o/r', pr: '12', gh: unproved.gh })).toEqual([old]);
+    // A plain comment with no readable time is dropped as soon as there is a line to compare it with.
+    expect(judgeComments({ repo: 'o/r', pr: '12', gh: github([bot(late, 'not a time'), bot(marked)]).gh })).toEqual([marked]);
   });
 
   it('is off only when the switch is exactly "false", like the rescue job', () => {

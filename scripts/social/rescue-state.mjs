@@ -9,7 +9,7 @@
 //   node scripts/social/rescue-state.mjs reasons --pr N --repo OWNER/NAME --out <reasons.json>
 //       The judge's written reasons are never committed, so a later run has to read them back from the comment the
 //       judge workflow left on the PR. Writes { "<basename>": { reasons: { <dimension>: "<why>" } } }, the shape of
-//       judge-drafts.mjs --reasons-out. Only a comment of the judge workflow counts (fromJudgeRun): this repo is
+//       judge-drafts.mjs --reasons-out. Only a comment of the judge workflow counts (judgeOwn): this repo is
 //       public and anybody may comment, and other workflows comment as github-actions[bot] too. What is read is still
 //       a model's words, so the rewriter gets it as data, never as an instruction.
 // Read-only: the files and comments are data, nothing from the PR is run.
@@ -26,8 +26,6 @@ export const JUDGE_WORKFLOW_PATH = '.github/workflows/social-draft-judge.yml';
 /** The line social-draft-judge.yml puts last in its comment: the run that wrote it. */
 export const runMark = (runId) => `<!-- social-draft-judge run ${runId} -->`;
 const RUN_MARK = /^<!-- social-draft-judge run (\d{1,20}) -->[ \t]*\r?$/gm;
-/** Judge comments from before the run line existed carry none; one written from this moment on must. Compared with GitHub's own `created_at`, never with a clock here. */
-export const RUN_MARK_SINCE = Date.parse('2026-12-25T00:00:00Z');
 const SLACK_MS = 120_000;
 const REASON_MAX = 1200;
 const SPLIT = new RegExp(` \\| (?=(?:${JUDGE_DIMENSIONS.join('|')}): )`);
@@ -64,38 +62,56 @@ export function reasonsFromComments(bodies) {
 }
 
 /**
- * Did the judge workflow write this comment? The author and the heading are not enough: any workflow comments as
- * github-actions[bot], and one that echoes a drafter's text could carry the heading. So the comment names its run, and
- * GitHub must say that this run is a run of social-draft-judge.yml and that the comment was written while it ran. A
- * comment from before the run line existed (RUN_MARK_SINCE) counts on author and heading, as it did. A run that
- * cannot be looked up proves nothing: the comment is left out, which costs the reasons and never the rewrite.
+ * Which kind of judge comment this is. The author and the heading are not enough: any workflow comments as
+ * github-actions[bot], and one that echoes a drafter's text could carry the heading.
+ *   'run'    it ends with a run line, GitHub says that run is a run of social-draft-judge.yml, and the comment was
+ *            written while it ran. This is how the workflow writes its comment.
+ *   'plain'  the bot and the heading, and no run line: how the workflow wrote it before the run line existed.
+ *   null     anything else. A run line whose run cannot be looked up proves nothing; it never falls back to 'plain'.
  */
-export function fromJudgeRun(comment, { repo, gh }) {
+export function judgeCommentKind(comment, { repo, gh }) {
   const body = String(comment?.body ?? '');
-  if (comment?.user?.login !== JUDGE_COMMENT_AUTHOR || !/^## Independent social judge /m.test(body)) return false;
-  const at = Date.parse(comment.created_at);
+  if (comment?.user?.login !== JUDGE_COMMENT_AUTHOR || !/^## Independent social judge /m.test(body)) return null;
   // The workflow writes its line last, under everything a model wrote, so the last one is its own.
   const id = [...body.matchAll(RUN_MARK)].at(-1)?.[1];
-  if (!id) return at < RUN_MARK_SINCE;
+  if (!id) return 'plain';
+  const at = Date.parse(comment.created_at);
   try {
     const run = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${id}`]));
     const ours = run?.path === JUDGE_WORKFLOW_PATH || String(run?.path ?? '').startsWith(`${JUDGE_WORKFLOW_PATH}@`);
-    return ours && at >= Date.parse(run.created_at) - SLACK_MS && (run.status !== 'completed' || at <= Date.parse(run.updated_at) + SLACK_MS);
+    return ours && at >= Date.parse(run.created_at) - SLACK_MS && (run.status !== 'completed' || at <= Date.parse(run.updated_at) + SLACK_MS) ? 'run' : null;
   } catch {
-    return false;
+    return null;
   }
+}
+export const fromJudgeRun = (comment, context) => judgeCommentKind(comment, context) === 'run';
+
+/**
+ * The judge workflow's own comments among a PR's `comments` (oldest first, as GitHub lists them). Every comment tied
+ * to a run counts. A plain one counts only where it is older than the first comment on this PR that carries a run
+ * line at all, or where the PR has none: from its first run line on, the workflow writes one every time, so a later
+ * comment without it is not the workflow's. No date is written here: the rule holds whenever this lands, for a draft
+ * judged before it and for one judged after. What it leaves open is a draft the new workflow has never commented on,
+ * which is read as before (author and heading); what is read is a model's words either way, handed on as data.
+ */
+export function judgeOwn(comments, { repo, gh }) {
+  const kinds = comments.map((c) => judgeCommentKind(c, { repo, gh }));
+  // Every comment of the bot with a run line moves the line, proved or not: an unproved one can only make this stricter.
+  const marked = comments.filter((c) => c?.user?.login === JUDGE_COMMENT_AUTHOR && String(c?.body ?? '').search(RUN_MARK) >= 0).map((c) => Date.parse(c.created_at)).filter(Number.isFinite);
+  const first = marked.length ? Math.min(...marked) : null;
+  return comments.filter((c, i) => kinds[i] === 'run' || (kinds[i] === 'plain' && (first === null || Date.parse(c.created_at) < first)));
 }
 
 /** The bodies of the judge workflow's own comments on a PR, oldest first. */
 export function judgeComments({ repo, pr, gh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 60_000 }) }) {
-  const out = [];
+  const all = [];
   for (let page = 1; page <= 5; page += 1) {
     const batch = JSON.parse(gh(['api', `repos/${repo}/issues/${pr}/comments?per_page=100&page=${page}`]));
     if (!Array.isArray(batch)) throw new Error(`GitHub gave no list of comments for PR #${pr}`);
-    out.push(...batch.filter((c) => fromJudgeRun(c, { repo, gh })).map((c) => String(c.body)));
+    all.push(...batch);
     if (batch.length < 100) break;
   }
-  return out;
+  return judgeOwn(all, { repo, gh }).map((c) => String(c.body));
 }
 
 async function main() {

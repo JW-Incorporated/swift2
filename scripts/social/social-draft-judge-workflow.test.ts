@@ -111,7 +111,8 @@ describe('social-draft-judge.yml', () => {
     expect(wf).toContain('--judged-out "$RUNNER_TEMP/judged.json" --kept-out "$RUNNER_TEMP/kept.json"');
     expect(wf.match(/all-files\.json" --signed-only/g)).toHaveLength(1);
     expect(wf.match(/--already "\$RUNNER_TEMP\/all-files\.json"/g)).toHaveLength(1);
-    expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(1);
+    // Two steps know that the run mends a held draft: pass 1 (what to keep) and the sign step (a missing key fails).
+    expect(wf.match(/RESCUE: \$\{\{ steps\.pin\.outputs\.rescue \}\}/g)).toHaveLength(2);
     // The comment a later run reads the reasons back from names its run, as the last thing in it.
     const say = wf.slice(at('name: Comment the scores on the PR'), at('name: Dispatch social-tree-approve once every score and the peer review clear'));
     expect(say).toContain('echo "<!-- social-draft-judge run $GITHUB_RUN_ID -->" >> "$RUNNER_TEMP/judge-comment.md"');
@@ -226,7 +227,10 @@ describe('social-draft-judge.yml', () => {
     expect(sign).not.toContain('--sign "$RUNNER_TEMP/kept.json"');
     // But its signature is proved here, where the key is, before anything is signed: a kept record that is not this
     // workflow's fails the step, and the push, the approval dispatch and the rescue all come after it.
-    expect(sign).toContain('node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json"');
+    expect(sign).toContain('node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json" "${PROVE[@]}"');
+    // In a run that mends a held draft a missing key fails the step (--rescue); it never only warns.
+    expect(sign).toContain('RESCUE: ${{ steps.pin.outputs.rescue }}');
+    expect(sign).toContain("if [ \"$RESCUE\" = 'true' ]; then PROVE+=(--rescue); fi");
     expect(sign.indexOf('--verify-kept')).toBeLessThan(sign.indexOf('--sign "$RUNNER_TEMP/judged.json"'));
     expect(sign).toContain('set -euo pipefail');
     expect(sign).not.toContain('continue-on-error');

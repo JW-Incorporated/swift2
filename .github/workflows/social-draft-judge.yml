@@ -447,15 +447,20 @@ jobs:
       # Signs exactly the records the judge step wrote this run. Without the key the records stay
       # unsigned and approval does not enforce the judge (rollout; it warns loudly). First it proves the
       # signature of every record pass 1 kept from the branch (a run that mends a held draft): one that
-      # is not this workflow's fails the step, so nothing is signed, pushed or sent to approval.
+      # is not this workflow's fails the step, and so does a missing key in such a run, so nothing is
+      # signed, pushed or sent to approval.
       - name: Sign the judge records
         id: sign
         if: steps.pin.outputs.count != '0'
         env:
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
+          RESCUE: ${{ steps.pin.outputs.rescue }}
         run: |
           set -euo pipefail
-          node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json"
+          # --rescue: in a run that mends a held draft a missing key fails here, it does not warn.
+          PROVE=()
+          if [ "$RESCUE" = 'true' ]; then PROVE+=(--rescue); fi
+          node scripts/social/judge-drafts.mjs --verify-kept "$RUNNER_TEMP/kept.json" "${PROVE[@]}"
           node scripts/social/judge-drafts.mjs --sign "$RUNNER_TEMP/judged.json"
           # Pass 2 rewrote the record in place, so signing is idempotent and
           # always covers whatever record the file actually ends up carrying.

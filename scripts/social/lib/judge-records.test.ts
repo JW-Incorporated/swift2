@@ -65,9 +65,9 @@ describe('the signatures of kept records, proved where the key is', () => {
     const good = write('a.json', signed('a.json'));
     const forged = write('b.json', item({ sig: 'f'.repeat(64) }));
     const entry = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'judge-drafts.mjs');
-    const run = (kept: string[], key = KEY) => {
+    const run = (kept: string[], key = KEY, more: string[] = []) => {
       const list = write(`kept-${kept.length}-${key.length}.json`, kept);
-      return spawnSync(process.execPath, [entry, '--verify-kept', list], { encoding: 'utf8', env: { ...process.env, SOCIAL_JUDGE_KEY: key, CLAUDE_CODE_OAUTH_TOKEN: '' } });
+      return spawnSync(process.execPath, [entry, '--verify-kept', list, ...more], { encoding: 'utf8', env: { ...process.env, SOCIAL_JUDGE_KEY: key, CLAUDE_CODE_OAUTH_TOKEN: '' } });
     };
     expect(run([good]).status).toBe(0);
     expect(run([]).status).toBe(0);
@@ -76,10 +76,16 @@ describe('the signatures of kept records, proved where the key is', () => {
     expect(bad.stderr).toContain("a judge record kept from the branch does not carry this workflow's signature: b.json");
     // Nothing was rewritten by the check.
     expect(JSON.parse(readFileSync(forged, 'utf8')).critique.judge.sig).toBe('f'.repeat(64));
-    // Without the key nothing can be proved; the step warns, as the signing itself does (rollout).
-    const blind = run([forged], '');
-    expect(blind.status).toBe(0);
-    expect(`${blind.stdout}${blind.stderr}`).toContain('kept judge records not verified: SOCIAL_JUDGE_KEY missing');
+    // Without the key nothing can be proved. Where a record was kept, or the run mends a held draft, that fails:
+    // such a run exists only because a record was signed once, so the key is gone, not "not set up yet".
+    for (const blind of [run([forged], ''), run([good], ''), run([], '', ['--rescue']), run([good], '', ['--rescue'])]) {
+      expect(blind.status).toBe(1);
+      expect(blind.stderr).toContain('SOCIAL_JUDGE_KEY is missing in a run that builds on judge records kept from the branch');
+    }
+    // A first run kept nothing and mends nothing: without the key it passes, as the signing itself does (rollout).
+    expect(run([], '').status).toBe(0);
+    expect(run([good], KEY, ['--rescue']).status).toBe(0);
+    expect(run([forged], KEY, ['--rescue']).status).toBe(1);
     rmSync(dir, { recursive: true, force: true });
   });
 });

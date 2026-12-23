@@ -66,14 +66,19 @@ export function badSignatures(kept, key, read = (file) => JSON.parse(readFileSyn
  * `--verify-kept <list.json>`: the list is what the first pass kept (`--kept-out`). Runs in the sign step, the only one
  * with SOCIAL_JUDGE_KEY. A kept record whose signature is not this workflow's fails the run before anything is signed,
  * pushed or sent to approval: a hold that nobody proved is not rewritten from, and a pass nobody proved clears nothing.
+ * Without the key nothing can be proved. In a run that picked a held draft up again (`--rescue`), or wherever a record
+ * was kept, that fails too: such a run exists only because a record was signed, so the key is not "not set up yet",
+ * it is gone. Only a run that kept nothing and mends nothing passes without it, as `--sign` does (rollout).
  */
 export function verifyKeptMode(args) {
   const key = process.env.SOCIAL_JUDGE_KEY ?? '';
+  const kept = JSON.parse(readFileSync(flag(args, '--verify-kept'), 'utf8'));
   if (!key) {
-    console.warn('::warning::kept judge records not verified: SOCIAL_JUDGE_KEY missing');
-    return 0;
+    if (!args.includes('--rescue') && kept.length === 0) return 0;
+    console.error('::error::SOCIAL_JUDGE_KEY is missing in a run that builds on judge records kept from the branch; they cannot be proved. Nothing is signed, pushed or sent to approval.');
+    return 1;
   }
-  const bad = badSignatures(JSON.parse(readFileSync(flag(args, '--verify-kept'), 'utf8')), key);
+  const bad = badSignatures(kept, key);
   if (bad.length === 0) return 0;
   console.error(`::error::a judge record kept from the branch does not carry this workflow's signature: ${bad.map((f) => path.basename(f)).join(', ')}. Nothing is signed, pushed or sent to approval.`);
   return 1;
