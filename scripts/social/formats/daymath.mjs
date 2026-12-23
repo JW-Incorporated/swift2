@@ -35,6 +35,8 @@ const near = (a, b, days) => Math.abs(Date.parse(a) - Date.parse(b)) < days * DA
 const best = (a, b) => b.score - a.score || (a.stories[0].id < b.stories[0].id ? -1 : 1);
 const monday = (date) => (weekday(date) + 6) % 7;
 const restOfWeek = (date) => Array.from({ length: 6 - monday(date) }, (_, i) => addDays(date, i + 1));
+/** Does a carousel that holds its place already go out on this UTC date? The poster sends one carousel a day. */
+const taken = (date, history) => history.pieces.some((p) => p.kind === 'carousel' && p.counts && p.date === date);
 
 /** The stories that are a milestone number of days old on `date`, best first. */
 export function sinceOn(date, ctx) {
@@ -65,11 +67,11 @@ export function pairsOn(date, ctx) {
  * Places left for a Day Math piece on `date`. One draft a week. For the poster it is a carousel, so it needs room
  * under the number the poster holds to (`carousels.maxPerPlatformPerWeek`, two at the very most), and until Friday
  * is over it leaves one place to the week's own carousel. With that number at 1 it only takes a place the week's
- * carousel left empty, on Saturday or Sunday.
+ * carousel left empty, on Saturday or Sunday. And never a date on which a carousel already goes out.
  */
 export function roomForDayMath(date, history, params) {
   const sameWeek = (p) => weekOf(p.date) === weekOf(date);
-  if (history.pieces.some((p) => p.theme === DAY_MATH && sameWeek(p))) return 0;
+  if (taken(date, history) || history.pieces.some((p) => p.theme === DAY_MATH && sameWeek(p))) return 0;
   const most = Math.min(Math.max(0, params?.carousels?.maxPerPlatformPerWeek ?? 1), CAROUSEL_HARD_MAX.perWeek);
   const carousels = history.pieces.filter((p) => p.kind === 'carousel' && sameWeek(p));
   const mayStillCome = !carousels.length && monday(date) <= Math.max(...CAROUSEL_WEEKDAYS.map((d) => (d + 6) % 7));
@@ -91,7 +93,7 @@ function briefOf({ stories, count }, date, n) {
   const until = count.today ? `${addDays(date, 1)}T00:00:00.000Z` : `${date}T17:00:00.000Z`;
   return {
     pieceId: carouselId(DAY_MATH, date), facts: stories.map((s) => ({ story: s.id, note: noteOf(s) })), end: { title: ENDS[n % ENDS.length] },
-    body: [STAND_IN[kind][n % STAND_IN[kind].length].replace('{n}', count.words.title.replace(' days', '')), SITE[n % SITE.length], TAGS[n % TAGS.length]].join('\n\n'),
+    body: [STAND_IN[kind][n % STAND_IN[kind].length].replace('{n}', count.words.title.replace(/ days?$/, '')), SITE[n % SITE.length], TAGS[n % TAGS.length]].join('\n\n'),
     scheduledAt: count.today ? `${date}T13:00:00.000Z` : until, ...(count.today ? { expiresAt: until } : {}), until, campaign: `${DAY_MATH}:${kind}`,
     why: count.today ? `Day Math: "${stories[0].title}" is ${count.words.title} old on this day.` : `Day Math: the archive links these two stories, ${count.words.title} apart.`,
   };
@@ -99,12 +101,12 @@ function briefOf({ stories, count }, date, n) {
 
 /**
  * The briefs for `date`, best first; `until` is the end of the approval's use. A day with a milestone gives way to a
- * better one later in the same week, and two linked stories come only on Tuesday of a week without any.
+ * better one later in the same week (not to a day a carousel already has), and two linked stories come only on Tuesday of a week without any.
  * `alone`: for a rehearsal, the day as if nothing else were planned.
  */
 export function dayMathBriefs(date, ctx, { alone = false } = {}) {
   if (!alone && roomForDayMath(date, ctx.history, ctx.params) <= 0) return [];
-  const later = alone ? [] : restOfWeek(date).map((day) => sinceOn(day, ctx)[0]).filter(Boolean);
+  const later = alone ? [] : restOfWeek(date).filter((day) => !taken(day, ctx.history)).map((day) => sinceOn(day, ctx)[0]).filter(Boolean);
   const mine = sinceOn(date, ctx);
   const picks = mine.length ? (later.some((other) => other.score > mine[0].score) ? [] : mine) : later.length || (!alone && weekday(date) !== BETWEEN_WEEKDAY) ? [] : pairsOn(date, ctx);
   return picks.map((pick, i) => briefOf(pick, date, number(date, pick.stories[0].id) + i));

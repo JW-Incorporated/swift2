@@ -26,15 +26,21 @@ const dateOf = (iso) => {
 };
 const utc = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const lastDay = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+/** `a` moved on by `n` months, or null when that month has no such day: there is no February 30. */
 function plusMonths({ year, month, day }, n) {
   const months = year * 12 + (month - 1) + n;
   const [y, m] = [Math.floor(months / 12), (months % 12) + 1];
-  return { year: y, month: m, day: Math.min(day, lastDay(y, m)) };
+  return day <= lastDay(y, m) ? { year: y, month: m, day } : null;
 }
-/** Whole years and months from `a`, then the days left: January 31 plus one month is the last day of February. */
+/**
+ * Whole years and months from `a`, then the days left. A month or a year is whole only when it ends on the same
+ * day of the month, so nothing is rounded up: February 29 to February 28 of the next year is 11 months and 30 days,
+ * and January 31 to February 28 is 28 days.
+ */
 export function spanOf(a, b) {
-  let months = (b.year - a.year) * 12 + (b.month - a.month);
-  if (utc(plusMonths(a, months)) > utc(b)) months -= 1;
+  let months = Math.max(0, (b.year - a.year) * 12 + (b.month - a.month));
+  const reached = (n) => { const at = plusMonths(a, n); return at !== null && utc(at) <= utc(b); };
+  while (months > 0 && !reached(months)) months -= 1;
   return { years: Math.floor(months / 12), months: months % 12, days: daysBetween(plusMonths(a, months), b) };
 }
 
@@ -57,7 +63,7 @@ export function countOf(from, to) {
   const days = daysBetween(a, b);
   if (!(days > 0)) return null;
   const until = today ? `${MONTHS[b.month - 1]} ${b.day}, ${b.year}` : dateLabel(to);
-  const total = `${grouped(days)} days`;
+  const total = `${grouped(days)} day${days === 1 ? '' : 's'}`;
   return {
     days, today, from: from.id, to: today ? to : to.id,
     words: {
@@ -69,11 +75,15 @@ export function countOf(from, to) {
   };
 }
 
-/** What the count says, for the checks of the cover and the caption: its numbers belong to the piece's own stories. */
-export const countText = (item) => (isDayMath(item) ? [countSlide(item).kicker, countSlide(item).title, countSlide(item).note].filter(Boolean).join('. ') : '');
+/**
+ * What a cover or a caption may say of the count: the days and the two dates, and no more. The span in years,
+ * months and days and the line about thirteen stay on the slide, where code wrote them. Given to a caption they
+ * would allow "101 weeks" on a piece of 1,313 days, or "13 years ago" on one of three years.
+ */
+export const countText = (item) => (isDayMath(item) ? [countSlide(item).kicker, countSlide(item).title].filter(Boolean).join('. ') : '');
 
-/** One line for whoever writes the caption: the count is a fact of this piece, made by code. */
-export const countLine = (item) => (isDayMath(item) ? `Day count (made by code from the stored dates, not by a person): ${countSlide(item).title}, from ${countSlide(item).kicker.replace(' to ', ' until ')}. ${countSlide(item).note}` : '');
+/** One line for whoever writes the caption: the count is a fact of this piece, made by code. The same two things as `countText`. */
+export const countLine = (item) => (isDayMath(item) ? `Day count (made by code from the stored dates, not by a person): ${countSlide(item).title}, from ${countSlide(item).kicker.replace(' to ', ' until ')}.` : '');
 
 /**
  * What is wrong with the count of a Day Math piece; `[]` when it stands, or when the item is no Day Math piece.

@@ -1,5 +1,5 @@
-// Day Math (docs/social/day-math.md): the count, its checks, the chooser against the real archive with a fake
-// renderer, and its place in the format planner. GitHub is not asked.
+// Day Math (docs/social/day-math.md): the piece and its checks, the chooser against the real archive with a fake
+// renderer, and its place in the format planner. GitHub is not asked. The count itself: count.test.ts.
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { slideLines, validateCarouselItem } from '../lib/carousel-item.mjs';
 import { carouselFormat } from '../lib/carousel-lane.mjs';
 import { archive as fixture, carouselItem } from '../lib/carousel-test-item.ts';
-import { DAY_MATH, countOf, dayMathIssues, isDayMath, spanOf } from '../lib/day-math.mjs';
+import { DAY_MATH, dayMathIssues, isDayMath } from '../lib/day-math.mjs';
 import { LANE_SWITCHES } from '../lib/made-by.mjs';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { BAR } from '../planner/formats/on-this-day.mjs';
@@ -44,33 +44,6 @@ const stories = fixture();
 const since = (over: object = {}) => buildDayMath({ pieceId: 'carousel-daymath-2021-05-30', facts: [{ story: 'vault-c', note: true }], body: '3,000 days. the calendar and i are not on speaking terms.', scheduledAt: '2021-05-30T13:00:00.000Z', ...over } as never, { archive: stories, render } as never) as Promise<{ item: Item; pictures: Buffer[] }>;
 const between = (over: object = {}) => buildDayMath({ pieceId: 'carousel-daymath-2026-12-29', facts: [{ story: 'vault-b' }, { story: 'vault-c' }], body: 'the math between these two comes to 1,460 days.', scheduledAt: '2026-12-29T17:00:00.000Z', ...over } as never, { archive: stories, render } as never) as Promise<{ item: Item; pictures: Buffer[] }>;
 const withSlide = (item: Item, i: number, change: object) => ({ ...item, slides: item.slides.map((s, n) => (n === i ? { ...s, ...change } : s)) });
-
-describe('the count', () => {
-  const day = (year: number, month: number, d: number) => ({ year, month, day: d });
-  it('counts whole years and months first, and the days that are left', () => {
-    expect(spanOf(day(2007, 11, 7), day(2027, 1, 6))).toEqual({ years: 19, months: 1, days: 30 });
-    expect(spanOf(day(2024, 1, 31), day(2024, 3, 1))).toEqual({ years: 0, months: 1, days: 1 }); // January 31 plus a month is February 29
-    expect(spanOf(day(2020, 2, 29), day(2021, 2, 28))).toEqual({ years: 1, months: 0, days: 0 }); // a leap day has its year on February 28
-    expect(spanOf(day(2020, 2, 29), day(2021, 3, 1))).toEqual({ years: 1, months: 0, days: 1 });
-  });
-  it('says the count to the day a post goes out, and between two stories', () => {
-    const [, b, c] = stories;
-    expect(countOf(c, '2021-05-30')).toEqual({ days: 3000, today: true, from: 'vault-c', to: '2021-05-30', words: { cover: '3,000 days ago today', kicker: 'March 13, 2013 to May 30, 2021', title: '3,000 days', note: 'That is 8 years, 2 months and 17 days. Counted day by day from the date in our archive.' } });
-    expect(countOf(b, c)).toMatchObject({ days: 1460, today: false, from: 'vault-b', to: 'vault-c', words: { cover: '1,460 days apart', kicker: 'March 14, 2009 to March 13, 2013', note: 'That is 3 years, 11 months and 27 days. Counted day by day from the dates in our archive.' } });
-  });
-  it('adds the thirteen only when it divides the count', () => {
-    expect(countOf(stories[2], '2018-08-23')!.words.note).toBe('That is 5 years, 5 months and 10 days. Counted day by day from the date in our archive. And 1,989 is 13 × 153.');
-    expect(countOf(stories[2], '2013-03-26')!.words.note).not.toContain('13 ×'); // thirteen days are thirteen days
-  });
-  it('makes no count without two exact days in the right order', () => {
-    const [monthOnly, b, c] = stories;
-    expect(countOf(monthOnly, c)).toBeNull();
-    expect(countOf(c, b)).toBeNull();
-    expect(countOf(c, '2013-03-13')).toBeNull();
-    expect(countOf(c, '2021-02-30')).toBeNull();
-    expect(countOf({ ...b, kind: 'live' }, c)).toBeNull(); // a live item carries the day it was seen
-  });
-});
 
 describe('the piece', () => {
   it('one story and its day: cover, story, count, end, dated to the end of that day', async () => {
@@ -115,15 +88,6 @@ describe('the piece', () => {
     const { item } = await since();
     const corrected = stories.map((s) => (s.id === 'vault-c' ? { ...s, date: { ...s.date!, day: 14 } } : s));
     await expect(carouselFormat({ archive: async () => corrected } as never).load(item as never)).rejects.toThrow(/a story changed after the approval: .*the date must read "March 14, 2013".*the count is 2999 days, not 3000/);
-  });
-  it('the caption may say the count, with a name of its story, and no other number', async () => {
-    const { item } = await since();
-    const issues = (body: string) => carouselFactIssues({ ...item, body } as never, stories as never);
-    expect(issues('3,000 days since omaha and it feels like a week')).toEqual([]);
-    expect(issues('8 years, 2 months and 17 days since omaha')).toEqual([]);
-    expect(issues('4,000 days since omaha')).toContain('the caption: the number 4000 is in none of the stories');
-    // Without a count nothing changes for a carousel: the number of another story is still refused.
-    expect(carouselFactIssues(carouselItem({ body: '3,000 days since omaha' }) as never, stories as never).join(' ')).toContain('the number 3000 is in none of the stories');
   });
   it('the shape: a count stands once, right before the end, and only then four slides are enough', async () => {
     const { item } = await since();
@@ -201,9 +165,21 @@ describe('the chooser, on the real archive', async () => {
     const room = (date: string, pieces: Piece[], perWeek: number) => roomForDayMath(date, { pieces } as never, params(perWeek) as never);
     expect([room(mon, [], 1), room(sat, [], 1), room(sat, [themed], 1)]).toEqual([0, 1, 0]); // with one a week: only a place the week's carousel left empty
     expect([room(mon, [], 2), room(mon, [themed], 2), room(sat, [themed], 2)]).toEqual([1, 1, 1]);
+    // Never on the date of another carousel: the poster sends one a day, and a "today" piece cannot wait for tomorrow.
+    expect([room(themed.date, [themed], 2), room(themed.date, [{ ...themed, counts: false }], 2)]).toEqual([0, 1]);
     expect(room(mon, [], 9)).toBe(1); // the poster never takes more than two
     expect(room(sat, [piece({ theme: DAY_MATH, date: mon, counts: false })], 2)).toBe(0); // one draft a week, also a refused one
     expect(room(sat, [themed, piece({ id: 'y', theme: 'record-book', date: '2027-01-08' })], 2)).toBe(0);
+  });
+  it('a milestone does not give way to a better one on a date that a carousel already has', () => {
+    const weeks = year.filter((d) => weekday(d) === 1).map((mondayOf) => Array.from({ length: 7 }, (_, i) => addDays(mondayOf, i)));
+    const score = (d: string) => (sinceOn(d, ctx()) as { score: number }[])[0]?.score ?? 0;
+    const days = weeks.map((w) => w.filter((d) => score(d) > 0)).find((w) => w.length > 1 && score(w[0]) < score(w.at(-1)!) && w.slice(1, -1).every((d) => score(d) <= score(w[0])))!;
+    const [early, late] = [days[0], days.at(-1)!];
+    expect(dayMathBriefs(early, ctx())).toEqual([]);
+    const there = [piece({ theme: 'opening-nights', date: late })];
+    expect((dayMathBriefs(early, ctx(there)) as unknown as Brief[])[0].pieceId).toBe(`carousel-daymath-${early}`);
+    expect(dayMathBriefs(late, ctx(there))).toEqual([]);
   });
   it('its draft is remembered as a carousel with the theme "daymath"', async () => {
     const { item } = await since();
@@ -276,7 +252,7 @@ describe('the chooser, on the real archive', async () => {
     const { item } = await buildDayMath({ pieceId: `carousel-daymath-${day}`, facts: [{ story: story.id }], body: 'x', scheduledAt: `${day}T13:00:00.000Z` } as never, { archive: pool.archive, render } as never);
     const brief = await briefOf(item as never, { archive: pool.archive, page: async () => null } as never) as { shown: string; sources: { text: string }[]; screen: string[] };
     expect(brief.shown).toContain('counts days');
-    expect(brief.sources[0].text).toMatch(/\nDay count \(made by code from the stored dates, not by a person\): 3,000 days, from .+ until .+\. That is \d+ years/);
+    expect(brief.sources[0].text).toMatch(/\nDay count \(made by code from the stored dates, not by a person\): 3,000 days, from .+ until [A-Z][a-z]+ \d+, \d{4}\.$/);
     const faults = await captionFaults({ lines: [{ text: 'no way that was 3,000 days ago', from: '3,000 days' }] } as never, { brief, archive: pool.archive, now: Date.parse(`${day}T09:00:00Z`) } as never);
     expect(faults.filter((f: string) => /number|passage|states something|never sees/.test(f))).toEqual([]);
     const wrong = await captionFaults({ lines: [{ text: 'no way that was 4,000 days ago', from: '3,000 days' }] } as never, { brief, archive: pool.archive, now: Date.parse(`${day}T09:00:00Z`) } as never);

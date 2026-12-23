@@ -15,6 +15,8 @@ A Day Math piece is a carousel ([`carousels.md`](carousels.md)) with one more ki
 
 One story makes four slides, two make five. Every slide says "Fan-made · longlivets.com". When thirteen divides the count, the receipt adds one line ("And 1,313 is 13 × 101."). Nothing else is ever said about a number: not that it was planned, not that it means something.
 
+**The span never rounds up.** A month or a year counts as whole only when it ends on the same day of the month. February 29, 2020 to February 28, 2021 is "11 months and 30 days", not a year, and January 31 to February 28 is "28 days", not a month. One day reads "1 day".
+
 ## Which day, which stories
 
 `scripts/social/formats/daymath.mjs` chooses, and the same archive on the same day always gives the same piece.
@@ -22,7 +24,9 @@ One story makes four slides, two make five. Every slide says "Fan-made · longli
 - **"N days ago today":** a story is offered on the day it is exactly 1,000, 1,313, 1,989 or a full thousand from 2,000 to 10,000 days old (`MILESTONES`). The better story wins; 1,989 and 1,313 count for more than a round number. When a better day comes later in the same week, the earlier one is left out, because there is one draft a week.
 - **"N days apart":** two stories of which one names the other in the archive's own links (`relatedIds`), at least 100 days apart. Made on a Tuesday, and only when the rest of the week has no milestone day.
 - **Rest:** only stories the link engine would use, with an exact day. None that any format told in the last 60 days. Both stories of a pair rest for a year before they are a pair again.
-- **Time of day:** a "today" piece goes out at 13:00 UTC and ends at midnight UTC, so it can never go out on a day when its number is wrong. Days are UTC days: 13:00 UTC is the morning of the same date in the Americas and the evening of it in Europe, and already the next date in East Asia and Australia. A pair goes out at 17:00 UTC and has no end date.
+- **Time of day:** a "today" piece goes out at 13:00 UTC and ends at midnight UTC, so it can never go out on a UTC day when its number is wrong. A pair goes out at 17:00 UTC and has no end date.
+- **"Today" means the UTC date.** At 13:00 UTC that is the same date in the Americas and Europe. In Asia and Oceania the local date can already be the next one (from 13:00 UTC on in New Zealand, a little later further west), so there the count reads one day short.
+- **Never on the date of another carousel.** The poster sends one carousel a day and a "today" piece cannot wait for tomorrow, so a date on which a carousel already goes out has no place for Day Math, and an earlier milestone of the week does not give way to it. This holds for what exists when the piece is chosen: should the themed carousel be drafted for the same date in a later run, the poster's one a day decides which of the two goes.
 
 ## The weekly number
 
@@ -45,7 +49,7 @@ The themed carousel does not see Day Math pieces: its Thursday, its ten-week res
 
 So a story whose date is corrected after the approval stops the piece ("a story changed after the approval"), like any changed story.
 
-**The caption** is written by a model like a carousel's ([`captions.md`](captions.md)). Its brief gives each story the line "Day count (made by code from the stored dates, not by a person): …", so a caption may say the count and may name it as its passage. Any other number is refused as before. The planner's stand-in caption is fixed lines and never goes out.
+**The caption** is written by a model like a carousel's ([`captions.md`](captions.md)). Its brief gives each story the line "Day count (made by code from the stored dates, not by a person): …", so a caption may say the count and may name it as its passage. That is the number of days and the two dates, and no more: the span in years, months and days and the line about thirteen stay on the slide, where code wrote them. A caption that says "101 weeks" or "13 years ago" is refused like any other number no story holds. The planner's stand-in caption is fixed lines and never goes out.
 
 **What code does not prove:** that the judge finds a piece good. It sees the count as the words of the slides, next to both dates. It is not yet told in its prompt that code made the number (see the spec, "Not in this change").
 

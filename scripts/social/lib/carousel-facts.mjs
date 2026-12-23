@@ -110,7 +110,7 @@ export function carouselFactIssues(item, archive) {
 
   const cover = item.slides[0];
   // A Day Math piece says one thing no story says, the count between its own dates (lib/day-math.mjs). It is made
-  // again below, so here it counts as said by each of its stories.
+  // again below, so its days and its two dates count as said by each of its stories. Nothing else of the count slide does.
   const counted = countText(item);
   const tells = (story) => (counted ? `${toldBy(story)} ${counted}` : toldBy(story));
   const told = stories.map(tells).join(' ');
