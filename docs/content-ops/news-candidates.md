@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 88
+
+## Taylor Swift's Nashville Kitchen Design Features Brick, Wood, and Gold
+
+- first seen: 2026-12-23 15:04 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores the design elements of Taylor Swift's Nashville kitchen, highlighting the effective combination of brick, warm wood, and gold materials.
+- sources:
+  - [unverified] Earth.com — https://www.earth.com/lifestyle/why-brick-warm-wood-and-gold-work-together-in-taylor-swifts-nashville-kitchen/
+
+## Taylor Swift's Red Coat Sparks Pregnancy Speculation at Chiefs Game
+
+- first seen: 2026-12-23 15:04 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift attended a Chiefs game wearing a festive red coat, which has led to speculation about her possible pregnancy. The outfit has caught the attention of fans and media alike.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-fuels-pregnancy-rumors-in-festive-red-coat-at-chiefs-game
 
 ## Taylor Swift Surprises Arrowhead Workers with Holiday Gifts
 
