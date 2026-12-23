@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T15:54:56.955Z",
+      "bodyHash": "sha256:25437abc6850e7668af43b83b5aeac25a44389b5c4e1e40e63be7e7cc8bb36a8",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "Past posts 2 and 3 cover the same Monday night Chiefs vs Patriots game, but they're about Taylor's sigh after the pass …",
+          "engaging": "It's a sweet, timely holiday story, and the worker's line \"blessed the crew with some Christmas gifts\" is easy to quote…",
+          "voice": "It's warm and mostly lowercase, with a personal touch (\"i can't stop smiling at that line\"), and it's upfront that the …"
+        }
+      },
+      "sig": "d96ddffd750ce2ff6cd8aef0ef700027cf6cc503d796756d84ef0a41adbf0650"
+    }
   }
 }

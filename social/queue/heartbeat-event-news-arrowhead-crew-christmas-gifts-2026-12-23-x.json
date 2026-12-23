@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T15:55:11.852Z",
+      "bodyHash": "sha256:be353c2453481d7bb4aed9f9f154c835dd30ef38bf40f5c66b67340ef9eb4ef6",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Taylor giving Christmas cash to the Arrowhead announcer crew. The past posts are about Ran…",
+          "engaging": "Fans love a generous Taylor story, and this one is timely for Christmas and NFL season. Most fans would like or share i…",
+          "voice": "It's lowercase and warm, with the 🥹 and \"i'm so happy for them\", and the honest photo note feels fan-like. It's a litt…"
+        }
+      },
+      "sig": "26a5d0b67fc36c3d9473ac2f68ab9b83788d27d5ea3852520a208ffbf5cd7ae2"
+    }
   }
 }
