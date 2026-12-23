@@ -47,6 +47,7 @@ const ROUTES: Record<string, Route> = {
   '/internal/notifications': { load: () => import('./internal/notifications/page'), internal: true },
   '/privacy': { load: () => import('./privacy/page') },
   '/settings/notifications': { load: () => import('./settings/notifications/page') },
+  '/sky': { load: () => import('./sky/page') },
   '/story/[slug]': {
     load: () => import('./story/[slug]/page'),
     sample: { path: `/story/${storyKey(story)}`, props: { params: Promise.resolve({ slug: storyKey(story) }) } },
