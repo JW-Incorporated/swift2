@@ -9,14 +9,20 @@
 // `npm run build --workspace @swift2/web`. Excludes .next/server and
 // .next/cache, which never ship to a client.
 //
+// It also holds every page but the reader to a budget of its own
+// (scripts/lib/route-js.mjs): the total cannot see reader code leaking onto
+// the search landing pages, because the reader needs those bytes anyway.
+//
 //   npm run check:budget:bundle
 import { statSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runMain } from './lib/cli.mjs';
+import { measureRoutes, READER_ROUTE, ROUTE_JS_BUDGET_BYTES, routesOverBudget } from './lib/route-js.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const staticDir = join(here, '..', 'apps', 'web', '.next', 'static');
+const nextDir = join(here, '..', 'apps', 'web', '.next');
+const staticDir = join(nextDir, 'static');
 const fontsDir = join(here, '..', 'apps', 'web', 'public', 'fonts');
 
 // Threshold rationale (2026-09-04, R7): the current apps/web/.next/static
@@ -64,6 +70,26 @@ function main() {
     return 1;
   }
   console.log('✓ within bundle-size budget');
+
+  // A missing or unreadable manifest throws: this half has no skip path.
+  const kb = (v) => `${(v / 1024).toFixed(0)} KB`;
+  const routes = measureRoutes(nextDir);
+  const over = routesOverBudget(routes);
+  for (const r of routes) {
+    const limit = r.route === READER_ROUTE ? 'the reader, no page budget' : `${kb(ROUTE_JS_BUDGET_BYTES)} budget`;
+    console.log(`  ${over.includes(r) ? '✗' : '✓'} ${r.route}: ${kb(r.bytes)} of its own client JS (${limit})`);
+  }
+  if (over.length > 0) {
+    console.error(
+      `✗ ${over.length} page(s) over the per-page budget. A page other than the reader loads only what its own ` +
+        'client components import: look for a new import of a package barrel (@swift2/ui, @swift2/content, ' +
+        '@swift2/experience) in the root layout, the footer or the page, and import the one file instead.',
+    );
+    return 1;
+  }
+  console.log('✓ every page within its own budget');
 }
 
-runMain(main, { name: 'check-bundle-size' });
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  runMain(main, { name: 'check-bundle-size' });
+}

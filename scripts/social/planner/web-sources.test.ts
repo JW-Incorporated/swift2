@@ -3,6 +3,7 @@
 // chart story, the judge found no source for anything in the frames, and the draft was held back (#7975). Before
 // that the same piece failed the caption step three days running (12-18 to 12-20).
 import { describe, expect, it, vi } from 'vitest';
+import { CLUE_PAIRS } from '../../../supabase/seed/lenses/clue-pairs.mjs';
 import { clueSourceText, isWebId, webSourceIds } from '../lib/clue-source.mjs';
 import { readSources } from '../lib/reel-judge.mjs';
 import { loadArchive } from '../studio/archive.mjs';
@@ -12,6 +13,8 @@ import { loadMaterial } from './material.mjs';
 import { entryFromItem } from './memory.mjs';
 import { bankMoods } from './music.mjs';
 import { pieceFor } from './plan.mjs';
+import { daysApart } from './words-gate.mjs';
+import { CLUE_SCRIPTS } from './written/clues.mjs';
 import { queueItem } from './record.mjs';
 
 type Loose = ReturnType<typeof JSON.parse>;
@@ -20,6 +23,28 @@ const VIDEO = { sha256: 'a'.repeat(64), bytes: 1, durationSec: 15, width: 1080, 
 const DOTS = [{ id: 'egg-a', label: 'A door', year: 2019, detail: 'The door is orange in the video.', confirmed: true }, { id: 'egg-b', label: 'A guess', year: 2020, detail: 'Fans think so.', confirmed: false }];
 const CLUES = [{ id: 'clue-a', title: 'The door', confirmed: true, plant: { dateLabel: '2019', what: 'a door' }, payoff: { dateLabel: '2025', what: 'an album' } }];
 const book = { clues: CLUES, dots: DOTS, motifs: [{ id: 'doors', label: 'Doors' }], members: { doors: ['egg-a'] } };
+
+// The judge reads this text and nothing else about a clue. #8055 (2026-12-23): the film said "one day later", the
+// text gave "April 2021" twice, and the judge held it on specific 1 as a claim no source supports.
+describe('the text of a clue', () => {
+  const daysIn = (text: string) => { const [a, b] = text.match(/\d{4}-\d{2}-\d{2}/g) ?? []; return a && b ? daysApart(a, b) : null; };
+  it('gives the stored day next to the label, so that whoever checks a film can count the days it names', () => {
+    expect(clueSourceText('clue-fearless-vault-scramble')).toMatch(/^Title: [^\n]+\nClue \(April 2021; the day: 2021-04-02\): [^\n]+\nWhat it turned out to be \(April 2021; the day: 2021-04-03\): /);
+    expect(daysIn(clueSourceText('clue-fearless-vault-scramble'))).toBe(1);
+    const counted = Object.entries(CLUE_SCRIPTS as Record<string, { lines: string[][] }>).filter(([, script]) => script.lines.some(([first]) => first === 'gap')).map(([id]) => id);
+    expect(counted.length).toBeGreaterThan(5);
+    for (const id of counted) {
+      const clue = (CLUE_PAIRS as { id: string; plant: { date: string }; payoff: { date: string } }[]).find((c) => c.id === id)!;
+      expect(daysIn(clueSourceText(id)), id).toBe(daysApart(clue.plant.date, clue.payoff.date));
+    }
+  });
+  it('keeps to the label when no day is stored, and still says nothing about a clue nobody confirmed', () => {
+    expect(clueSourceText('clue-a', CLUES as never)).toBe('Title: The door\nClue (2019): a door\nWhat it turned out to be (2025): an album');
+    const dated = [{ ...CLUES[0], plant: { ...CLUES[0].plant, date: '2019-04-26' }, payoff: { ...CLUES[0].payoff, date: 'soon' } }];
+    expect(clueSourceText('clue-a', dated as never)).toBe('Title: The door\nClue (2019; the day: 2019-04-26): a door\nWhat it turned out to be (2025): an album');
+    expect(clueSourceText('clue-a', [{ ...dated[0], confirmed: false }] as never)).toBe('');
+  });
+});
 
 describe('the text of a dot', () => {
   it('is read like a clue, and only when somebody confirmed it', () => {

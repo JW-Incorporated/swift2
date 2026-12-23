@@ -1,20 +1,24 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { RELATIONSHIPS, SINGLE_PERIODS } from '@swift2/experience';
+import { SOCIAL_LINKS } from '@swift2/ui/reader/legal/lib/social';
 
 import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
 import {
   blankSpacesEntries,
+  blankSpacesJsonLd,
   blankSpacesMeta,
   blankSpacesSummary,
   readableDuration,
 } from '@/lib/longlive/blank-spaces';
-import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/longlive/home-meta';
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_JSON_LD } from '@/lib/longlive/home-meta';
 import { TestHostProvider } from '@/lib/test-host';
+vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-nonce': 'test-nonce' }) }));
+
 import Page, { generateMetadata } from './page';
 
-const html = () => renderToStaticMarkup(<TestHostProvider>{Page()}</TestHostProvider>);
+const html = async () => renderToStaticMarkup(<TestHostProvider>{await Page()}</TestHostProvider>);
 
 describe('the Blank Spaces page', () => {
   it('has its own title, description and canonical, aimed at the dating-timeline search', () => {
@@ -52,8 +56,8 @@ describe('the Blank Spaces page', () => {
     }
   });
 
-  it('renders the summary and the timeline as server HTML, fan-made, and never calls a stretch a blank space', () => {
-    const page = html();
+  it('renders the summary and the timeline as server HTML, fan-made, and never calls a stretch a blank space', async () => {
+    const page = await html();
     expect(page).toContain('<h1');
     expect(page).toContain('Taylor Swift’s dating timeline');
     expect(page).toContain(blankSpacesSummary());
@@ -65,6 +69,31 @@ describe('the Blank Spaces page', () => {
     for (const entry of blankSpacesEntries().filter((e) => e.kind === 'single')) {
       expect(`${entry.name} ${entry.note}`, entry.id).not.toMatch(/blank[\s-]*spaces?/i);
     }
+  });
+
+  it('carries structured data with the request nonce: the page, its subject and the trail it prints', async () => {
+    const page = await html();
+    const open = '<script nonce="test-nonce" type="application/ld+json">';
+    expect(page.split(open)).toHaveLength(2);
+    const json = JSON.parse(page.slice(page.indexOf(open) + open.length, page.indexOf('</script>')));
+    expect(json).toEqual(blankSpacesJsonLd());
+    const [collection, trail] = json['@graph'];
+    const meta = generateMetadata();
+    expect(collection).toMatchObject({
+      '@type': 'CollectionPage',
+      url: `${CANONICAL_ORIGIN}/blank-spaces`,
+      name: meta.title,
+      description: meta.description,
+      about: { '@type': 'Person', name: 'Taylor Swift' },
+    });
+    expect(trail.itemListElement.map((item: { name: string; item: string }) => [item.name, item.item])).toEqual([
+      ['Long Live', `${CANONICAL_ORIGIN}/`],
+      ['Blank Spaces', `${CANONICAL_ORIGIN}/blank-spaces`],
+    ]);
+    // The trail is the one the page shows, and no one on the timeline is listed as a person.
+    expect(page).toContain('<li aria-current="page">Blank Spaces</li>');
+    const people = [...JSON.stringify(json).matchAll(/\{"@type":"Person","name":"([^"]+)"/g)].map((m) => m[1]);
+    expect(people).toEqual(['Taylor Swift']);
   });
 
   it('reads durations aloud', () => {
@@ -81,5 +110,17 @@ describe('the home page in a search result', () => {
     expect(HOME_TITLE.length).toBeLessThanOrEqual(60);
     expect(HOME_DESCRIPTION).toMatch(/unofficial, fan-made Taylor Swift site/);
     expect(HOME_DESCRIPTION.length).toBeLessThanOrEqual(160);
+  });
+
+  it('names the site and its own social accounts, exactly the ones the footer links', () => {
+    const [site, publisher] = SITE_JSON_LD['@graph'];
+    expect(site).toMatchObject({ '@type': 'WebSite', name: 'Long Live', url: `${CANONICAL_ORIGIN}/`, description: HOME_DESCRIPTION });
+    expect(publisher).toMatchObject({ '@type': 'Organization', name: 'Long Live', url: `${CANONICAL_ORIGIN}/` });
+    const sameAs = (publisher as { sameAs: string[] }).sameAs;
+    expect(sameAs).toEqual(SOCIAL_LINKS.map((link) => link.href.replace(/\?.*$/, '')));
+    expect(sameAs).toHaveLength(3);
+    for (const url of sameAs) {
+      expect(url).toMatch(/^https:\/\/(www\.instagram\.com|www\.tiktok\.com|x\.com)\/@?longlivetscom$/);
+    }
   });
 });

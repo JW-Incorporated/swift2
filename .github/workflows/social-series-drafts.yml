@@ -81,6 +81,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ID: ${{ matrix.id }}
       SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+      YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-repo

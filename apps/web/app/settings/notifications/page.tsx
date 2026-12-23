@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { NotificationSettingsPage } from '@swift2/ui/reader/settings/NotificationSettingsPage';
+import { pageMetadata } from '@/lib/longlive/page-meta';
 
 // Notifications Phase 1 (NOTIFICATIONS_PLAN.md, NOTIFICATIONS_SPEC.md §8) —
 // `/settings/notifications` on web. Phase 1 shipped this as a static "get
@@ -9,11 +10,11 @@ import { NotificationSettingsPage } from '@swift2/ui/reader/settings/Notificatio
 // web that identity, so this page now renders the real settings UI —
 // `WebNotificationSettings` handles the subscribe flow and, once
 // subscribed, the exact same prefs API the mobile apps already use.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Notification settings — Long Live',
   description: 'Manage Long Live notifications, including web push for longlivets.com.',
-  alternates: { canonical: '/settings/notifications' },
-};
+  path: '/settings/notifications',
+});
 
 export default function NotificationSettingsRoute() {
   // VAPID_PUBLIC_KEY is safe to ship to the client — it's the PUBLIC half
