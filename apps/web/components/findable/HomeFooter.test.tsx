@@ -46,6 +46,13 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     );
   });
 
+  it('links to the daily game on the era stream', async () => {
+    mount();
+    await settle();
+    const link = screen.getByRole('link', { name: 'Long Story Short, the daily game' });
+    expect(link.getAttribute('href')).toBe('/daily');
+  });
+
   it('keeps the shared footer (disclaimer and legal links) around the row', async () => {
     mount();
     await settle();
@@ -59,6 +66,7 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     act(() => actions.setMode('threads'));
     await settle();
     expect(screen.queryByRole('navigation', { name: 'Eras' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /the daily game/ })).toBeNull();
     expect(screen.getByRole('navigation', { name: 'Legal' })).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
+import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import {
   eraExperiencePath,
@@ -196,6 +197,8 @@ export function EraPage({ model }: { model: EraPageModel }) {
         </article>
 
         <EraStories era={era} stories={model.stories} />
+
+        <DailyGameInvite className="mx-auto max-w-5xl px-4 pb-10" />
 
         <NeighbourLinks
           label="Neighbouring eras"

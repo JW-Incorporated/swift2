@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { CURRENT_ERA_ID, contentGeneratedAt } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
+import { DAILY_GAME_PATH } from '@/lib/longlive/daily-game';
 import { eraPath, findableEntries } from '@/lib/longlive/findable';
 import { legalSitemapEntries } from '@/lib/longlive/legal';
 import '@/lib/longlive/vault-wiring';
@@ -16,6 +17,8 @@ import '@/lib/longlive/vault-wiring';
 //   generated from, so the sitemap and the routes cannot drift apart. A story
 //   below the indexing floor, a covered one, an alias and a withdrawn name are
 //   never listed.
+// - `/daily`, the daily game (docs/specs/2026-12-23-daily-game.md), also from
+//   `findableEntries()`.
 // - `/desk`, `/support`, and the legal pages once counsel has approved them
 //   (#800). While they are drafts they render `noindex`, and listing a
 //   `noindex` URL here would be a contradictory signal.
@@ -31,6 +34,9 @@ import '@/lib/longlive/vault-wiring';
 // among its stories. The static pages carry none: the stamp is the deploy
 // time, not the time that page last changed, and a `lastmod` that moves on
 // every deploy teaches a crawler to ignore the field.
+/** The pages that are new every day: the current era, and the daily game (`/daily`). */
+const DAILY_PATHS = new Set([eraPath(CURRENT_ERA_ID), DAILY_GAME_PATH]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const stamp = contentGeneratedAt();
   return [
@@ -43,8 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...findableEntries().map(({ path, lastModified }) => ({
       url: `${CANONICAL_ORIGIN}${path}`,
       lastModified: lastModified ? new Date(`${lastModified}T00:00:00Z`) : undefined,
-      changeFrequency: path === eraPath(CURRENT_ERA_ID) ? ('daily' as const) : ('monthly' as const),
-      priority: path.startsWith('/era/') ? 0.8 : 0.6,
+      changeFrequency: DAILY_PATHS.has(path) ? ('daily' as const) : ('monthly' as const),
+      priority: path.startsWith('/era/') || path === DAILY_GAME_PATH ? 0.8 : 0.6,
     })),
     ...['desk', 'support'].map((path) => ({
       url: `${CANONICAL_ORIGIN}/${path}`,

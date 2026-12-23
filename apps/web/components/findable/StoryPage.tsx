@@ -3,6 +3,7 @@ import { PERSONAS, confidenceQualifier, getEra, type ContentItem } from '@swift2
 import { SignificanceBadge } from '@swift2/ui/reader/era/SignificanceBadge';
 import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
+import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { eraPath, eraPhrase, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
@@ -156,6 +157,8 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
               Open this moment in the time machine
             </Link>
           </p>
+
+          <DailyGameInvite className="mt-10" />
         </article>
 
         {(related.length > 0 || threads.length > 0) && (
