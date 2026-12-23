@@ -665,6 +665,12 @@ Rules that must survive edits:
 - **`/blank-spaces`** is the Love Story thread's own page (the relationship
   timeline, from `RELATIONSHIPS`/`SINGLE_PERIODS`); other threads have none
   yet and stay `/?lens=` links (`threadPath`).
+- **`/daily`** is the daily game, Long Story Short (spec
+  `docs/specs/2026-12-23-daily-game.md`): five vault moments to put in date
+  order. Its words are server HTML; the board (`components/daily/DailyGame.tsx`)
+  is the one client component, and it is the only page here that keeps state
+  (one localStorage key). Story, era and Blank Spaces pages each carry one
+  `DailyGameInvite` card; it prints nothing of the day's puzzle.
 - **The indexing floor is `isIndexableStory`** (a source and 250 characters).
   Below it a page is `noindex, follow` and out of the sitemap; nothing else on
   these pages sets `noindex`.
