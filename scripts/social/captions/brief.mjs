@@ -4,6 +4,7 @@ import { dateLabel } from '../links/text.mjs';
 import { readSources } from '../lib/reel-judge.mjs';
 import { isCarouselItem, slideLines } from '../lib/carousel-item.mjs';
 import { ERA_NAMES } from '../lib/carousel-facts.mjs';
+import { countLine, isDayMath } from '../lib/day-math.mjs';
 import { isReelItem } from '../lib/reel-item.mjs';
 import { eraPageOf, storyPageOf } from '../lib/site-item-reference.mjs';
 import { CLUE_PAIRS } from '../../../supabase/seed/lenses/clue-pairs.mjs';
@@ -18,6 +19,7 @@ const SHOWN = {
   'clue-file': 'a short film about one hidden clue and what it turned out to mean',
   'site-cut': 'a quick film of photos and story cards from our fan archive',
   carousel: 'a swipe post, one story per slide',
+  daymath: 'a swipe post that counts days: how long ago a story was on the day it goes out, or how far apart two stories are. The count is on its first slide and is the point of the post',
 };
 const CUTS = {
   era: 'a quick film about one era: its looks, its page and its stories',
@@ -135,9 +137,10 @@ export async function briefOf(item, { archive, read = readSources, page = pageOf
     const sources = item.sources.map((id) => {
       const story = byId.get(id);
       if (!story?.date || story.hold) throw new Error(`the story ${id} may not be used`);
-      return { id, text: [`Title: ${story.title}`, `Date: ${dateLabel(story)}`, `Summary: ${story.lead}`].join('\n'), reported: false };
+      // The count of a Day Math piece is about its own stories and is made by code (lib/day-math.mjs), so it stands with each of them: a line may name it as its passage.
+      return { id, text: [`Title: ${story.title}`, `Date: ${dateLabel(story)}`, `Summary: ${story.lead}`, countLine(item)].filter(Boolean).join('\n'), reported: false };
     });
-    return { shown: SHOWN.carousel, screen: slideLines(item), seen: seenOf(item, sources, null), sources, outlets: [], end: signOff(item, await page(item)) };
+    return { shown: isDayMath(item) ? SHOWN.daymath : SHOWN.carousel, screen: slideLines(item), seen: seenOf(item, sources, null), sources, outlets: [], end: signOff(item, await page(item)) };
   }
   const day = item.scheduledAt.slice(0, 10);
   const sources = [];

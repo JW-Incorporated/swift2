@@ -6,6 +6,7 @@
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
 import { taggedCaptionLength } from './caption-links.mjs';
+import { COUNT_KIND, DAY_MATH_SLIDES } from './day-math.mjs';
 import { CAROUSEL_KIND, REEL_ID_RE, REEL_TIMINGS } from './reel-item.mjs';
 
 export { CAROUSEL_KIND };
@@ -70,12 +71,16 @@ export function validateCarouselItem(item, { file } = {}) {
   }
   const slides = Array.isArray(item.slides) ? item.slides : [];
   const count = slides.length;
-  need(count >= CAROUSEL_SLIDES.min && count <= CAROUSEL_SLIDES.max, `slides: ${CAROUSEL_SLIDES.min} to ${CAROUSEL_SLIDES.max} are required.`);
+  // A Day Math piece (lib/day-math.mjs) ends on its count, right before the last slide, and may be one slide shorter.
+  const counted = slides[count - 2]?.kind === COUNT_KIND;
+  const least = counted ? DAY_MATH_SLIDES.min : CAROUSEL_SLIDES.min;
+  need(count >= least && count <= CAROUSEL_SLIDES.max, `slides: ${least} to ${CAROUSEL_SLIDES.max} are required.`);
   need(
-    slides.every((s, i) => s !== null && typeof s === 'object' && s.kind === (i === 0 ? 'cover' : i === count - 1 ? 'end' : 'fact') && isText(s.title) && isText(s.eraId)
+    slides.every((s, i) => s !== null && typeof s === 'object' && s.kind === (i === 0 ? 'cover' : i === count - 1 ? 'end' : counted && i === count - 2 ? COUNT_KIND : 'fact') && isText(s.title) && isText(s.eraId)
       && /^[0-9a-f]{64}$/.test(s.sha256 ?? '') && Number.isInteger(s.bytes) && s.bytes > 0 && s.bytes <= MAX_SLIDE_BYTES && (s.note === undefined || isText(s.note))),
-    `slides: the first is a "cover", the last an "end", the rest "fact"; each needs title, eraId, sha256 and bytes (at most ${MAX_SLIDE_BYTES}).`,
+    `slides: the first is a "cover", the last an "end", the rest "fact", but for one "count" right before the end; each needs title, eraId, sha256 and bytes (at most ${MAX_SLIDE_BYTES}).`,
   );
+  if (counted) need(Number.isInteger(slides[count - 2].days) && slides[count - 2].days > 0 && ['kicker', 'note', 'from', 'to'].every((key) => isText(slides[count - 2][key])), 'slides: a "count" needs days, kicker, note, from and to.');
   need(slides.reduce((sum, s) => sum + (s?.bytes ?? 0), 0) <= MAX_CAROUSEL_BYTES, `slides: all pictures together are at most ${MAX_CAROUSEL_BYTES} bytes, so that they fit in one message to the owner. Save them smaller.`);
   need(new Set(slides.map((s) => s?.sha256)).size === count, 'slides: the same picture is there twice.');
   const listed = (v, ok) => Array.isArray(v) && v.length === count && v.every(ok);
