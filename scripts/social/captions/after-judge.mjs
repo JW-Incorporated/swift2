@@ -41,19 +41,24 @@ export async function rewriteAfterJudge(item, { reasons = {}, peer = [], claude 
   if (rewritesSpent(item) >= MAX_REWRITES) return same('skipped', `already rewritten ${MAX_REWRITES} times: the rewrite cap is spent`);
   if (heldOnPictures(item, reasons)) return same('skipped', 'the judge refused the pictures, and no caption mends that');
   let written;
-  // A try counts once the model has answered (rewrite-drafts.mjs counts `rejected` and `invalid`). While it has said
-  // nothing, because it is down, capped, or the piece could not be read, no try was made: `unavailable`.
+  // A try counts once the model has answered (rewrite-drafts.mjs counts `rejected`, and `invalid` with `answered`).
+  // While it has said nothing that could be read, because it is down, capped, its output was no JSON, or the piece
+  // could not be read, no try was made: `unavailable`.
   let answered = false;
+  const asked = async (call) => {
+    const answer = await claude(call);
+    if (answer.status === 'ok') answered = true;
+    return answer;
+  };
   try {
     const with_ = await around(now().getTime());
     written = await writeCaption(await brief(item, with_), {
-      ...with_, claude, now: now().getTime(), name: item.reelId ?? item.pieceId, tries: TRIES, budget: budgetOf(0, TRIES),
+      ...with_, claude: asked, now: now().getTime(), name: item.reelId ?? item.pieceId, tries: TRIES, budget: budgetOf(0, TRIES),
       judged: { body: item.body, reasons: [...failed.map((d) => `${d} ${scores[d]} of 5: ${reasons[d] ?? 'no reason given'}`), ...peerHoldLines(peer)] },
       check: async (body) => (isCarouselItem(item) ? carouselFactIssues({ ...item, body }, with_.archive) : []),
-      onAnswer: () => { answered = true; },
     });
   } catch (err) {
-    return same(answered ? 'invalid' : 'unavailable', err.message);
+    return answered ? { item, outcome: { status: 'invalid', reason: err.message, answered: true } } : same('unavailable', err.message);
   }
   if (written.status !== 'ok') return same(answered ? 'rejected' : 'unavailable', written.why);
   const next = withCaption(item, written, { now, more: { afterJudge: { fromBodyHash: bodyHash(item.body), failed: [...failed, ...peer.map(peerHoldName)], round: rewritesSpent(item) + 1 } } });

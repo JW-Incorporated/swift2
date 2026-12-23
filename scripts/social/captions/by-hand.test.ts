@@ -166,6 +166,9 @@ describe('a held reel made by hand is written again (#8010)', () => {
   it('keeps the old caption when the model or the sources cannot be reached', async () => {
     const before = pr8010();
     expect(await direct(before, vi.fn().mockResolvedValue({ status: 'unavailable', reason: 'limit' }))).toEqual({ item: before, outcome: { status: 'unavailable', reason: 'limit' } });
+    // The model call's own "invalid" (its output was no JSON) is no answer either: the step counts nothing.
+    const unread = await step(before, vi.fn().mockResolvedValue({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' }));
+    expect(unread).toEqual({ item: before, outcome: { status: 'invalid', reason: 'Claude CLI returned invalid JSON' } });
     const never = vi.fn();
     const gone = await direct(before, never, { sources: async () => { throw new Error('source story "x" is not on the site'); } });
     expect(gone.outcome).toMatchObject({ status: 'unavailable', reason: expect.stringContaining('could not be read') });

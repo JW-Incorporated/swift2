@@ -238,6 +238,10 @@ describe('rewriteItem', () => {
     expect(unavailable.outcome).toEqual({ status: 'unavailable', reason: 'limit' });
     expect(unavailable.item).toBe(failed); // a try the model never answered is not counted
     expect(summaryLine('a.json', unavailable.outcome)).not.toContain('the try counts');
+    // Nor is the model call's own "invalid": bad arguments, or output of the CLI that was no JSON. Nothing was answered.
+    const unread = await rewriteItem(failed, { claude: async () => ({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' }), now });
+    expect(unread.outcome).toEqual({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' });
+    expect(unread.item).toBe(failed);
   });
 
   it('never rewrites a caption that cleared the bar', async () => {

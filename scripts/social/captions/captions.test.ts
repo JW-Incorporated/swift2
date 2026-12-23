@@ -371,6 +371,10 @@ describe('after a refusal of the judge', () => {
     const down = await again(before, vi.fn().mockResolvedValue({ status: 'unavailable', reason: 'limit' }));
     expect(down.outcome).toMatchObject({ status: 'unavailable', reason: expect.stringContaining('did not answer') });
     expect(down.item).toBe(before);
+    // Output of the CLI that was no JSON, twice: the model answered nothing that could be read.
+    const garbled = await again(before, vi.fn().mockResolvedValue({ status: 'invalid', reason: 'Claude CLI returned invalid JSON' }));
+    expect(garbled.outcome.status).toBe('unavailable');
+    expect(garbled.item).toBe(before);
     const unread = await rewriteItem(before as never, { claude: never, reasons: { onVoice: 'a narrator talks' }, now: () => new Date('2026-12-14T10:00:00Z'), captionContext: { around: async () => { throw new Error('no archive'); }, brief: async () => brief } } as never) as unknown as { item: object; outcome: { status: string } };
     expect(unread.outcome).toMatchObject({ status: 'unavailable', reason: 'no archive' });
     expect(unread.item).toBe(before);

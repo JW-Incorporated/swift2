@@ -167,8 +167,9 @@ export async function validateRewrite(item, candidate, { posted = [], now = Date
   return findings.filter((f) => !isWarningFinding(f));
 }
 
-/** A try the model answered and nothing could be kept of. It counts like one that was kept (lib/rescue-plan.mjs spendRewrite). */
-const THROWN_AWAY = new Set(['rejected', 'invalid']);
+// A try the model answered and nothing could be kept of counts like a kept one (spendRewrite): `rejected`, and `invalid`
+// only where a rewriter says the model `answered`. claude-call.mjs's own `invalid` (bad arguments, output that is no JSON) spends nothing.
+const thrownAway = (outcome) => outcome.status === 'rejected' || (outcome.status === 'invalid' && outcome.answered === true);
 
 /**
  * One rewrite pass over a parsed draft. Returns `{ item, outcome }`; `item`
@@ -179,7 +180,7 @@ const THROWN_AWAY = new Set(['rejected', 'invalid']);
  */
 export async function rewriteItem(item, options = {}) {
   const tried = await tryRewrite(item, options);
-  return THROWN_AWAY.has(tried.outcome.status) ? { item: spendRewrite(item), outcome: { ...tried.outcome, counted: true } } : tried;
+  return thrownAway(tried.outcome) ? { item: spendRewrite(item), outcome: { ...tried.outcome, counted: true } } : tried;
 }
 
 async function tryRewrite(item, { reasons = {}, peerReasons = {}, claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), posted = [], nowMs = Date.now(), siblingBody, file = '', openerContext = [], recentIg = [], captionContext = {}, byHandContext = {} } = {}) {
@@ -223,7 +224,7 @@ async function tryRewrite(item, { reasons = {}, peerReasons = {}, claude = callC
     const response = await attempt(user);
     if (response.status !== 'ok') return { item, outcome: { status: response.status, reason: response.reason ?? 'unknown' } };
     parsed = parseRewriteOutput(response.data);
-    if (!parsed) return { item, outcome: { status: 'invalid', reason: 'the model returned no usable caption' } };
+    if (!parsed) return { item, outcome: { status: 'invalid', reason: 'the model returned no usable caption', answered: true } };
     const findings = await validateRewrite(item, parsed.body, { posted, now: nowMs, siblingBody, file, openerContext, recentIg });
     if (findings.length === 0) break;
     if (call >= 2) return { item, outcome: { status: 'rejected', reason: findings.join(' | ') } };
