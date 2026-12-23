@@ -74,13 +74,15 @@ stretch has the same shape: how long, and what she made or released in it.
   lines before the fixed ending change; the page line, the fan-made label and the tags are
   put back by code. The rules above bind the rewrite, and code throws one away before the
   judge sees it (`scripts/social/captions/by-hand-rules.mjs`) unless: every word is one the
-  caption or the on-screen text already has, her own name, an everyday word or a stated
-  title of hers (so nobody new is named, by first name or by surname); every number, month,
+  caption or the on-screen text already has, her own name, an everyday word, or a title of
+  hers, an award show or a venue that the sources state (so nobody new is named, by first
+  name or by surname); every number, month,
   weekday and one-word count ("twice", "half", "decade") is in the chapter's sources or on
-  screen; nothing of three words or more is in quotation marks; "about" only means "roughly"; none of the listed words about a break-up,
+  screen; nothing of three words or more is in quotation marks; "about" only means "roughly" or follows think/talk/know with the
+  piece's own work behind it ("i think about that number"); none of the listed words about a break-up,
   blame, feelings, an ex or whom a song is about appears; "Blank Spaces" is only the name of
   the whole map (never singular, never "a/this/her blank spaces", never "the blank spaces
-  between"); and "gap" is not said. A try that is thrown away counts as one of the two. What
+  between"; "our blank spaces timeline" is right); and "gap" is not said. A try that is thrown away counts as one of the two. What
   code cannot see (a lyric without quotation marks, a name that is also an everyday word)
   is the strict judge's to refuse. The approved caption is still what the reel opens with.
 - A story's other photo is shown by its library id (`picture`), never by changing the

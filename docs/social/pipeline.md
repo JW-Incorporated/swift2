@@ -452,31 +452,35 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      (`--already`: what this run scored or kept), and the last pass that ran decides: a clean one dispatches
      approval, anything else is a refusal. The count is in the draft, `critique.rewrite.round`
      (`captionBy.afterJudge.round` for a planner's piece), so no later run can spend a third. **A try that the code
-     checks threw away counts too** (`spendRewrite`: outcome `rejected` or `invalid`): the draft keeps its words and
+     checks threw away counts too** (`spendRewrite`: outcome `rejected`, or `invalid` after an answer that was read): the draft keeps its words and
      its judge record, the count goes up and is committed with the judge records. A try the model never answered
-     (`unavailable`, `capped`) is not counted.
+     (`unavailable`, `capped`, or the model call's own `invalid`: bad arguments, output that is no JSON) is not counted.
    - **A reel made by hand is rewritten too**, the Blank Spaces series included (`captions/by-hand.mjs`; #8010,
      TikTok's first post, had no way out). The film and the caption's fixed ending (the page, the fan-made label,
      the tags) never change; the model writes only the lines before it. Before the judge sees it, code
      (`captions/by-hand-rules.mjs`) throws a rewrite away unless every word is one the piece already has (its old
      lead, its on-screen text), her own name, an everyday word (one the archive writes in small letters, or one of
-     `captions/everyday-words.mjs`) or a stated title of hers, so that no new name comes in, by first name or
-     surname; every number, month and weekday is in its sources or on its screen; nothing of three words or more is
-     quoted that the piece did not have; "about" only means "roughly" or points at the site's own things; none of
+     `captions/everyday-words.mjs`), or a title of hers, an award show or a venue that the sources state, so that
+     no new person comes in, by first name or surname; every number, month and weekday is in its sources or on its
+     screen ("twice" needs a 2 there); nothing of three words or more is quoted that neither the piece nor the
+     sources hold; "about" only means "roughly", points at the site's own things, or follows think/talk/know with
+     the piece's own work behind it; none of
      the listed words about a break-up, blame, feelings, an ex or whom a song is about appears; "Blank Spaces" is
      only the timeline's name and "gap" is not said; and the links, the tags and everything `checkReelDraft` asks
-     hold. The full list, and what is left for the judge, is in the decision.
+     hold. The eleven approved series captions are a fixture that must pass (`by-hand-rules.test.ts`). The full
+     list, and what is left for the judge, is in the decision.
    - **A draft that is already held is picked up** by the judge sweep while a rewrite can still answer its hold
      (`needsRescue`: a signed, held verdict on the current words, not a duplicate, rewrites left, and a piece that
      can still go out: `stillInTime`, a photo post until 48 hours after its slot, a reel until its own deadline). This is the one
      more case in which the judge runs on top of its own commit. That run (`pin` output `rescue`) reads the
      judge's reasons back from the judge workflow's own comments on the PR (`rescue-state.mjs reasons`; the reasons
-     are never committed; a comment counts only when it names a run that GitHub confirms as a run of this workflow
-     that was on when the comment was written, `fromJudgeRun`, which is why the comment ends with a run line),
+     are never committed; a comment counts when its last run line names a run that GitHub confirms as a run of this
+     workflow that was on when the comment was written, which is why the comment ends with a run line; one without
+     a run line counts only where it is older than the PR's first run line, or the PR has none: `judgeOwn`),
      keeps every current and signed record in pass 1 instead of judging it again (`--signed-only`, listed with
      `--kept-out`), rewrites, and judges what changed. The sign step proves the signature of every kept record
-     that is still in its file before it signs anything (`--verify-kept`): one that is not this workflow's fails
-     the run, and nothing is pushed, sent to approval or rescued. A kept record is never signed again; `social-tree-approve.yml` verifies
+     that is still in its file before it signs anything (`--verify-kept --rescue`): one that is not this workflow's
+     fails the run, and so does a missing key in such a run; nothing is pushed, sent to approval or rescued. A kept record is never signed again; `social-tree-approve.yml` verifies
      every signature as before.
      Still at most two judge runs for a head commit. `SOCIAL_RESCUE_ENABLED=false` switches this pick-up off (and
      the `rescue` job, as before); the two tries inside a run stay.
