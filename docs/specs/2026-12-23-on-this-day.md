@@ -30,7 +30,7 @@ So the bet has to work with no followers, add addresses a search engine can rank
 ## 4. What a visitor sees
 
 **`/on-this-day`** (the hub)
-- Today's date, with the moments from that date and a link to its page. The server uses the UTC date. If the visitor's own date differs, a line offers their date too.
+- Today's date, with the moments from that date and a link to its page. The server uses the UTC date. If the visitor's own date differs, a line offers their date too. When today holds nothing, it names the closest dates that do.
 - "Find your Taylor day": pick a month and a day, and optionally a birth year. It opens that date's page and remembers the birthday in this browser only.
 - The whole year: twelve months of day links, so every date page is one click from the hub and a crawler can reach all 366.
 
@@ -52,7 +52,7 @@ So the bet has to work with no followers, add addresses a search engine can rank
 ## 5. Rules
 
 - Confirmed vault data only. Moments come from `supabase/seed/content/**`, tour nights from `supabase/seed/tours/tours.mjs`, releases from `supabase/seed/releases/releases.mjs`. A moment known only to the month is never placed on a date.
-- No lyrics, no pictures of Taylor, labelled fan-made, never in her voice.
+- No lyrics, no pictures of Taylor, labelled fan-made, never in her voice. A date page prints a moment's summary only when the summary quotes nothing (`QUOTED`): a quoted line may be a lyric, and these pages put no lyric on a new address. Such a moment keeps its headline and its link. A headline that quotes a line is never used in a search description.
 - The birthday never leaves the browser. It is stored in `localStorage`, and the page says so.
 - No model call and no database read. Pages render from baked data, like the era pages.
 - The reader at `/` is not changed. It gains one footer link.
@@ -87,7 +87,8 @@ So the bet has to work with no followers, add addresses a search engine can rank
 | `apps/web/app/on-this-day/page.tsx`, `apps/web/app/on-this-day/[day]/page.tsx` | The two routes |
 | `apps/web/components/findable/OnThisDayHub.tsx`, `OnThisDayPage.tsx`, `YourDayPanel.tsx`, `BirthdayPicker.tsx` | The pages and the two client islands |
 | `apps/web/app/api/og/route.tsx` | `?day=` preview card |
-| `apps/web/app/sitemap.ts`, `components/findable/HomeFooter.tsx`, `StoryPage.tsx`, `SiteHeader` | Entry points |
+| `apps/web/app/sitemap.ts`, `lib/longlive/findable.ts`, `components/findable/HomeFooter.tsx`, `StoryPage.tsx` | Entry points: the sitemap, one footer link on `/`, and the date plus the last line of every day-dated story page |
+| `scripts/lib/generated-content.mjs`, `scripts/check-automerge-allowlist.mjs`, `.github/content-automerge-allowlist.txt`, both `package.json` files | The new generated module is registered where the others are |
 
 ## 9. How we will know
 
