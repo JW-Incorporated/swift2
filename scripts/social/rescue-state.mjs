@@ -71,7 +71,7 @@ async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { pr: { type: 'string' }, repo: { type: 'string' }, out: { type: 'string' } } });
   const [mode, ...files] = positionals;
   if (mode === 'needs') {
-    const held = rescueOn() && files.map((f) => JSON.parse(readFileSync(f, 'utf8'))).some(needsRescue);
+    const held = rescueOn() && files.map((f) => JSON.parse(readFileSync(f, 'utf8'))).some((item) => needsRescue(item));
     console.log(`needs-rescue=${held}`);
     return 0;
   }

@@ -12,7 +12,7 @@
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './judge-rubric.mjs';
 import { plannerMade } from './made-by.mjs';
 import { failedPeerChecks } from './peer-review.mjs';
-import { hasOwnLane, isReelItem, judgedContent, strictReview } from './reel-item.mjs';
+import { NEWS_LIFE_HOURS, hasOwnLane, isReelItem, judgedContent, reelDeadline, strictReview } from './reel-item.mjs';
 
 /**
  * Rewrites in the life of one draft, each judged again. It was 1. Two, because the measured runs of
@@ -121,5 +121,17 @@ export function afterHold(item, { reasons = {}, last = false } = {}) {
   return null;
 }
 
-/** For the sweep and the judge workflow: a signed, held verdict that a rewrite can still answer. */
-export const needsRescue = (item) => remedyOf(item).remedy === 'rewrite';
+/**
+ * Can this piece still go out at `now` (ms)? A piece with a lane of its own has its deadline (reelDeadline: news 48
+ * hours, a dated piece its own date); a photo post is retired 48 hours after its slot. A time nobody can read: no.
+ */
+export function stillInTime(item, now) {
+  const until = hasOwnLane(item) ? reelDeadline(item) : Date.parse(item?.scheduledAt) + NEWS_LIFE_HOURS * 3_600_000;
+  return Number.isFinite(until) && now < until;
+}
+
+/**
+ * For the sweep and the judge workflow: a signed, held verdict that a rewrite can still answer, on a piece that can
+ * still go out. Mending a draft whose time is over would cost the calls and post nothing.
+ */
+export const needsRescue = (item, { now = Date.now() } = {}) => remedyOf(item).remedy === 'rewrite' && stillInTime(item, now);

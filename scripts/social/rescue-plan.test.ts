@@ -5,11 +5,14 @@ import { describe, expect, it } from 'vitest';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
 import { judgedContent } from './lib/reel-item.mjs';
-import { MAX_REWRITES, afterHold, heldAsRepeat, heldOnPictures, needsRescue, remedyOf, rewritesSpent, writerOf } from './lib/rescue-plan.mjs';
+import { MAX_REWRITES, afterHold, heldAsRepeat, heldOnPictures, needsRescue as needsRescueAt, remedyOf, rewritesSpent, stillInTime, writerOf } from './lib/rescue-plan.mjs';
 import { UNSUPPORTED_NOTE, peerHolds, rewriteHolds } from './lib/rewrite-reasons.mjs';
 
 type Item = Record<string, unknown>;
 const AT = '2026-12-23T10:00:00Z';
+// The clock is handed in everywhere: with the real one these fixtures would be "over" a few days after they were written.
+const NOW = Date.parse('2026-12-23T12:00:00Z');
+const needsRescue = (item: unknown, now = NOW) => needsRescueAt(item as never, { now });
 const SCORES = { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 };
 const review = (over: Item = {}) => ({ v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {}, ...over });
 /** The judge's signed record on exactly these words. */
@@ -153,5 +156,28 @@ describe('afterHold: the last word on a held draft, for the approval channel', (
     // Not held, or no verdict the sign step signed: nothing is promised.
     expect(afterHold(judged(photo()))).toBeNull();
     expect(afterHold(judged(photo(), { scores: { formula: 3 }, sig: '' }))).toBeNull();
+  });
+});
+
+describe('a held draft whose time is over is not picked up again', () => {
+  const H = 3_600_000;
+  it('a photo post until 48 hours after its slot, a news reel 48 hours, a dated piece until its own date, another reel 14 days', () => {
+    const slot = Date.parse('2026-12-23T22:00:00Z');
+    const post = judged(photo(), { scores: { formula: 3 } });
+    expect([needsRescue(post, slot + 48 * H - 1), needsRescue(post, slot + 48 * H)]).toEqual([true, false]);
+    const from = Date.parse('2026-12-23T20:00:00Z');
+    const reel = judged(byHand(), { scores: { formula: 3 } });
+    expect([needsRescue(reel, from + 14 * 24 * H - 1), needsRescue(reel, from + 14 * 24 * H)]).toEqual([true, false]);
+    const news = judged(byHand({ timing: 'news' }), { scores: { formula: 3 } });
+    expect([needsRescue(news, from + 48 * H - 1), needsRescue(news, from + 48 * H)]).toEqual([true, false]);
+    // #8017: an "on this day" reel whose day had ended was still held, and a rewrite would have cost the calls for nothing.
+    const dated = judged(planned({ expiresAt: '2026-12-24T04:00:00Z' }), { scores: { formula: 3 } });
+    expect([needsRescue(dated, Date.parse('2026-12-24T03:59:00Z')), needsRescue(dated, Date.parse('2026-12-24T04:00:00Z'))]).toEqual([true, false]);
+  });
+  it('a time nobody can read is never in time, and the remedy table itself knows no clock', () => {
+    const lost = judged(photo({ scheduledAt: 'tomorrow' }), { scores: { formula: 3 } });
+    expect(stillInTime(lost, NOW)).toBe(false);
+    expect(needsRescue(lost)).toBe(false);
+    expect(remedyOf(lost).remedy).toBe('rewrite');
   });
 });

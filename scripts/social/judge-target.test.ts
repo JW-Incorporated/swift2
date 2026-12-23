@@ -314,11 +314,13 @@ describe('a held draft with a rewrite left is swept again (docs/decisions.md 202
   const REWRITE_SUBJECT = 'social: judge rewrite and scores (PR #12)';
   const rev = (over: object = {}) => ({ v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {}, ...over });
   const held = (over: Record<string, unknown> = {}, review: object = rev({ engaging: 3 }), judge: object = {}) => {
-    const item = { platform: 'x', body: 'caption', critique: { v: 1 }, ...over };
+    const item = { platform: 'x', body: 'caption', scheduledAt: '2026-12-02T22:00:00Z', critique: { v: 1 }, ...over };
     return { ...item, critique: { ...(item.critique as object), judge: { model: JUDGE_MODEL, sig: 'a'.repeat(64), scores: { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 }, at: HEAD_DATE, bodyHash: bodyHash(judgedContent(item as never)), review, ...judge } } };
   };
-  const decideOn = (item: unknown, message: string, { runs = [] as unknown[], rescue = true, email = MACHINERY_EMAIL } = {}) => decidePr({
-    repo: REPO, pr: '12', judgeRuns: runs, rescue,
+  // The clock is handed in: with the real one these drafts would be "over" two days after their slot.
+  const NOW = Date.parse('2026-12-02T11:00:00Z');
+  const decideOn = (item: unknown, message: string, { runs = [] as unknown[], rescue = true, email = MACHINERY_EMAIL, now = NOW } = {}) => decidePr({
+    repo: REPO, pr: '12', judgeRuns: runs, rescue, now,
     ghApi: fakeApi(world({ contents: { 'social/queue/a.json': item as object }, head: { commit: { message, author: { email }, committer: { date: HEAD_DATE } } } })),
   });
   const after = (conclusion: string) => ({ event: 'workflow_dispatch', display_title: 'social-draft-judge pr=12', head_branch: 'main', created_at: '2026-12-02T10:00:05Z', status: 'completed', conclusion });
@@ -346,11 +348,17 @@ describe('a held draft with a rewrite left is swept again (docs/decisions.md 202
     expect(decideOn(held(), JUDGE_SUBJECT, { runs: [after('failure')] })).toMatchObject({ decision: 'needs-judge', reason: 'rescue=1' });
     expect(decideOn(held(), JUDGE_SUBJECT, { runs: [after('failure'), after('cancelled')] })).toMatchObject({ decision: 'skip', reason: 'judge-attempts-spent' });
   });
+  it('leaves a held draft alone once its time is over: a photo post 48 hours after its slot, a reel at its own deadline', () => {
+    const at = (iso: string) => ({ now: Date.parse(iso) });
+    expect(decideOn(held(), JUDGE_SUBJECT, at('2026-12-04T21:59:00Z'))).toMatchObject({ decision: 'needs-judge', reason: 'rescue=1' });
+    expect(decideOn(held(), JUDGE_SUBJECT, at('2026-12-04T22:00:00Z'))).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+    expect(decideOn(held({ scheduledAt: 'soon' }), JUDGE_SUBJECT)).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
+  });
   it('is off when the switch is: the sweep then leaves a held draft alone and still judges a new one', () => {
     expect(decideOn(held(), JUDGE_SUBJECT, { rescue: false })).toMatchObject({ decision: 'skip', reason: 'machinery-head' });
     expect(decidePr({ repo: REPO, pr: '12', judgeRuns: [], rescue: false, ghApi: fakeApi(world()) }).decision).toBe('needs-judge');
     const routes = { ...world({ contents: { 'social/queue/a.json': held() as object }, head: { commit: { message: JUDGE_SUBJECT, author: { email: MACHINERY_EMAIL }, committer: { date: HEAD_DATE } } } }), [`repos/${REPO}/pulls?state=open&per_page=100&page=1`]: [{ number: 12, head: { ref: 'tree/draft/day-12' }, labels: [{ name: 'social-draft' }] }], [`repos/${REPO}/actions/workflows/social-draft-judge.yml/runs?per_page=50`]: { workflow_runs: [] } };
-    const run = (rescue: boolean) => { const calls: string[][] = []; sweep({ repo: REPO, dispatch: true, rescue, ghApi: fakeApi(routes), gh: (a: string[]) => void calls.push(a), log: () => {} }); return calls; };
+    const run = (rescue: boolean) => { const calls: string[][] = []; sweep({ repo: REPO, dispatch: true, rescue, now: NOW, ghApi: fakeApi(routes), gh: (a: string[]) => void calls.push(a), log: () => {} }); return calls; };
     expect(run(true)).toEqual([['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12']]);
     expect(run(false)).toEqual([]);
   });

@@ -458,7 +458,8 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
      name, a number none of its sources has, words about a break-up, blame or whom a song is about, a changed set of
      links or tags, and anything `checkReelDraft` refuses, before the judge sees it.
    - **A draft that is already held is picked up** by the judge sweep while a rewrite can still answer its hold
-     (`needsRescue`: a signed, held verdict on the current words, not a duplicate, rewrites left). This is the one
+     (`needsRescue`: a signed, held verdict on the current words, not a duplicate, rewrites left, and a piece that
+     can still go out: `stillInTime`, a photo post until 48 hours after its slot, a reel until its own deadline). This is the one
      more case in which the judge runs on top of its own commit. That run (`pin` output `rescue`) reads the
      judge's reasons back from the bot's own comments on the PR (`rescue-state.mjs reasons`; the reasons are never
      committed), keeps every current record in pass 1 instead of judging it again, rewrites, and judges what

@@ -181,7 +181,7 @@ describe('still held after the attempts allowed', () => {
     const first = await step(pr8010(), vi.fn().mockResolvedValue(says(GOOD)));
     expect(first.item.critique.rewrite).toMatchObject({ round: 1 });
     const again = stillHeld(first.item);
-    expect(needsRescue(again as never)).toBe(true);
+    expect(needsRescue(again as never, { now: Date.parse((again as { scheduledAt: string }).scheduledAt) })).toBe(true);
     const second = await step(again, vi.fn().mockResolvedValue(says('six years on one bar and it runs off my screen 🤍\n\nfive new albums in that stretch, six songs filed there, and sweet nothing is where i stop every time.')));
     expect(second.outcome.status).toBe('ok');
     expect(second.item.critique.rewrite).toMatchObject({ round: 2, fromBodyHash: bodyHash(again.body) });

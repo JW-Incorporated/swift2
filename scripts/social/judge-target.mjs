@@ -144,9 +144,9 @@ export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
  * alone sends approval again or says the draft is held (approve-retry.mjs). Cancelled, it stranded the draft
  * (PR #7964, run 50962684620), so the same run cap covers it: none running or succeeded, two in all.
  * `rescue` (docs/decisions.md 2026-12-23): our own judge commit is also taken when a file on it holds a held verdict that
- * a rewrite can still answer (lib/rescue-plan.mjs). That run rewrites and judges only what it changed; the same run cap holds.
+ * a rewrite can still answer, on a piece that can still go out at `now` (lib/rescue-plan.mjs). That run rewrites and judges only what it changed; the same run cap holds.
  */
-export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [], rescue = true }) {
+export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [], rescue = true, now = Date.now() }) {
   let draft = false;
   const skip = (reason, n = pr) => ({ pr: String(n), decision: 'skip', reason, draft });
   const r = resolveTarget({ repo, pr, ghApi });
@@ -162,7 +162,7 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [], rescue =
   const machinery = isMachineryCommit({ email: head?.commit?.author?.email, subject });
   const reverted = isStampRevert(head);
   // Only on our own judge commit: on any other head the judge would score the held words a second time.
-  const mend = rescue && machinery && JUDGE_COMMIT_RE.test(subject) ? files.filter((f, i) => needsRescue(items[i])) : [];
+  const mend = rescue && machinery && JUDGE_COMMIT_RE.test(subject) ? files.filter((f, i) => needsRescue(items[i], { now })) : [];
   if (machinery && !reverted && !(JUDGE_COMMIT_RE.test(subject) && (items.some(needsFactsJudge) || mend.length > 0))) return skip('machinery-head', r.pr);
   if (files.length === 0) return skip('no-queue-files', r.pr);
   const unjudged = files.filter((f, i) => !hasCurrentJudgeRecord(items[i]) || needsFactsJudge(items[i]));
@@ -184,7 +184,7 @@ const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ig
  * One line per open Tree draft PR; with `dispatch`, labels each one decidePr marks `draft` that
  * lacks DRAFT_LABEL (a failure is a warning), then starts the judge for at most MAX_DISPATCHES.
  */
-export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, log = console.log, rescue = true }) {
+export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, log = console.log, rescue = true, now = Date.now() }) {
   const open = listPages(ghApi, `repos/${repo}/pulls?state=open`).filter((p) => isTreeDraftRef(p?.head?.ref));
   const result = { decisions: [], labelled: [], dispatched: [], errors: 0 };
   if (open.length === 0) {
@@ -195,7 +195,7 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
   for (const p of open) {
     let d;
     try {
-      d = decidePr({ repo, pr: String(p.number), ghApi, judgeRuns, rescue });
+      d = decidePr({ repo, pr: String(p.number), ghApi, judgeRuns, rescue, now });
     } catch (err) {
       d = { pr: String(p.number), decision: 'skip', reason: 'api-error', error: true, detail: String(err?.message ?? err) };
     }
