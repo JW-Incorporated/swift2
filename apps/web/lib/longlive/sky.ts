@@ -5,6 +5,7 @@ import {
   ERAS,
   THREADS,
   confidenceQualifier,
+  tracksForEra,
   type CluePoint,
   type ContentItem,
 } from '@swift2/experience';
@@ -19,7 +20,17 @@ import {
   seededAcross,
   type Anchor,
 } from './sky-layout';
-import type { SkyClue, SkyData, SkyEgg, SkyEra, SkyPoint, SkyStar, SkyThread } from './sky-data';
+import {
+  isDayLabel,
+  type SkyClue,
+  type SkyData,
+  type SkyEgg,
+  type SkyEra,
+  type SkyPoint,
+  type SkyStar,
+  type SkyThread,
+} from './sky-data';
+import { quietTitle, refuseQuotes, titleKey, withoutQuotes } from './sky-words';
 import { coverOf, stories, storyKey } from './story';
 import './vault-wiring';
 
@@ -29,7 +40,8 @@ import './vault-wiring';
 
 /**
  * A clue's end names the story nearest it only when one is this close, in days. An egg never
- * does: it has a year, not a date, so "nearest" would be a guess.
+ * does: it has a year, not a date, so "nearest" would be a guess. Nor is a story named whose own
+ * day the vault does not know.
  */
 const NEAR_DAYS = 45;
 
@@ -47,14 +59,27 @@ interface Stretch {
   from: number;
   share: number;
   anchors: Anchor[];
-  /** The era's stories as star indices with their day numbers, oldest first. */
+  /** The era's stories whose day the vault knows, as star indices with their day numbers, oldest first. */
   days: { star: number; day: number }[];
 }
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
+/** The names a quotation mark may stand around on the sky: the track guide's songs and the albums. */
+export function knownTitles(): ReadonlySet<string> {
+  const known = new Set<string>();
+  for (const era of ERAS) {
+    for (const name of [era.name, era.shortName, era.album]) if (name) known.add(titleKey(name));
+    for (const track of tracksForEra(era.id)) known.add(titleKey(track.title));
+  }
+  known.delete('');
+  return known;
+}
+
 /** Builds the sky from the vault. Exported for the tests; everything else reads `skyData()`. */
 export function buildSky(): SkyData {
+  const known = knownTitles();
+  const quiet = (text: string) => withoutQuotes(text, known);
   const perEra = ERAS.map((era) =>
     stories()
       .filter((item) => item.eraId === era.id)
@@ -91,7 +116,8 @@ export function buildSky(): SkyData {
         seededAcross(key) * (m === 0 ? 0.6 : 1),
       );
       const qualifier = confidenceQualifier(item.confidence);
-      stretch.days.push({ star: stars.length, day: span.days[i]! });
+      const dayKnown = isDayLabel(item.dateLabel);
+      if (dayKnown) stretch.days.push({ star: stars.length, day: span.days[i]! });
       index.set(key, stars.length);
       stars.push({
         x: round(point.x),
@@ -99,9 +125,11 @@ export function buildSky(): SkyData {
         e,
         m,
         k: key,
-        t: item.title,
+        t: quietTitle(item.title, known, `A story from ${item.dateLabel}`),
         d: item.date,
-        g: item.tags,
+        l: item.dateLabel,
+        ...(dayKnown ? {} : { r: 1 as const }),
+        g: item.tags.map(quiet),
         n: item.sources?.length ?? 0,
         ...(qualifier ? { q: qualifier } : {}),
       });
@@ -138,7 +166,6 @@ export function buildSky(): SkyData {
     eraId: string,
     iso: string,
     when: string,
-    what: string,
     dated = true,
   ): SkyPoint => {
     const e = Math.max(
@@ -168,7 +195,6 @@ export function buildSky(): SkyData {
       y: round(point.y),
       e,
       when,
-      what,
       ...(near === undefined ? {} : { near }),
     };
   };
@@ -194,8 +220,8 @@ export function buildSky(): SkyData {
 
   const threads: SkyThread[] = THREADS.map((thread) => ({
     id: thread.id,
-    title: thread.title,
-    kicker: thread.kicker,
+    title: quiet(thread.title),
+    kicker: quiet(thread.kicker),
     href: threadPath(thread.id),
     stars: stories()
       .filter((item) => item.threadIds?.includes(thread.id))
@@ -203,14 +229,15 @@ export function buildSky(): SkyData {
       .sort((a, b) => a - b),
   })).filter((thread) => thread.stars.length >= 2);
 
-  // `line` and `lineCite` (her own words at that point) are left behind: no lyric reaches the page.
-  const end = (id: string, p: CluePoint) => place(id, p.eraId, p.date, p.dateLabel, p.what);
+  // What happened at each end (`what`) and her own words there (`line`) are left behind: the
+  // vault tells both with quotations, and The Decode is where they are read.
+  const end = (id: string, p: CluePoint) => place(id, p.eraId, p.date, p.dateLabel);
   const clues: SkyClue[] = CLUE_PAIRS.map((pair) => ({
     id: pair.id,
-    title: pair.title,
+    title: quietTitle(pair.title, known, `A clue from ${pair.plant.dateLabel}`),
     plant: end(`${pair.id}:plant`, pair.plant),
     payoff: end(`${pair.id}:payoff`, pair.payoff),
-    connection: pair.connection,
+    connection: quiet(pair.connection),
     confirmed: pair.confirmed,
     days: dayNumber(pair.payoff.date) - dayNumber(pair.plant.date),
   }));
@@ -224,17 +251,11 @@ export function buildSky(): SkyData {
     const day = from <= to ? Math.round((from + to) / 2) : dayNumber(`${year}-07-01`);
     return new Date(day * 86_400_000).toISOString().slice(0, 10);
   };
+  // An egg's `detail` is left behind for the same reason as a clue's `what`.
   const eggs: SkyEgg[] = EGG_NODES.map((node) => ({
-    ...place(
-      node.id,
-      node.eraId,
-      eggDay(node.eraId, node.year),
-      String(node.year),
-      node.detail,
-      false,
-    ),
+    ...place(node.id, node.eraId, eggDay(node.eraId, node.year), String(node.year), false),
     id: node.id,
-    label: node.label,
+    label: quietTitle(node.label, known, `An Easter egg from ${node.year}`),
     kind: node.kind,
     confirmed: node.confirmed === true,
   }));
@@ -242,10 +263,12 @@ export function buildSky(): SkyData {
   const eggLinks = EGG_LINKS.flatMap((link) => {
     const a = eggIndex.get(link.from);
     const b = eggIndex.get(link.to);
-    return a === undefined || b === undefined ? [] : [{ a, b, label: link.label }];
+    return a === undefined || b === undefined ? [] : [{ a, b, label: quiet(link.label) }];
   });
 
-  return { eras, stars, links, threads, clues, eggs, eggLinks };
+  const sky: SkyData = { eras, stars, links, threads, clues, eggs, eggLinks };
+  refuseQuotes(sky, known, 'The sky');
+  return sky;
 }
 
 let built: SkyData | undefined;

@@ -5,7 +5,7 @@ import { fitView, toScreen } from './sky-view';
 
 // What each chip lights (docs/specs/2026-12-23-the-sky.md), on a sky small enough to read.
 
-const star = (k: string, d: string): SkyStar => ({
+const star = (k: string, d: string, l: string): SkyStar => ({
   x: 0,
   y: 0,
   e: 0,
@@ -13,6 +13,7 @@ const star = (k: string, d: string): SkyStar => ({
   k,
   t: k,
   d,
+  l,
   g: [],
   n: 1,
 });
@@ -32,11 +33,11 @@ export const SMALL_SKY: SkyData = {
     },
   ],
   stars: [
-    star('a', '2012-10-22'),
-    star('b', '2013-03-14'),
-    { ...star('c', '2013-03-14'), q: 'Unconfirmed' },
-    star('d', '2014-03-15'),
-    star('e', '2014-08-18'),
+    star('a', '2012-10-22', 'October 22, 2012'),
+    star('b', '2013-03-14', 'March 14, 2013'),
+    { ...star('c', '2013-03-14', 'March 14, 2013'), q: 'Unconfirmed' },
+    star('d', '2014-03-15', 'March 15, 2014'),
+    star('e', '2014-08-18', 'August 18, 2014'),
   ],
   links: [0, 2, 2, 3],
   threads: [
@@ -52,8 +53,8 @@ export const SMALL_SKY: SkyData = {
     {
       id: 'clue-one',
       title: 'A clue',
-      plant: { x: 10, y: 10, e: 0, when: 'March 2013', what: 'It was planted.', near: 1 },
-      payoff: { x: 90, y: 90, e: 0, when: 'August 2014', what: 'It paid off.' },
+      plant: { x: 10, y: 10, e: 0, when: 'March 2013', near: 1 },
+      payoff: { x: 90, y: 90, e: 0, when: 'August 2014' },
       connection: 'One led to the other.',
       confirmed: false,
       days: 522,
@@ -69,7 +70,6 @@ export const SMALL_SKY: SkyData = {
       y: 5,
       e: 0,
       when: '2013',
-      what: 'A detail.',
     },
     {
       id: 'egg-two',
@@ -80,7 +80,6 @@ export const SMALL_SKY: SkyData = {
       y: 5,
       e: 0,
       when: '2014',
-      what: 'Another.',
     },
   ],
   eggLinks: [{ a: 0, b: 1, label: 'pays off as' }],

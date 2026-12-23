@@ -7,6 +7,7 @@ import { EraPage } from '@/components/findable/EraPage';
 import { StoryPage } from '@/components/findable/StoryPage';
 import { text, unlabelled } from '@/lib/label-walk';
 import { eraPageModel } from '@/lib/longlive/findable';
+import { skyData } from '@/lib/longlive/sky';
 import { stories, storyKey, storyPageModel } from '@/lib/longlive/story';
 import { TestHostProvider } from '@/lib/test-host';
 import { SkyPage } from './SkyPage';
@@ -50,12 +51,27 @@ describe('the Sky page without scripts', () => {
     const marked = stories().filter((item) => confidenceQualifier(item.confidence));
     expect(marked.length).toBeGreaterThan(0);
     for (const item of marked) {
-      expect(html).toContain(text(item.title));
+      // The headline as the sky prints it: without its quotations.
+      const title = skyData().stars.find((star) => star.k === storyKey(item))!.t;
+      expect(html).toContain(text(title));
       expect(
-        unlabelled(html, item.title, confidenceQualifier(item.confidence)!),
+        unlabelled(html, title, confidenceQualifier(item.confidence)!),
         storyKey(item),
       ).toEqual([]);
     }
+  });
+
+  it('prints each date as the vault words it, and marks up a day only when the vault knows it', () => {
+    const rough = skyData().stars.filter((star) => star.r);
+    expect(rough.length).toBeGreaterThan(0);
+    for (const star of rough) {
+      expect(html, star.k).toContain(`<span>${text(star.l)}</span><a href="/story/${star.k}">`);
+    }
+    const exact = skyData().stars.find((star) => !star.r)!;
+    expect(html).toContain(
+      `<time dateTime="${exact.d}">${text(exact.l)}</time><a href="/story/${exact.k}">`,
+    );
+    expect(html.match(/<time /g)).toHaveLength(skyData().stars.length - rough.length);
   });
 
   it('prints no summary, so no quoted lyric rides in on one', () => {

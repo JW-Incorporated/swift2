@@ -3,13 +3,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { eraPath, storyPath } from '@/lib/longlive/findable-paths';
-import {
-  longDate,
-  starFacts,
-  waitLabel,
-  type SkyData,
-  type SkyPoint,
-} from '@/lib/longlive/sky-data';
+import { starFacts, waitLabel, type SkyData, type SkyPoint } from '@/lib/longlive/sky-data';
 import { SkyLayerCard } from './SkyLayerCard';
 import {
   Qualifier,
@@ -87,7 +81,7 @@ function StarCard({
             className="mr-2 inline-block size-2 rounded-full align-middle"
             style={{ background: era.color }}
           />
-          {era.short} · {longDate(star.d)}
+          {era.short} · {star.l}
         </p>
         <Close onClear={onClear} />
       </div>
@@ -175,7 +169,6 @@ function ClueCard({ data, index, onSelect, onClear }: SkyCardProps & { index: nu
       <p className="text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-ink-soft)]">
         {name} · {point.when} · {data.eras[point.e]!.short}
       </p>
-      <p className="mt-1 text-sm leading-relaxed">{point.what}</p>
       <Near data={data} point={point} onSelect={onSelect} />
     </div>
   );
@@ -189,6 +182,9 @@ function ClueCard({ data, index, onSelect, onClear }: SkyCardProps & { index: nu
       {end('Planted', clue.plant)}
       {end(`Paid off ${waitLabel(clue.days)} later`, clue.payoff)}
       <p className={`mt-3 ${soft}`}>{clue.connection}</p>
+      <p className={`mt-2 ${soft}`}>
+        What happened at each end, with its sources, is in The Decode.
+      </p>
       <div className="mt-4">
         <Link href="/?lens=hidden-clues" prefetch={false} className={cta}>
           Open The Decode
@@ -220,7 +216,7 @@ function EggCard({ data, index, onPick, onClear }: SkyCardProps & { index: numbe
       <p className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-ink-soft)]">
         {egg.when} · {data.eras[egg.e]!.short}
       </p>
-      <p className="mt-2 text-sm leading-relaxed">{egg.what}</p>
+      <p className={`mt-2 ${soft}`}>The whole of this egg, with its sources, is in the Clue Web.</p>
       {joined.length > 0 && (
         <ul className="mt-3 list-none space-y-1 border-t border-[color:var(--era-line)] p-0 pt-3">
           {joined.map((link) => (

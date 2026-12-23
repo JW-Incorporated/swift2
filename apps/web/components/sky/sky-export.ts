@@ -1,6 +1,6 @@
 import { triggerImageShare, type ImageShareResult } from '@swift2/ui/reader/lib/share-action';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
-import { SKY_PATH, dayName, type SkyData, type SkyLayer } from '@/lib/longlive/sky-data';
+import { SKY_PATH, dayName, dayReach, type SkyData, type SkyLayer } from '@/lib/longlive/sky-data';
 import { drawScene, type Scene } from './sky-draw';
 import { GOLD, INK, NIGHT, rgba } from './sky-paint';
 
@@ -18,13 +18,27 @@ export interface SkyCaption {
   line: string;
 }
 
-/** What the saved picture says under the galaxy, for the layer that is on. */
-export function skyCaption(data: SkyData, layer: SkyLayer, dayStars: number): SkyCaption {
+/** Said under a picture that draws fan theories, so a dashed line is never read as a fact. */
+const THEORY_KEY = 'dashed = fan theory';
+
+/**
+ * What the saved picture says under the galaxy, for the layer that is on. `day` is what "your
+ * day" found: how many stories, and how many days either side of the day it had to take in.
+ */
+export function skyCaption(
+  data: SkyData,
+  layer: SkyLayer,
+  day: { stars: number; window: number } = { stars: 0, window: 0 },
+): SkyCaption {
   const whole = `${data.stars.length} stories · ${data.eras.length} eras · one galaxy`;
   if (layer.kind === 'day') {
+    const name = dayName(layer.month, layer.day);
     return {
-      title: `The sky on ${dayName(layer.month, layer.day)}`,
-      line: `${dayStars} ${dayStars === 1 ? 'story' : 'stories'} from Taylor Swift’s career, across the years`,
+      title: `The sky on ${name}`,
+      line:
+        day.window === 0
+          ? `${day.stars} ${day.stars === 1 ? 'story' : 'stories'} from Taylor Swift’s career, across the years`
+          : `${day.stars} ${day.stars === 1 ? 'story' : 'stories'} ${dayReach(day.window)} ${name}, across the years`,
     };
   }
   if (layer.kind === 'thread') {
@@ -35,10 +49,16 @@ export function skyCaption(data: SkyData, layer: SkyLayer, dayStars: number): Sk
         line: `${thread.stars.length} stories, joined oldest to newest`,
       };
   }
-  if (layer.kind === 'decode')
-    return { title: 'The Decode', line: `${data.clues.length} clues, each joined to its payoff` };
-  if (layer.kind === 'eggs')
-    return { title: 'The Clue Web', line: `${data.eggs.length} Easter eggs, joined` };
+  if (layer.kind === 'decode') {
+    const line = `${data.clues.length} clues, each joined to its payoff`;
+    const theories = data.clues.some((clue) => !clue.confirmed);
+    return { title: 'The Decode', line: theories ? `${line} · ${THEORY_KEY}` : line };
+  }
+  if (layer.kind === 'eggs') {
+    const line = `${data.eggs.length} Easter eggs, joined`;
+    const theories = data.eggs.some((egg) => !egg.confirmed);
+    return { title: 'The Clue Web', line: theories ? `${line} · ${THEORY_KEY}` : line };
+  }
   if (layer.kind === 'strings')
     return {
       title: 'Invisible strings',

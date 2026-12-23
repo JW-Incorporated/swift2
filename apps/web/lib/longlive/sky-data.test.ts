@@ -3,8 +3,9 @@ import { skyEraPath, skyStarPath, skyThreadPath } from './findable-paths';
 import {
   DAY_MAX_WINDOW,
   dayName,
+  dayReach,
+  isDayLabel,
   isRealDay,
-  longDate,
   parseSkyHash,
   skyHash,
   starFacts,
@@ -43,6 +44,20 @@ describe('the stories of a day', () => {
     expect(starsOnDay(stars, 2, 29)).toEqual({ stars: [0, 1, 2], window: 0 });
   });
 
+  it('never finds a story whose day the vault does not know, on the 1st or any day near it', () => {
+    // "Early 2015", "August 2016" and "Spring 2007" are stored as the 1st of a month.
+    const stars = [
+      { d: '2015-01-01', r: 1 as const },
+      { d: '2014-01-01' },
+      { d: '2016-08-01', r: 1 as const },
+      { d: '2019-08-01' },
+      { d: '2007-04-01', r: 1 as const },
+    ];
+    expect(starsOnDay(stars, 1, 1)).toEqual({ stars: [1], window: DAY_MAX_WINDOW });
+    expect(starsOnDay(stars, 8, 1)).toEqual({ stars: [3], window: DAY_MAX_WINDOW });
+    expect(starsOnDay(stars, 4, 2)).toEqual({ stars: [], window: DAY_MAX_WINDOW });
+  });
+
   it('finds nothing for a day that does not exist', () => {
     expect(starsOnDay(on('2016-02-29'), 2, 30)).toEqual({ stars: [], window: 0 });
     expect(isRealDay(2, 30)).toBe(false);
@@ -52,10 +67,28 @@ describe('the stories of a day', () => {
 });
 
 describe('words', () => {
-  it('prints a date the same on the server and in any browser', () => {
-    expect(longDate('2014-11-15')).toBe('November 15, 2014');
-    expect(longDate('2006-06-01')).toBe('June 1, 2006');
+  it('names a day of the year, and how far either side of it was looked', () => {
     expect(dayName(12, 13)).toBe('December 13');
+    expect(dayReach(0)).toBe('on');
+    expect(dayReach(1)).toBe('within 1 day of');
+    expect(dayReach(3)).toBe('within 3 days of');
+  });
+
+  it('knows a date label that names its day from one that names a month, a season or a year', () => {
+    for (const label of ['November 15, 2014', 'June 1, 2006', 'May 31, 2026'])
+      expect(isDayLabel(label), label).toBe(true);
+    for (const label of [
+      'August 2016',
+      'Spring 2007',
+      'Early 2015',
+      'Late 2014',
+      '2011 Tour',
+      '2019',
+      'Nov 15, 2014',
+      'Smarch 3, 2014',
+      'November 15, 2014 (evening)',
+    ])
+      expect(isDayLabel(label), label).toBe(false);
   });
 
   it('says how long a clue waited', () => {
@@ -88,6 +121,15 @@ describe('the view a link carries', () => {
     }
     expect(skyHash({ kind: 'none' })).toBe('');
     expect(parseSkyHash('')).toEqual({});
+  });
+
+  it('writes an era back, and a star in place of it when one is picked', () => {
+    expect(skyHash({ kind: 'none' }, undefined, 'speak-now')).toBe('#era=speak-now');
+    expect(parseSkyHash(skyHash({ kind: 'none' }, undefined, 'speak-now'))).toEqual({
+      era: 'speak-now',
+    });
+    expect(skyHash({ kind: 'strings' }, undefined, 'red')).toBe('#layer=strings&era=red');
+    expect(skyHash({ kind: 'none' }, 'a-story', 'red')).toBe('#star=a-story');
   });
 
   it('reads the links the era, story and Blank Spaces pages give', () => {

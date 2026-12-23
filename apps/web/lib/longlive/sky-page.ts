@@ -1,9 +1,8 @@
-import { ERAS, confidenceQualifier, type ConfidenceQualifier, type Era } from '@swift2/experience';
+import { ERAS, type Era } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { clampOnWord } from './share-target';
 import { skyData } from './sky';
 import { SKY_PATH } from './sky-data';
-import { storiesForEra, storyKey } from './story';
 
 // The `/sky` page's words (docs/specs/2026-12-23-the-sky.md): what it is called, what a search
 // result and a link preview say, and the same stars as a list for a visitor without scripts.
@@ -68,11 +67,13 @@ export function skySummary(): string {
 
 export interface SkyListStory {
   key: string;
-  date: string;
+  /** `YYYY-MM-DD`, or nothing when the vault knows the month or the season but not the day. */
+  date?: string;
   dateLabel: string;
+  /** The headline as the sky prints it: without its quotations (`sky-words.ts`). */
   title: string;
   /** "Unconfirmed" / "Debunked", for a sub-confirmed story. */
-  qualifier?: ConfidenceQualifier;
+  qualifier?: string;
 }
 
 export interface SkyListEra {
@@ -80,17 +81,23 @@ export interface SkyListEra {
   stories: SkyListStory[];
 }
 
-/** Every star as a row, era by era, oldest first: the sky for a reader the canvas cannot reach. */
+/**
+ * Every star as a row, era by era, oldest first: the sky for a reader the canvas cannot reach.
+ * Read off the sky itself, so the list and the canvas print the same words.
+ */
 export function skyList(): SkyListEra[] {
-  return ERAS.map((era) => ({
+  const { stars } = skyData();
+  return ERAS.map((era, e) => ({
     era,
-    stories: storiesForEra(era.id).map((item) => ({
-      key: storyKey(item),
-      date: item.date,
-      dateLabel: item.dateLabel,
-      title: item.title,
-      qualifier: confidenceQualifier(item.confidence),
-    })),
+    stories: stars
+      .filter((star) => star.e === e)
+      .map((star) => ({
+        key: star.k,
+        ...(star.r ? {} : { date: star.d }),
+        dateLabel: star.l,
+        title: star.t,
+        ...(star.q ? { qualifier: star.q } : {}),
+      })),
   }));
 }
 

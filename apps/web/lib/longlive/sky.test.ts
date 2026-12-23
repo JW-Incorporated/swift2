@@ -8,8 +8,10 @@ import {
   confidenceQualifier,
 } from '@swift2/experience';
 import { CONTENT } from './content';
-import { buildSky, skyData } from './sky';
+import { buildSky, knownTitles, skyData } from './sky';
+import { isDayLabel, starsOnDay } from './sky-data';
 import { SKY_EXTENT, dayNumber } from './sky-layout';
+import { quietTitle, withoutQuotes } from './sky-words';
 import { coverOf, stories, storyKey } from './story';
 
 // The Sky against the real vault (docs/specs/2026-12-23-the-sky.md): every story is a star once,
@@ -25,14 +27,41 @@ describe('every story is a star', () => {
     expect(sky.stars.length).toBeGreaterThan(500);
   });
 
-  it('carries the story’s own headline, date, tags and source count', () => {
+  it('carries the story’s own headline (less its quotations), date, tags and source count', () => {
+    const known = knownTitles();
     for (const star of sky.stars) {
       const item = bySlug.get(star.k)!;
-      expect(star.t).toBe(item.title);
+      expect(star.t).toBe(quietTitle(item.title, known, `A story from ${item.dateLabel}`));
       expect(star.d).toBe(item.date);
+      expect(star.l).toBe(item.dateLabel);
       expect(star.g).toEqual(item.tags);
       expect(star.n).toBe(item.sources?.length ?? 0);
       expect(ERAS[star.e]!.id).toBe(item.eraId);
+    }
+  });
+
+  it('flags every story whose day the vault does not know, and only those', () => {
+    const rough = sky.stars.filter((star) => star.r);
+    expect(rough.map((star) => star.k).sort()).toEqual(
+      stories()
+        .filter((item) => !isDayLabel(item.dateLabel))
+        .map(storyKey)
+        .sort(),
+    );
+    expect(rough.length).toBeGreaterThan(0);
+    for (const star of sky.stars) expect(star.r === 1 || star.r === undefined, star.k).toBe(true);
+  });
+
+  it('keeps those stories out of "your day": the 1st of a month is not when they happened', () => {
+    const rough = (month: number) =>
+      sky.stars.flatMap((star, i) => (star.r && Number(star.d.slice(5, 7)) === month ? [i] : []));
+    // The vault stores "Early 2015" as January 1 and "August 2016" as August 1.
+    expect(rough(1).length).toBeGreaterThan(0);
+    expect(rough(8).length).toBeGreaterThan(0);
+    for (let month = 1; month <= 12; month++) {
+      const found = starsOnDay(sky.stars, month, 1).stars;
+      for (const index of found) expect(sky.stars[index]!.r, sky.stars[index]!.k).toBeUndefined();
+      for (const index of rough(month)) expect(found).not.toContain(index);
     }
   });
 
@@ -130,28 +159,30 @@ describe('what joins the stars', () => {
     for (const [i, clue] of sky.clues.entries()) {
       const pair = CLUE_PAIRS[i]!;
       expect(clue.confirmed).toBe(pair.confirmed);
-      expect(clue.plant.what).toBe(pair.plant.what);
+      expect(clue.connection).toBe(withoutQuotes(pair.connection, knownTitles()));
+      expect(clue.plant.when).toBe(pair.plant.dateLabel);
       expect(clue.payoff.when).toBe(pair.payoff.dateLabel);
       expect(clue.days).toBe(dayNumber(pair.payoff.date) - dayNumber(pair.plant.date));
       expect(clue.days).toBeGreaterThanOrEqual(0);
       expect(ERAS[clue.plant.e]!.id).toBe(pair.plant.eraId);
       for (const end of [clue.plant, clue.payoff]) {
-        if (end.near !== undefined) expect(sky.stars[end.near]).toBeDefined();
+        // The story "from around then" is one whose own day is known.
+        if (end.near !== undefined) expect(sky.stars[end.near]!.r).toBeUndefined();
       }
     }
   });
 
-  it('never carries her own words: no clue line reaches the page', () => {
+  it('carries no free text for a clue’s end or an egg: only where and when', () => {
     const sent = JSON.stringify(sky);
-    // A clue's end has room for where, when and what, and nowhere to put a line: the vault holds
-    // none today, and one added tomorrow still cannot ride along.
+    // A clue's end and an egg have room for where and when, and nowhere to put what happened or
+    // a line of hers. `sky-quotes.test.tsx` checks every string that is sent.
     for (const clue of sky.clues) {
       for (const end of [clue.plant, clue.payoff]) {
         expect(
           Object.keys(end)
             .filter((key) => key !== 'near')
             .sort(),
-        ).toEqual(['e', 'what', 'when', 'x', 'y']);
+        ).toEqual(['e', 'when', 'x', 'y']);
       }
       expect(Object.keys(clue).sort()).toEqual([
         'confirmed',
@@ -189,6 +220,9 @@ describe('what joins the stars', () => {
       expect(egg.near).toBeUndefined();
       expect(egg.confirmed).toBe(EGG_NODES[i]!.confirmed === true);
       expect(egg.when).toBe(String(EGG_NODES[i]!.year));
+      expect(Object.keys(egg).sort()).toEqual(
+        ['confirmed', 'e', 'id', 'kind', 'label', 'when', 'x', 'y'].sort(),
+      );
     }
   });
 });

@@ -39,6 +39,10 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
   const [pick, setPick] = useState<SkyPick | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [saving, setSaving] = useState(false);
+  /** The era a link or a chip flew to, and whether the link's own view has been read yet. */
+  const [era, setEra] = useState<string>();
+  const [ready, setReady] = useState(false);
+  const [lost, setLost] = useState(false);
   const [still] = useState(
     () =>
       typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -54,6 +58,7 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     (star: number, fly = true) => {
       setSelected(star);
       setPick(null);
+      setLost(false);
       const camera = cameraRef.current;
       const s = data.stars[star];
       if (!camera || !s || !fly) return;
@@ -84,6 +89,7 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
       }
       setSelected(-1);
       setPick(hit ? { kind: hit.kind, index: hit.index } : null);
+      if (hit) setLost(false);
     },
     [choose, data, layer.kind, lit.lit, still],
   );
@@ -128,8 +134,12 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     (next: SkyLayer) => {
       setLayer(next);
       setPick(null);
+      setLost(false);
       if (next.kind === 'thread' || next.kind === 'day') setSelected(-1);
-      if (next.kind !== 'none') camera.reset();
+      if (next.kind !== 'none') {
+        camera.reset();
+        setEra(undefined);
+      }
       growIn(next.kind !== 'none');
     },
     [camera, growIn],
@@ -144,23 +154,34 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     const asked = parseSkyHash(window.location.hash);
     if (asked.layer) turnOn(asked.layer);
     const star = asked.star ? starBySlug(data, asked.star) : -1;
-    const era = asked.era ? data.eras.find((e) => e.id === asked.era) : undefined;
+    const flown = asked.era ? data.eras.find((e) => e.id === asked.era) : undefined;
     const { size } = camera;
     if (star >= 0) {
       setSelected(star);
       camera.flyTo(viewOn(size.current, data.stars[star]!.x, data.stars[star]!.y, STAR_ZOOM), 900);
-    } else if (era) {
-      camera.flyTo(viewOn(size.current, era.cx, era.cy, ERA_ZOOM), 900);
+    } else if (flown) {
+      setEra(flown.id);
+      camera.flyTo(viewOn(size.current, flown.cx, flown.cy, ERA_ZOOM), 900);
     }
+    // A link to a star or an era this sky does not have says so, and is not kept.
+    setLost(Boolean((asked.star && star < 0) || (asked.era && star < 0 && !flown)));
+    setReady(true);
   }, [camera, data, readFonts, turnOn]);
 
-  // The address keeps up with the view, so a copied link opens the same sky.
+  // The address keeps up with the view, so a copied link opens the same sky. It waits for the
+  // link's own view to land first, so the address a visitor arrived on is never blanked.
   const slug = selected >= 0 ? data.stars[selected]!.k : undefined;
   useEffect(() => {
-    if (!arrived.current) return;
-    const next = `${window.location.pathname}${window.location.search}${skyHash(layer, slug)}`;
+    if (!ready) return;
+    const hash = skyHash(layer, slug, era);
+    const next = `${window.location.pathname}${window.location.search}${hash}`;
     window.history.replaceState(window.history.state, '', next);
-  }, [layer, slug]);
+  }, [ready, layer, slug, era]);
+
+  const home = useCallback(() => {
+    camera.reset();
+    setEra(undefined);
+  }, [camera]);
 
   const step = useCallback(
     (by: -1 | 1) => {
@@ -182,7 +203,7 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === '+' || e.key === '=') camera.zoomBy(1.7);
     else if (e.key === '-') camera.zoomBy(1 / 1.7);
-    else if (e.key === '0') camera.reset();
+    else if (e.key === '0') home();
     else if (e.key === 'Escape') clear();
     else return;
     e.preventDefault();
@@ -192,17 +213,17 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
     const scene = painter.scene();
     if (!scene) return;
     setSaving(true);
-    void saveSkyPicture(scene, skyCaption(data, layer, lit.path?.length ?? 0)).finally(() =>
-      setSaving(false),
-    );
+    const day = { stars: lit.path?.length ?? 0, window: lit.window };
+    void saveSkyPicture(scene, skyCaption(data, layer, day)).finally(() => setSaving(false));
   };
 
   const eras = (
     <SkyEras
       data={data}
-      onEra={(e) =>
-        camera.flyTo(viewOn(camera.size.current, data.eras[e]!.cx, data.eras[e]!.cy, ERA_ZOOM))
-      }
+      onEra={(e) => {
+        setEra(data.eras[e]!.id);
+        camera.flyTo(viewOn(camera.size.current, data.eras[e]!.cx, data.eras[e]!.cy, ERA_ZOOM));
+      }}
     />
   );
   const sky = (
@@ -229,7 +250,7 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
           zoomed={zoomed}
           saving={saving}
           onZoom={camera.zoomBy}
-          onReset={camera.reset}
+          onReset={home}
           onSave={save}
         />
       </div>
@@ -238,6 +259,16 @@ export default function SkyCanvas({ data, intro }: { data: SkyData; intro: React
   );
   const side = (
     <>
+      {lost && (
+        <p
+          role="status"
+          data-sky-lost
+          className="mb-3 rounded-lg border border-[color:var(--era-line)] px-4 py-3 text-sm text-[color:var(--era-ink-soft)]"
+        >
+          That link points to a star this sky does not have. Every story is still here: pick a star,
+          or find it in the list under the sky.
+        </p>
+      )}
       <SkyCard
         data={data}
         layer={layer}

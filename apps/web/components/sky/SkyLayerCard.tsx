@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { storyPath } from '@/lib/longlive/findable-paths';
-import { dayName, longDate, starFacts } from '@/lib/longlive/sky-data';
+import { dayName, dayReach, starFacts } from '@/lib/longlive/sky-data';
 import {
   Qualifier,
   StarLine,
@@ -51,7 +51,7 @@ export function SkyLayerCard({ data, layer, layerStars, onSelect }: SkyCardProps
             ? `No story in the vault is dated within ${layerStars.window} days of ${name}. Try the day you became a fan.`
             : layerStars.window === 0
               ? `${found.length} stories happened on ${name}, across the years.`
-              : `${found.length} ${found.length === 1 ? 'story' : 'stories'} within ${layerStars.window} ${layerStars.window === 1 ? 'day' : 'days'} of ${name}, across the years.`}
+              : `${found.length} ${found.length === 1 ? 'story' : 'stories'} ${dayReach(layerStars.window)} ${name}, across the years.`}
         </p>
         <ul className="mt-3 list-none space-y-1 p-0">
           {found.map((star) => (
@@ -91,8 +91,8 @@ export function SkyLayerCard({ data, layer, layerStars, onSelect }: SkyCardProps
         <p className={kicker}>The Clue Web</p>
         <h2 className={heading}>{data.eggs.length} Easter eggs, joined</h2>
         <p className={`mt-2 ${soft}`}>
-          A blue ring is a clue, a gold dot is a payoff, and a dotted line joins two eggs the Clue
-          Web connects. Tap one.
+          A blue ring is a clue, a gold dot is a payoff, and a line joins two eggs the Clue Web
+          connects. A fan theory is faded with a dashed edge, and any line to it is dashed. Tap one.
         </p>
       </>
     );
@@ -102,7 +102,7 @@ export function SkyLayerCard({ data, layer, layerStars, onSelect }: SkyCardProps
   if (!star) return null;
   return (
     <>
-      <p className={kicker}>The newest star · {longDate(star.d)}</p>
+      <p className={kicker}>The newest star · {star.l}</p>
       <h2 className={heading}>
         <Qualifier label={star.q} />
         {star.t}

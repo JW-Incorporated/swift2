@@ -19,8 +19,12 @@ export interface SkyStar {
   k: string;
   /** Headline. */
   t: string;
-  /** `YYYY-MM-DD`. */
+  /** `YYYY-MM-DD`: where the star sits in time. Not for printing: see `l` and `r`. */
   d: string;
+  /** The date as the vault words it ("November 15, 2014", "Spring 2007"): the only date printed. */
+  l: string;
+  /** 1 when the vault knows the month or the season but not the day, so the day in `d` is a placeholder. */
+  r?: 1;
   /** What kind of story it is: its tags, as the vault files it ("Music", "Tour"). */
   g: string[];
   /** How many sources its page cites. */
@@ -62,12 +66,14 @@ export interface SkyPoint {
   e: number;
   /** "March 2018", or the year for an egg. */
   when: string;
-  what: string;
   /** The story nearest in time, when one is close: a star index. */
   near?: number;
 }
 
-/** A clue and its payoff (The Decode). Her own words (`CluePoint.line`) are never carried. */
+/**
+ * A clue and its payoff (The Decode). What happened at each end stays in The Decode: the vault
+ * tells it with quotations, and no quotation is sent to the sky (`sky-words.ts`).
+ */
 export interface SkyClue {
   id: string;
   title: string;
@@ -114,10 +120,11 @@ const MONTHS = [
 export const MONTH_NAMES: readonly string[] = MONTHS;
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-/** "November 15, 2014" for `2014-11-15`: the same words on the server and in any browser. */
-export function longDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${MONTHS[(m ?? 1) - 1]} ${d}, ${y}`;
+const DAY_LABEL = new RegExp(`^(?:${MONTHS.join('|')}) \\d{1,2}, \\d{4}$`);
+
+/** True for "November 15, 2014": a date label that names its day. "Spring 2007" and "August 2016" do not. */
+export function isDayLabel(label: string): boolean {
+  return DAY_LABEL.test(label);
 }
 
 /** "March 14". */
@@ -157,16 +164,18 @@ export const DAY_MAX_WINDOW = 3;
 
 /**
  * The stories that happened on a day of the year, in any year. With fewer than DAY_MIN_STARS on
- * the day itself, the days either side are taken in, one at a time, up to DAY_MAX_WINDOW.
+ * the day itself, the days either side are taken in, one at a time, up to DAY_MAX_WINDOW. A story
+ * the vault dates to a month or a season (`r`) happened on no known day, so it is never found.
  */
 export function starsOnDay(
-  stars: readonly Pick<SkyStar, 'd'>[],
+  stars: readonly Pick<SkyStar, 'd' | 'r'>[],
   month: number,
   day: number,
 ): DayStars {
   if (!isRealDay(month, day)) return { stars: [], window: 0 };
   const target = dayOfYear(month, day);
   const gaps = stars.map((star) => {
+    if (star.r) return Infinity;
     const gap = Math.abs(
       dayOfYear(Number(star.d.slice(5, 7)), Number(star.d.slice(8, 10))) - target,
     );
@@ -201,6 +210,11 @@ export function waitLabel(days: number): string {
     : plural(years, 'year');
 }
 
+/** "within 2 days of", or "on" when the day itself had enough stories. */
+export function dayReach(window: number): string {
+  return window === 0 ? 'on' : `within ${window} ${window === 1 ? 'day' : 'days'} of`;
+}
+
 /** The view a link carries after `#`: `star=<slug>`, `era=<id>`, `thread=<id>`, `day=MM-DD`, `layer=decode`. */
 export interface SkyHash {
   star?: string;
@@ -226,7 +240,8 @@ export function parseSkyHash(hash: string): SkyHash {
   return out;
 }
 
-export function skyHash(layer: SkyLayer, star?: string): string {
+/** A star is a closer view than an era, so with both only the star is written. */
+export function skyHash(layer: SkyLayer, star?: string, era?: string): string {
   const params = new URLSearchParams();
   if (layer.kind === 'thread') params.set('thread', layer.id);
   else if (layer.kind === 'day')
@@ -236,6 +251,7 @@ export function skyHash(layer: SkyLayer, star?: string): string {
     );
   else if (layer.kind !== 'none') params.set('layer', layer.kind);
   if (star) params.set('star', star);
+  else if (era) params.set('era', era);
   const text = params.toString();
   return text ? `#${text}` : '';
 }

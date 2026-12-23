@@ -1,4 +1,4 @@
-import { longDate, type SkyData, type SkyLayer } from '@/lib/longlive/sky-data';
+import type { SkyData, SkyLayer } from '@/lib/longlive/sky-data';
 import type { SkyPick } from './sky-draw';
 import type { LayerStars } from './sky-select';
 
@@ -55,7 +55,7 @@ export function StarLine({
     <li>
       <button type="button" className={rowButton} onClick={() => onSelect(star)}>
         <span className="block text-[11px] uppercase tracking-widest text-[color:var(--era-ink-soft)]">
-          {longDate(s.d)} · {data.eras[s.e]!.short}
+          {s.l} · {data.eras[s.e]!.short}
         </span>
         <Qualifier label={s.q} />
         {s.t}

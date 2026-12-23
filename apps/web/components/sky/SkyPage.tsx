@@ -102,7 +102,11 @@ export function SkyPage() {
                   <ol className={rows}>
                     {stories.map((story) => (
                       <li key={story.key}>
-                        <time dateTime={story.date}>{story.dateLabel}</time>
+                        {story.date ? (
+                          <time dateTime={story.date}>{story.dateLabel}</time>
+                        ) : (
+                          <span>{story.dateLabel}</span>
+                        )}
                         <Link href={storyPath(story.key)} prefetch={false}>
                           {story.title}
                         </Link>
