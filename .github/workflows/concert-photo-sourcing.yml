@@ -286,7 +286,7 @@ jobs:
       - name: Open gated photo-library update
         id: open-pr
         if: steps.enabled.outputs.enabled == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           add-paths: |
             social/photo-library.json

@@ -99,7 +99,7 @@ function workspaceFile(spec: string): string | null {
     if (key === sub) return fileAt(join(dir, target));
     const [head, tail] = key.split('*');
     if (tail !== undefined && sub.startsWith(head!) && sub.endsWith(tail)) {
-      return fileAt(join(dir, target.replace('*', sub.slice(head!.length, sub.length - tail.length))));
+      return fileAt(join(dir, target.replaceAll('*', sub.slice(head!.length, sub.length - tail.length))));
     }
   }
   return null;
