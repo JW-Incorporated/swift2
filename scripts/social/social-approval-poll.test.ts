@@ -129,8 +129,8 @@ function makeExecGh({ files = [] as Array<{ path: string }>, headRef = 'feature/
   const calls: string[][] = [];
   const impl = vi.fn((args: string[]) => {
     calls.push(args);
-    if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-      return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: headRef, state: 'OPEN', number: PR_NUMBER });
+    if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+      return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: headRef, state: 'OPEN', number: PR_NUMBER, isCrossRepository: false });
     }
     if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) {
       return JSON.stringify({ files }); // empty keeps the merge phase inert for these tests
@@ -1006,9 +1006,9 @@ describe('S3 reason protocol', () => {
     });
     const { impl: fetchImpl } = withPostCapture(baseImpl);
     const execGh = vi.fn((args: string[]) => {
-      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
+      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
         const prArg = Number(args[2]);
-        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: prArg === PR2 ? 'feature/y' : 'feature/x', state: 'OPEN', number: prArg });
+        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: prArg === PR2 ? 'feature/y' : 'feature/x', state: 'OPEN', number: prArg, isCrossRepository: false });
       }
       if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) {
         if (Number(args[2]) === PR2) throw new Error('simulated crash resolving PR2 files');
@@ -1078,8 +1078,8 @@ describe('S3 reason protocol', () => {
     });
     const { impl: fetchImpl } = withPostCapture(baseImpl);
     const execGh = vi.fn((args: string[]) => {
-      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'OPEN', number: PR_NUMBER });
+      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'OPEN', number: PR_NUMBER, isCrossRepository: false });
       }
       if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) {
         return JSON.stringify({ files: [{ path: `social/queue/${QUEUE_FILE}` }] });
@@ -1103,8 +1103,8 @@ describe('S3 reason protocol', () => {
 
   function nonOpenExecGh(state: 'MERGED' | 'CLOSED') {
     return vi.fn((args: string[]) => {
-      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state, number: PR_NUMBER });
+      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state, number: PR_NUMBER, isCrossRepository: false });
       }
       if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) return JSON.stringify({ files: [{ path: REL_FILE }] });
       return '';
@@ -1319,8 +1319,8 @@ describe('architect redesign — union listening + SHA-signed v3 stamps', () => 
       });
       const { impl: fetchImpl } = withPostCapture(baseImpl);
       const execGh = vi.fn((args: string[]) => {
-        if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-          return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'MERGED', number: PR_NUMBER });
+        if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+          return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'MERGED', number: PR_NUMBER, isCrossRepository: false });
         }
         if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) return JSON.stringify({ files: [{ path: REL_FILE }] });
         return '';
@@ -1842,8 +1842,8 @@ describe('Bots v2 W2 — review fixes', () => {
     const impl = vi.fn(async (url: string, init?: RequestInit) => (init?.method === 'PUT' ? okPut : baseImpl(url, init)));
     const { impl: fetchImpl } = withPostCapture(impl);
     const execGh = vi.fn((args: string[]) => {
-      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'CLOSED', number: PR_NUMBER });
+      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'feature/x', state: 'CLOSED', number: PR_NUMBER, isCrossRepository: false });
       }
       if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) return JSON.stringify({ files: [{ path: X_REL2 }, { path: IG_REL2 }] });
       return '';
@@ -1867,8 +1867,8 @@ describe('v4 tree-auto stamps — the poll stays out of social-tree-approve.yml\
 
   function nonOpenExecGh(state: 'MERGED' | 'CLOSED') {
     return vi.fn((args: string[]) => {
-      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number')) {
-        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'tree/draft/x', state, number: PR_NUMBER });
+      if (args[0] === 'pr' && args[1] === 'view' && args.includes('headRefOid,headRefName,state,number,isCrossRepository')) {
+        return JSON.stringify({ headRefOid: HEAD_SHA, headRefName: 'tree/draft/x', state, number: PR_NUMBER, isCrossRepository: false });
       }
       if (args[0] === 'pr' && args[1] === 'view' && args.includes('files')) return JSON.stringify({ files: [{ path: REL_FILE }] });
       return '';
