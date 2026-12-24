@@ -1,0 +1,32 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-24T22:00:00Z",
+  "campaign": "launch:story-pages:day8",
+  "body": "my most-sent Taylor clip, forever: 2014, Seth Meyers makes her rewatch herself dancing her heart out to Florida Georgia Line at an awards show and she just goes \"That's worse than I thought it was\" 😂 what's the one you keep sending your friends? https://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-24 beat: launch:story-pages day +8, the callback (X-led, invite a reply: which moment did you send somebody). Example moment is the story page https://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing (new on site 12-23; supabase/seed/content/red.mjs, source E! Online): Late Night with Seth Meyers, Thursday Aug. 14, 2014; Meyers played a clip of Taylor's awards-show dancing to Florida Georgia Line's \"Cruise\"; her verdict \"That's worse than I thought it was.\" Every fact is on that page. No reply is quoted or screenshotted. Photo is the precomputed beat pick (viewed via fetch-photo), not from that night; the caption claims nothing about it. Manual pre-flight score (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the feeling the beat asks for, the one clip you keep handing people, and makes it a dated, quotable Taylor moment with its own page. Ends on a genuine reply ask; the photo is a real Taylor shot that supports rather than carries it.",
+    "rulesChecked": ["L005", "L004", "L003", "L002"],
+    "revision": 1
+  }
+}
