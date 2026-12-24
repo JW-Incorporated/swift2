@@ -19258,6 +19258,7 @@ export default {
       slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
       relatedIds: [
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
+        'moment:vault-lover-cats-arrives-bombalurina-digital-fur-and-beautiful-ghosts',
       ],
       year: 2026,
       month: 12,
