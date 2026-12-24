@@ -26,7 +26,37 @@
     },
     "total": 22,
     "rationale": "Opens on the Christmas-Day feeling the beat asks for, a holiday song from someone who lived it, then lands the home-movie details straight off the moment record. The Lover-set photo is a real credited Taylor shot that fits the era rather than the scene.",
-    "rulesChecked": ["L005", "L004", "L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T11:07:45.043Z",
+      "bodyHash": "sha256:f48ce3025d2bc7f3bd245232479fb8a066669d54c9ed6688bbcb35f8afe16cc5",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Christmas Tree Farm or its home-movie video. They are about the Hall of Fame induction, th…",
+          "engaging": "It's posted right on Christmas Eve, and the details (tiny Taylor sledding, meeting Santa, her first guitar) are warm an…",
+          "voice": "It's lowercase and soft, with 'i go so soft' and the 🥹, and it reads like a real fan. The tracking link adds a slight …"
+        }
+      },
+      "sig": "17bd6ac6c115336ab08439a67e2d07a6cb11fee7a52169e62b4417c2ebdbe6e5"
+    }
   }
 }
