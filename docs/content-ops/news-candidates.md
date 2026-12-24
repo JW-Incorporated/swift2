@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 102
 
 ## Travis Kelce Reflects on Christmas Traditions Amid Taylor Swift Rumors
 
@@ -874,11 +874,3 @@ Stories: 103
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/how-to-watch-patriots-chiefs-mnf-for-free-plus-taylor-swift-intel/
   - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-game-status-110116163.html
-
-## Vanity Fair Writer Discusses Taylor Swift's Harassment Experience
-
-- first seen: 2026-12-21 06:22 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A writer from Vanity Fair has revealed that she left her home due to severe harassment related to Taylor Swift. This situation highlights the pressures faced by those connected to the superstar.
-- sources:
-  - [unverified] Digital Music News — https://www.digitalmusicnews.com/2026/12/20/taylor-swift-vanity-fair-writer-fled-home/
