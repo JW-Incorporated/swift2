@@ -1,0 +1,74 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-26",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-26T08:00:00.000Z",
+  "expiresAt": "2026-12-26T16:00:00.000Z",
+  "body": "On this day. December 26, 2020. evermore makes her the first artist to top both charts at once — twice. Her eighth No. 1 album, with 'willow' also debuting at No. 1 — the only artist ever to pull off that double feat twice, let alone in the same year.",
+  "why": "The format planner chose the best story of this day.",
+  "media": [
+    "/social/library/stories/story-2026-12-26.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the evermore era. It reads: December 26, 2020. On this day. evermore makes her the first artist to top both charts at once — twice. Her eighth No. 1 album, with 'willow' also debuting at No. 1 — the only artist ever to pull off that double feat twice, let alone in the same year."
+  ],
+  "slides": [
+    {
+      "kind": "day",
+      "label": "On this day",
+      "eraId": "evermore",
+      "story": "vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on",
+      "kicker": "December 26, 2020",
+      "title": "evermore makes her the first artist to top both charts at once — twice",
+      "note": "Her eighth No. 1 album, with 'willow' also debuting at No. 1 — the only artist ever to pull off that double feat twice, let alone in the same year.",
+      "sha256": "7da354a8dda826b008cd4dc84f8222a4e01656b0a5acb9ce0015fee590682c5c",
+      "bytes": 307053
+    }
+  ],
+  "sources": [
+    "vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on"
+  ],
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T16:36:15.068Z",
+      "bodyHash": "sha256:3e0b15457f41cce3e67f55f5e500e3a08f8f5dd6ec5619162622e26c8696809a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover evermore or willow. The closest is the 1989 post about Shake It Off and Blank Space succee…",
+          "engaging": "The surprise evermore drop in December 2020 is a moment fans love, and the anniversary falls this week. The double No. …",
+          "voice": "The words are copied from the archive in a fixed format, so they read like a chart write-up. That shouldn't count again…"
+        }
+      },
+      "sig": "a49c6a9238edd59f639847ae9e316a4bb7b13e2322d2e1349e198e423238d738"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-24T16:37:30.516Z",
+    "pr": 8095,
+    "message": "social-tree-approve run 51626227960",
+    "contentHash": "sha256:13724e843ba5a0523d9d554b2fe525d9b229e581ab8cba2399d1463a0719b6ea",
+    "mediaDigest": "sha256:2d2a6e4035ef2c3b46effae7246f7babefe0543dd5a7e8281fe497928371cd87",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:508b75c9a59f01ac21151d52a06f5eba48939faf9d1d08a5540e34bf84c7ab31",
+    "sig": "hmac-sha256:458df83901cce6a706fe516e6e22b959f41f6120ad7a0a1000a7ba6d13823b40"
+  }
+}
