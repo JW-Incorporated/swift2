@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-12-22',
+  updatedOn: '2026-12-24',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -93,7 +93,8 @@ export default {
       // Rechecked 2026-12-12 (Vault Run): TheWrap (Steve Pond, Dec. 11, read directly) lists the song among the 67 that qualified for Best Original Song; members vote for up to 15 for the shortlist, and a January round picks five. Qualifying is eligibility, not a nomination. Status unchanged.
       // Rechecked 2026-12-18 (Vault Run): made the Academy's 15-song Original Song shortlist on 15 Dec (Deadline, Antonia Blyth, read directly; Rolling Stone, Dec. 18, corroborates). Also nominated 16 Dec for Outstanding Original Song for a Comedy or Musical at the 8th SCL Awards, 4 Feb in Los Angeles (Deadline, Erik Pedersen, read directly). A shortlisting is not a nomination; nominations are 21 Jan 2027. Status unchanged.
       // Rechecked 2026-12-20 (Vault Run): on 15 Dec the Academy put the song on its 15-song Original Song shortlist, out of 67 eligible (Good Morning America / ABC News, Angeline Jane Bernabe, read directly). On 16 Dec it was nominated at the SCL Awards (Outstanding Original Song for a Comedy or Musical; Deadline). Nominations are 21 Jan 2027, so it is still not a nomination. Status unchanged.
-      lastCheckedOn: '2026-12-20',
+      // Rechecked 2026-12-24 (Vault Run): On 21 Dec the Phoenix Film Critics Society named it Best Original Song, after an earlier Las Vegas Film Critics Society prize (Backstage Country, Jennifer Eggleston, Dec. 23, read directly). These are critics' prizes, not the Oscar; nominations are 21 Jan 2027. Status unchanged.
+      lastCheckedOn: '2026-12-24',
       headline: 'The Oscar campaign for "I Knew It, I Knew You" goes public',
       detail:
         'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Before this race Taylor had two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, on 4 December a Critics Choice nomination for Best Song, and on 7 December a Golden Globe nomination for Best Original Song, her fifth in that category and sixth Globe nod overall (she has never won one). The day before the Globe nominations she was back on the circuit at a Toy Story 5 awards Q&A in Los Angeles, the day before preliminary Oscar voting opened. On 11 December TheWrap\'s list of Oscar qualifiers put it among 67 songs eligible for Best Original Song, and on 15 December the Academy put it on its 15-song shortlist, her third Oscar shortlisting. A day later it picked up a Society of Composers & Lyricists Awards nomination too (Outstanding Original Song for a Comedy or Musical). The five Oscar nominees are announced 21 January 2027, ahead of the 14 March ceremony. Nothing is decided yet.',
@@ -260,7 +261,8 @@ export default {
       // Rechecked 2026-12-10 (Vault Run): no re-record announced; the Dec. 7-10 digest carries only fan readings. Status unchanged.
       // Rechecked 2026-12-12 (Vault Run): the Dec. 11-12 digest has fan theories of a birthday (Dec. 13) announcement (Billboard headline, not read: gated), but nothing announced. Status unchanged.
       // Rechecked 2026-12-22 (Vault Run): nothing announced through Dec. 22; added the Dec. 14 HITS Daily Double "early next year" report (anonymous insiders, the vault carries it as an unconfirmed rumor). Status unchanged.
-      lastCheckedOn: '2026-12-22',
+      // Rechecked 2026-12-24 (Vault Run): A web search and the Dec. 21-24 news digest show no announcement; the HITS "early next year" report is unchanged and still unconfirmed. Status unchanged.
+      lastCheckedOn: '2026-12-24',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
         'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. As Yahoo reported on 14 December 2026, the trade HITS Daily Double wrote that "insiders say a new (TV) album is coming early next year," without naming the album; nothing has been announced. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
@@ -369,7 +371,8 @@ export default {
       // Rechecked 2026-12-10 (Vault Run): nothing new in the digest; status unchanged.
       // Rechecked 2026-12-12 (Vault Run): nothing in the Dec. 11-12 digest touches this; status unchanged.
       // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
-      lastCheckedOn: '2026-12-22',
+      // Rechecked 2026-12-24 (Vault Run): The Dec. 21-24 digest's only AI item (Forbes on lookalikes) does not touch the promo videos; still neither confirmed nor denied. Status unchanged.
+      lastCheckedOn: '2026-12-24',
       headline: '#SwiftiesAgainstAI: the orange-door videos and the generative-AI accusations',
       detail:
         "Fans spotted artefacts in the orange-door promo videos — a bartender's finger blending into a napkin, gym equipment whose handles did not line up — and accused her team of using generative AI. The hashtag #SwiftiesAgainstAI came largely from inside the fandom, not from detractors. Reported widely; her team has neither confirmed nor denied it. Status stays `reported`, not `confirmed`: the accusation is documented, the AI use is not.",
@@ -418,7 +421,8 @@ export default {
       // Rechecked 2026-12-10 (Vault Run): no release tied to the clue; status unchanged.
       // Rechecked 2026-12-12 (Vault Run): no release tied to the clue; fans are tipping a Dec. 13 birthday announcement (Billboard headline, gated), nothing announced. Status unchanged.
       // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
-      lastCheckedOn: '2026-12-22',
+      // Rechecked 2026-12-24 (Vault Run): A web search and the Dec. 21-24 news digest show no announcement of a next album or era. Status unchanged.
+      lastCheckedOn: '2026-12-24',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
         'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among the debut re-record, Reputation, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
@@ -462,7 +466,8 @@ export default {
       // Rechecked 2026-12-10 (Vault Run): no TS13 announcement; fans have moved on to bow and flower-pin readings (Vogue, Cosmopolitan, Dec. 9). Status unchanged.
       // Rechecked 2026-12-12 (Vault Run): no TS13 announcement; birthday-announcement theories (Billboard headline, gated) are speculation only. Status unchanged.
       // Rechecked 2026-12-22 (Vault Run): the Dec. 19-22 news digest and a web search show no announcement, confirmation or denial (its only TS13 item, Extra Dec. 21, cites no source). Status unchanged.
-      lastCheckedOn: '2026-12-22',
+      // Rechecked 2026-12-24 (Vault Run): A web search and the Dec. 21-24 news digest show no TS13 announcement (the Extra Dec. 21 roundup still cites no source). Status unchanged.
+      lastCheckedOn: '2026-12-24',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
         'Fans have linked a floral lilac dress Taylor wore on a London outing to the lilac floor 13 of the elevator in the “Bejeweled” video, and argued that it foreshadows the main color of TS13. The visual details and the fan theory are documented; neither Taylor nor her team has confirmed any of it.',

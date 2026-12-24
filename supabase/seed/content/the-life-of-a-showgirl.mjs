@@ -1474,9 +1474,9 @@ export default {
             reportedOn: '2026-11-19',
             status: 'unconfirmed',
             url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
-            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if quiet. E! notes her long ties to the guest stars, which weakens the vault-track guess. Still live 2026-12-10.',
+            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if quiet. E! notes her long ties to the guest stars, which weakens the vault-track guess. Still live 2026-12-10 and 12-24.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
+            lastCheckedOn: '2026-12-24',
           },
         ],
       },
@@ -5133,9 +5133,9 @@ export default {
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
-            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08, 11-24 and 12-10: no album announced; still live.',
+            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08, 11-24 and 12-10: no album announced; still live. Still live 12-24.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
+            lastCheckedOn: '2026-12-24',
           },
           // Rumor Desk 2026-08-25 (news-digest, first-seen 2026-08-25): a
           // distinct next-project thread from the TS13 tips above — this one
@@ -5153,9 +5153,9 @@ export default {
             reportedOn: '2026-08-25',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-romantic-green-dress-005404690.html',
-            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 11-08, 11-20 (a fresh CMA-night reading, see the CMA night moment) and 12-10; nothing announced.",
+            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 11-08, 11-20 (a fresh CMA-night reading, see the CMA night moment) and 12-10; nothing announced. Still live 12-24.",
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
+            lastCheckedOn: '2026-12-24',
           },
           // Rumor Desk 2026-10-10 (Vault Run lane 4, intake #4893): a distinct
           // thread from the TS13 / debut-TV tips above — the revived "lost
@@ -11155,7 +11155,7 @@ export default {
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-news/taylor-swift-honor-country-roots-tim-mcgraw-1235614372/',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-10',
+            lastCheckedOn: '2026-12-24',
             note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced. Still live 2026-12-10.',
           },
         ],
@@ -11483,9 +11483,9 @@ export default {
             reportedOn: '2026-06-29',
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-features/taylor-swift-make-country-music-again-signs-1235586149/',
-            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22, 11-18 and 12-10: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it.',
+            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22, 11-18 and 12-10: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it. Still live 12-24.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-10',
+            lastCheckedOn: '2026-12-24',
           },
         ],
       },
@@ -18104,7 +18104,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners were announced Nov. 18 at the Avalon in Hollywood, and "I Knew It, I Knew You" took the category, credited to Taylor and Antonoff as writers and to Taylor as performer. The same night in Nashville the song lost CMA Single of the Year to Ella Langley\'s "Choosin\' Texas," while Taylor performed it on the CMA stage.\n\nThe HMMAs are a long way from the Oscars, but they are watched as an early signal: TheWrap notes that an HMMA song winner has gone on to win the Best Original Song Oscar five times in the last 12 years. The Academy\'s Original Song shortlist is due Dec. 15.',
+          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners were announced Nov. 18 at the Avalon in Hollywood, and "I Knew It, I Knew You" took the category, credited to Taylor and Antonoff as writers and to Taylor as performer. The same night in Nashville the song lost CMA Single of the Year to Ella Langley\'s "Choosin\' Texas," while Taylor performed it on the CMA stage.\n\nThe HMMAs are a long way from the Oscars, but they are watched as an early signal: TheWrap notes that an HMMA song winner has gone on to win the Best Original Song Oscar five times in the last 12 years. The song then made the Academy\'s 15-song Original Song shortlist on Dec. 15. Critics\' groups have weighed in too: the song had already won a prize from the Las Vegas Film Critics Society when the Phoenix Film Critics Society named it Best Original Song on Dec. 21.',
         sources: [
           {
             outlet: 'TheWrap',
@@ -18139,6 +18139,19 @@ export default {
             accessed_at: '2026-11-19',
             reliability_score: 4,
             notes: 'By Katie Kindelan, Nov. 19, 2026; loaded directly. Cited only for Ella Langley winning CMA Single of the Year the same night.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-24, intake #8087): the critics'
+            // prizes. Page read directly; the society's own list was not found.
+            outlet: 'Backstage Country',
+            url: 'https://backstagecountry.com/2026/12/23/taylor-swifts-toy-story-5-song-wins-phoenix-film-critics-award/',
+            source_title: "Taylor Swift's 'Toy Story 5' Song Wins Phoenix Film Critics Award",
+            publisher: 'Backstage Country',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-24',
+            reliability_score: 3,
+            notes:
+              'By Jennifer Eggleston, updated Dec. 23, 2026. Primary for the Phoenix Film Critics Society Best Original Song win (announced Dec. 21, credited to Taylor Swift and Jack Antonoff) and the earlier Las Vegas Film Critics Society prize (no category given).',
           },
           {
             outlet: 'Taylor Swift (YouTube)',
@@ -19245,6 +19258,7 @@ export default {
       slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
       relatedIds: [
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
+        'moment:vault-lover-cats-arrives-bombalurina-digital-fur-and-beautiful-ghosts',
       ],
       year: 2026,
       month: 12,
