@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 100
+
+## Taylor Swift and Travis Kelce Lead 2026 Celebrity Weddings List
+
+- first seen: 2026-12-24 01:23 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce have been highlighted as leading figures in the celebrity weddings of 2026. The article also speculates on which celebrities might be tying the knot in 2027.
+- sources:
+  - [unverified] extratv.com — https://extratv.com/2026/12/23/taylor-swift-and-travis-kelce-top-2026-celeb-weddings-who-s-saying-i-do-in-2027/
 
 ## Debate Arises Over Taylor Swift's Missing Engagement Ring
 
