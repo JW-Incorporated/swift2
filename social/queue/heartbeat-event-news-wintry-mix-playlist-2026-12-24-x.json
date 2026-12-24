@@ -59,5 +59,17 @@
       },
       "sig": "96741dcbefd934337f5e2405b12d5d27d073c07e1080ceb4c30c5c91eb2def55"
     }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-24T15:57:08.681Z",
+    "pr": 8092,
+    "message": "social-tree-approve run 51619551875",
+    "contentHash": "sha256:9bbc7bf306d27792d7c5477062abf3b23c03585c0726bf4efd883fac80c772e5",
+    "mediaDigest": "sha256:bb3dad56abff57179c949676481be11710f3fa9b319bd48f9054042632f46738",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:9af8e5ec1fbd4818bc77f2b18d479c7c29812cff3c40507ffd83885c4744f23d",
+    "sig": "hmac-sha256:e6872eb878412c743616b83d8cb61370b254782592610ed8873438ad24c4d258"
   }
 }
