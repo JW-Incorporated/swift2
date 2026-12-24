@@ -1,0 +1,38 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-392396981441",
+  "media": [
+    "/social/library/photos/press-392396981441.jpg"
+  ],
+  "mediaCredit": "via People.com",
+  "mediaSource": "https://people.com/taylor-swift-sequin-fringe-minidress-2026-cma-awards-12264099",
+  "altText": [
+    "Taylor Swift standing on a stage with her hands pressed together and a small smile, in a long-sleeved dark blue and green sequined mini dress with fringed cuffs, in front of bands of orange and red light."
+  ],
+  "scheduledAt": "2026-12-24T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:wintry-mix-playlist-2026-12-24",
+  "body": "christmas eve and Taylor's team said it out loud: her holiday songs are HERS now 🥹 their Wintry Mix playlist even has Christmases When You Were Mine and i'm so emotional about it. (pic: the CMAs) https://www.longlivets.com/?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8091: Taylor Nation (Taylor's team) released a \"Taylor Nation's Wintry Mix\" Christmas playlist on Spotify, captioned \"From now on, there will only be Christmases when Taylor's holiday songs are hers\" (a nod to her reacquiring her masters). Sources read: Holler (Maxim Mower, Dec 23, 2026: the caption, Spotify, 13 tracks incl. Christmases When You Were Mine, Christmas Must Be Something More, Last Christmas, Silent Night, 'tis the damn season, Snow On The Beach) and the playlist's own Spotify page (open.spotify.com/playlist/2hQ5I3RX5E8DIH9M1Wkf1R, titled \"Taylor Nation's Wintry Mix\", by Taylor Nation). Photo is a 2026 CMA Awards stage shot, not from this release. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Leads on the team's own sourced caption (the quote hook), then the fan reaction and one named song from the 2007 holiday EP. Timely on Christmas Eve; the photo is a real credited Taylor shot labeled as the CMAs.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
