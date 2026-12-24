@@ -1,0 +1,171 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-theme-fashion-2026-12-24",
+  "format": "site-cut",
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-24T20:00:00Z",
+  "title": "Site cut: site theme fashion",
+  "body": "a whole los angeles mall shut down for the eras tour film premiere and the best thing in it was that blue oscar de la renta\nbeyoncé posing next to it is the one reason i'd leave it on her\n\nhttps://www.longlivets.com/story/a-blue-floral-gown-and-a-surprise-beyonce-reunion\na video made by fans #swiftie #taylorswift",
+  "media": [
+    "/social/library/reels/site-theme-fashion-2026-12-24.jpg"
+  ],
+  "video": {
+    "sha256": "39484df8d913bd366b5a67d55b87cab6c4fb1a29f869e76689118dcab2b0b05e",
+    "bytes": 7933758,
+    "durationSec": 12,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "i would steal the blue floral gown",
+    "keep just the best",
+    "the winner is obvious",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 1,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-midnights-a-blue-floral-gown-and-a-surprise-beyonc-reunion"
+      ],
+      "picture": "Taylor in the blue floral Oscar de la Renta gown with Beyoncé at The Grove premiere, Oct. 11, 2023.",
+      "words": [
+        "i would steal the blue floral gown"
+      ]
+    },
+    {
+      "at": 1,
+      "until": 2,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-midnights-a-blue-floral-gown-and-a-surprise-beyonc-reunion"
+      ]
+    },
+    {
+      "at": 2,
+      "until": 3.5,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-evermore-a-custom-etro-gown-for-the-folklore-evermore-medley"
+      ],
+      "picture": "The custom Etro gown during the folklore medley staging at the 2021 Grammys."
+    },
+    {
+      "at": 3.5,
+      "until": 6,
+      "shows": "the time line of the eras",
+      "stories": [],
+      "words": [
+        "keep just the best"
+      ]
+    },
+    {
+      "at": 6,
+      "until": 7,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-1989-a-houndstooth-ashish-crop-top-pantsuit-leads-the-bad-blood-s"
+      ]
+    },
+    {
+      "at": 7,
+      "until": 8,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-1989-a-houndstooth-ashish-crop-top-pantsuit-leads-the-bad-blood-s"
+      ]
+    },
+    {
+      "at": 8,
+      "until": 9,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-lover-a-shimmering-green-julien-macdonald-gown-at-the-2019-amas"
+      ]
+    },
+    {
+      "at": 9,
+      "until": 12,
+      "shows": "the time line of the eras",
+      "stories": [],
+      "words": [
+        "the winner is obvious",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "vault-midnights-a-blue-floral-gown-and-a-surprise-beyonc-reunion",
+    "vault-evermore-a-custom-etro-gown-for-the-folklore-evermore-medley",
+    "vault-1989-a-houndstooth-ashish-crop-top-pantsuit-leads-the-bad-blood-s",
+    "vault-lover-a-shimmering-green-julien-macdonald-gown-at-the-2019-amas"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"theme: look, rail, look\".",
+  "madeWith": {
+    "structure": "theme",
+    "order": "look, rail, look",
+    "opening": "looks",
+    "mood": "bank.open-road-strum",
+    "track": "bank.open-road-strum.24",
+    "feeling": 12,
+    "ask": 2,
+    "sign": 102,
+    "question": 551,
+    "eras": []
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-23T20:20:47.574Z",
+    "tries": 1,
+    "bodyHash": "sha256:8b0e19509beb389c72ead5bbc08d05990b8721bbc6699a08f9f403449293c29b"
+  },
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T20:23:47.042Z",
+      "bodyHash": "sha256:5f65cf95931e74228ed2f24f3b2c4a3fac72db0ba6011dbc7828353f9d44a7ac",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the Eras Tour film premiere, the blue Oscar de la Renta gown or Beyoncé. The past posts ar…",
+          "engaging": "Fans love the Taylor and Beyoncé premiere reunion and the blue floral gown, and saying the dress was the best part of a…",
+          "voice": "It's lowercase, opinionated and focused on a specific outfit, which reads like a real fan. The phrase \"the one reason i…"
+        }
+      },
+      "sig": "502d7f3f016853f3ece70521bad357f7f1d41e6fd84ca6d1ab47627a99ddced7"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-23T20:24:59.195Z",
+    "pr": 8075,
+    "message": "social-tree-approve run 51430044225",
+    "contentHash": "sha256:6fe1a6b2a254f92d8bf970cf882fd994b4325d8b09c393f0467535f3039d48ce",
+    "mediaDigest": "sha256:30e8ee6afdf4c9afb99908f23cf738663b5b956054e976519a3a40b53b6ad12b",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:a272a5e05829d9d7a114f9303e7444665c1150b3a37624608782eb64c67e4154",
+    "sig": "hmac-sha256:09deb013137a02450feb60d04b75d0d1a574230be37161644238c0269e60b062"
+  },
+  "platform": "facebook",
+  "postedAt": "2026-12-24T20:23:50.825Z",
+  "platformPostId": "1304111085603496",
+  "url": "https://www.facebook.com/reel/1304111085603496"
+}
