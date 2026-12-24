@@ -2,12 +2,6 @@
   "mediaKind": "reel",
   "reelId": "site-theme-fashion-2026-12-24",
   "format": "site-cut",
-  "targets": [
-    "instagram",
-    "facebook",
-    "youtube",
-    "tiktok"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-24T20:00:00Z",
   "title": "Site cut: site theme fashion",
@@ -169,5 +163,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:a272a5e05829d9d7a114f9303e7444665c1150b3a37624608782eb64c67e4154",
     "sig": "hmac-sha256:09deb013137a02450feb60d04b75d0d1a574230be37161644238c0269e60b062"
-  }
+  },
+  "platform": "youtube",
+  "postedAt": "2026-12-24T20:54:06.024Z",
+  "platformPostId": "P4m2Rb8BMTo",
+  "url": "https://www.youtube.com/shorts/P4m2Rb8BMTo"
 }
