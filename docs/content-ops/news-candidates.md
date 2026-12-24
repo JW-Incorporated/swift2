@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 100
 
 ## Taylor Swift's Oscars Outfit Predictions Explored
 
@@ -99,14 +99,6 @@ Stories: 102
 - sources:
   - [unverified] extratv.com — https://extratv.com/2026/12/23/taylor-swift-and-travis-kelce-top-2026-celeb-weddings-who-s-saying-i-do-in-2027/
 
-## Debate Arises Over Taylor Swift's Missing Engagement Ring
-
-- first seen: 2026-12-24 00:25 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans engage in heated discussions regarding Taylor Swift's missing engagement ring, leading to accusations and claims among them. The situation highlights divisive opinions within her fanbase.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-missing-engagement-ring-170410031.html
-
 ## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
 
 - first seen: 2026-12-24 00:25 UTC | category: business | importance: 7
@@ -122,6 +114,14 @@ Stories: 102
 - summary: Reports indicate that workers for the Kansas City Chiefs have received a holiday bonus from Taylor Swift. This news highlights her generosity towards those involved with the team.
 - sources:
   - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50868121/taylor-swift-100-bills-chiefs
+
+## Debate Arises Over Taylor Swift's Missing Engagement Ring
+
+- first seen: 2026-12-24 00:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans engage in heated discussions regarding Taylor Swift's missing engagement ring, leading to accusations and claims among them. The situation highlights divisive opinions within her fanbase.
+- sources:
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977602/taylor-swift-engagement-ring/
 
 ## Taylor Swift's Previous Cash Gifts to Workers Revealed
 
@@ -855,19 +855,3 @@ Stories: 102
 - summary: Cleveland Magazine includes Taylor Swift's Bratenahl home in its year-end review, highlighting notable events and figures from the area.
 - sources:
   - [unverified] Cleveland Magazine — https://clevelandmagazine.com/articles/an-asteroid-a-big-boy-and-taylor-swifts-bratenahl-home-cle-daily-year-in-review/
-
-## Hamilton County Seeks Increased Concert Events at Paycor Stadium
-
-- first seen: 2026-12-21 12:06 UTC | category: tour | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Hamilton County officials are advocating for more major concerts to be held at Paycor Stadium, aiming to boost local entertainment options and economic activity in the area.
-- sources:
-  - [established] Axios — https://www.axios.com/local/cincinnati/2026/12/21/county-wants-more-taylor-swift-like-concerts-at-paycor
-
-## US News Quiz Includes Question About Taylor Swift's Marriage
-
-- first seen: 2026-12-21 12:06 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A quiz published by The Times for 2026 features a question about the location of Taylor Swift's marriage. This highlights public interest in her personal life.
-- sources:
-  - [unverified] The Times — https://www.thetimes.com/us/news-today/article/news-quiz-2026-taylor-swift-oscars-world-cup-trump-jkj6hprlr
