@@ -30,7 +30,7 @@ interface Route {
   sample?: { path: string; props: Props };
   /** Not a public page: `noindex, nofollow`, and no preview is asked of it. */
   internal?: true;
-  /** The home page's picture is the file-based `opengraph-image`, which Next adds at render. */
+  /** The picture is a file-based `opengraph-image` beside the page (home, the daily game), which Next adds at render. */
   fileImage?: true;
 }
 
@@ -39,6 +39,7 @@ const story = stories().find(isIndexableStory)!;
 const ROUTES: Record<string, Route> = {
   '/': { load: () => import('./page'), sample: { path: '/', props: { searchParams: Promise.resolve({}) } }, fileImage: true },
   '/blank-spaces': { load: () => import('./blank-spaces/page') },
+  '/daily': { load: () => import('./daily/page'), fileImage: true },
   '/desk': { load: () => import('./desk/page') },
   '/era/[eraId]': {
     load: () => import('./era/[eraId]/page'),

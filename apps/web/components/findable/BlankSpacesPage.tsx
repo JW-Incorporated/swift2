@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getEra } from '@swift2/experience';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
+import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { blankSpacesEntries, blankSpacesNames, blankSpacesSummary } from '@/lib/longlive/blank-spaces';
 import { skyThreadPath } from '@/lib/longlive/findable-paths';
@@ -84,6 +85,8 @@ export function BlankSpacesPage() {
               </li>
             ))}
           </ol>
+
+          <DailyGameInvite className="mt-12" />
         </article>
       </main>
 

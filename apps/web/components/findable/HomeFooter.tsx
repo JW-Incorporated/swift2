@@ -4,14 +4,19 @@ import Link from 'next/link';
 import { ERAS } from '@swift2/experience';
 import { SiteFooter } from '@swift2/ui/reader/legal/SiteFooter';
 import { useAppState } from '@swift2/ui/reader/store/index';
+import { DAILY_GAME_NAME, DAILY_GAME_PATH } from '@/lib/longlive/daily-game';
 import { SKY_PATH, eraPath } from '@/lib/longlive/findable-paths';
 import { ON_THIS_DAY_PATH } from '@/lib/longlive/on-this-day-paths';
 
+const MORE_LINK =
+  'py-1.5 font-medium text-[color:var(--era-ink)] underline underline-offset-4 transition-opacity hover:opacity-80';
+
 /**
  * The website reader's footer: the shared SiteFooter plus one quiet row of
- * links to the era pages, newest first, under one link to On This Day
- * (docs/specs/2026-12-23-on-this-day.md). These rows are the path a crawler
- * follows from the homepage to every `/era/<id>` and to the date pages (the era
+ * links to the era pages, newest first, under a row of three links: On This Day
+ * (docs/specs/2026-12-23-on-this-day.md), the Sky (docs/specs/2026-12-23-the-sky.md)
+ * and the daily game, `/daily` (docs/specs/2026-12-23-daily-game.md). These rows are the path
+ * a crawler follows from the homepage to every `/era/<id>`, the date pages, the Sky and the game (the era
  * grid in the reader is buttons, not links). It is website-only: the app mounts the shared footer
  * itself, and would hand a `/era/` link to the browser. It shows on the era
  * stream only, the surface the server renders for `/`; the other surfaces keep
@@ -24,13 +29,18 @@ export function HomeFooter() {
   if (mode !== 'era') return <SiteFooter />;
   return (
     <SiteFooter>
-      <nav aria-label="More pages" className="mx-auto mt-5 flex max-w-4xl justify-center px-9 text-xs">
-        <Link
-          href={ON_THIS_DAY_PATH}
-          prefetch={false}
-          className="py-1.5 font-medium text-[color:var(--era-ink)] underline underline-offset-4 transition-opacity hover:opacity-80"
-        >
+      <nav
+        aria-label="More pages"
+        className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-1 px-9 text-xs"
+      >
+        <Link href={ON_THIS_DAY_PATH} prefetch={false} className={MORE_LINK}>
           On this day in Taylor Swift history: find your birthday
+        </Link>
+        <Link href={SKY_PATH} prefetch={false} className={MORE_LINK}>
+          The Sky: every story as a star
+        </Link>
+        <Link href={DAILY_GAME_PATH} prefetch={false} className={MORE_LINK}>
+          {DAILY_GAME_NAME}, the daily game
         </Link>
       </nav>
       <nav
@@ -48,16 +58,6 @@ export function HomeFooter() {
           </Link>
         ))}
       </nav>
-      {/* The way from the home page to the Sky (docs/specs/2026-12-23-the-sky.md), for people and crawlers. */}
-      <p className="mx-auto mt-3 max-w-4xl px-9 text-center text-xs">
-        <Link
-          href={SKY_PATH}
-          prefetch={false}
-          className="py-1.5 text-[color:var(--era-ink-soft)] underline underline-offset-4 transition-opacity hover:text-[color:var(--era-ink)]"
-        >
-          The Sky: every story as a star
-        </Link>
-      </p>
     </SiteFooter>
   );
 }
