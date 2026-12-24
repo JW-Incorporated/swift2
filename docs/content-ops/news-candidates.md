@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 91
 
 ## Taylor Swift Generously Tips Chiefs Stadium Workers After Game
 
@@ -780,11 +780,3 @@ Stories: 92
 - summary: A reported move by a writer known for essays on Taylor Swift has generated skepticism among online followers. The reaction reflects a mix of curiosity and doubt regarding the writer's intentions or the authenticity of the claim.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-essay-writer-reported-121603595.html
-
-## Backcountry Magazine Features Editor's Note on Skigirl Life
-
-- first seen: 2026-12-21 18:52 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Backcountry Magazine includes an editor's note that discusses the life and experiences of a skigirl.
-- sources:
-  - [unverified] Backcountry Magazine — https://backcountrymagazine.com/stories/editors-note-the-life-of-a-skigirl/
