@@ -27,6 +27,14 @@ so far".
 
 Stories: 91
 
+## Taylor Swift Gifts $800 to Stadium Staff for Christmas
+
+- first seen: 2026-12-24 20:29 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift has revealed that she surprised stadium staff with a generous Christmas gift of $800 each. This generous act showcases her appreciation for those who support her events.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-800-christmas-surprise-170547054.html
+
 ## Taylor Swift Generously Tips Chiefs Stadium Workers After Game
 
 - first seen: 2026-12-24 18:03 UTC | category: business | importance: 7
@@ -772,11 +780,3 @@ Stories: 91
 - summary: Olivia Rodrigo has surpassed Taylor Swift to claim a record set for 2026, according to SheKnows. This achievement highlights Rodrigo's rising prominence in the music industry.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105943/olivia-rodrigo-taylor-swift-2026-album-record/
-
-## Taylor Swift Essay Writer's Move Sparks Online Skepticism
-
-- first seen: 2026-12-21 19:51 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A reported move by a writer known for essays on Taylor Swift has generated skepticism among online followers. The reaction reflects a mix of curiosity and doubt regarding the writer's intentions or the authenticity of the claim.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-essay-writer-reported-121603595.html
