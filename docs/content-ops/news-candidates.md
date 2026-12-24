@@ -27,6 +27,22 @@ so far".
 
 Stories: 100
 
+## Taylor Swift Surprises Arrowhead Stadium Staff with Holiday Gifts
+
+- first seen: 2026-12-24 02:30 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has gifted holiday surprises to the staff at Arrowhead Stadium, showing her appreciation for their hard work. This gesture highlights her thoughtful nature and connection with her team during the festive season.
+- sources:
+  - [unverified] American Top 40 — https://www.americantop40.com/content/2026-12-23-taylor-swift-gifts-staff-at-arrowhead-stadium-a-special-holiday-surprise/
+
+## Taylor Swift Observed During Chiefs Celebrations
+
+- first seen: 2026-12-24 02:30 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A video captures Taylor Swift being cautious with her movements while celebrating during a Chiefs event. The footage highlights her awareness in a lively setting.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/23/video-shows-taylor-swift-being-careful-with-her-moves-during-chiefs-celebrations.html
+
 ## Taylor Swift and Travis Kelce Lead 2026 Celebrity Weddings List
 
 - first seen: 2026-12-24 01:23 UTC | category: relationship | importance: 5
@@ -841,19 +857,3 @@ Stories: 100
 - summary: A writer from Vanity Fair has revealed that she left her home due to severe harassment related to Taylor Swift. This situation highlights the pressures faced by those connected to the superstar.
 - sources:
   - [unverified] Digital Music News — https://www.digitalmusicnews.com/2026/12/20/taylor-swift-vanity-fair-writer-fled-home/
-
-## Taylor Swift Discusses Future Family Plans with Close Friends
-
-- first seen: 2026-12-21 02:26 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reportedly shared her thoughts on future family plans with close friends, sparking interest among her fans. The details of this conversation highlight her personal aspirations in a surprising confession.
-- sources:
-  - [unverified] Geo News — https://www.geo.tv/latest/695824-taylor-swift-reportedly-reveals-baby-plan-to-close-pals-in-surprising-confession
-
-## Brittany Mahomes Emulates Taylor Swift's Style Before Game
-
-- first seen: 2026-12-21 02:26 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Brittany Mahomes was seen in a look reminiscent of Taylor Swift's style ahead of the Chiefs-Patriots game. This fashion choice has drawn attention prior to the matchup.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/brittany-mahomes-copies-taylor-swift-015348234.html
