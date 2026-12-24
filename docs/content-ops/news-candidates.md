@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 93
+
+## Travis Kelce Celebrates First Christmas with Taylor Swift
+
+- first seen: 2026-12-24 15:08 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce and Taylor Swift are celebrating their first Christmas together as an engaged couple, as noted by InStyle. The couple is making special memories during the holiday season.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/travis-kelce-spoiled-taylor-swift-gifts-first-christmas-after-engagement-12325695
 
 ## Taylor Swift's Oscars Outfit Predictions Explored
 
@@ -787,29 +795,3 @@ Stories: 95
 - summary: Taylor Swift’s choreographer shares insights about the Eras Tour, highlighting some challenges faced during the production. The comments reflect on the demands and complexities involved in staging the tour.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-choreographer-gets-honest-135707250.html
-
-## Christmas Edition Quiz Challenges Participants
-
-- first seen: 2026-12-21 15:01 UTC | category: music | importance: 3
-- verification_status: single_source | source_count: 1
-- summary: A new quiz has been launched featuring a Christmas edition that tests participants on differentiating between AI-generated content and real-life elements. Fans are encouraged to challenge themselves and achieve top marks.
-- sources:
-  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/bitesize/articles/zv74tcw?at_medium=RSS&at_campaign=rss
-
-## Speculation on Taylor Swift's Attendance at Chiefs vs Patriots Game
-
-- first seen: 2026-12-21 15:01 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: There are signs suggesting that Taylor Swift may attend the Chiefs vs Patriots game tonight, according to Cosmopolitan. Fans are eager to see if she will make an appearance at the event.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759788/is-taylor-swift-at-chiefs-patriots-game-tonight/
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/21/taylor-swift-s-oscar-dream-could-finally-give-travis-kelce-his-red-carpet-moment.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-going-travis-kelce-190809684.html
-
-## Erin Andrews Shares Her Favorite Holiday Gifts
-
-- first seen: 2026-12-21 15:01 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Erin Andrews has revealed her top holiday gifts, which include a range of sports merchandise and a silk sleep mask. The selection showcases her personal taste and holiday spirit.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/21/style/erin-andrews-on-gift-ideas-and-seeing-taylor-swift-in-her-designs/
