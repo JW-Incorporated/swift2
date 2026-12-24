@@ -10,12 +10,12 @@
   "durationSec": 16,
   "like_count": 4,
   "comments_count": 0,
-  "reach": 102,
-  "views": 118,
+  "reach": 103,
+  "views": 119,
   "saved": 0,
   "shares": 0,
-  "avg_watch_sec": 4.54,
-  "held_3s_pct": 37.9,
+  "avg_watch_sec": 4.51,
+  "held_3s_pct": 37.5,
   "follows": null,
   "profile_visits": null,
   "status": {
@@ -31,14 +31,14 @@
     "profile_visits": "not_offered"
   },
   "readAt": {
-    "like_count": "2026-12-24T13:51:11.848Z",
-    "comments_count": "2026-12-24T13:51:11.848Z",
-    "reach": "2026-12-24T13:51:11.848Z",
-    "views": "2026-12-24T13:51:11.848Z",
-    "saved": "2026-12-24T13:51:11.848Z",
-    "shares": "2026-12-24T13:51:11.848Z",
-    "avg_watch_sec": "2026-12-24T13:51:11.848Z",
-    "held_3s_pct": "2026-12-24T13:51:11.848Z"
+    "like_count": "2026-12-24T17:36:46.472Z",
+    "comments_count": "2026-12-24T17:36:46.472Z",
+    "reach": "2026-12-24T17:36:46.472Z",
+    "views": "2026-12-24T17:36:46.472Z",
+    "saved": "2026-12-24T17:36:46.472Z",
+    "shares": "2026-12-24T17:36:46.472Z",
+    "avg_watch_sec": "2026-12-24T17:36:46.472Z",
+    "held_3s_pct": "2026-12-24T17:36:46.472Z"
   },
-  "fetchedAt": "2026-12-24T13:51:11.848Z"
+  "fetchedAt": "2026-12-24T17:36:46.472Z"
 }
