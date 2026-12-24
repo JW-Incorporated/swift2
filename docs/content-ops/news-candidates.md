@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 103
+
+## Travis Kelce Reflects on Christmas Traditions Amid Taylor Swift Rumors
+
+- first seen: 2026-12-24 05:20 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce shares his thoughts on Christmas traditions as buzz surrounding a potential baby with Taylor Swift grows. The conversation highlights his personal values during this festive season.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-gets-sentimental-christmas-035603257.html
+
+## Taylor Swift Appears on Sports Illustrated Knicks-Themed Cover
+
+- first seen: 2026-12-24 05:20 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is featured on the cover of Sports Illustrated with a Knicks theme, showcasing her stylish look courtside. This appearance highlights her continued relevance in both sports and fashion.
+- sources:
+  - [unverified] ClutchPoints — https://clutchpoints.com/nba/new-york-knicks/knicks-news-taylor-swift-sports-illustrated-new-york-themed-cover
 
 ## Taylor Swift and Selena Gomez Coordinate in Unexpected Color for NYE
 
