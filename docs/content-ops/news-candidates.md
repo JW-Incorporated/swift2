@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 98
 
 ## Taylor Swift's Oscars Outfit Predictions Explored
 
@@ -839,19 +839,3 @@ Stories: 100
   - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3665482/olivia-rodrigo-overtakes-taylor-swift-to-claim-longest-running-us-number-one-album-of-2026
   - [unverified] MyNewsLA.com — https://mynewsla.com/hollywood/2026/12/21/taylor-swift-olivia-rodrigo-the-cure-donate-items-for-2027-musicares-auction/
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/olivia-rodrigo-taylor-swift-record-b3106405.html
-
-## Taylor Swift Nears Chart Milestone Alongside Rihanna and Mariah Carey
-
-- first seen: 2026-12-21 13:06 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is on the verge of achieving a significant chart milestone that would place her alongside music icons Rihanna and Mariah Carey. This accomplishment is highlighted in a Forbes article.
-- sources:
-  - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/21/taylor-swift-is-one-chart-space-away-from-joining-rihanna-and-mariah-carey-in-a-special-club/
-
-## Cleveland Magazine Reviews Year Featuring Taylor Swift's Bratenahl Home
-
-- first seen: 2026-12-21 13:06 UTC | category: business | importance: 4
-- verification_status: rumor | source_count: 1
-- summary: Cleveland Magazine includes Taylor Swift's Bratenahl home in its year-end review, highlighting notable events and figures from the area.
-- sources:
-  - [unverified] Cleveland Magazine — https://clevelandmagazine.com/articles/an-asteroid-a-big-boy-and-taylor-swifts-bratenahl-home-cle-daily-year-in-review/
