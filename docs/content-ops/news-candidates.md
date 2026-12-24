@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 101
 
 ## Taylor Swift Tips Stadium Staff in Kansas City for Christmas
 
@@ -863,22 +863,3 @@ Stories: 103
 - summary: May Jeong, a journalist, has faced backlash from Taylor Swift fans due to her recent hit piece published in Vanity Fair. The article has generated significant discussion within the fan community.
 - sources:
   - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3378863/who-may-jeong-journalist-behind-viral-taylor-swift-hit-piece-vanity-fair
-
-## Journalist Investigating Taylor Swift Forced to Leave Home Due to Threats
-
-- first seen: 2026-12-21 09:06 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A journalist who conducted an investigation related to Taylor Swift has reportedly fled her home after receiving death threats. The incident raises concerns over the safety of journalists covering high-profile figures.
-- sources:
-  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/sj8xshlwqe
-
-## Opinion Piece Discusses Christmas Movies and Music
-
-- first seen: 2026-12-21 09:06 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: An opinion article from USA Today explores the theme that the best Christmas movies and music may not be primarily focused on the holiday itself. The piece emphasizes broader themes beyond traditional holiday narratives.
-- sources:
-  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQWGtCVmZsQ0s2RURxcEU3RmdvQ3N5a0xobnJjU2VJbzVGMTNKNk9TX0VjX0ZpSkNOaV90Z1BaWnZkQXlIQUdmX0JKNmp4VkxDclhWX0I4cDFuQ2JQSDEtVDRqNVVZUDNpN3NpSHFHcFJzcWpMT19INUxqU3BPcmlNMEFPdzg1bjk4MUFrNDQ1Y0tvcTJ2bG9xMmYzRzRHalJScGFxTVlNZEtFWGxxdmpyWDBWdy1ZUVc0RVZkb2lWTWMwQVRlekRsZG5rR2U5c2d2aVQtZmpMT21rTzJwTkNOTEhhSnFJUW12X25fU3E1bVZjaHI0UERpRNIB-AFBVV95cUxOYnphU3dmMnVLU0YzbmJ5ZWEyempValRkbWlrdmRITXoxQzRKWnRaSTVZWUt6dk83VjYxLUNla0RhVDJubTBLMUJLS1VPZ3ZMZnVMX3M4REY4NEhiUER0NmFOVlUzN1RjWHpFN0lLSEZPeE84SnpYVGRGMmUxcW1LUlZDaGpOVWJqcXExclZZM2FJMXAyaS02QnFDay1USEU5NGZ6VWx3eFprbmE5NGJqSGdPMFUxdXR2Skl4dzZvUEt2dF9BZjdaWUJXaS1jUjJseUZrdDNZNUFiS1RSUDB2eEpXc2dfdDJRdUd1TjRSd09mM2RUMndBLQ?oc=5
-  - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/how-to-watch-patriots-chiefs-mnf-for-free-plus-taylor-swift-intel/
-  - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/21/taylor-swift-christmas-music-holiday-movies/93149252007/
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-game-status-110116163.html
