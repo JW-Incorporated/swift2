@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 91
+Stories: 87
 
 ## Top Red Carpet Outfits of 2026 Include Taylor Swift
 
@@ -748,35 +748,3 @@ Stories: 91
 - summary: Fans of Taylor Swift express their lack of sympathy for the writer of a recent Vanity Fair article about her. The article has stirred a reaction among the Swiftie community.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105971/swifties-react-vanity-fair-taylor-swift-article-writer/
-
-## Rumors of Taylor Swift's 13th Album for 2027
-
-- first seen: 2026-12-21 21:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Reports suggest that Taylor Swift may release her 13th album in 2027. The announcement has generated excitement among fans ahead of the Oscars and other events. 
-- sources:
-  - [unverified] Extra — https://extratv.com/2026/12/21/taylor-swift-s-big-2027-the-oscars-rumors-of-her-13th-album-and-more/
-
-## Taylor Swift News Released Before Chiefs-Patriots Game
-
-- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Reports about Taylor Swift surface shortly before the Chiefs and Patriots face off in a highly anticipated game. Fans are eager to see if her presence will be felt at the event.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-emerges-just-hours-before-chiefs-patriots-game/
-
-## Paul McCartney and Taylor Swift Headline Charity Auction
-
-- first seen: 2026-12-21 21:51 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Paul McCartney and Taylor Swift are among the stars participating in a charity auction, highlighting their involvement in philanthropic efforts.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/beatles-legend-paul-mccartney-taylor-204822767.html
-
-## Taylor Swift and Travis Kelce Seen Together Amid Pregnancy Speculation
-
-- first seen: 2026-12-21 21:51 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce were seen together for the first time following rumors about a potential pregnancy. The sighting has attracted attention amidst the ongoing speculation surrounding their relationship.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-spotted-together-first-time-since-pregnancy-rumors
