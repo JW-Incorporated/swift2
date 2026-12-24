@@ -1,0 +1,75 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-392396981441",
+  "media": [
+    "/social/library/photos/press-392396981441.jpg"
+  ],
+  "mediaCredit": "via People.com",
+  "mediaSource": "https://people.com/taylor-swift-sequin-fringe-minidress-2026-cma-awards-12264099",
+  "altText": [
+    "Taylor Swift standing on a stage with her hands pressed together and a small smile, in a long-sleeved dark blue and green sequined mini dress with fringed cuffs, in front of bands of orange and red light."
+  ],
+  "scheduledAt": "2026-12-24T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:wintry-mix-playlist-2026-12-24",
+  "body": "i have read this one line about forty times today and i still get teary 🎄\n\nTaylor Nation put out a Wintry Mix playlist on Spotify and wrote: \"From now on, there will only be Christmases when Taylor's holiday songs are hers.\"\n\nso of course it's full of the 2007 holiday EP. Christmases When You Were Mine, Christmas Must Be Something More, her Last Christmas and Silent Night covers, and then 'tis the damn season and Snow On The Beach sneaking in for the wintry part.\n\nputting it on while i wrap the last presents tonight.\n\n📸 via People.com, from the CMAs\n\nhttps://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #8091: Taylor Nation (Taylor's team) released a \"Taylor Nation's Wintry Mix\" Christmas playlist on Spotify, captioned \"From now on, there will only be Christmases when Taylor's holiday songs are hers\" (a nod to her reacquiring her masters). Sources read: Holler (Maxim Mower, Dec 23, 2026: the caption, Spotify, 13 tracks incl. Christmases When You Were Mine, Christmas Must Be Something More, Last Christmas, Silent Night, 'tis the damn season, Snow On The Beach) and the playlist's own Spotify page (open.spotify.com/playlist/2hQ5I3RX5E8DIH9M1Wkf1R, titled \"Taylor Nation's Wintry Mix\", by Taylor Nation). Photo is a 2026 CMA Awards stage shot, not from this release. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Opens on the fan's feeling about the caption, quotes the team's own line, then names the holiday-EP tracks and covers on the playlist straight from the source. Christmas Eve timing makes it genuinely time-boxed; photo is credited and labeled as the CMAs.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T15:55:55.516Z",
+      "bodyHash": "sha256:92cafd4c17014ca160bba3fabb7333c62e1de4fd712094fa6ea15cb4a73dac11",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the Taylor Nation Wintry Mix playlist or the holiday EP. The CMAs, Love Story TV, the Gold…",
+          "engaging": "It's posted on Christmas Eve and the timing fits. The Taylor Nation line, playing on \"Christmases When You Were Mine\" a…",
+          "voice": "It's lowercase, warm and personal: \"read this one line about forty times\", \"wrapping the last presents tonight\". It kno…"
+        }
+      },
+      "sig": "f9e07eb99e6d19f2459e4a46d4b2e9fbec439fc1b06034dddf0c9fccd84bd539"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-24T15:57:08.681Z",
+    "pr": 8092,
+    "message": "social-tree-approve run 51619551875",
+    "contentHash": "sha256:1da69931c2dacd4266ad589f3792e19bac4288997abf264d542dcd0b8cb3dff2",
+    "mediaDigest": "sha256:bb3dad56abff57179c949676481be11710f3fa9b319bd48f9054042632f46738",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:2e98891e930a52949bddb3b1c7aba210b8e32fc6cfaecfa266da32c6a1c2101e",
+    "sig": "hmac-sha256:ff50194db609c329154c6f404580b2bef60b30337825ed128921fd4040dbcbc8"
+  }
+}
