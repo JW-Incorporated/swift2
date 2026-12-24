@@ -27,6 +27,30 @@ so far".
 
 Stories: 99
 
+## Debate Arises Over Taylor Swift's Missing Engagement Ring
+
+- first seen: 2026-12-24 00:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans engage in heated discussions regarding Taylor Swift's missing engagement ring, leading to accusations and claims among them. The situation highlights divisive opinions within her fanbase.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-missing-engagement-ring-170410031.html
+
+## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
+
+- first seen: 2026-12-24 00:25 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: After the Chiefs' loss to the Patriots, Taylor Swift surprised the workers at Arrowhead Stadium by handing out $100 bills as cash gifts. This generous act was covered by multiple news outlets including TMZ and E! News.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/23/taylor-swift-gifts-arrowhead-stadium-employees-cash/
+
+## Chiefs Workers Allegedly Receive Holiday Bonus from Taylor Swift
+
+- first seen: 2026-12-24 00:25 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports indicate that workers for the Kansas City Chiefs have received a holiday bonus from Taylor Swift. This news highlights her generosity towards those involved with the team.
+- sources:
+  - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50868121/taylor-swift-100-bills-chiefs
+
 ## Taylor Swift's Previous Cash Gifts to Workers Revealed
 
 - first seen: 2026-12-23 23:29 UTC | category: business | importance: 6
@@ -825,27 +849,3 @@ Stories: 99
 - summary: Brittany Mahomes was seen in a look reminiscent of Taylor Swift's style ahead of the Chiefs-Patriots game. This fashion choice has drawn attention prior to the matchup.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/brittany-mahomes-copies-taylor-swift-015348234.html
-
-## Taylor Swift's Boot Style Evolution from Western to Urban Glamour
-
-- first seen: 2026-12-21 00:22 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: An article examines Taylor Swift's transformation in boot styles over the years, showcasing her choices from cowboy boots to custom Louboutins as her birthday approaches.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-boot-style-cowboy-country-christian-louboutin-1239491705/
-
-## Olivia Rodrigo Ends Tie with Taylor Swift on Billboard 200
-
-- first seen: 2026-12-21 00:22 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Olivia Rodrigo has officially broken her tie with Taylor Swift on the 2026 Billboard 200 chart, with Bing Crosby trailing closely behind by just 2,000 units. This marks a significant change in the rankings.
-- sources:
-  - [unverified] Thought Catalog — https://thoughtcatalog.com/jeremy-london/2026/12/olivia-rodrigo-broke-her-tie-with-taylor-swift-on-2026s-final-billboard-200-bing-crosby-was-just-2000-units-behind/
-
-## Taylor Swift Faces Accusations of Tormenting a Critic through Silence
-
-- first seen: 2026-12-21 00:22 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been accused of intentionally using her silence to torment one of her significant critics, according to an article by MARCA. This issue highlights tensions between the artist and her critics.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/21/taylor-swift-accused-of-using-silence-to-torment-one-of-her-biggest-critics.html
