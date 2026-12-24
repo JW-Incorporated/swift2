@@ -31,5 +31,32 @@
   "sources": [
     "vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on"
   ],
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T16:36:15.068Z",
+      "bodyHash": "sha256:3e0b15457f41cce3e67f55f5e500e3a08f8f5dd6ec5619162622e26c8696809a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover evermore or willow. The closest is the 1989 post about Shake It Off and Blank Space succee…",
+          "engaging": "The surprise evermore drop in December 2020 is a moment fans love, and the anniversary falls this week. The double No. …",
+          "voice": "The words are copied from the archive in a fixed format, so they read like a chart write-up. That shouldn't count again…"
+        }
+      },
+      "sig": "a49c6a9238edd59f639847ae9e316a4bb7b13e2322d2e1349e198e423238d738"
+    }
+  }
 }
