@@ -27,6 +27,14 @@ so far".
 
 Stories: 87
 
+## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
+
+- first seen: 2026-12-24 23:31 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has surprised workers at Arrowhead Stadium by providing them with Christmas cash gifts. This gesture highlights her appreciation for the staff who contribute to her events.
+- sources:
+  - [unverified] 95.7 BEN FM — https://957benfm.com/2026/12/24/taylor-swift-surprises-arrowhead-stadium-workers-with-christmas-cash-gifts/
+
 ## Top Red Carpet Outfits of 2026 Include Taylor Swift
 
 - first seen: 2026-12-24 21:38 UTC | category: fashion | importance: 5
@@ -740,11 +748,3 @@ Stories: 87
 - summary: Taylor Swift's recent appearance at the Chiefs vs. Patriots game has garnered attention due to her relationship with Travis Kelce. This event highlights the intersection of her career and personal life.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105863/taylor-swift-chiefs-vs-patriots-2026/
-
-## Swifties Respond to Vanity Fair Article About Taylor Swift
-
-- first seen: 2026-12-21 22:51 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift express their lack of sympathy for the writer of a recent Vanity Fair article about her. The article has stirred a reaction among the Swiftie community.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105971/swifties-react-vanity-fair-taylor-swift-article-writer/
