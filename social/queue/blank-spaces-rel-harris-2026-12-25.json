@@ -1,0 +1,59 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-harris-2026-12-25",
+  "targets": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-25T20:00:00Z",
+  "title": "The song with the fake name",
+  "body": "fifteen months with calvin harris, and one song filed there. of course it's the one she signed with a fake name 🩵\n\ni still love that story. this is what you came for came out in april 2016, songwriter nils sjöberg. in july her team said nils was taylor the whole time. she even sings backing vocals on it!!\n\nyou can see all fifteen months to scale on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #nilssjoberg #thisiswhatyoucamefor",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-harris-2026-12-25.jpg"
+  ],
+  "video": {
+    "sha256": "336294e84dbb363d49a6a55a10c601d03da3d995898fb85d9e3a13a89cfc0894",
+    "bytes": 4312312,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "15 months. One song.",
+    "She signed it with a fake name.",
+    "Calvin Harris, to scale.",
+    "Yes. That song.",
+    "Songwriter: Nils Sjöberg.",
+    "Next on the bar: three months.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-1989-nils-sj-berg-unmasked-she-secretly-wrote-calvin-harriss-bigg",
+    "vault-1989-pulls-her-entire-catalog-from-spotify",
+    "vault-red-welcome-to-new-york-with-the-proceeds-going-to-the-citys-sch",
+    "vault-1989-the-1989-world-tour-closes-in-melbourne-85-shows-250-7-milli"
+  ],
+  "campaign": "reel:blank-spaces-rel-harris",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, when, how long to scale, and the one song the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then who and how long to scale on the real page. Who, when, how long to scale, and the one song the site files there. Weak spot: a past partner is named, so it gives dates and songs only and says nothing of why it ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
