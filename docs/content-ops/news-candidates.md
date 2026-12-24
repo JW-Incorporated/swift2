@@ -27,6 +27,14 @@ so far".
 
 Stories: 91
 
+## Top Red Carpet Outfits of 2026 Include Taylor Swift
+
+- first seen: 2026-12-24 21:38 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent article highlights the best red carpet outfits of 2026, featuring notable looks from Taylor Swift among other celebrities. The piece showcases various fashion statements made at high-profile events this year.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/style/best-red-carpet-outfits-2026/
+
 ## Taylor Swift Gifts $800 to Stadium Staff for Christmas
 
 - first seen: 2026-12-24 20:29 UTC | category: business | importance: 7
@@ -772,11 +780,3 @@ Stories: 91
 - summary: Taylor Swift and Travis Kelce were seen together for the first time following rumors about a potential pregnancy. The sighting has attracted attention amidst the ongoing speculation surrounding their relationship.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-spotted-together-first-time-since-pregnancy-rumors
-
-## Olivia Rodrigo Breaks Taylor Swift's Record Set for 2026
-
-- first seen: 2026-12-21 20:51 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Olivia Rodrigo has surpassed Taylor Swift to claim a record set for 2026, according to SheKnows. This achievement highlights Rodrigo's rising prominence in the music industry.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105943/olivia-rodrigo-taylor-swift-2026-album-record/
