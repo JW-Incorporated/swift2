@@ -2,9 +2,21 @@
 
 <!-- ha-format: 2 -->
 
-> **13 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **14 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #200 🟡 [DECIDE] #7751 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-24 -->
+<!-- marjorie-chase: 96h issue=7751 -->
+<!-- ha verify: issue-closed 7751 -->
+
+**Why:** Marjorie dispatched it on 2026-12-14 (Marjorie → Tree: Post Taylor's own talk-show appearances (Fallon, #7737) and this week's …). Nothing has moved since 2026-12-20. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7751 under stalled.
 
 ## #198 🔴 [BLOCKING] Sign Quen's own Chrome in to your personal Facebook (~4 min)
 <!-- ha filed=2026-12-21 -->

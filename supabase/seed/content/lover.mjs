@@ -1116,7 +1116,10 @@ export default {
     {
       slug: 'cats-beautiful-ghosts',
       // Cross-link (Stage 3, 2026-07-30): sibling "Beautiful Ghosts" moment.
-      relatedIds: ['moment:vault-lover-beautiful-ghosts-a-single-co-written-with-andrew-lloyd-webbe'],
+      relatedIds: [
+        'moment:vault-lover-beautiful-ghosts-a-single-co-written-with-andrew-lloyd-webbe',
+        'moment:vault-tloas-i-knew-it-i-knew-you-earns-taylor-her-fifth-golden-globe-nom',
+      ],
       year: 2019,
       month: 12,
       day: 20,

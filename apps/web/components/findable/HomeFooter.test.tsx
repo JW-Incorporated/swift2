@@ -54,12 +54,20 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     expect(within(screen.getByRole('navigation', { name: 'Eras' })).queryByRole('link', { name: /Sky/ })).toBeNull();
   });
 
-  it('links On This Day from the era stream, above the eras', async () => {
+  it('links On This Day, the Sky and the daily game from the era stream, above the eras', async () => {
     mount();
     await settle();
-    const link = within(screen.getByRole('navigation', { name: 'More pages' })).getByRole('link');
-    expect(link).toHaveAttribute('href', '/on-this-day');
-    expect(link).toHaveTextContent('On this day in Taylor Swift history');
+    const more = screen.getByRole('navigation', { name: 'More pages' });
+    const links = within(more).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/on-this-day', '/sky', '/daily']);
+    expect(links[0]).toHaveTextContent('On this day in Taylor Swift history');
+    expect(links[1]).toHaveTextContent('The Sky: every story as a star');
+    expect(links[2]).toHaveTextContent('Long Story Short, the daily game');
+    expect(new Set(links.map((a) => a.className)).size).toBe(1);
+    expect(
+      more.compareDocumentPosition(screen.getByRole('navigation', { name: 'Eras' })) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     act(() => actions.setMode('threads'));
     await settle();
     expect(screen.queryByRole('navigation', { name: 'More pages' })).toBeNull();
@@ -78,6 +86,7 @@ describe('HomeFooter (the crawl path from / to the era pages)', () => {
     act(() => actions.setMode('threads'));
     await settle();
     expect(screen.queryByRole('navigation', { name: 'Eras' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /the daily game/ })).toBeNull();
     expect(screen.getByRole('navigation', { name: 'Legal' })).toBeInTheDocument();
   });
 });

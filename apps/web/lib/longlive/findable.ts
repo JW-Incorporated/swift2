@@ -7,6 +7,7 @@ import {
 } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
+import { DAILY_GAME_PATH } from './daily-game';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
 import { BLANK_SPACES_PATH, SKY_PATH, eraPath, eraPhrase, storyPath } from './findable-paths';
 import { onThisDayIndexablePaths } from './on-this-day';
@@ -155,7 +156,7 @@ export interface FindableEntry {
 /**
  * Every indexable page this module owns, in sitemap order: the eras, the
  * Blank Spaces timeline, the Sky, On This Day (its hub and each date page above its
- * floor, docs/specs/2026-12-23-on-this-day.md §6), then every story above the §4.1 floor. An era carries
+ * floor, docs/specs/2026-12-23-on-this-day.md §6), the daily game, then every story above the §4.1 floor. An era carries
  * the newest day one of its stories went live; a story with no `publishedOn`
  * and the timeline carry no date.
  */
@@ -165,6 +166,7 @@ export function findableEntries(): FindableEntry[] {
     { path: BLANK_SPACES_PATH },
     { path: SKY_PATH },
     ...onThisDayIndexablePaths().map((path) => ({ path })),
+    { path: DAILY_GAME_PATH },
     ...stories()
       .filter(isIndexableStory)
       .map((item) => ({ path: storyPath(storyKey(item)), lastModified: item.publishedOn })),

@@ -237,6 +237,7 @@ describe('story pages: sitemap', () => {
       '/blank-spaces',
       '/sky',
       ...onThisDayIndexablePaths(),
+      '/daily',
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);
     const storyUrls = urls.filter((url) => url.startsWith(`${CANONICAL_ORIGIN}/story/`));

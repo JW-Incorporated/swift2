@@ -3,6 +3,7 @@ import { PERSONAS, confidenceQualifier, getEra, type ContentItem } from '@swift2
 import { SignificanceBadge } from '@swift2/ui/reader/era/SignificanceBadge';
 import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
+import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { eraPath, eraPhrase, skyStarPath, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { momentDay, onThisDayPath } from '@/lib/longlive/on-this-day-paths';
@@ -176,6 +177,8 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
               Find this story’s star in the sky
             </Link>
           </p>
+
+          <DailyGameInvite className="mt-10" />
         </article>
 
         {(related.length > 0 || threads.length > 0) && (
