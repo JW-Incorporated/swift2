@@ -1,0 +1,102 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-2011-2026-12-23",
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-23T20:00:00Z",
+  "title": "Eighteen months on her own",
+  "body": "february 12, 2012 lives in my head rent free. mean took best country song AND best country solo performance at the 54th grammys, same night, and she played it live with a banjo in hand 💜\n\nshe wrote all 14 standard edition songs on speak now by herself, and this landed mid tour, right inside her eighteen months on her own. on longlivets.com mean is filed in that stretch with long live and enchanted.\n\nstill my go-to song whenever someone says i can't.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #speaknow #speaknowtaylorsversion",
+  "media": [
+    "/social/library/reels/blank-spaces-single-2011-2026-12-23.jpg"
+  ],
+  "video": {
+    "sha256": "e4be65f018c49ba9532c52ef51db832c4861217782405741a3a582525babde67",
+    "bytes": 3850778,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "18 months on her own.",
+    "On her own, to scale.",
+    "Three songs filed here.",
+    "Mean won two Grammys in it.",
+    "A world tour, and every song hers.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-speak-now-mean-wins-two-grammys-the-same-night",
+    "vault-speak-now-long-live-a-love-song-to-her-band"
+  ],
+  "campaign": "reel:blank-spaces-single-2011",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. The songs the site files there, and what she did in those months. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then the stretch, to scale, on the real page. The songs the site files there, and what she did in those months. Weak spot: the next stretch on the bar is not named, so the film speaks of the tour instead.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-23T20:15:34.270Z",
+      "fromBodyHash": "sha256:11c0e749fa6474c9747c765052ed40d94b5a5f358ee2b3b6ad11946c15caaed8",
+      "changes": "I rewrote the caption around details a fan can check, which the judge asked for to move specific from 4 to 5.\n\n- **New details, all from the reference:** the date (february 12, 2012), the 54th grammys, both award names (best country song and best country solo performance), playing it live with a banjo in hand, and all 14 standard edition songs on speak now being written by her alone.\n- **Kept:** the eighteen months on her own, longlivets.com written once and exactly, and the three songs filed in that stretch (mean, long live, enchanted).\n- **New opening and ending:** the first line now leads with the date instead of \"i think about…\". The ending line the reviewers liked is reworded, not copied.\n- **Rules:** one emoji, no quotation marks, no lyrics, no em dashes, no hashtags, and nothing about her private life beyond the timeline stretch.\n\nThe new caption is about the same length as the old one.",
+      "round": 1
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-23T20:15:50.745Z",
+      "bodyHash": "sha256:e8e029a652637e48c1ff135f32eb8f6184758d21f02b28572215b5447b8d4501",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about \"Mean\" winning two Grammys and the banjo performance at the 2012 Grammys. The closest past post is t…",
+          "engaging": "The Grammy night with the banjo is a moment fans love to look back on, and the facts are right. The closing line about …",
+          "voice": "It's lowercase and warm, with fan phrasing like \"lives in my head rent free\" and a personal \"still my go-to song\" endin…"
+        },
+        "facts": {
+          "supported": true,
+          "unsupported": ""
+        }
+      },
+      "sig": "b1d3f79ba4ae45f08be2e63ae6228f0b77876436c07f45a354404591e3d30415"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-23T20:17:00.369Z",
+    "pr": 8010,
+    "message": "social-tree-approve run 51428510182",
+    "contentHash": "sha256:df44e3da20936d4c235e419eb8f8c01a1642c26f06a66219dbe07b852f6c4fb4",
+    "mediaDigest": "sha256:849fadc64b8dacd0816879bf1738a27914606e2b326ebe59998571f6dadd0c77",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:0d518c80c44e9855575e47654f33fc37e5fd559e00a6ff6705872a17603791cd",
+    "sig": "hmac-sha256:42de7a438efdb12c71a0a1783cbceb4db370ab6bf9edd90be8684f843dfeb8dc"
+  },
+  "platform": "instagram",
+  "postedAt": "2026-12-23T21:27:39.197Z",
+  "platformPostId": "18113016446370388",
+  "url": "https://www.instagram.com/reel/DhTmDIGhUez/"
+}

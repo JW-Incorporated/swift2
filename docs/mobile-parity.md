@@ -29,6 +29,7 @@ Native status values:
 | `/terms` | route | web-only | Same as `/privacy`. |
 | `/support` | route | web-only | Same as `/privacy`. |
 | `/blank-spaces` | route | web-only | Crawlable page for the Blank Spaces timeline (who she dated, when, how long, which songs), for search and sharing. The app has the same timeline in its reader (`?lens=love-story`); nothing in the app links here. The path is not matched by `destinationFor`, so it is handled like `/era/[eraId]`. |
+| `/sky` | route | web-only | The Sky: every story as a star in one galaxy (`docs/specs/2026-12-23-the-sky.md`), for sharing and search. Each star links to its `/story/[slug]` page. Nothing in the app links here: the ways in are the website's home footer and the web-only era, story and Blank Spaces pages. The path is not matched by `destinationFor`, so it is handled like `/era/[eraId]`. |
 | `/daily` | route | web-only | The daily game Long Story Short (five vault moments to put in order). Web only for now; the app does not link to it. The path is not matched by `destinationFor`, so it is handled like `/era/[eraId]`. |
 | `/desk` | route | web-only | Meet-the-desk page (persona authors, #462). Static, like `/support`; bylines in the reader link to it. |
 | `/era/[eraId]` | route | web-only | Crawlable landing page per era, for search and sharing (#7225). The app has the same content in its era reader; nothing in the app links here. The path is not matched by `destinationFor`, so it degrades to the era tab. |

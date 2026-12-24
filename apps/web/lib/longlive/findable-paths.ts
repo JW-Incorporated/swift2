@@ -32,6 +32,23 @@ export function threadPath(threadId: string): string {
   return threadId === 'love-story' ? BLANK_SPACES_PATH : `/?lens=${threadId}`;
 }
 
+/** The Sky: every story as a star in one galaxy (docs/specs/2026-12-23-the-sky.md). */
+export const SKY_PATH = '/sky';
+
+/**
+ * A place in the Sky. The view rides after `#` (`parseSkyHash` in `sky-data.ts` reads it), so
+ * every one of these is the same page with the same canonical.
+ */
+export function skyStarPath(slug: string): string {
+  return `${SKY_PATH}#star=${encodeURIComponent(slug)}`;
+}
+export function skyEraPath(eraId: string): string {
+  return `${SKY_PATH}#era=${encodeURIComponent(eraId)}`;
+}
+export function skyThreadPath(threadId: string): string {
+  return `${SKY_PATH}#thread=${encodeURIComponent(threadId)}`;
+}
+
 /** The same moment inside the full experience (the reader's existing deep link). */
 export function storyExperiencePath(slug: string): string {
   return `/?item=${encodeURIComponent(slug)}`;

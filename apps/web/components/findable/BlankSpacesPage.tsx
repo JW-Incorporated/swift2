@@ -4,6 +4,7 @@ import { eraStyle } from '@swift2/ui/reader/lib/theme';
 import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { blankSpacesEntries, blankSpacesNames, blankSpacesSummary } from '@/lib/longlive/blank-spaces';
+import { skyThreadPath } from '@/lib/longlive/findable-paths';
 import { SiteHeader, SkipLink, buttonLink, eyebrow, textLink } from './shared';
 
 // The server-rendered Blank Spaces page (`/blank-spaces`). Plain HTML styled with the Lover era's
@@ -46,6 +47,11 @@ export function BlankSpacesPage() {
               Open the timeline in the time machine
             </Link>
           </div>
+          <p className="mt-4">
+            <Link href={skyThreadPath('love-story')} prefetch={false} className={`inline-block py-1 ${textLink}`}>
+              See these stories as a constellation in the sky
+            </Link>
+          </p>
 
           <ol className="mt-12 list-none space-y-4 p-0">
             {entries.map((entry) => (

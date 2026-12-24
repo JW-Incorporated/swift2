@@ -8,6 +8,7 @@ import {
   eraPath,
   eraPhrase,
   indefiniteArticle,
+  skyEraPath,
   storyPath,
   type EraPageModel,
 } from '@/lib/longlive/findable';
@@ -111,6 +112,9 @@ export function EraPage({ model }: { model: EraPageModel }) {
                     : ''}{' '}
                   and the theories, in the full experience.
                 </p>
+                <Link href={skyEraPath(era.id)} prefetch={false} className={`text-sm ${textLink}`}>
+                  See the {phrase} in the sky
+                </Link>
               </div>
             </div>
           </div>

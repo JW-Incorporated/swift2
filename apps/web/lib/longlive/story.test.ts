@@ -235,8 +235,9 @@ describe('story pages: sitemap', () => {
     expect(findablePaths()).toEqual([
       ...ERAS.map((era) => `/era/${era.id}`),
       '/blank-spaces',
-      '/daily',
+      '/sky',
       ...onThisDayIndexablePaths(),
+      '/daily',
       ...indexable.map((item) => `/story/${storyKey(item)}`),
     ]);
     const storyUrls = urls.filter((url) => url.startsWith(`${CANONICAL_ORIGIN}/story/`));
