@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 95
 
 ## Taylor Swift's Oscars Outfit Predictions Explored
 
@@ -813,29 +813,3 @@ Stories: 98
 - summary: Erin Andrews has revealed her top holiday gifts, which include a range of sports merchandise and a silk sleep mask. The selection showcases her personal taste and holiday spirit.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/21/style/erin-andrews-on-gift-ideas-and-seeing-taylor-swift-in-her-designs/
-
-## Taylor Swift Reportedly Makes Sacrifice for Travis Kelce During NFL Season
-
-- first seen: 2026-12-21 14:06 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: According to a source, Taylor Swift has made a sacrifice for Travis Kelce as the NFL season progresses. Details of the sacrifice were not disclosed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-one-sacrifice-122459754.html
-
-## Taylor Swift Shares Inspirational Quote About Choices
-
-- first seen: 2026-12-21 14:06 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift shares a quote highlighting her perspective on options and choices in life. The quote reflects her thoughts on the importance of pursuing one's path without distractions.
-- sources:
-  - [unverified] Women.com — https://www.women.com/2350083/quote-of-the-day-taylor-swift-fall-in-love-slowly/
-
-## Olivia Rodrigo Takes Number One Album Record from Taylor Swift
-
-- first seen: 2026-12-21 14:06 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: Olivia Rodrigo has achieved a milestone by surpassing Taylor Swift to claim the number one album record. This marks a significant moment in their respective music careers.
-- sources:
-  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3665482/olivia-rodrigo-overtakes-taylor-swift-to-claim-longest-running-us-number-one-album-of-2026
-  - [unverified] MyNewsLA.com — https://mynewsla.com/hollywood/2026/12/21/taylor-swift-olivia-rodrigo-the-cure-donate-items-for-2027-musicares-auction/
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/olivia-rodrigo-taylor-swift-record-b3106405.html
