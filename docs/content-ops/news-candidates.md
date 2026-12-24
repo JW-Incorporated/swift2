@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 103
+
+## Taylor Swift Tips Stadium Staff in Kansas City for Christmas
+
+- first seen: 2026-12-24 07:26 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showed generosity by surprising the staff at a Kansas City stadium with Christmas tips, spreading holiday cheer. The gesture highlights her appreciation for those working in the entertainment industry.
+- sources:
+  - [unverified] Riviera Radio — https://www.rivieraradio.mc/article/taylor-swift-surprises-kansas-city-stadium-staff-with-christmas-tips-5Hjdprx_2/
 
 ## Travis Kelce Reflects on Christmas Traditions Amid Taylor Swift Rumors
 
