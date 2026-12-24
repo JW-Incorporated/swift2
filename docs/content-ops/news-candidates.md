@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 103
+
+## Taylor Swift's Oscars Outfit Predictions Explored
+
+- first seen: 2026-12-24 10:05 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new article from Who What Wear explores potential outfit choices for Taylor Swift's first appearance at the Oscars. The piece shares insights and predictions about her fashion style for the prestigious event.
+- sources:
+  - [unverified] Who What Wear — https://www.whowhatwear.com/fashion/runway/taylor-swift-oscars-red-carpet-dress-prediction
+
+## Swifties Criticize Reporter for Coverage on Taylor Swift
+
+- first seen: 2026-12-24 10:05 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A reporter faced backlash from Taylor Swift fans after reporting on matters related to the artist. The incident has sparked discussions about the responsibilities of media coverage concerning celebrities.
+- sources:
+  - [unverified] Jezebel — https://www.jezebel.com/swifties-doxxed-a-reporter-for-reporting-about-taylor-swift
 
 ## Taylor Swift Tips Stadium Staff in Kansas City for Christmas
 
