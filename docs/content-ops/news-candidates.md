@@ -27,6 +27,14 @@ so far".
 
 Stories: 94
 
+## Taylor Swift donates $100 bills to Arrowhead Stadium staff
+
+- first seen: 2026-12-24 17:03 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: After the Chiefs' loss, Taylor Swift shows generosity by gifting $100 bills to the staff at Arrowhead Stadium. This act highlights her support for those working at the venue.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/942907/taylor-swifts-christmas-surprise-arrowhead-staff-revealed/
+
 ## Taylor Swift gives holiday bonuses to Chiefs stadium crew
 
 - first seen: 2026-12-24 16:03 UTC | category: business | importance: 6
@@ -796,11 +804,3 @@ Stories: 94
 - summary: Justine Bateman has publicly rejected Taylor Swift's assertions regarding sexism in Hollywood, arguing that such claims undermine the achievements of successful women prior to Swift. This statement highlights ongoing discussions in the entertainment industry.
 - sources:
   - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/justine-bateman-rejects-taylor-swifts-170055643.html
-
-## Key Fashion Moments of 2026 Featuring Taylor Swift
-
-- first seen: 2026-12-21 17:01 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: An article highlights ten pivotal fashion moments from 2026, with a focus on contributions from Taylor Swift and Chanel. The piece explores the impact of these events on the fashion industry during the year.
-- sources:
-  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/rjfyx8rbxx
