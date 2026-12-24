@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 101
+
+## Taylor Swift and Selena Gomez Coordinate in Unexpected Color for NYE
+
+- first seen: 2026-12-24 03:23 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The article discusses a fashion choice inspired by Taylor Swift and Selena Gomez, who matched outfits in an unexpected color for New Year's Eve. It highlights how this style is influencing others ahead of the holiday.
+- sources:
+  - [established] People — https://people.com/taylor-swift-selena-gomez-inspired-quince-dresses-december-2026-12407090
 
 ## Taylor Swift Surprises Arrowhead Stadium Staff with Holiday Gifts
 
