@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 102
 
 ## Taylor Swift's Oscars Outfit Predictions Explored
 
@@ -871,11 +871,3 @@ Stories: 103
 - summary: A quiz published by The Times for 2026 features a question about the location of Taylor Swift's marriage. This highlights public interest in her personal life.
 - sources:
   - [unverified] The Times — https://www.thetimes.com/us/news-today/article/news-quiz-2026-taylor-swift-oscars-world-cup-trump-jkj6hprlr
-
-## May Jeong's Vanity Fair Article Sparks Controversy Among Swifties
-
-- first seen: 2026-12-21 11:06 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: May Jeong, a journalist, has faced backlash from Taylor Swift fans due to her recent hit piece published in Vanity Fair. The article has generated significant discussion within the fan community.
-- sources:
-  - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3378863/who-may-jeong-journalist-behind-viral-taylor-swift-hit-piece-vanity-fair
