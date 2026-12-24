@@ -18104,7 +18104,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners were announced Nov. 18 at the Avalon in Hollywood, and "I Knew It, I Knew You" took the category, credited to Taylor and Antonoff as writers and to Taylor as performer. The same night in Nashville the song lost CMA Single of the Year to Ella Langley\'s "Choosin\' Texas," while Taylor performed it on the CMA stage.\n\nThe HMMAs are a long way from the Oscars, but they are watched as an early signal: TheWrap notes that an HMMA song winner has gone on to win the Best Original Song Oscar five times in the last 12 years. The Academy\'s Original Song shortlist is due Dec. 15.',
+          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners were announced Nov. 18 at the Avalon in Hollywood, and "I Knew It, I Knew You" took the category, credited to Taylor and Antonoff as writers and to Taylor as performer. The same night in Nashville the song lost CMA Single of the Year to Ella Langley\'s "Choosin\' Texas," while Taylor performed it on the CMA stage.\n\nThe HMMAs are a long way from the Oscars, but they are watched as an early signal: TheWrap notes that an HMMA song winner has gone on to win the Best Original Song Oscar five times in the last 12 years. The song then made the Academy\'s 15-song Original Song shortlist on Dec. 15. Two critics\' groups have also given it their Best Original Song prize: the Las Vegas Film Critics Society, and then the Phoenix Film Critics Society on Dec. 21.',
         sources: [
           {
             outlet: 'TheWrap',
@@ -18139,6 +18139,19 @@ export default {
             accessed_at: '2026-11-19',
             reliability_score: 4,
             notes: 'By Katie Kindelan, Nov. 19, 2026; loaded directly. Cited only for Ella Langley winning CMA Single of the Year the same night.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-24, intake #8087): the critics'
+            // prizes. Page read directly; the society's own list was not found.
+            outlet: 'Backstage Country',
+            url: 'https://backstagecountry.com/2026/12/23/taylor-swifts-toy-story-5-song-wins-phoenix-film-critics-award/',
+            source_title: "Taylor Swift's 'Toy Story 5' Song Wins Phoenix Film Critics Award",
+            publisher: 'Backstage Country',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-24',
+            reliability_score: 3,
+            notes:
+              'By Jennifer Eggleston, updated Dec. 23, 2026. Primary for the Phoenix Film Critics Society Best Original Song win (announced Dec. 21, credited to Taylor Swift and Jack Antonoff) and the earlier Las Vegas Film Critics Society win.',
           },
           {
             outlet: 'Taylor Swift (YouTube)',
