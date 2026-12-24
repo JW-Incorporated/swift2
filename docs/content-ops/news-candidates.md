@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 94
+
+## Taylor Swift gives holiday bonuses to Chiefs stadium crew
+
+- first seen: 2026-12-24 16:03 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has distributed holiday cash bonuses to the stadium crew at the Chiefs' venue, as reported by Marin Independent Journal. This act of generosity highlights her appreciation for the hard work of the staff.
+- sources:
+  - [unverified] Marin Independent Journal — https://www.marinij.com/2026/12/24/taylor-swift-doles-holiday-cash-gifts-arrowhead-stadium-crew/
+
+## Writer Relocates Due to Harassment from Taylor Swift Fans
+
+- first seen: 2026-12-24 16:03 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A writer has reportedly relocated following harassment from Taylor Swift fans in response to an article. The situation highlights the intense reactions from devoted fans regarding media coverage.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-force-writer-153059585.html
 
 ## Travis Kelce Celebrates First Christmas with Taylor Swift
 
@@ -650,7 +666,7 @@ Stories: 93
 ## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
 
 - first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 13
+- verification_status: corroborated | source_count: 14
 - summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
@@ -660,6 +676,7 @@ Stories: 93
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
   - [unverified] Heavy.com — https://news.google.com/rss/articles/CBMikwFBVV95cUxNM09JOTJ5NGhZSWJTUC0xaU9Jajl6aDljLTRITl83UVBRQk9wMnBmSkVfREtFS0VuV1JHRlVCOUM0QjcxRVFNbzlGLVl4TGc4Ni03UmVoSUE2YzA1Z3BhQm00VTByOHBVYnFmdVdRVjJXQzdVOTd2U1pMNEVvdVJ4M20weWFjenFTcUJ6QmZyamVEY00?oc=5
   - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
+  - [unverified] New York Post — https://www.aol.com/articles/taylor-swift-makes-controversial-appearance-172236000.html
   - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/
   - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977461/taylor-swift-travis-kelce-christmas-gifts/
@@ -787,11 +804,3 @@ Stories: 93
 - summary: An article highlights ten pivotal fashion moments from 2026, with a focus on contributions from Taylor Swift and Chanel. The piece explores the impact of these events on the fashion industry during the year.
 - sources:
   - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/rjfyx8rbxx
-
-## Choreographer Discusses Challenges of Eras Tour
-
-- first seen: 2026-12-21 16:01 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift’s choreographer shares insights about the Eras Tour, highlighting some challenges faced during the production. The comments reflect on the demands and complexities involved in staging the tour.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-choreographer-gets-honest-135707250.html
