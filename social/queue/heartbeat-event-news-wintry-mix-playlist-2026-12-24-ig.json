@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T15:55:55.516Z",
+      "bodyHash": "sha256:92cafd4c17014ca160bba3fabb7333c62e1de4fd712094fa6ea15cb4a73dac11",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the Taylor Nation Wintry Mix playlist or the holiday EP. The CMAs, Love Story TV, the Gold…",
+          "engaging": "It's posted on Christmas Eve and the timing fits. The Taylor Nation line, playing on \"Christmases When You Were Mine\" a…",
+          "voice": "It's lowercase, warm and personal: \"read this one line about forty times\", \"wrapping the last presents tonight\". It kno…"
+        }
+      },
+      "sig": "f9e07eb99e6d19f2459e4a46d4b2e9fbec439fc1b06034dddf0c9fccd84bd539"
+    }
   }
 }
