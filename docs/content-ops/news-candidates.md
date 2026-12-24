@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 92
+
+## Taylor Swift Generously Tips Chiefs Stadium Workers After Game
+
+- first seen: 2026-12-24 18:03 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: After a game, Taylor Swift surprised workers at the Chiefs stadium by giving them $100 bills. This generous act was reported by NBC Los Angeles.
+- sources:
+  - [unverified] NBC Los Angeles — https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-surprises-chiefs-stadium-workers-100-bills-after-game/3986111/
 
 ## Taylor Swift donates $100 bills to Arrowhead Stadium staff
 
@@ -780,27 +788,3 @@ Stories: 94
 - summary: Backcountry Magazine includes an editor's note that discusses the life and experiences of a skigirl.
 - sources:
   - [unverified] Backcountry Magazine — https://backcountrymagazine.com/stories/editors-note-the-life-of-a-skigirl/
-
-## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Issue
-
-- first seen: 2026-12-21 18:01 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift is currently facing a second lawsuit regarding a dispute related to her 'Showgirl' project. The legal matter continues to evolve as details emerge.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-faces-second-lawsuit-163540437.html
-
-## NFL WAGs Holiday Parties Feature Swift-themed Frenzy
-
-- first seen: 2026-12-21 18:01 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: An inside look at NFL WAGs Christmas parties highlights incredible gifts and focused on a Taylor Swift frenzy, showcasing the unique vibe of these events.
-- sources:
-  - [unverified] Daily Mail — https://news.google.com/rss/articles/CBMingFBVV95cUxNQ3ZHTG9MSHpSM29RMmtSeXMwY19nNElSSDl1M0prbGktNGVPeFdKUUQyRHM3Wi1xVEVZY1FNMWJTR0RtX3lNM0NTbW1QVG9TVVBLX3l5WldOX0pKVHBpNllVWGNhUGtreFNlXzRJUndfczByX3RLRmNuRUVSYWx3QzByUWlKQlJuV1htM1E4OGE5bnVUd3pMSW5EWVdIUQ?oc=5
-
-## Justine Bateman Responds to Taylor Swift on Hollywood Sexism Claims
-
-- first seen: 2026-12-21 18:01 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Justine Bateman has publicly rejected Taylor Swift's assertions regarding sexism in Hollywood, arguing that such claims undermine the achievements of successful women prior to Swift. This statement highlights ongoing discussions in the entertainment industry.
-- sources:
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/justine-bateman-rejects-taylor-swifts-170055643.html
