@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 66
+Stories: 63
 
 ## Exploring Swiftmas: The Holiday Phenomenon Sparked by Taylor Swift's Emoji
 
@@ -541,28 +541,3 @@ Stories: 66
 - summary: Mandy Moore, Taylor Swift's choreographer, stated that she is unaware of any pregnancy rumors surrounding the singer, expressing support if the rumors are true. She emphasized her lack of information on the topic.
 - sources:
   - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/taylor-swifts-choreographer-mandy-moore-200256651.html
-
-## Taylor Swift Receives Shoutout from 'The Gilded Age' Star
-
-- first seen: 2026-12-22 19:54 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift has received a surprise shoutout from a star of 'The Gilded Age', highlighting her influence in the entertainment industry. This acknowledgment comes amidst her ongoing prominence and various endeavors.
-- sources:
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/tv/tv-news/gilded-age-kelley-curran-taylor-swift-scenes-carrie-coon-1236782522/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gets-surprise-shoutout-183951799.html
-
-## Taylor Swift Choreographer Addresses Pregnancy Rumors
-
-- first seen: 2026-12-22 19:54 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The choreographer for Taylor Swift has publicly commented on the ongoing rumors regarding her potential pregnancy. This statement comes amid speculation from fans and media.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-speaks-pregnancy-185734846.html
-
-## Taylor Swift Wears Festive Outfit at Travis Kelce's Game
-
-- first seen: 2026-12-22 19:54 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift showcased a festive look reminiscent of Mrs. Claus while attending Travis Kelce's pre-Christmas game. Her appearance highlights her support for Kelce during the event.
-- sources:
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74770613/taylor-swift-red-dior-pea-coat-travis-kelce-pre-christmas-game-photos/
