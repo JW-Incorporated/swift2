@@ -77,6 +77,8 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Off unless exactly `true`: adds `money.ads`, the distance to each ad network's gate (docs/specs/2026-12-24-ads.md).
+          ADS_READINESS_ENABLED: ${{ vars.ADS_READINESS_ENABLED }}
         run: |
           mkdir -p .scratch
           timeout 600 node --use-env-proxy scripts/marjorie/growth-data.mjs --out .scratch/growth-data.json || true

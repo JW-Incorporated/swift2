@@ -1,0 +1,71 @@
+{
+  "checkedOn": "2026-12-24",
+  "note": "What each display-ad network asks of a new site, read from the linked pages on checkedOn. Re-read a page before acting on its row: these rules moved three times in 2025 and 2026. Spec: docs/specs/2026-12-24-ads.md.",
+  "networks": [
+    {
+      "id": "adsense",
+      "name": "Google AdSense",
+      "metric": "none",
+      "threshold": 0,
+      "note": "No published traffic minimum. Approval turns on original content and policy, and pays out only once the balance reaches $100.",
+      "source": "https://support.google.com/adsense/answer/9724"
+    },
+    {
+      "id": "journey",
+      "name": "Journey by Mediavine",
+      "metric": "sessions",
+      "threshold": 5000,
+      "note": "Monthly sessions from the US, UK, Canada, Australia, Germany, France or the Netherlands, on a domain at least 4 months old.",
+      "source": "https://help.mediavine.com/what-does-it-take-to-get-approved-by-mediavine"
+    },
+    {
+      "id": "raptive",
+      "name": "Raptive",
+      "metric": "pageviews",
+      "threshold": 25000,
+      "note": "Monthly pageviews, half of them from the US, UK, Canada, Australia or New Zealand while under 100,000.",
+      "source": "https://raptive.com/blog/opening-the-door-to-more-creators-who-meet-raptive-quality-standards/"
+    },
+    {
+      "id": "mediavine",
+      "name": "Mediavine",
+      "metric": "annualAdRevenue",
+      "threshold": 5000,
+      "note": "At least $5,000 of ad revenue a year, so in practice a site graduates into it from Journey.",
+      "source": "https://help.mediavine.com/what-does-it-take-to-get-approved-by-mediavine"
+    },
+    {
+      "id": "ezoic",
+      "name": "Ezoic",
+      "metric": "visitors",
+      "threshold": 250000,
+      "note": "250,000 monthly active users for any publisher that joined after 2026-02-19.",
+      "source": "https://support.ezoic.com/kb/article/getting-started-ezoics-requirements"
+    },
+    {
+      "id": "monumetric",
+      "name": "Monumetric Propel",
+      "metric": "pageviews",
+      "threshold": 10000,
+      "blocked": "WordPress or Blogger sites only; this site is neither.",
+      "note": "10,000 to 80,000 monthly pageviews, half from the US, UK, Canada and Australia, and a $99 set-up fee.",
+      "source": "https://www.monumetric.com/propel-program/"
+    }
+  ],
+  "rpm": {
+    "label": "assumed planning ranges",
+    "unit": "US dollars per 1,000 pageviews",
+    "low": 2,
+    "mid": 6,
+    "high": 12,
+    "basis": "Assumed planning ranges, not a forecast and not a measurement: no network publishes a figure for fan or entertainment sites. Low: AdSense on entertainment and celebrity content, put at 1 to 3 pounds by one publisher's guide. Mid: about $6 per 1,000 sessions reported by one small site in Journey's community forum (read as a search excerpt; the forum page refuses automated reads), and the bottom of Playwire's $5 to $15 per 1,000 sessions for a basic set-up. High: the top of the usual $4 to $12 for general lifestyle sites on a managed network. Entertainment is the weakest vertical in Playwire's own index (21 against 100 for technology).",
+    "sources": [
+      "https://www.lilachbullock.com/how-much-can-bloggers-earn-per-1000-views/",
+      "https://journeymv.zendesk.com/hc/en-us/community/posts/46833866395419-RPM-Significantly-Lower-Than-Expected-Looking-for-Insight",
+      "https://www.playwire.com/entertainment-website-ad-revenue-guide",
+      "https://www.earnifyhub.com/blog/blogging/blog-display-ad-rpm-by-niche-2026",
+      "https://www.playwire.com/blog/publisher-revenue-optimization-by-vertical-how-to-maximize-ad-revenue-in-your-vertical"
+    ]
+  },
+  "payoutThreshold": 100
+}

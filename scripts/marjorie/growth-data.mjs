@@ -21,6 +21,7 @@ import { fetchTraffic } from './lib/growth-traffic.mjs';
 import { fetchAwarenessCounts } from './lib/growth-awareness.mjs';
 import { fetchCampaignVisits } from './lib/growth-campaign-visits.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
+import { ADS_READINESS_SWITCH, adReadiness } from '../business/lib/ad-readiness.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = 'JW-Incorporated/swift2';
@@ -104,12 +105,15 @@ export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), rep
     trafficResult = await fetchTraffic({ token: env.VERCEL_TOKEN, projectId: env.VERCEL_PROJECT_ID || cfg.projectId, teamId: env.VERCEL_TEAM_ID || cfg.teamId, win, fetchImpl });
   }
 
-  return buildGrowthData({
+  const data = buildGrowthData({
     win, series, posted, postMetrics, content, eventStatus, warnings,
     trafficResult, awareness, campaignVisits,
     coverage: timeSensitiveCoverage(intake, posted, win, mergedPRs),
     treeAsks: treeAsksSummary({ treeFiled, marjorieFiledForTree }, win),
   });
+  // Off unless the repo variable is exactly `true`: the distance to each ad network's gate (docs/specs/2026-12-24-ads.md).
+  if (env[ADS_READINESS_SWITCH] === 'true') data.money = { ads: await soft('ads readiness', warnings, () => adReadiness(trafficResult?.traffic), null) };
+  return data;
 }
 
 async function main() {
