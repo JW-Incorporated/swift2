@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Metadata } from 'next';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { OG_IMAGE_SIZE } from '@/lib/longlive/og-card';
 import { BRAND_CARD, SITE_NAME, pageMetadata } from '@/lib/longlive/page-meta';
@@ -32,6 +32,8 @@ interface Route {
   internal?: true;
   /** The picture is a file-based `opengraph-image` beside the page (home, the daily game), which Next adds at render. */
   fileImage?: true;
+  /** Server variables a switched-off page needs to exist at all. */
+  env?: Record<string, string>;
 }
 
 const story = stories().find(isIndexableStory)!;
@@ -62,6 +64,11 @@ const ROUTES: Record<string, Route> = {
     sample: { path: `/story/${storyKey(story)}`, props: { params: Promise.resolve({ slug: storyKey(story) }) } },
   },
   '/support': { load: () => import('./support/page') },
+  // Off (the default) it is a 404 with no metadata of its own; this is the page switched on.
+  '/supporters': {
+    load: () => import('./supporters/page'),
+    env: { SUPPORTER_ENABLED: 'true', SUPPORTER_URL: 'https://ko-fi.com/longlivets' },
+  },
   '/terms': { load: () => import('./terms/page') },
 };
 
@@ -79,6 +86,7 @@ async function layoutParent() {
 }
 
 async function metadataOf(route: Route): Promise<Metadata> {
+  for (const [name, value] of Object.entries(route.env ?? {})) vi.stubEnv(name, value);
   const mod = await route.load();
   if (mod.metadata) return mod.metadata;
   const parent = Promise.resolve(await layoutParent());
@@ -86,6 +94,8 @@ async function metadataOf(route: Route): Promise<Metadata> {
 }
 
 describe('every page states its own address', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it('covers every page.tsx under app/', () => {
     expect(Object.keys(ROUTES).sort()).toEqual(pageRoutesOnDisk(__dirname).sort());
   });
