@@ -27,6 +27,14 @@ so far".
 
 Stories: 67
 
+## Nostalgia Leads to Unexpected CD Revival
+
+- first seen: 2026-12-25 18:01 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A report highlights a surprising resurgence in CD sales, attributed to consumers' nostalgia and their desire to have physical ownership of music. This trend reflects a broader shift in music consumption habits.
+- sources:
+  - [established] The Irish Times — https://www.irishtimes.com/world/us/2026/12/25/unlikely-cd-revival-driven-by-nostalgia-and-desire-to-physically-own-music/
+
 ## Taylor Swift Comments on Travis Kelce's Career Update
 
 - first seen: 2026-12-25 16:01 UTC | category: relationship | importance: 5
@@ -566,11 +574,3 @@ Stories: 67
 - summary: A woman reveals that her husband neglected to respond to a wedding invitation from Taylor Swift, later expressing regret by remarking that attending would have been 'hot'.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-says-her-husband-left-174500013.html
-
-## Choreographer Addresses Pregnancy Rumors Related to Taylor Swift
-
-- first seen: 2026-12-22 17:31 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift's choreographer has publicly responded to recent rumors regarding a pregnancy. This clarification comes amidst speculation linked to the pop star.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/22/taylor-swift-choreographer-addresses-pregnancy-rumors/
