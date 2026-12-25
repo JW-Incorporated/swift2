@@ -1,0 +1,16 @@
+{
+  "_readme": "What the media kit says about us that is not a number, read by scripts/sponsor/lib/media-kit.mjs. Public facts only: this repo is public, so no price, no personal name, no email and no partner terms belong here. A contact line (--contact) and partner terms (--rules) are given when a kit is made and are never committed.",
+  "name": "Long Live",
+  "url": "https://www.longlivets.com",
+  "contactDefault": "https://www.longlivets.com/support",
+  "tagline": "A fan-made, unofficial timeline of Taylor Swift's eras: every story sourced, rumours labelled.",
+  "disclaimer": "Long Live is a fan project. It is not affiliated with, endorsed by or connected to Taylor Swift, TAS Rights Management or her record labels.",
+  "audience": "Devoted Taylor Swift fans who want news they can trust and a way to travel through her eras.",
+  "accounts": {
+    "instagram": { "label": "Instagram", "handle": "@longlivetscom", "url": "https://www.instagram.com/longlivetscom" },
+    "facebook": { "label": "Facebook Page", "handle": null, "url": null },
+    "x": { "label": "X", "handle": "@longlivetscom", "url": "https://x.com/longlivetscom" },
+    "tiktok": { "label": "TikTok", "handle": "@long.live.taylor2", "url": "https://www.tiktok.com/@long.live.taylor2" },
+    "youtube": { "label": "YouTube Shorts", "handle": "@LongLiveFanTimeline", "url": "https://www.youtube.com/@LongLiveFanTimeline" }
+  }
+}
