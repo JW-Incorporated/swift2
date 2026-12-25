@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 67
 
 ## Taylor Swift Comments on Travis Kelce's Career Update
 
@@ -574,19 +574,3 @@ Stories: 69
 - summary: Taylor Swift's choreographer has publicly responded to recent rumors regarding a pregnancy. This clarification comes amidst speculation linked to the pop star.
 - sources:
   - [unverified] TMZ — https://www.tmz.com/2026/12/22/taylor-swift-choreographer-addresses-pregnancy-rumors/
-
-## Kelley Curran Prepares for 'Gilded Age' with Taylor Swift's Music
-
-- first seen: 2026-12-22 16:31 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Actress Kelley Curran was reported to have listened to a Taylor Swift song before her performance against Carrie Coon in 'Gilded Age'. This highlights the influence of Swift's music on various artists.
-- sources:
-  - [established] People — https://people.com/kelley-curran-listens-taylor-swift-get-into-character-gilded-age-exclusive-12402975
-
-## Taylor Swift Selects Aquazzura Shoes to Pair with Prada Dress
-
-- first seen: 2026-12-22 16:31 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift chose a high-shine mule heel from Aquazzura that complements her icy blue Prada birthday dress. The stylish selection enhances her overall look for the occasion.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
