@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 76
+
+## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
+
+- first seen: 2026-12-25 05:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Recent comments during an Amazon Prime NFL broadcast have led to new speculation concerning Travis Kelce and Taylor Swift's possible pregnancy. Fans are reacting to the rumors sparked by the broadcast.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-fans-stunned-amazon-prime-025712033.html
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -638,19 +646,3 @@ Stories: 77
 - summary: A couple's invitation to Taylor Swift's wedding was deleted by one partner, leading to a surprising revelation that caused a strong emotional response. The incident highlights the importance of communication in relationships.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/lifestyle/family-relationships/articles/husband-deleted-invitation-taylor-swift-041601225.html
-
-## Taylor Swift Discussed in Context of Modern Marriage Norms
-
-- first seen: 2026-12-22 04:32 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article from The Daily Wire examines Taylor Swift's actions in relation to contemporary marriage expectations, referring to a notable 'sin' associated with modern relationships.
-- sources:
-  - [unverified] The Daily Wire — https://www.dailywire.com/news/best-of-upstream-taylor-swift-apparently-committed-the-ultimate-modern-marriage-sin
-
-## Taylor Swift Wears Red Pea Coat at Chiefs Game
-
-- first seen: 2026-12-22 04:32 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted wearing a bright red pea coat at a Chiefs game, showcasing her festive spirit. The stylish choice adds to her reputation for fashionable appearances.
-- sources:
-  - [established] People — https://people.com/taylor-swift-gets-into-the-holiday-spirit-in-bright-red-pea-coat-at-chiefs-game-12367366
