@@ -113,13 +113,14 @@ export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), rep
     treeAsks: treeAsksSummary({ treeFiled, marjorieFiledForTree }, win),
   });
   // Off unless SPONSOR_TRACKER_ENABLED is exactly "true"; off, the file is byte for byte what it was (docs/specs/2026-12-24-sponsor.md).
-  if (!sponsorTrackerEnabled(env)) return data;
-  try {
-    return { ...data, sponsor: weeklySponsorSection({ ...readCommitted(root), programs: readPrograms() }) };
-  } catch (err) {
-    warnings.push(`sponsor tracker: ${String(err?.message ?? err).slice(0, 200)}`);
-    return data;
+  if (sponsorTrackerEnabled(env)) {
+    try {
+      data.sponsor = weeklySponsorSection({ ...readCommitted(root), programs: readPrograms() });
+    } catch (err) {
+      warnings.push(`sponsor tracker: ${String(err?.message ?? err).slice(0, 200)}`);
+    }
   }
+  return data;
 }
 
 async function main() {
