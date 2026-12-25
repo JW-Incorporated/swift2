@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 75
 
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
@@ -638,11 +638,3 @@ Stories: 76
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-kansas-city-star-1592484/5084275709917-kelce-taylor-swift-s-reactions-as-mahomes-toss-smacks-travis-in-helmet-go-viral
   - [unverified] The Mary Sue — https://www.themarysue.com/woman-says-her-husband-left-taylor-swifts-wedding-invite-on-read-then-apologized-by-telling-her-it-wouldve-been-hot/
-
-## Invitation to Taylor Swift's Wedding Deleted, Causing Surprise Reaction
-
-- first seen: 2026-12-22 05:42 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A couple's invitation to Taylor Swift's wedding was deleted by one partner, leading to a surprising revelation that caused a strong emotional response. The incident highlights the importance of communication in relationships.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/family-relationships/articles/husband-deleted-invitation-taylor-swift-041601225.html
