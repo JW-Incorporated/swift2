@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 73
 
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
@@ -621,11 +621,3 @@ Stories: 74
 - summary: Taylor Swift was spotted in a baggy red jacket while supporting her husband, Travis, at a recent game. Her stylish appearance drew attention from fans and attendees alike.
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/942364/taylor-swift-turns-heads-in-baggy-red-jacket-as-she-supports-husband-travis-at-game/
-
-## Taylor Swift Faces Ongoing Pregnancy Rumors
-
-- first seen: 2026-12-22 08:26 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift continues to be the subject of pregnancy speculation, as discussed in a recent NPR article. The reasons behind these persistent rumors are explored in depth.
-- sources:
-  - [unverified] NPR — https://www.npr.org/2026/12/22/nx-s1-6078498/mother-era-why-taylor-swift-cant-escape-pregnancy-rumors
