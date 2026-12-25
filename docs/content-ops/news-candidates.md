@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 78
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -661,28 +661,3 @@ Stories: 81
 - summary: Taylor Swift was spotted at an NFL game supporting Travis Kelce, showcasing her fashionable choice of Chiefs red. Her appearance highlights her continued support for the athlete.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438993/taylor-swift-supports-travis-kelce-at-chiefs-vs-patriots-game
-
-## Taylor Swift Seen at Chiefs vs Patriots Game
-
-- first seen: 2026-12-22 02:39 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was recently seen attending the football game between the Chiefs and the Patriots. This sighting drew attention from fans and media alike.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74759745/taylor-swift-chiefs-patriots-game/
-
-## Taylor Swift Seen at Arrowhead Stadium Supporting Travis Kelce
-
-- first seen: 2026-12-22 02:39 UTC | category: sighting | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift made an appearance at Arrowhead Stadium to cheer for her husband, Travis Kelce, during the Chiefs vs. Patriots game. The event gained significant attention as she was spotted during the game's highlights.
-- sources:
-  - [unverified] IMDb — https://www.imdb.com/news/ni66163778/?ref_=nwc_art_perm
-  - [established] People — https://people.com/taylor-swift-cheers-husband-travis-kelce-as-chiefs-play-patriots-12368713
-
-## Taylor Swift Sports Chiefs Red During Monday Night Football Appearance
-
-- first seen: 2026-12-22 02:39 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted wearing Chiefs red during an enthusiastic moment at 'Monday Night Football.' Her appearance drew attention as she showcased team spirit.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/21/sports/taylor-swift-shows-off-her-chiefs-red-in-amped-up-mnf-moment/
