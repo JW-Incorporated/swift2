@@ -22,6 +22,8 @@ import { fetchAwarenessCounts } from './lib/growth-awareness.mjs';
 import { fetchCampaignVisits } from './lib/growth-campaign-visits.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
 import { ADS_READINESS_SWITCH, adReadiness } from '../business/lib/ad-readiness.mjs';
+import { readCommitted, readPrograms } from '../sponsor/lib/read.mjs';
+import { sponsorTrackerEnabled, weeklySponsorSection } from '../sponsor/lib/weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = 'JW-Incorporated/swift2';
@@ -70,7 +72,7 @@ async function soft(label, warnings, fn, fallback) {
   }
 }
 
-export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), repo = REPO, noGh = false, gh = ghRun, fetchContent = fetchContentShipped, fetchAwareness = fetchAwarenessCounts, supabase = undefined, env = process.env, fetchImpl = fetch } = {}) {
+export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), repo = REPO, noGh = false, gh = ghRun, fetchContent = fetchContentShipped, fetchAwareness = fetchAwarenessCounts, supabase = undefined, env = process.env, fetchImpl = fetch, sponsorSection = weeklySponsorSection } = {}) {
   const win = weekWindow(weekEnding, nowMs);
   const warnings = [];
   const series = readJsonTree(path.join(root, 'social', 'metrics')).filter((r) => r?.date && r?.followers);
@@ -113,6 +115,14 @@ export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), rep
   });
   // Off unless the repo variable is exactly `true`: the distance to each ad network's gate (docs/specs/2026-12-24-ads.md).
   if (env[ADS_READINESS_SWITCH] === 'true') data.money = { ads: await soft('ads readiness', warnings, () => adReadiness(trafficResult?.traffic), null) };
+  // Off unless SPONSOR_TRACKER_ENABLED is exactly "true"; off, the file is byte for byte what it was (docs/specs/2026-12-24-sponsor.md).
+  if (sponsorTrackerEnabled(env)) {
+    try {
+      data.sponsor = await sponsorSection({ ...readCommitted(root), programs: readPrograms() });
+    } catch (err) {
+      warnings.push(`sponsor tracker: ${String(err?.message ?? err).slice(0, 200)}`);
+    }
+  }
   return data;
 }
 
