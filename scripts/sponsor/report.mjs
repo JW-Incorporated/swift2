@@ -46,7 +46,8 @@ export function realLocation(target) {
   const rest = [];
   for (;;) {
     try {
-      return path.join(realpathSync(existing), ...rest);
+      // .native also expands Windows 8.3 short names (MO421A~1), which the JS version leaves as they are.
+      return path.join(realpathSync.native(existing), ...rest);
     } catch {
       const parent = path.dirname(existing);
       if (parent === existing) return path.resolve(target);

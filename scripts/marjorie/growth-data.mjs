@@ -118,7 +118,7 @@ export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), rep
   // Off unless SPONSOR_TRACKER_ENABLED is exactly "true"; off, the file is byte for byte what it was (docs/specs/2026-12-24-sponsor.md).
   if (sponsorTrackerEnabled(env)) {
     try {
-      data.sponsor = sponsorSection({ ...readCommitted(root), programs: readPrograms() });
+      data.sponsor = await sponsorSection({ ...readCommitted(root), programs: readPrograms() });
     } catch (err) {
       warnings.push(`sponsor tracker: ${String(err?.message ?? err).slice(0, 200)}`);
     }

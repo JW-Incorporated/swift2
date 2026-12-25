@@ -1,6 +1,7 @@
 // The sponsor command against a checkout on disk, the real one included.
 // Spec: docs/specs/2026-12-24-sponsor.md.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -92,6 +93,18 @@ describe('report.mjs media-kit', () => {
     expect(existsSync(dir)).toBe(false);
     expect(insideCheckout(path.join(root, '..'), root)).toBe(false);
     expect(insideCheckout(`${root}..kit`, root)).toBe(false);
+  });
+
+  it('a Windows 8.3 short name for the checkout does not get a kit past the guard', (ctx) => {
+    if (process.platform !== 'win32') return ctx.skip();
+    const root = checkout(1200);
+    const out = spawnSync('cmd', ['/c', 'dir', '/x', '/ad', path.dirname(root)], { encoding: 'utf8' }).stdout ?? '';
+    const line = out.split(/\r?\n/).find((l) => l.trimEnd().endsWith(` ${path.basename(root)}`) && /\s\S+~\d\s/.test(l));
+    const short = line?.match(/\s(\S+~\d+)\s/)?.[1];
+    if (!short) return ctx.skip(); // 8.3 names are off on this volume
+    const viaShort = path.join(path.dirname(root), short, 'kit');
+    expect(insideCheckout(viaShort, root)).toBe(true);
+    expect(run(['media-kit', '--out-dir', viaShort, '--draft'], root)).toMatchObject({ code: 2 });
   });
 
   it('a link or junction that points into the checkout does not get a kit past the guard', (ctx) => {
