@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 77
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -163,14 +163,6 @@ Stories: 78
 - sources:
   - [unverified] extratv.com — https://extratv.com/2026/12/23/taylor-swift-and-travis-kelce-top-2026-celeb-weddings-who-s-saying-i-do-in-2027/
 
-## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
-
-- first seen: 2026-12-24 00:25 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: After the Chiefs' loss to the Patriots, Taylor Swift surprised the workers at Arrowhead Stadium by handing out $100 bills as cash gifts. This generous act was covered by multiple news outlets including TMZ and E! News.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/23/taylor-swift-gifts-arrowhead-stadium-employees-cash/
-
 ## Chiefs Workers Allegedly Receive Holiday Bonus from Taylor Swift
 
 - first seen: 2026-12-24 00:25 UTC | category: business | importance: 5
@@ -186,6 +178,15 @@ Stories: 78
 - summary: Fans engage in heated discussions regarding Taylor Swift's missing engagement ring, leading to accusations and claims among them. The situation highlights divisive opinions within her fanbase.
 - sources:
   - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977602/taylor-swift-engagement-ring/
+
+## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
+
+- first seen: 2026-12-24 00:25 UTC | category: business | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: After the Chiefs' loss to the Patriots, Taylor Swift surprised the workers at Arrowhead Stadium by handing out $100 bills as cash gifts. This generous act was covered by multiple news outlets including TMZ and E! News.
+- sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66167136/?ref_=ttnw_art_perm
+  - [unverified] TMZ — https://www.tmz.com/2026/12/23/taylor-swift-gifts-arrowhead-stadium-employees-cash/
 
 ## Taylor Swift's Previous Cash Gifts to Workers Revealed
 
@@ -653,11 +654,3 @@ Stories: 78
 - summary: Taylor Swift was spotted wearing a bright red pea coat at a Chiefs game, showcasing her festive spirit. The stylish choice adds to her reputation for fashionable appearances.
 - sources:
   - [established] People — https://people.com/taylor-swift-gets-into-the-holiday-spirit-in-bright-red-pea-coat-at-chiefs-game-12367366
-
-## Taylor Swift Supports Travis Kelce in Chiefs Red at NFL Game
-
-- first seen: 2026-12-22 03:39 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted at an NFL game supporting Travis Kelce, showcasing her fashionable choice of Chiefs red. Her appearance highlights her continued support for the athlete.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438993/taylor-swift-supports-travis-kelce-at-chiefs-vs-patriots-game
