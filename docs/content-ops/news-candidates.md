@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 84
+Stories: 81
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -686,41 +686,3 @@ Stories: 84
 - summary: Taylor Swift was spotted wearing Chiefs red during an enthusiastic moment at 'Monday Night Football.' Her appearance drew attention as she showcased team spirit.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/21/sports/taylor-swift-shows-off-her-chiefs-red-in-amped-up-mnf-moment/
-
-## Taylor Swift Advocates for New Manicure Trend
-
-- first seen: 2026-12-22 01:42 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcases an elegant manicure trend in her latest fashion appearance, encouraging fans to consider alternatives to gel nails. This trend emphasizes a chic and stylish look.
-- sources:
-  - [unverified] Glam — https://www.glam.com/2343950/forget-gel-nails-taylor-swift-loves-burgundy-wine-manicure-trend-instead/
-
-## Taylor Swift Spotted at Chiefs vs Patriots Game
-
-- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen at the Chiefs vs Patriots game, raising questions about her attendance. News outlets have reported on her appearance just hours before the event.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-news-emerges-just-000740248.html
-
-## Taylor Swift's Attendance at Chiefs-Patriots Game Uncertain
-
-- first seen: 2026-12-22 01:42 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 14
-- summary: Reports question whether Taylor Swift will attend the Chiefs-Patriots game, focusing on Travis Kelce's wife's attendance. The latest updates surround the potential sighting of Swift at the event.
-- sources:
-  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/is-taylor-swift-at-chiefs-patriots-game-tonight-latest-on-travis-kelces-wifes-attendance
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-cheers-travis-kelce-chiefs-game-holiday-video-1236411889/
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74735206/taylor-swift-travis-kelce-chiefs-patriots-game-december-2026-photos/
-  - [established] Entertainment Weekly — https://ew.com/taylor-swift-holiday-cheer-rooting-travis-kelce-despite-chiefs-loss-12406379
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-hides-patrick-mahomes-pass-travis-kelce-bounces-tight-end-helmet
-  - [unverified] Heavy.com — https://news.google.com/rss/articles/CBMikwFBVV95cUxNM09JOTJ5NGhZSWJTUC0xaU9Jajl6aDljLTRITl83UVBRQk9wMnBmSkVfREtFS0VuV1JHRlVCOUM0QjcxRVFNbzlGLVl4TGc4Ni03UmVoSUE2YzA1Z3BhQm00VTByOHBVYnFmdVdRVjJXQzdVOTd2U1pMNEVvdVJ4M20weWFjenFTcUJ6QmZyamVEY00?oc=5
-  - [unverified] KMBC — https://www.kmbc.com/article/taylor-swift-chiefs-patriots-monday-night-football-december-2026/74765426
-  - [unverified] New York Post — https://www.aol.com/articles/taylor-swift-makes-controversial-appearance-172236000.html
-  - [unverified] Page Six — https://pagesix.com/2026/12/21/entertainment/taylor-swift-cheers-on-travis-kelce-with-his-mom-as-the-chiefs-take-on-the-patriots/
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-monday-night-chiefs-game-nfl-1235681544/
-  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977461/taylor-swift-travis-kelce-christmas-gifts/
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318667851.html
-  - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-red-hot-052703452.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-stuns-chiefs-red-021155917.html
