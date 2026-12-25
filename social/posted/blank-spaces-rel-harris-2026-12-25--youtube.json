@@ -1,12 +1,6 @@
 {
   "mediaKind": "reel",
   "reelId": "blank-spaces-rel-harris-2026-12-25",
-  "targets": [
-    "instagram",
-    "facebook",
-    "youtube",
-    "tiktok"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-25T20:00:00Z",
   "title": "The song with the fake name",
@@ -96,5 +90,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:335eb29895a3ce65deee37309b5e6b0e70de8ab4581e3afa6fc8d9c155743aee",
     "sig": "hmac-sha256:a3db0d34a727816708c6803eb263111f92d77c2f87744357d97bf1b8c471fae0"
-  }
+  },
+  "platform": "youtube",
+  "postedAt": "2026-12-25T20:46:59.079Z",
+  "platformPostId": "4rbVrTCv1Xg",
+  "url": "https://www.youtube.com/shorts/4rbVrTCv1Xg"
 }
