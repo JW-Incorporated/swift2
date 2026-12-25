@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T11:15:42.626Z",
+      "bodyHash": "sha256:db5c648a2d2d9dd73ed5be07879d7f14a8a61fa365c2fc255111599ae680ecf5",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "Post 3 mentions in passing that Speak Now had no co-writers, but its point is about Dear John being direct. This captio…",
+          "engaging": "The 'she answered the doubters by writing it all herself' story is one fans love to share and feel proud of. Many fans …",
+          "voice": "It's lowercase and warm ('my heart swells') with the white heart emoji, and it sounds proud the way a real fan does. Th…"
+        }
+      },
+      "sig": "dba3d31178c1b0e5eb0cfe366f93cfb4c25ae8ec5dc671c1bb0b0ffb6ee3d197"
+    }
   }
 }
