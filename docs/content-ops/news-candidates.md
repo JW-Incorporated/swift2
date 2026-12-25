@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 86
+Stories: 84
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -724,19 +724,3 @@ Stories: 86
   - [established] USA Today — https://www.usatoday.com/picture-gallery/sports/nfl/chiefs/2026/12/21/taylor-swift-cheers-for-travis-kelce-photos/93341721007/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-red-hot-052703452.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-stuns-chiefs-red-021155917.html
-
-## Taylor Swift Reconnects with Former Close Friend After Years
-
-- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reestablished a friendship with a woman who was previously very close to her after years of distance. This reunification has garnered attention in the media.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/lifestyle/music/2026/12/22/taylor-swift-brings-back-woman-who-was-once-inseparable-from-her-after-years-of-estrangement.html
-
-## Odds for Taylor Swift and Travis Kelce Baby Announcement Revealed
-
-- first seen: 2026-12-22 00:46 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: After claims from an insider about Taylor Swift potentially being pregnant, odds for a baby announcement involving Swift and Travis Kelce have been discussed. The speculation surrounding their relationship continues to attract attention.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-announcement-odds/
