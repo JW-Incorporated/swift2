@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 71
 
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
@@ -605,11 +605,3 @@ Stories: 72
 - summary: Taylor Swift’s Eras Tour choreographer shared thoughts on recent rumors regarding her potential pregnancy, saying, 'Good for her if it is.' The comments come amid ongoing public interest in Swift's personal life.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/good-her-taylor-swift-eras-113033036.html
-
-## Taylor Swift's Christmas Gift Reportedly Stolen at Party
-
-- first seen: 2026-12-22 10:21 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At a holiday party hosted by Brittany Mahomes, it was reported that a Christmas gift intended for Taylor Swift went missing. Details regarding the incident were highlighted in a news piece by The Blast.
-- sources:
-  - [unverified] The Blast — https://theblast.com/903905/taylor-swift-christmas-gift-stolen-brittany-mahomes-party/
