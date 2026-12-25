@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
 
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
@@ -629,12 +629,3 @@ Stories: 75
 - summary: Taylor Swift continues to be the subject of pregnancy speculation, as discussed in a recent NPR article. The reasons behind these persistent rumors are explored in depth.
 - sources:
   - [unverified] NPR — https://www.npr.org/2026/12/22/nx-s1-6078498/mother-era-why-taylor-swift-cant-escape-pregnancy-rumors
-
-## Taylor Swift and Travis Kelce React to Viral Moment During Game
-
-- first seen: 2026-12-22 06:39 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce's reactions to a humorous moment where a toss from Patrick Mahomes hit Kelce in the helmet have gone viral. The incident has attracted attention on social media.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-kansas-city-star-1592484/5084275709917-kelce-taylor-swift-s-reactions-as-mahomes-toss-smacks-travis-in-helmet-go-viral
-  - [unverified] The Mary Sue — https://www.themarysue.com/woman-says-her-husband-left-taylor-swifts-wedding-invite-on-read-then-apologized-by-telling-her-it-wouldve-been-hot/
