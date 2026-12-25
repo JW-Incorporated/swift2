@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 87
+Stories: 86
 
 ## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
 
@@ -740,11 +740,3 @@ Stories: 87
 - summary: After claims from an insider about Taylor Swift potentially being pregnant, odds for a baby announcement involving Swift and Travis Kelce have been discussed. The speculation surrounding their relationship continues to attract attention.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-announcement-odds/
-
-## Taylor Swift Attends Chiefs vs. Patriots Game Featuring Travis Kelce
-
-- first seen: 2026-12-21 23:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance at the Chiefs vs. Patriots game has garnered attention due to her relationship with Travis Kelce. This event highlights the intersection of her career and personal life.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105863/taylor-swift-chiefs-vs-patriots-2026/
