@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 69
+
+## Taylor Swift Comments on Travis Kelce's Career Update
+
+- first seen: 2026-12-25 16:01 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift has reacted to recent news regarding Travis Kelce's career. The update has garnered attention from fans and media alike.
+- sources:
+  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/taylor-swift-reacts-travis-kelce-career-update
 
 ## NFL Broadcast Jokes About Travis and Taylor Baby Rumors
 
@@ -582,35 +590,3 @@ Stories: 72
 - summary: Taylor Swift chose a high-shine mule heel from Aquazzura that complements her icy blue Prada birthday dress. The stylish selection enhances her overall look for the occasion.
 - sources:
   - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
-
-## Discussion Continues on Lockout After 21 Days
-
-- first seen: 2026-12-22 15:37 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The ongoing lockout situation reaches its 21st day, with discussions being highlighted in the latest McCovey Chronicles update.
-- sources:
-  - [unverified] McCovey Chronicles — https://www.mccoveychronicles.com/san-francisco-giants-discussion/113153/mlb-2026-lockout-talk-day-21
-
-## Taylor Swift's Lookalike: Insights on AI from Forbes
-
-- first seen: 2026-12-22 15:37 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Forbes discusses how a lookalike of Taylor Swift is providing insights into artificial intelligence. The article explores the intersection of celebrity culture and technology.
-- sources:
-  - [established] Forbes — https://www.forbes.com/sites/nirbashan/2026/12/22/taylor-swifts-lookalike-can-teach-you-a-lot-about-ai/
-
-## Taylor Swift Attends Chiefs Game, Celebrates Touchdown
-
-- first seen: 2026-12-22 15:37 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made an appearance at a recent Chiefs game, showing excitement after the team scored a touchdown. Her presence at the event drew attention from fans and media alike.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/22/taylor-swift-cheers-on-travis-kelce-at-chiefs-game/
-
-## Taylor Swift Supports Travis Kelce at Chiefs Game in Festive Attire
-
-- first seen: 2026-12-22 15:37 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted at a Chiefs game wearing a matching festive peacoat and lipstick while cheering for her husband, Travis Kelce, during a pre-Christmas match.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-chiefs-game-matching-red-peacoat-lipstick-1239509463/
