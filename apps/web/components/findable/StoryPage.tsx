@@ -8,7 +8,9 @@ import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { eraPath, eraPhrase, skyStarPath, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { momentDay, onThisDayPath } from '@/lib/longlive/on-this-day-paths';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
+import type { StoryShopSlot } from '@/lib/longlive/story-shop';
 import { StoryBody } from './StoryBody';
+import { StoryShop } from './StoryShop';
 import {
   NeighbourLinks,
   Qualifier,
@@ -60,7 +62,14 @@ const storyNeighbour = (item?: ContentItem) =>
     qualifier: confidenceQualifier(item.confidence),
   };
 
-export function StoryPage({ model }: { model: StoryPageModel }) {
+export function StoryPage({
+  model,
+  shop = [],
+}: {
+  model: StoryPageModel;
+  /** The story’s shop slots. Empty while `STORY_SHOP_ENABLED` is off. */
+  shop?: readonly StoryShopSlot[];
+}) {
   const { item, era, covered, related, threads, previous, next } = model;
   const phrase = eraPhrase(era);
   // The story's date has a page of its own when the day is on record (On This Day).
@@ -162,6 +171,8 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
               ))}
             </section>
           )}
+
+          <StoryShop slots={shop} />
 
           <p className="mt-12">
             <Link
