@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 67
+Stories: 64
 
 ## Nostalgia Leads to Unexpected CD Revival
 
@@ -550,27 +550,3 @@ Stories: 67
 - summary: Taylor Swift showcased a festive look reminiscent of Mrs. Claus while attending Travis Kelce's pre-Christmas game. Her appearance highlights her support for Kelce during the event.
 - sources:
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74770613/taylor-swift-red-dior-pea-coat-travis-kelce-pre-christmas-game-photos/
-
-## Taylor Swift's Game Day Look Draws Comparison to Wedding Attire
-
-- first seen: 2026-12-22 18:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent game day outfit has been noted for its resemblance to her wedding attire, highlighting a sweet parallel in style. This observation has garnered attention among fans and fashion enthusiasts alike.
-- sources:
-  - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/sweet-parallel-taylor-swifts-gameday-look-her-wedding-dior
-
-## Choreographer Addresses Taylor Swift Pregnancy Rumor Ahead of Chiefs Game
-
-- first seen: 2026-12-22 18:31 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's choreographer has made comments regarding the recent pregnancy rumors surrounding the singer before the Chiefs game. The statement aims to clarify speculation about her personal life.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-comments-pregnancy-060114595.html
-
-## Husband Leaves Taylor Swift Wedding Invite on Read, Offers Apology
-
-- first seen: 2026-12-22 18:31 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A woman reveals that her husband neglected to respond to a wedding invitation from Taylor Swift, later expressing regret by remarking that attending would have been 'hot'.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-says-her-husband-left-174500013.html
