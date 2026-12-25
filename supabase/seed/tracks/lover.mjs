@@ -30,7 +30,7 @@ const ERA = {
       releaseDate: '2019-08-23',
       writers: ['Taylor Swift', 'Louis Bell', 'Frank Dukes'],
       producers: ['Taylor Swift', 'Louis Bell', 'Frank Dukes'],
-      note: 'The giggling epilogue to reputation — not love, not hate, just indifference, which turns out to be the real revenge.',
+      note: 'The giggling epilogue to reputation — feeling nothing much at all, which turns out to be the real revenge.',
       summary:
         'She opens the pastel album by closing the black-and-white one: the grudges got heavy, so she put them down and forgot the people attached to them.',
       inspiration: null,
@@ -100,7 +100,7 @@ const ERA = {
       singleReleaseDate: '2023-06-20',
       note: 'Co-written with St. Vincent, denied a planned 2020 single run by the pandemic — then screamed nightly on the Eras Tour until it hit No. 1 four years late.',
       summary:
-        'A secret summer romance conducted through garden gates and bad decisions, with the catalog’s most famous bridge-yell about blurting out love. Its 2023 chart-topping resurrection is the great fan-willed correction.',
+        'A secret summer romance conducted on the sly, by way of back entrances and bad decisions, with the catalog’s most famous bridge-yell about blurting out love. Its 2023 chart-topping resurrection is the great fan-willed correction.',
       inspiration:
         'Taylor has not named a subject; the documented story is the fan campaign that forced its single release in 2023.',
       themes: ['secret love', 'desperation under cool', 'delayed victory'],
@@ -172,7 +172,7 @@ const ERA = {
       singleReleaseDate: '2019-08-16',
       note: 'The solo-written title track — a first-dance waltz with its own vows in the bridge, written in one night at a piano.',
       summary:
-        'Domesticity as romance: leaving the Christmas lights up, guest lists, borrowed heartbeats — a love song built to be slow-danced to at weddings indefinitely.',
+        'Domesticity as romance: holiday decorations left up past their season, house rules for friends who stay over, wedding-vow language — a love song built to be slow-danced to at weddings indefinitely.',
       inspiration:
         'Swift has described writing it alone at the piano and knowing immediately it was the album’s center; the bridge is structured as a mock wedding toast.',
       themes: ['commitment', 'domestic magic', 'vows'],
@@ -387,10 +387,10 @@ const ERA = {
       isSingle: true,
       note: 'Track 5, released early precisely because fans knew what that slot means — one synth pulse, no chorus, all confession.',
       summary:
-        'She has been the hunter and the target, and now wonders who could stay through both. The absence of a drop is the point: nothing resolves, including her.',
+        'She has been the hunter and the target, and now wonders whether anyone would stick around for both. The absence of a drop is the point: nothing resolves, including her.',
       inspiration:
         'Swift acknowledged the track-5 tradition around this release — the first time the fan observation became official canon.',
-      themes: ['self-doubt', 'attachment anxiety', 'who could ever leave or stay'],
+      themes: ['self-doubt', 'attachment anxiety', 'fear of being left'],
       easterEggs:
         'Its early promo release is the moment the track-5 vulnerability tradition went from fan theory to confirmed convention.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Archer_(song)',
@@ -458,13 +458,13 @@ const ERA = {
       ],
       dossier: {
         whyItMatters: [
-          "A Jack Antonoff-produced funk-pop strut and fan-favorite Lover deep cut, built on what Swift called 'quiet confidence' — a partner sure of himself without arrogance. Its 'Sixteenth Avenue' line is a confirmed nod to Nashville, giving a flirty groove a hometown-songwriting anchor.",
+          "A Jack Antonoff-produced funk-pop strut and fan-favorite Lover deep cut, built on what Swift called 'quiet confidence' — a partner sure of himself without arrogance. Its street-name line is a confirmed nod to Nashville, giving a flirty groove a hometown-songwriting anchor.",
           "As an album cut it entered the Billboard Hot 100 at No. 51 (chart dated September 7, 2019), part of Lover's record week when all 18 tracks charted the Hot 100 at once. It carries no verifiable standalone RIAA certification. Long assumed a never-played deep cut, it finally debuted live as an Eras Tour surprise song in 2023.",
         ],
         meaning: {
           confirmed: [
             "Written and produced by Swift and Jack Antonoff, recorded at Electric Lady Studios (New York) and Conway Recording Studios (Los Angeles) with the album's core team — recording engineer Laura Sisk, mixed by Serban Ghenea. At the album's release-party interview Swift described the song as playing with the idea of 'quiet confidence.'",
-            "The 'Sixteenth Avenue' lyric is a confirmed reference to Nashville's Music Row (16th Avenue South, 'Songwriters' Row'): Swift said she named the real street where she used to write songs — 'so if you're wondering if I just picked a random number, I didn't.' A '16th Avenue' street sign even teased in the 'You Need to Calm Down' video ahead of the album.",
+            "The street-name lyric is a confirmed reference to Nashville's Music Row (16th Avenue South, 'Songwriters' Row'): Swift said she named the real street where she used to write songs — 'so if you're wondering if I just picked a random number, I didn't.' A '16th Avenue' street sign even teased in the 'You Need to Calm Down' video ahead of the album.",
             "Its Antonoff-sibling kinship is documented rather than inferred: 'I Think He Knows,' 'Paper Rings' and 'London Boy' share the same writer/producer (Swift with Jack Antonoff) and the same Electric Lady/Conway sessions, so the production DNA across Lover's giddy pop half is a fact even where the songs' shared subject is not. (One correction to a common grouping: 'The Man' is a Joel Little co-write, not an Antonoff cut, so it is a thematic cousin here but not a production sibling.)",
           ],
           fanTheories: [
@@ -529,7 +529,7 @@ const ERA = {
       releaseDate: '2019-08-23',
       writers: ['Taylor Swift', 'Joel Little'],
       producers: ['Taylor Swift', 'Joel Little'],
-      note: 'High-school Americana as national allegory — the homecoming-queen imagery reads as political disillusionment in a letterman jacket.',
+      note: 'High-school Americana as national allegory — its pep-rally imagery reads as political disillusionment in a letterman jacket.',
       summary:
         'A dance at a school where the scoreboard is rigged: Taylor told Rolling Stone she wrote it a couple of months after the midterm elections, using a traditional American high school as the metaphorical place for politics.',
       inspiration:
@@ -942,7 +942,7 @@ const ERA = {
       writers: ['Taylor Swift', 'Joel Little'],
       producers: ['Taylor Swift', 'Joel Little'],
       singleReleaseDate: '2019-06-14',
-      note: 'The Pride-month single that told trolls and picketers alike to take several seats — with a video ending in a real petition for the Equality Act.',
+      note: 'The Pride-month single that told trolls and picketers alike to sit down and be quiet — with a video ending in a real petition for the Equality Act.',
       summary:
         'Three verses of de-escalation: internet haters, anti-LGBTQ protesters, and women pitted against each other all get the same advice. The celebrity-packed video closed with a documented policy ask.',
       inspiration:
@@ -1115,7 +1115,7 @@ const ERA = {
       writers: ['Taylor Swift', 'Joel Little', 'Brendon Urie'],
       producers: ['Taylor Swift', 'Joel Little'],
       singleReleaseDate: '2019-04-26',
-      note: 'The technicolor lead single with Brendon Urie, announced by a literal butterfly mural — and the spelling-is-fun line that was quietly deleted from the album cut.',
+      note: 'The technicolor lead single with Brendon Urie, announced by a literal butterfly mural — and the spoken aside about spelling that was quietly deleted from the album cut.',
       summary:
         'Self-celebration as a duet: two dramatic people pitching their own irreplaceability. Its pastel-explosion video announced the era’s palette flip from reputation’s black.',
       inspiration:
@@ -1152,14 +1152,14 @@ const ERA = {
       releaseDate: '2019-08-23',
       writers: ['Taylor Swift'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The solo-written closer that was almost the album title — she once thought love was burning red, and revises her own catalog in a single line.',
+      note: 'The solo-written closer that was almost the album title — she takes back the color she once assigned to love, and revises her own catalog in a single line.',
       summary:
-        'The era-closing thesis: real love is not golden drama or red intensity but ordinary daylight. Ends with a spoken vow to be defined by what she loves, not what she hates — the line the whole album walks toward.',
+        'The era-closing thesis: real love is not golden drama or red intensity but ordinary daylight. Ends with a spoken vow to let her affections, not her grievances, say who she is — the line the whole album walks toward.',
       inspiration:
         'Taylor told Rolling Stone that Daylight almost became the title track and that she had referred to the album as Daylight for a while before choosing Lover; she has described the song as a response to the reputation era, which she likened to a very long night of storms.',
       themes: ['revised definitions of love', 'peace', 'self-definition'],
       easterEggs:
-        'The burning-red correction is a direct, deliberate callback to the Red title track — her catalog editing itself in real time.',
+        'The color correction is a direct, deliberate callback to the Red title track — her catalog editing itself in real time.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Daylight_(Taylor_Swift_song)',
       sources: [
         {
@@ -1196,7 +1196,7 @@ const ERA = {
           confirmed: [
             "Asked by Rolling Stone why the song was not the title track, Swift agreed it 'almost was', and said she thought the name was a little too sentimental and 'way too on-the-nose.'",
             "She said she chose Lover because it was a more interesting title, 'a more accurate theme' in her head, and 'more elastic as a concept.'",
-            "Asked about the lyric on crossing lines unforgiven, she told Rolling Stone it is something that bothers her, looking back: that no matter what you screw things up, and that some people who were in your life are not anymore, with nothing you can do to fix it."
+            "Asked about the lyric on her own unforgiven mistakes, she told Rolling Stone it is something that bothers her, looking back: that no matter what you screw things up, and that some people who were in your life are not anymore, with nothing you can do to fix it."
           ],
           supported: [
             "Vulture's contrast between the dark mood of reputation and the daybreak of Lover is a critic's framing of where the album sits in her catalog."

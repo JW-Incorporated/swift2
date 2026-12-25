@@ -57,6 +57,11 @@ const ROUTES: Record<string, Route> = {
   '/privacy': { load: () => import('./privacy/page') },
   '/settings/notifications': { load: () => import('./settings/notifications/page') },
   '/sky': { load: () => import('./sky/page') },
+  '/song/[slug]': {
+    load: () => import('./song/[slug]/page'),
+    sample: { path: '/song/mean', props: { params: Promise.resolve({ slug: 'mean' }) } },
+  },
+  '/songs': { load: () => import('./songs/page') },
   '/story/[slug]': {
     load: () => import('./story/[slug]/page'),
     sample: { path: `/story/${storyKey(story)}`, props: { params: Promise.resolve({ slug: storyKey(story) }) } },

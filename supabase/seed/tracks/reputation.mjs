@@ -56,7 +56,7 @@ const TRACKS = [
             "Swift stated at her iHeartRadio reputation album release party that the song's central 'partner in crime' imagery is about the thrill of finding a romantic match who feels like your equal — comparing it to the excitement of deciding to 'rob banks together', and noted that this crime-and-heist theme recurs elsewhere on the record in different forms."
           ],
           supported: [
-            "Wikipedia's sourced composition summary and multiple outlets describe the lyrics as using criminal and heist imagery — including a bank robbery, holding someone 'for ransom,' and going into hiding together — as metaphors for intense new romantic attraction and desire to escape public scrutiny.",
+            "Wikipedia's sourced composition summary and multiple outlets describe the lyrics as using criminal and heist imagery — including a bank robbery, a kidnapping for money, and going into hiding together — as metaphors for intense new romantic attraction and desire to escape public scrutiny.",
             "Several publications, including Songfacts, note the lyric describing her love interest as 'younger than my exes' who nonetheless 'acts like such a man' aligns with her new relationship at the time, though Taylor has not named the subject and this guide doesn't name anyone; additional numeric and visual cues in the music video (including birth-year references) are widely cited by press as reinforcing this reading.",
             "Music critics, as summarized on Wikipedia, generally praised the track's anthemic production and considered it a stronger single than 'Look What You Made Me Do,' while some reviews found its sound generic or too aligned with contemporary trap-pop trends of the period.",
             "The Joseph Kahn-directed music video, which depicts a cloaked human Swift battling a robotic double, has been widely interpreted by critics and fans as a visual metaphor for the tension between Swift's authentic self and her public, media-constructed persona during the reputation era."
@@ -101,9 +101,9 @@ const TRACKS = [
       writers: ['Taylor Swift', 'Max Martin', 'Shellback', 'Ed Sheeran', 'Future'],
       producers: ['Max Martin', 'Shellback', 'Ilya'],
       singleReleaseDate: '2017-11-14',
-      note: 'The three-hander with Ed Sheeran and Future — reputations preceding everyone involved, and wanting to be someone’s ending anyway.',
+      note: 'The three-hander with Ed Sheeran and Future — three stars whose public images arrive before they do, each asking for something lasting anyway.',
       summary:
-        'Three narrators with big reputations ask for the same thing: to be judged by who they are up close, not by the highlight reel of their misses.',
+        'Three narrators with outsized public images ask for the same thing: to be judged by who they are up close, not by the highlight reel of their misses.',
       inspiration: null,
       themes: ['reputation versus reality', 'commitment', 'baggage'],
       sourceUrl: 'https://en.wikipedia.org/wiki/End_Game_(song)',
@@ -210,7 +210,7 @@ const TRACKS = [
             "Vulture's review heard the song as going full 'Maneater', part of Swift's long-awaited heel turn. Billboard's review called the song's dubstep breakdown one of the album's blemishes. Both are critics' judgments rather than statements of intent."
           ],
           fanTheories: [
-            "Some fans read the song's 'narcissist' verses as aimed at particular people from the 2016 feuds. None of the sources cited here has Swift confirming a target, and this guide names no one."
+            "Some fans read the song's verses about self-absorbed men as aimed at particular people from the 2016 feuds. None of the sources cited here has Swift confirming a target, and this guide names no one."
           ]
         },
         live: [
@@ -229,7 +229,7 @@ const TRACKS = [
           {
             relatedId: "song:dress",
             label: "Dress",
-            why: "The New Yorker discussed the two in the same passage, describing Swift on the record as a 'baby hedonist' who buys a dress so her lover can take it off."
+            why: "The New Yorker discussed the two in the same passage, describing Swift on the record as a 'baby hedonist' who dresses with the undressing in mind."
           },
           {
             relatedId: "song:getaway-car",
@@ -279,7 +279,7 @@ const TRACKS = [
       producers: ['Max Martin', 'Shellback'],
       note: 'The gospel-stomp about love as a drug she is happy to be convicted for — reborn years later as a live and streaming favorite.',
       summary:
-        'She pleads guilty with a choir behind her: love made her crazy, the addiction metaphors pile up, and the courtroom framing turns worship and vice into the same thing.',
+        'She pleads guilty with a choir behind her: the romance is what unhinged her, the addiction metaphors pile up, and the courtroom framing turns worship and vice into the same thing.',
       inspiration: null,
       themes: ['love as intoxication', 'devotion', 'guilty as charged'],
       sourceUrl: "https://en.wikipedia.org/wiki/Don't_Blame_Me_(Taylor_Swift_song)",
@@ -302,9 +302,9 @@ const TRACKS = [
       writers: ['Taylor Swift', 'Max Martin', 'Shellback'],
       producers: ['Max Martin', 'Shellback'],
       singleReleaseDate: '2018-03-12',
-      note: 'Track 5, on schedule: the vocoder confession that her reputation has never been worse — so the person who likes her anyway must actually mean it.',
+      note: 'Track 5, on schedule: the vocoder confession that her public standing is at its lowest — so the person who likes her anyway must actually mean it.',
       summary:
-        'The album’s soft center: starting something real while assuming the worst about your own name, and asking, twice a line, whether it is too soon to say what she is feeling.',
+        'The album’s soft center: starting something real while assuming the worst about your own name, and checking, over and over, whether she is saying too much too early.',
       inspiration:
         'Swift has framed reputation overall as the story of finding something real amid the wreckage — this is the song fans and critics agree carries that thesis.',
       themes: ['vulnerability', 'reputation as filter', 'is it okay to want this'],
@@ -319,7 +319,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "Delicate is reputation's emotional thesis in miniature: after an album of armor, it is the confession that her name has never been worse — so someone who likes her anyway must actually mean it. Critics and fans treat it as the record's soft center, the counter-argument to its revenge singles.",
+          "Delicate is reputation's emotional thesis in miniature: after an album of armor, it is the confession that her public standing is at its lowest — so someone who likes her anyway must actually mean it. Critics and fans treat it as the record's soft center, the counter-argument to its revenge singles.",
           "It also proved the album's most durable hit. Sent to radio in March 2018, it logged 35 weeks on the Hot 100 — the longest run of any reputation single — and topped three Billboard airplay charts, quietly reframing the era from spectacle to staying power long after the louder singles faded.",
         ],
         meaning: {
@@ -384,9 +384,9 @@ const TRACKS = [
       ],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       singleReleaseDate: '2017-08-24',
-      note: 'The comeback single that killed the old Taylor on the phone — built on an interpolation of I’m Too Sexy, with a video that is one long Easter-egg museum.',
+      note: 'The comeback single that declared her former self dead in a spoken aside — built on an interpolation of I’m Too Sexy, with a video that is one long Easter-egg museum.',
       summary:
-        'A revenge overture aimed at everyone who wrote her 2016 obituary: the tilted stage, the list of names, the declaration that the old versions of her cannot come to the phone. The Right Said Fred interpolation is why their names sit in the credits.',
+        'A revenge overture aimed at everyone who wrote her 2016 obituary: a rigged game, a running tally of grudges, and the announcement that her earlier selves are no longer available. The Right Said Fred interpolation is why their names sit in the credits.',
       inspiration:
         'Taylor let the imagery speak rather than naming a target; the snake motif reclaimed the emoji flood documented that summer.',
       themes: ['revenge', 'death of the old self', 'narrative reclamation'],
@@ -655,7 +655,7 @@ const TRACKS = [
       producers: ['Max Martin', 'Shellback'],
       note: 'A song structured so each section sounds like a later stage of a relationship deepening — a design Taylor described herself at the reputation release party.',
       summary:
-        'From liking her own company, to a new person breaking the cynicism, to full fanfare: the structure itself dramatizes commitment deepening. Luxury-brand boys lose to the one with the American smile.',
+        'From liking her own company, to a new person breaking the cynicism, to full fanfare: the structure itself dramatizes commitment deepening. Suitors with status symbols lose to the one who needs none.',
       inspiration: null,
       themes: ['stages of falling in love', 'substance over flash', 'contentment'],
       sourceUrl: 'https://en.wikipedia.org/wiki/King_of_My_Heart',
@@ -741,7 +741,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'A slow, hushed love song about desire that Taylor named as one of the "true story" moments of reputation — and called a love song about deep and tender feelings despite its pickup-line hook.',
       summary:
-        'Friendship burning past its container: the golden-tattoo imagery and the bought-it-so-you-could-take-it-off thesis said what the earlier albums only implied.',
+        'Friendship burning past its container: its imagery of a permanent mark and its plainly stated reason for the outfit said what the earlier albums only implied.',
       inspiration: null,
       themes: ['desire', 'friends to lovers', 'grown-up candor'],
       sourceUrl: 'https://en.wikipedia.org/wiki/Dress_(Taylor_Swift_song)',
@@ -971,7 +971,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The piano closer that drops every mask on the album at once — she does not want the party, she wants the person holding the trash bag the morning after.',
       summary:
-        'Love measured by who stays to clean up: glitter on the floor, candle wax, a ride home from the hospital someday. After twelve tracks of armor, the thesis lands barefoot in a kitchen.',
+        'Love measured by who stays to clean up: the debris of a party, a ride home from the hospital someday. After twelve tracks of armor, the thesis lands in a quiet house the morning after.',
       inspiration:
         'Swift premiered it in a living-room session and pushed it to country radio — a deliberate callback to her roots at the end of her most synthetic record.',
       themes: ['staying', 'ordinary devotion', 'the morning after'],
@@ -986,7 +986,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "New Year's Day is the album's barefoot thesis: after twelve tracks of armor, the closer measures love by who stays to clean up — glitter on the floor, candle wax — choosing the morning-after over the midnight kiss.",
+          "New Year's Day is the album's barefoot thesis: after twelve tracks of armor, the closer measures love by who stays to clean up the debris of the party — choosing the morning-after over the midnight kiss.",
           "It doubled as the album's country-radio single, a deliberate nod back to where Swift started, closing her most synthetic record on a stripped Swift/Antonoff piano ballad.",
         ],
         meaning: {

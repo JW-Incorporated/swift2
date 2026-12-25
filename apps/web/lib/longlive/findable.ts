@@ -9,9 +9,17 @@ import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
 import { DAILY_GAME_PATH } from './daily-game';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
-import { BLANK_SPACES_PATH, SKY_PATH, eraPath, eraPhrase, storyPath } from './findable-paths';
+import {
+  BLANK_SPACES_PATH,
+  SKY_PATH,
+  SONGS_PATH,
+  eraPath,
+  eraPhrase,
+  storyPath,
+} from './findable-paths';
 import { onThisDayIndexablePaths } from './on-this-day';
 import { clampOnWord, resolveShareTarget } from './share-target';
+import { indexableSongPaths } from './song';
 import {
   coverOf,
   isIndexableStory,
@@ -31,6 +39,7 @@ import './vault-wiring';
 export {
   BLANK_SPACES_PATH,
   SKY_PATH,
+  SONGS_PATH,
   eraExperiencePath,
   eraPath,
   eraPhrase,
@@ -38,6 +47,8 @@ export {
   skyEraPath,
   skyStarPath,
   skyThreadPath,
+  songExperiencePath,
+  songPath,
   storyPath,
   threadPath,
 } from './findable-paths';
@@ -156,9 +167,10 @@ export interface FindableEntry {
 /**
  * Every indexable page this module owns, in sitemap order: the eras, the
  * Blank Spaces timeline, the Sky, On This Day (its hub and each date page above its
- * floor, docs/specs/2026-12-23-on-this-day.md §6), the daily game, then every story above the §4.1 floor. An era carries
- * the newest day one of its stories went live; a story with no `publishedOn`
- * and the timeline carry no date.
+ * floor, docs/specs/2026-12-23-on-this-day.md §6), the daily game, the song list and each song page above its floor
+ * (docs/specs/2026-12-24-growth.md §6), then every story above the §4.1 floor. An era carries
+ * the newest day one of its stories went live; a story with no `publishedOn`,
+ * the timeline and the song pages carry no date.
  */
 export function findableEntries(): FindableEntry[] {
   return [
@@ -167,6 +179,8 @@ export function findableEntries(): FindableEntry[] {
     { path: SKY_PATH },
     ...onThisDayIndexablePaths().map((path) => ({ path })),
     { path: DAILY_GAME_PATH },
+    { path: SONGS_PATH },
+    ...indexableSongPaths().map((path) => ({ path })),
     ...stories()
       .filter(isIndexableStory)
       .map((item) => ({ path: storyPath(storyKey(item)), lastModified: item.publishedOn })),

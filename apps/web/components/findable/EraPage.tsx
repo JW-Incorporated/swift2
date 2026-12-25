@@ -9,6 +9,7 @@ import {
   eraPhrase,
   indefiniteArticle,
   skyEraPath,
+  songPath,
   storyPath,
   type EraPageModel,
 } from '@/lib/longlive/findable';
@@ -175,7 +176,17 @@ export function EraPage({ model }: { model: EraPageModel }) {
                         {track.trackNumber ?? index + 1}
                       </span>
                       <span>
-                        <span className="block font-semibold leading-snug">{track.title}</span>
+                        {track.slug ? (
+                          <Link
+                            href={songPath(track.slug)}
+                            prefetch={false}
+                            className={`-my-0.5 inline-block py-0.5 font-semibold leading-snug ${textLink}`}
+                          >
+                            {track.title}
+                          </Link>
+                        ) : (
+                          <span className="block font-semibold leading-snug">{track.title}</span>
+                        )}
                         <span className="mt-1 block text-sm leading-relaxed text-[color:var(--era-ink-soft)]">
                           {track.note}
                         </span>

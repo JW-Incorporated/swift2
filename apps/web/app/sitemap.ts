@@ -20,6 +20,8 @@ import '@/lib/longlive/vault-wiring';
 //   never listed.
 // - `/daily`, the daily game (docs/specs/2026-12-23-daily-game.md), also from
 //   `findableEntries()`.
+// - `/songs` and `/song/<slug>` for each song page above its floor
+//   (docs/specs/2026-12-24-growth.md §6), also from `findableEntries()`.
 // - `/on-this-day` and each `/on-this-day/<month>-<day>` above its indexing
 //   floor (docs/specs/2026-12-23-on-this-day.md §6), from the same list.
 // - `/desk`, `/support`, and the legal pages once counsel has approved them

@@ -105,7 +105,7 @@ const TRACKS = [
     isSingle: true,
     note: 'Written years earlier and resurrected by fan demand — live bootlegs made Swifties campaign it onto the album.',
     summary:
-      'Attraction as weather: a green-eyed someone she knows is a bad idea, and the rain-soaked kiss she wants anyway.',
+      'Attraction as weather: a green-eyed someone she knows she should avoid, and the rain-soaked kiss she wants anyway.',
     inspiration:
       'An early composition Swift performed live in 2007; fan enthusiasm for the bootleg is the documented reason it was reworked for Speak Now.',
     themes: ['electric attraction', 'bad ideas', 'fan-powered history'],
@@ -224,9 +224,9 @@ const TRACKS = [
     releaseDate: '2010-10-25',
     writers: ['Taylor Swift'],
     producers: ['Taylor Swift', 'Nathan Chapman'],
-    note: 'The title track: a rom-com heist where she crashes the wedding of a boy marrying the wrong girl — and named the whole album’s say-it-now philosophy.',
+    note: 'The title track: a rom-com heist where she crashes the wedding of a boy about to marry someone else — and named the whole album’s say-it-now philosophy.',
     summary:
-      'A comic fantasy of interrupting a wedding at the speak-now-or-forever-hold-your-peace moment; the album title came from the idea of saying what you feel before the door closes.',
+      'A comic fantasy of interrupting a wedding at the moment the officiant invites objections; the album title came from the idea of saying what you feel before the door closes.',
     inspiration:
       'The scenario is a comic wedding-crashing fantasy; the album’s say-it-now philosophy takes its name from the song.',
     themes: ['speaking up', 'romantic comedy', 'seizing the moment'],
@@ -290,9 +290,9 @@ const TRACKS = [
     releaseDate: '2010-10-25',
     writers: ['Taylor Swift'],
     producers: ['Taylor Swift', 'Nathan Chapman'],
-    note: 'The 6-minute blues-burn track 5 — an open letter to someone who played games with a young woman, and one of the most dissected songs she has ever written.',
+    note: 'The 6-minute blues-burn track 5 — an open letter to someone who manipulated a young woman, and one of the most dissected songs she has ever written.',
     summary:
-      'A young woman looks back at a manipulative relationship and reclaims the story: she should have known, but he definitely did.',
+      'A young woman looks back at a manipulative relationship and reclaims the story: she faults herself for not seeing it, but he certainly saw it.',
     inspiration:
       'Taylor has never named the song’s subject. Before the 2023 re-record, she asked fans to be kind and not to harass anyone connected to the song.',
     themes: ['age-gap power imbalance', 'manipulation', 'reclaiming the narrative'],
@@ -319,7 +319,7 @@ const TRACKS = [
         ],
         supported: [
           'Critics praised its emotional force while some contemporaries flinched at the accusatory framing; retrospective assessments rank it among her best writing, and the extended guitar language was universally heard as a stylistic tell aimed at its rumored subject.',
-          "The song's power move is the reclamation arc: it opens in self-blame — she should have known — and methodically shifts the verdict to the older party who certainly did.",
+          "The song's power move is the reclamation arc: it opens in self-blame and methodically shifts the verdict to the older party who certainly did.",
         ],
         fanTheories: [
           'Fans widely attribute the song to a much older ex, building the case from the title, the blues-guitar styling, and the 2009-2010 timeline; Taylor never named him, this guide doesn’t name anyone, and the attribution remains unconfirmed by Taylor, whose 2023 plea for gentleness is the closest she has come to acknowledging the discourse at all.',
@@ -365,7 +365,7 @@ const TRACKS = [
     isSingle: true,
     note: 'The banjo clapback at a critic who said she ruined her career — it won two Grammys, which settled the argument.',
     summary:
-      'Aimed at a bully with a platform: someday she will be big enough that the cheap shots cannot reach, and he will still be mean.',
+      'Aimed at a bully with a platform: one day her success will put her beyond the range of his cheap shots, and his character will not have improved.',
     inspiration:
       'Often read as being about a critic who savaged her after a rough 2010 Grammys vocal; the song does not name him. It won Best Country Song and Best Country Solo Performance at the 2012 Grammys.',
     themes: ['bullying', 'resilience', 'success as the answer'],
@@ -377,7 +377,7 @@ const TRACKS = [
     dossier: {
       whyItMatters: [
         "Mean is the banjo-driven answer to the worst stretch of press Taylor had yet weathered: the pile-on over her vocals after rocky 2009-2010 awards-show performances. She said she wrote it about critics who go past critique into attacking everything about a person — and instead of hiding the wound, she set it to bluegrass stomp and released it to country radio on March 7, 2011 as the album's third single. It reached No. 11 on the Hot 100, No. 2 on Hot Country Songs, and went triple platinum.",
-        'Then came the ending she could not have scripted. At the 54th Grammy Awards on February 12, 2012, Mean won Best Country Song and Best Country Solo Performance, and she performed it on the telecast with the lyric about someday pointedly updated to singing it at the Grammys — earning a standing ovation. Her acceptance line said the quiet part out loud: there is no feeling like writing a song about someone who is mean to you and then winning a Grammy for it.',
+        'Then came the ending she could not have scripted. At the 54th Grammy Awards on February 12, 2012, Mean won Best Country Song and Best Country Solo Performance, and she performed it on the telecast with the lyric about her future pointedly updated to name the Grammys stage itself — earning a standing ovation. Her acceptance line said the quiet part out loud: there is no feeling like writing a song about someone who is mean to you and then winning a Grammy for it.',
       ],
       meaning: {
         confirmed: [
@@ -401,7 +401,7 @@ const TRACKS = [
         {
           relatedId: 'song:long-live',
           label: 'Long Live',
-          why: 'Mean predicts a someday big enough that the cheap shots cannot reach; Long Live is what that someday sounded like from the inside.',
+          why: 'Mean predicts a future out of range of the cheap shots; Long Live is what that future sounded like from the inside.',
         },
       ],
       sources: [
@@ -449,7 +449,7 @@ const TRACKS = [
       meaning: {
         confirmed: [
           'Taylor wrote it alone and produced it with Nathan Chapman; it was released as a single in April 2011 (US pop radio April 19) and peaked at No. 41 on the Hot 100.',
-          "She confirmed the inspiration: encountering an ex-boyfriend seated rows away at an awards show, feeling unable to speak, and telling her mother afterward that she had felt alone in a crowded room — a line that became the song's emotional center.",
+          "She confirmed the inspiration: encountering an ex-boyfriend seated rows away at an awards show, feeling unable to speak, and telling her mother afterward that she had felt utterly isolated with people all around her — a feeling that became the song's emotional center.",
         ],
         supported: [
           'Critics praised the specific, relatable lyric detail and the radio-ready energy, while some heard the pop-punk production as evidence the country boundary was already dissolving a full album before Red.',
@@ -562,7 +562,7 @@ const TRACKS = [
     producers: ['Taylor Swift', 'Nathan Chapman'],
     note: 'One dazzling first meeting, replayed all night — more than a decade later it became a viral wedding-and-TikTok standard and an Eras Tour showstopper.',
     summary:
-      'The afterglow of meeting someone wonderstruck-level interesting, and the spiraling hope that he is not going home to somebody else.',
+      'The afterglow of meeting someone wonderstruck-level interesting, and the spiraling hope that he is not already spoken for.',
     inspiration:
       'Often read as written after a first meeting that left her wonderstruck, and her Wonderstruck fragrance took its name from the lyric.',
     themes: ['first meetings', 'infatuation', 'what-ifs'],
@@ -589,7 +589,7 @@ const TRACKS = [
         ],
         supported: [
           "Critics singled out the soaring production and the layered vocal coda as the album's most cinematic stretch, and the song's late-blooming streaming life — a TikTok-driven resurgence in October-November 2021 — turned a deep cut into one of the catalog's most-streamed Speak Now tracks.",
-          "The song's engine is uncertainty rather than romance: one dazzling evening spent entirely in the subjunctive, spiraling on whether the feeling was mutual and whether someone else was waiting at his home.",
+          "The song's engine is uncertainty rather than romance: one dazzling evening spent entirely in the subjunctive, spiraling on whether the feeling was mutual and whether he was already spoken for.",
         ],
         fanTheories: [
           "Fans have built an identification of the musician from the liner-note cipher and the wonderstruck e-mail detail, but Taylor has never said his name and this guide doesn't name anyone, so it formally remains a fan reading.",
@@ -912,7 +912,7 @@ const TRACKS = [
     releaseDate: '2010-10-25',
     writers: ['Taylor Swift'],
     producers: ['Taylor Swift', 'Nathan Chapman'],
-    note: 'Her love letter to the band and the fans — the kings-and-queens victory lap that closes the standard album and still closes hearts at tours.',
+    note: 'Her love letter to the band and the fans — the royal-imagery victory lap that closes the standard album and still closes hearts at tours.',
     summary:
       'A toast to everyone who built the improbable early run with her: if it all ends tomorrow, remember how it felt to hold the crown together.',
     inspiration:
@@ -930,7 +930,7 @@ const TRACKS = [
     dossier: {
       whyItMatters: [
         'Long Live closes the standard album with the first love song Taylor ever wrote to her own team. She has described it as being about her band, her producer, and the fans — everyone who built the improbable early run brick by brick — written like flipping through a photo album of award shows, stadium crowds, and hands in the air. On the Speak Now World Tour it was the nightly last song before the encore, a victory lap performed while the victory was still happening, and it returned to arenas through later tours and the Eras era after the 2023 re-recording.',
-        'It also traveled farther than any other Speak Now deep cut. A bilingual version with Brazilian star Paula Fernandes, released as a digital single in Brazil on January 3, 2012, reached No. 5 on the Brasil Hot 100 Airplay chart and was certified quadruple diamond there — a kings-and-queens anthem crowned in a second language. The crown-and-kingdom imagery became durable fan shorthand for the whole bond between Taylor and her audience, the kind of song communities end up naming things after.',
+        'It also traveled farther than any other Speak Now deep cut. A bilingual version with Brazilian star Paula Fernandes, released as a digital single in Brazil on January 3, 2012, reached No. 5 on the Brasil Hot 100 Airplay chart and was certified quadruple diamond there — a coronation anthem crowned in a second language. The crown-and-kingdom imagery became durable fan shorthand for the whole bond between Taylor and her audience, the kind of song communities end up naming things after.',
       ],
       meaning: {
         confirmed: [
@@ -954,7 +954,7 @@ const TRACKS = [
         {
           relatedId: 'song:mean',
           label: 'Mean',
-          why: 'Cause and payoff: Mean promises a someday too big for the bullies to reach, Long Live throws the party when someday arrives.',
+          why: 'Cause and payoff: Mean promises a future beyond the bullies’ reach, Long Live throws the party when that future arrives.',
         },
       ],
       sources: [
@@ -981,7 +981,7 @@ const TRACKS = [
     isSingle: true,
     note: 'The deluxe cut that earned a single release anyway — a shrug at everyone who disapproves, because the relationship belongs to exactly two people.',
     summary:
-      'Defending an unglamorous, gossiped-about love: let people talk; what they think they see was never theirs to grade.',
+      'Defending an unglamorous, gossiped-about love: let people talk; what they think they see is no one else’s to judge.',
     inspiration: null,
     themes: ['us against the world', 'privacy', 'contentment'],
     sourceUrl: 'https://en.wikipedia.org/wiki/Ours_(song)',
@@ -1024,7 +1024,7 @@ const TRACKS = [
     producers: ['Taylor Swift', 'Nathan Chapman'],
     note: 'A deluxe track about watching an impressive man fly off to his important life — and quietly hoping to be the one he comes back to.',
     summary:
-      'Hero worship with a bruise in it: he is dazzling and busy saving the world, and she is doing the un-dazzling work of waiting.',
+      'Hero worship with a bruise in it: he is dazzling and always off on some heroic errand, and she is doing the un-dazzling work of waiting.',
     inspiration:
       'Taylor has not named a subject; she has only said it began with the thought that a man leaving the room looked like a superhero departure.',
     themes: ['admiration', 'waiting', 'unequal orbits'],
@@ -1085,7 +1085,7 @@ const TRACKS = [
         {
           who: 'Taylor Swift',
           context: 'Announcing the track list on social media, June 2023, as quoted by Pitchfork',
-          note: 'She said she recorded the album when she was 32 and still growing up, and could not wait to unveil it on July 7.',
+          note: 'She said she recorded the album at 32, with growing up still under way, and could not wait to unveil it on July 7.',
         },
       ],
       sources: [
@@ -1249,9 +1249,9 @@ const TRACKS = [
     writers: ['Taylor Swift'],
     producers: ['Taylor Swift', 'Jack Antonoff'],
     isFromTheVault: true,
-    note: 'A duet with Paramore’s Hayley Williams about fearing the fall from grace — written in the Speak Now era, its dread of a turning public an eerie pre-echo of the 2016 pile-on.',
+    note: 'A duet with Paramore’s Hayley Williams about dreading a loss of public favor — written in the Speak Now era, its dread of a turning public an eerie pre-echo of the 2016 pile-on.',
     summary:
-      'A ruler watches the kingdom turn: cheers becoming jeers, and the terror of disappointing everyone who once chanted your name. A piano-driven emo/indie-folk ballad produced by Swift with Jack Antonoff (mixed by Serban Ghenea, mastered by Randy Merrill), it was one of the release’s most-discussed vault cuts — debuting at No. 31 on the Billboard Hot 100 and No. 30 on the Global 200 the week Speak Now (Taylor’s Version) put all its songs on the chart (July 2023). Fans read it as Long Live’s shadow twin (a fan reading, not one Swift has confirmed).',
+      'A ruler watches the kingdom turn: cheers becoming jeers, and the terror of disappointing everyone who once cheered for you. A piano-driven emo/indie-folk ballad produced by Swift with Jack Antonoff (mixed by Serban Ghenea, mastered by Randy Merrill), it was one of the release’s most-discussed vault cuts — debuting at No. 31 on the Billboard Hot 100 and No. 30 on the Global 200 the week Speak Now (Taylor’s Version) put all its songs on the chart (July 2023). Fans read it as Long Live’s shadow twin (a fan reading, not one Swift has confirmed).',
     inspiration:
       'Written in the Speak Now era about fame anxiety and recorded fourteen years later with Hayley Williams. Swift, announcing the vault track, credited Williams as an influence on her Speak Now songwriting — the basis she gave for choosing her as the duet partner; Williams told Coup de Main she was grateful for a song she felt “portrayed an experience that both she and Swift went through.” (The corpus previously called them “friends since their teens,” which no source supports — corrected here.) When in the era it was written, and why it was cut from the 2010 album, are not documented in Swift’s own statements.',
     themes: ['fame anxiety', 'fall from grace', 'public disappointment'],

@@ -108,7 +108,7 @@ const _debut = {
       isSingle: true,
       note: 'The bratty banjo kiss-off — a high-school ex gets his photo torched. A softened lyric on later edits became an early lesson in Taylor-lyric archaeology.',
       summary:
-        'A scorched-earth breakup romp: petty, funny, and fully aware of it, burning every reminder of a boy who never let her drive his truck.',
+        'A scorched-earth breakup romp: petty, funny, and fully aware of it, burning every reminder of a boy who was precious about his pickup.',
       inspiration:
         'Swift described it as being about a self-absorbed high-school ex — the anger phase of a teenage breakup, played for laughs.',
       themes: ['teenage anger', 'revenge as comedy', 'moving on'],
@@ -278,7 +278,7 @@ const _debut = {
       summary:
         'A wide-eyed mission statement: alone in a new town, unsure of the path, but certain there is one and determined to walk it.',
       inspiration:
-        'Swift has said it captures how she felt as a new arrival in Nashville, still trying to figure out where she fit.',
+        'Swift has said it captures how she felt as a new arrival in Nashville who had not yet found her footing.',
       themes: ['ambition', 'self-discovery', 'small fish, big pond'],
       sourceUrl: 'https://en.wikipedia.org/wiki/A_Place_in_This_World',
       sources: [
@@ -561,7 +561,7 @@ const _debut = {
       isSingle: true,
       note: 'Written for her ninth-grade talent show, saved from the scrap pile by classmates who kept singing it — then it made her the youngest solo writer of a country No. 1.',
       summary:
-        'A couple with no official song decides everything already is one: screen doors, late calls, and sneaking back in slow.',
+        'A couple with no official song decides everything already is one: the everyday sounds of a teenage courtship, kept quiet from the parents.',
       inspiration:
         'Swift wrote it alone for a high-school talent show; classmates remembering the hook months later convinced her it belonged on the album.',
       themes: ['young love', 'everyday romance', 'making your own soundtrack'],

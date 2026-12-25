@@ -167,7 +167,7 @@ const ERA = {
             "Chart facts: No. 3 on the Hot 100 (Billboard's list of all 20 Midnights debuts ranks it behind “Anti-Hero” and “Lavender Haze”) and No. 4 on the Global 200. Swift performed it ten times as an Eras Tour surprise song - four standalone piano performances (East Rutherford, May 26, 2023; Inglewood, Aug. 3, 2023; Mexico City, Aug. 27, 2023; Paris, May 11, 2024) and six piano mashups.",
           ],
           supported: [
-            "The lyric reminisces about a former lover Swift's narrator used to dance with in New York; the refrain assigns shades of red to moments of the romance and uses maroon for what remains. Several commentators, per the song's Wikipedia article, read the image of rusting telephone wires as a long-distance relationship that fell apart for lack of communication - a reading of the imagery, not a statement from Swift.",
+            "The lyric reminisces about a former lover from the narrator's New York days; the refrain assigns shades of red to moments of the romance and uses maroon for what remains. Several commentators, per the song's Wikipedia article, read the image of rusting telephone wires as a long-distance relationship that fell apart for lack of communication - a reading of the imagery, not a statement from Swift.",
             "Sheffield, in Rolling Stone's ranking of Swift's songs (No. 25), calls it a New York romance where the heartache feared in “Cornelia Street” comes true, leaving her haunted by a love that was burning red. Other critics connected it to Red (Slate's Carl Wilson called it a “more melancholy and experienced version” of that album's themes, per Wikipedia).",
             "The sound is built on an EBow guitar note that sustains and slowly oscillates, thick reverb, layered vocals and trap-style drums. The Guardian's Alexis Petridis heard shoegaze in the guitar and called the song “superb”; The New York Times' Jon Caramanica, by contrast, found the vocals stacked “to the point of suffocation,” and Pitchfork's Quinn Moreland heard the production as “oddly impersonal, bordering on numb” (all as summarized by Wikipedia).",
           ],
@@ -242,7 +242,7 @@ const ERA = {
       singleReleaseDate: '2022-10-24',
       note: 'The lead single she called a guided tour of everything she hates about herself — it anchored the record week when she claimed all Hot 100 top ten spots at once.',
       summary:
-        'Insecurity given a monster-movie budget: sleepless self-loathing, a daydreamed daughter-in-law murder trial, and the it-is-me chorus that became a global catchphrase within days.',
+        'Insecurity given a monster-movie budget: sleepless self-loathing, a daydreamed daughter-in-law murder trial, and the self-accusing chorus that became a global catchphrase within days.',
       inspiration:
         'Taylor introduced it in a confessional Instagram video as one of her favorite songs she has written, saying she had not delved this far into her insecurities before.',
       themes: ['self-loathing', 'anxiety at 3 a.m.', 'being your own problem'],
@@ -431,7 +431,7 @@ const ERA = {
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'Track 5, on tradition — a whole autobiography in one crescendo, whose friendship-bracelet line singlehandedly created the Eras Tour’s defining ritual.',
       summary:
-        'From hometown crushes to industry disillusionment to hard-won self-reliance: the loneliness of self-madeness, resolved by the instruction to make the bracelets and face the fear. Fans took the bracelet line literally, by the millions.',
+        'From hometown crushes to industry disillusionment to hard-won self-reliance: the loneliness of self-madeness, resolved by the instruction to make something by hand, share it and face the fear. Fans took the bracelet line literally, by the millions.',
       inspiration:
         'The friendship-bracelet exchange phenomenon at the Eras Tour is the documented cultural output — a lyric that manufactured a real-world tradition.',
       themes: ['self-reliance', 'growing up in the machine', 'seizing the moment'],
@@ -449,7 +449,7 @@ const ERA = {
       dossier: {
         whyItMatters: [
           "The fifth-track confessional of Midnights, which critics singled out as a highlight and a fan favorite. Per its Wikipedia entry it opened at No. 8 on the Hot 100 in the week she became the first artist to hold the entire top 10, peaked at No. 7 on the Billboard Global 200, and reached No. 6 on the Canadian Hot 100. Variety's Chris Willman put it at No. 49 on his ranking of her 50 best songs.",
-          "Its second life came on stage. According to Wikipedia, the 'friendship bracelets' lyric prompted Eras Tour concertgoers to make bracelets spelling out song titles and other phrases; the song itself was a surprise song on several dates and in the concert film."
+          "Its second life came on stage. According to Wikipedia, the lyric about handmade bracelets prompted Eras Tour concertgoers to make bracelets spelling out song titles and other phrases; the song itself was a surprise song on several dates and in the concert film."
         ],
         meaning: {
           confirmed: [
@@ -458,7 +458,7 @@ const ERA = {
           ],
           supported: [
             "Reviewers have widely heard it as a memoir of her rise: unrequited teenage love, writing alone in her room, the realization that 'my dreams aren't rare,' and a closing turn to hope. Time's Shannon Carlin tied the early verses to the unrequited-love theme of 'You Belong with Me' and 'Hey Stephen'; Atwood Magazine's Nic Nichols noted shared themes with 'Fifteen' (all per Wikipedia).",
-            "The Guardian's Alexis Petridis read the 'blood-soaked gown' as evoking the 1976 horror film Carrie (per Wikipedia)."
+            "The Guardian's Alexis Petridis read the image of a ruined, bloodied dress as evoking the 1976 horror film Carrie (per Wikipedia)."
           ]
         },
         live: [
@@ -620,7 +620,7 @@ const ERA = {
       releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'Opens by sampling her own Out of the Woods — then interrogates an ex about one unresolved kiss in a crowded room.',
+      note: 'Opens by sampling her own Out of the Woods — then interrogates an ex about one unresolved kiss with a party looking on.',
       summary:
         'A cross-examination disguised as a pop song: did it mean what she thinks it meant, does he regret the crowd, the timing, the girl he settled for. The self-sample makes the 1989 connection explicit.',
       inspiration: null,
@@ -642,7 +642,7 @@ const ERA = {
       releaseDate: '2022-10-21',
       writers: ['Taylor Swift'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The album’s lone solo write — revenge served through paperwork: she dresses for vengeance and helps a wronged wife collect the evidence.',
+      note: 'The album’s lone solo write — revenge served through paperwork: she puts on her sharpest look with payback in mind and helps a wronged wife collect the evidence.',
       summary:
         'Noir minimalism about ruining a bad man lawfully: no keys scratched, just documents forwarded and a widow-to-be empowered. Fans hunt for real-world targets; Swift has named none.',
       inspiration: null,
@@ -866,7 +866,7 @@ const ERA = {
       releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The weightless one — falling in love again mid-heartbreak and being terrified of the elevator drop.',
+      note: 'The weightless one — a new romance arriving mid-heartbreak and being terrified of the elevator drop.',
       summary:
         'Breath held in an emotional stairwell: she talks herself through panic as new feelings arrive faster than the old damage healed. Antonoff’s production floats for two-thirds on dense synths and almost no percussion before a beat suddenly drops in, her vocal pitched down near the end. It debuted at No. 14 on the Hot 100 the week Swift became the first artist to hold the chart’s entire top 10 (dated Nov. 5, 2022) and reached No. 12 on the Global 200; critics filed it as a quiet grower — Rolling Stone’s Rob Sheffield called it a “stealth classic,” while a handful — Spin, The Times, and NPR’s Ann Powers — found its pitched, processed vocals dated. Long a fan favorite left off the setlist, it finally arrived as a standalone piano surprise song in Buenos Aires (Nov. 9, 2023), then returned — always on piano — as second-surprise-song mashups: with “this is me trying” in Gelsenkirchen (July 18, 2024), where she fused both hooks into “I just wanted you to know I’m falling in love again,” and with “State of Grace” in Toronto (Nov. 21, 2024). All three of its live outings were on piano.',
       inspiration:
@@ -927,7 +927,7 @@ const ERA = {
       dossier: {
         whyItMatters: [
           "Labyrinth is the Midnights track critics say sneaks up on you. Rolling Stone's Rob Sheffield wrote that he barely noticed it for the first few listens, then it “knocked me sideways,” and described it as the album's loveliest melody over dazzling synth sparkles and a hushed vocal. He placed it in the “head-spinning” run of “Vigilante Shit,” “Bejeweled” and “Labyrinth” that he called the heart of Midnights, and elsewhere labeled it a “stealth classic.”",
-          "It is also one of the album's most minimal songs lyrically: a woman talking herself through the vertigo of falling in love again so soon after heartbreak, with the sparse arrangement carrying the feeling. Its afterlife on the Eras Tour is part of its story - it stayed out of the show until it became the piano surprise song when the tour resumed in Buenos Aires in November 2023, then returned twice more in mashups.",
+          "It is also one of the album's most minimal songs lyrically: a woman talking herself through the vertigo of a new romance so soon after heartbreak, with the sparse arrangement carrying the feeling. Its afterlife on the Eras Tour is part of its story - it stayed out of the show until it became the piano surprise song when the tour resumed in Buenos Aires in November 2023, then returned twice more in mashups.",
         ],
         meaning: {
           confirmed: [
@@ -1016,7 +1016,7 @@ const ERA = {
       singleReleaseDate: '2023-05-01',
       note: 'The gloating victory-lap single — and the wink that reignited the fandom’s beloved lost-Karma-album conspiracy from 2016.',
       summary:
-        'Cosmic justice as her personal pet: karma is a cat, a boyfriend, a breeze — and her enemies’ pending invoice. The Ice Spice remix and Eras Tour placement kept it everywhere through 2023.',
+        'Cosmic justice: she pictures it as a pet, a partner and a pleasant wind at her back — and as her enemies’ pending invoice. The Ice Spice remix and Eras Tour placement kept it everywhere through 2023.',
       inspiration:
         'The title fed the documented fan theory that a Karma album was scrapped in 2016 when reputation happened — a theory Swift has toyed with but never confirmed.',
       themes: ['comeuppance', 'serenity as revenge', 'winning long-term'],
@@ -1045,13 +1045,13 @@ const ERA = {
           supported: [
             "Critics including Rolling Stone's CT Jones read the song as a thesis statement for the Midnights era, with the line 'I'm still here' interpreted as a pointed rebuke to those who wished for Swift's professional or public downfall.",
             "The lyrics are widely understood by critics as revisiting the intense media scrutiny Swift faced around 2016, reframing that period as something she ultimately outlasted rather than was wounded by.",
-            "Music writers have noted a thematic echo between 'Karma' and Evermore's 'Long Story Short,' where Swift similarly counsels letting rivals defeat themselves rather than seeking active revenge."
+            "Music writers have noted a thematic echo between 'Karma' and Evermore's 'Long Story Short,' where Swift similarly counsels letting rivals bring about their own downfall rather than seeking active revenge."
           ]
         },
         connections: [
           { relatedId: "song:anti-hero", label: "Anti-Hero", why: "Both are centerpiece Midnights tracks processing self-image, but where 'Anti-Hero' wallows in insecurity, 'Karma' answers it with hard-won confidence." },
           { relatedId: "song:vigilante-shit", label: "Vigilante Shit", why: "Both songs on Midnights explore revenge fantasies against rivals, though 'Karma' frames retribution as cosmic justice rather than personal action." },
-          { relatedId: "song:long-story-short", label: "Long Story Short", why: "Critics have drawn a direct lyrical parallel between the two songs' shared idea that enemies will 'defeat themselves' without Swift needing to intervene." },
+          { relatedId: "song:long-story-short", label: "Long Story Short", why: "Critics have drawn a direct lyrical parallel between the two songs' shared idea that enemies will bring about their own downfall without Swift needing to intervene." },
           { relatedId: "song:mastermind", label: "Mastermind", why: "Both close out Midnights' emotional arc with Swift owning her calculated resilience and reputation as a strategist rather than a victim." }
         ],
         sources: [
@@ -1106,7 +1106,7 @@ const ERA = {
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The closer that confesses to the fandom’s oldest suspicion: yes, she plans everything — the meet-cute included.',
       summary:
-        'A love that looked like fate was actually chess: she scattered the dominoes on purpose and he knew, and stayed anyway. Doubling as a wink at her Easter-egg empire — being cryptic and Machiavellian was always the brand.',
+        'A love that looked like fate was actually chess: she scattered the dominoes on purpose and he knew, and stayed anyway. Doubling as a wink at her Easter-egg empire — scheming in riddles was always the brand.',
       inspiration:
         'Swift has repeatedly and publicly embraced strategic planning and clue-dropping as her creative signature; the song makes that persona the love story.',
       themes: ['scheming as love language', 'being fully seen', 'the plan behind the magic'],
@@ -1251,7 +1251,7 @@ const ERA = {
           {
             relatedId: "song:wouldve-couldve-shouldve",
             label: "Would've, Could've, Should've",
-            why: "Two 3am songs where an old wound reopens: The Great War re-fights a battle the couple barely survived, Would've, Could've, Should've re-litigates a relationship from nineteen that still won't close decades on."
+            why: "Two 3am songs where an old wound reopens: The Great War re-fights a battle the couple barely survived, Would've, Could've, Should've re-litigates a relationship from nineteen that has not healed years later."
           }
         ],
         sources: [
@@ -1322,7 +1322,7 @@ const ERA = {
       releaseDate: '2022-10-21',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The 3am bonus about being so in love the room becomes another city — privacy as the actual romance.',
+      note: 'The 3am bonus about a romance so absorbing the room becomes another city — privacy as the actual romance.',
       summary:
         'No trip involved: two people draw the blinds, ignore the gossip cycle, and pretend the bedroom is Paris — escapism as a couple’s inside joke. Swift never explained the song on the record, so that bedroom-as-Paris reading is critic-and-fan interpretation, not a confirmed statement. Musically it is one of the brighter, more retro cuts among the moodier 3am material, written and produced with Jack Antonoff in the album’s minimalist synth-pop palette. It debuted at No. 32 on the Hot 100 (dated Nov. 5, 2022), one of the lower-charting 3am bonus tracks in the week the standard album swept the top 10. PopMatters called it “a solid pop output more in line with earlier Swift albums” that “would seem like a step back had it been included in the more mature, darker Midnights.” Fittingly, its live debut came in Paris: an acoustic guitar surprise song at Paris La Défense Arena on May 9, 2024 — the tour’s first show after The Tortured Poets Department — and three nights later, on May 12, she laced elements of “Paris” into a piano rendition of “Begin Again” at the same venue. Its only official visual is a lyric video; no music video was made.',
       inspiration: null,
