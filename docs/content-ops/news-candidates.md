@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 64
+Stories: 66
+
+## Exploring Swiftmas: The Holiday Phenomenon Sparked by Taylor Swift's Emoji
+
+- first seen: 2026-12-25 19:17 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The article discusses ‘Swiftmas’, a holiday trend that began with an emoji from Taylor Swift. It examines how this phenomenon has evolved and the cultural impact it has had.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/entertainment/what-is-swiftmas-the-christmas-phenomenon-that-started-with-a-single-emoji-from-taylor-swift
+
+## Taylor Swift's Influence Appears on Caitlin Clark's Nike Shoe
+
+- first seen: 2026-12-25 19:17 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A detail inspired by Taylor Swift can be found on Caitlin Clark's upcoming Nike shoe. This collaboration highlights Swift's growing presence in the fashion and sports world.
+- sources:
+  - [unverified] Lyndy's Sports Annuals — https://lindyssports.com/wnba/nike-caitlin-1-friendship-bracelet-release-date-taylor-swift
 
 ## Nostalgia Leads to Unexpected CD Revival
 
