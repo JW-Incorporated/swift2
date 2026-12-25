@@ -1,0 +1,38 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-24794717",
+  "media": [
+    "/social/library/photos/wikimedia-24794717.jpg"
+  ],
+  "mediaCredit": "Eva Rinaldi (CC BY-SA 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_(6820740076).jpg",
+  "altText": [
+    "Taylor Swift whipping her hair so it hides her face, leaning on an ornate bronze balcony railing with a microphone in one hand, in a red sequined dress with words written down her arm, on the Speak Now World Tour in Sydney, March 2012."
+  ],
+  "photoEra": "speak-now",
+  "scheduledAt": "2026-12-26T22:00:00Z",
+  "campaign": "timeline:love-story:single-2010:2026-12-26",
+  "body": "i get chills remembering how she answered the whispers: she wrote every song on standard Speak Now herself, all fourteen!!\n\nshe was 18 to 20, collecting ideas on the Fearless Tour, and it's still her only album with no co-writer 🎤\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=timeline",
+  "why": "Dec 26 Blank Spaces timeline beat, chapter single-2010 (2010-02-01 to 2010-10-01, supabase/seed/lenses/single-periods.mjs: 'Wrote all of Speak Now solo, a deliberate statement of authorship after whispers that others wrote her hits'). Facts from the Vault moment speak-now-the-only-album-taylor-swift-has-ever-written-entirely-alone (supabase/seed/content/speak-now.mjs, source Wikipedia: Speak Now): all 14 standard-edition tracks credited to Taylor alone, ideas gathered during the Fearless Tour, the only album in her catalog with no co-writer (the deluxe bonus If This Was a Movie is the one co-write, hence 'standard edition'); written between 18 and 20 is from the Speak Now era record's own snippet ('fourteen tracks written alone between 18 and 20'). Subject is the writing only, no second person, per the calendar. Photo: beats[].photo, viewed via fetch-photo (Taylor on the Speak Now tour balcony, Sydney 2012); credit dropped on X for length, carried on IG. Timeline item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Executes the single-2010 chapter exactly: the feeling of answering doubters by doing the work alone, then the one sourced fact, all fourteen standard tracks written by her. A real Speak Now tour photo sits under it and the link goes to the Blank Spaces lens.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
