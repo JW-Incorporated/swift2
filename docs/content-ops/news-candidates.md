@@ -25,15 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
-
-## Swifties Criticize Matt Friend's Joke About Swift and Kelce's Pregnancy
-
-- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift fans are reacting negatively to comedian Matt Friend's joke regarding Taylor Swift and Travis Kelce's reported pregnancy during a Prime Video Christmas segment. The comments have sparked discussions among the Swifties about the appropriateness of the humor.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/super-weird-swifties-slam-matt-131548248.html
+Stories: 72
 
 ## NFL Broadcast Jokes About Travis and Taylor Baby Rumors
 
@@ -42,6 +34,15 @@ Stories: 73
 - summary: A recent NFL broadcast reportedly made an inappropriate joke regarding baby rumors related to Taylor Swift and Travis Kelce, leaving fans surprised and disappointed. The remark has been criticized by Swifties as 'gross and pathetic.'
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/sport/nfl/article-16393769/taylor-swift-travis-kelce-baby-rumor-nfl-joke.html
+
+## Swifties Criticize Matt Friend's Joke About Swift and Kelce's Pregnancy
+
+- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift fans are reacting negatively to comedian Matt Friend's joke regarding Taylor Swift and Travis Kelce's reported pregnancy during a Prime Video Christmas segment. The comments have sparked discussions among the Swifties about the appropriateness of the humor.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/travis-kelce-christmas-outfit-referenced-taylor-swift-wood-12352460
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/super-weird-swifties-slam-matt-131548248.html
 
 ## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
 
@@ -613,11 +614,3 @@ Stories: 73
 - summary: Taylor Swift was spotted at a Chiefs game wearing a matching festive peacoat and lipstick while cheering for her husband, Travis Kelce, during a pre-Christmas match.
 - sources:
   - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-chiefs-game-matching-red-peacoat-lipstick-1239509463/
-
-## Taylor Swift Wears Special Winter Outfit Connected to Her Wedding
-
-- first seen: 2026-12-22 14:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: InStyle reports on Taylor Swift's latest winter fashion choice, which has a special connection to her wedding with Travis Kelce.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-chiefs-game-red-dior-peacoat-12405898
