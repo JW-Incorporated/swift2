@@ -1,0 +1,135 @@
+{
+  "_readme": "What each creator program and sponsor tier asks for, read by scripts/sponsor/lib/tracker.mjs. Numbers were checked on `checkedOn`; platforms change them, so re-check a program's `source` before anyone applies. `sourceKind` says how good the source is: official (the platform's own page) or secondary (press and guides, because the platform's page could not be read by a script). A requirement marked `ceilingOnly` is measured by a larger number than the one asked for, so it can show the bar is not met but never that it is met or close. Spec: docs/specs/2026-12-24-sponsor.md.",
+  "checkedOn": "2026-12-24",
+  "kitFloor": {
+    "metric": "followers.largest",
+    "target": 1000,
+    "why": "Below the floor a kit is written only as a draft."
+  },
+  "programs": [
+    {
+      "id": "youtube-early",
+      "platform": "youtube",
+      "name": "YouTube Partner Program, early tier",
+      "pays": "Unlocks fan funding, Creator Partnerships and Shopping, not ad revenue.",
+      "sourceKind": "official",
+      "source": "https://support.google.com/youtube/answer/12843009",
+      "requirements": [
+        { "metric": "followers.youtube", "label": "subscribers", "target": 500 },
+        { "metric": "views90d.youtube", "label": "Shorts views in 90 days", "target": 3000000 }
+      ],
+      "blockers": [
+        "Uploads made through an unaudited API project stay private (docs/social/youtube.md); a private Short earns no qualified views.",
+        "The other path, 3,000 watch hours in a year, needs long videos."
+      ]
+    },
+    {
+      "id": "youtube-ads",
+      "platform": "youtube",
+      "name": "YouTube Partner Program, ad revenue",
+      "pays": "Unlocks a share of Shorts ad revenue.",
+      "sourceKind": "official",
+      "source": "https://support.google.com/youtube/answer/12843009",
+      "requirements": [
+        { "metric": "followers.youtube", "label": "subscribers", "target": 1000 },
+        { "metric": "views90d.youtube", "label": "Shorts views in 90 days", "target": 20000000 }
+      ],
+      "blockers": [
+        "20 million is the bar for anyone applying from 2027-02-01; it is 10 million until 2027-01-31.",
+        "YouTube reviews the whole channel against its monetization policies (https://support.google.com/youtube/answer/1311392). Check the current wording before applying."
+      ]
+    },
+    {
+      "id": "tiktok-creator-rewards",
+      "platform": "tiktok",
+      "name": "TikTok Creator Rewards Program",
+      "pays": "Pays per 1,000 qualified views.",
+      "sourceKind": "secondary",
+      "source": "https://buffer.com/resources/tiktok-creativity-program/",
+      "requirements": [
+        { "metric": "followers.tiktok", "label": "followers", "target": 10000 },
+        { "metric": "views30d.tiktok", "label": "video views in 30 days", "target": 100000 }
+      ],
+      "blockers": [
+        "Only original videos of one minute or longer qualify.",
+        "Needs a personal account of an adult in a supported country, in good standing."
+      ]
+    },
+    {
+      "id": "x-original-content-rewards",
+      "platform": "x",
+      "name": "X Original Content Rewards",
+      "pays": "Pays a share based on impressions from Premium users.",
+      "sourceKind": "secondary",
+      "source": "https://techcrunch.com/2026/08/08/x-replaces-misaligned-revenue-sharing-program-with-original-content-rewards/",
+      "requirements": [
+        { "metric": "followers.x", "label": "verified followers (we only count all followers, which is the ceiling)", "target": 500, "ceilingOnly": true },
+        { "metric": "impressions90d.x", "label": "Home timeline impressions from verified users in 90 days", "target": 500000 }
+      ],
+      "blockers": [
+        "Needs a paid X Premium plan, which is a spend only the owner can approve.",
+        "Posts built on other people's material must add original value to count. The older Creator Revenue Sharing closed on 2026-09-07."
+      ]
+    },
+    {
+      "id": "instagram-subscriptions",
+      "platform": "instagram",
+      "name": "Instagram Subscriptions",
+      "pays": "Followers pay a monthly price the account sets.",
+      "sourceKind": "secondary",
+      "source": "https://contentstudio.io/blog/instagram-subscriptions",
+      "requirements": [
+        { "metric": "followers.instagram", "label": "followers", "target": 10000 }
+      ],
+      "blockers": []
+    },
+    {
+      "id": "instagram-bonuses",
+      "platform": "instagram",
+      "name": "Instagram bonuses",
+      "pays": "Paid by Meta to accounts it picks.",
+      "sourceKind": "secondary",
+      "source": "https://influencermarketinghub.com/instagram-subscriptions-gifts/",
+      "inviteOnly": true,
+      "requirements": [],
+      "blockers": ["By Meta's invitation only; there is no number to reach."]
+    },
+    {
+      "id": "facebook-content-monetization",
+      "platform": "facebook",
+      "name": "Facebook Content Monetization",
+      "pays": "Paid by Meta for reels, stories, photo and text posts.",
+      "sourceKind": "official",
+      "source": "https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/",
+      "inviteOnly": true,
+      "requirements": [],
+      "blockers": [
+        "By invitation only. The Page's Professional Dashboard has a form to express interest (Monetization, then Content Monetization); Meta publishes no follower number."
+      ]
+    },
+    {
+      "id": "brand-deals-nano",
+      "platform": "any",
+      "name": "Brand deals, smallest tier",
+      "pays": "The smallest audience tier that published price guides list.",
+      "sourceKind": "secondary",
+      "source": "https://blog.hootsuite.com/influencer-pricing/",
+      "requirements": [
+        { "metric": "followers.largest", "label": "followers on our largest account", "target": 1000 }
+      ],
+      "blockers": ["A paid post is the owner's decision; nothing here sends or accepts one."]
+    },
+    {
+      "id": "brand-deals-micro",
+      "platform": "any",
+      "name": "Brand deals, second tier",
+      "pays": "The second audience tier that published price guides list.",
+      "sourceKind": "secondary",
+      "source": "https://later.com/blog/influencer-pricing/",
+      "requirements": [
+        { "metric": "followers.largest", "label": "followers on our largest account", "target": 10000 }
+      ],
+      "blockers": ["A paid post is the owner's decision; nothing here sends or accepts one."]
+    }
+  ]
+}
