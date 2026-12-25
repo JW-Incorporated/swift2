@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 72
 
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
@@ -613,11 +613,3 @@ Stories: 73
 - summary: At a holiday party hosted by Brittany Mahomes, it was reported that a Christmas gift intended for Taylor Swift went missing. Details regarding the incident were highlighted in a news piece by The Blast.
 - sources:
   - [unverified] The Blast — https://theblast.com/903905/taylor-swift-christmas-gift-stolen-brittany-mahomes-party/
-
-## Taylor Swift Wears Baggy Red Jacket at Husband's Game
-
-- first seen: 2026-12-22 09:22 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in a baggy red jacket while supporting her husband, Travis, at a recent game. Her stylish appearance drew attention from fans and attendees alike.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/942364/taylor-swift-turns-heads-in-baggy-red-jacket-as-she-supports-husband-travis-at-game/
