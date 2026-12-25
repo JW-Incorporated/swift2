@@ -36,6 +36,11 @@ export const PRIVACY_SECTIONS_B: LegalSection[] = [
             'The text you type into the mood chat, only if you type instead of tapping a preset chip; and every message (plus recent conversation turns) you send to Clownbot.',
           ],
           [
+            'Buttondown',
+            'Keeps the weekly email list and sends the emails',
+            'Only if you sign up for the weekly email on the website, and only once that sign-up is switched on: your email address, and the IP address you signed up from.',
+          ],
+          [
             'YouTube (via the privacy-enhanced youtube-nocookie.com domain)',
             'Music-video playback',
             "A thumbnail image while you browse. The player itself only loads when you press play — and on YouTube's privacy-enhanced domain, which does not set tracking cookies before playback.",
@@ -129,7 +134,7 @@ export const PRIVACY_SECTIONS_B: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'If you are in the UK, the EU, or another region with similar rules, our legal bases are: your consent, where you choose to send feedback, type into the mood chat, or use Clownbot; and our legitimate interest in running a secure, working, comprehensible website, for rate limiting, server logs, and aggregate analytics. We do not ask for or knowingly process special-category data.',
+        text: 'If you are in the UK, the EU, or another region with similar rules, our legal bases are: your consent, where you choose to send feedback, type into the mood chat, use Clownbot, or sign up for the weekly email; and our legitimate interest in running a secure, working, comprehensible website, for rate limiting, server logs, and aggregate analytics. We do not ask for or knowingly process special-category data.',
       },
     ],
   },
@@ -143,7 +148,7 @@ export const PRIVACY_SECTIONS_B: LegalSection[] = [
       },
       {
         kind: 'p',
-        text: `In practice we hold almost nothing that could be tied to you. The realistic case is a feedback ticket you sent. Write to ${LEGAL_FACTS.privacyEmail} — quote roughly when you sent it and what it was about — and we will find it and delete it. A Clownbot conversation, once its memory system is switched on, works differently: see the Clownbot section above for why we generally cannot match a request to a specific one, and how it expires on its own instead. We will not retaliate against you for exercising any of these rights.`,
+        text: `In practice we hold almost nothing that could be tied to you. The realistic case is a feedback ticket you sent. Write to ${LEGAL_FACTS.privacyEmail} — quote roughly when you sent it and what it was about — and we will find it and delete it. If you signed up for the weekly email, the other is your address on that list: the unsubscribe link in any email stops it, and writing to us from that address gets it deleted. A Clownbot conversation, once its memory system is switched on, works differently: see the Clownbot section above for why we generally cannot match a request to a specific one, and how it expires on its own instead. We will not retaliate against you for exercising any of these rights.`,
       },
       {
         kind: 'p',
@@ -157,7 +162,7 @@ export const PRIVACY_SECTIONS_B: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Long Live is a general-audience site and is not directed to children under 13. We do not knowingly collect personal information from children under 13, we have no accounts, and we ask for no personal details anywhere on the site.',
+        text: 'Long Live is a general-audience site and is not directed to children under 13. We do not knowingly collect personal information from children under 13, we have no accounts, and the only personal detail the site can ask for is an email address, if you choose to sign up for the weekly email. That sign-up is not meant for children under 13.',
       },
       {
         kind: 'p',
@@ -179,7 +184,7 @@ export const PRIVACY_SECTIONS_B: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Our hosting, our issue tracker, our content and Clownbot database, and the AI service used by the mood chat and Clownbot are all operated by companies based in the United States, and information sent to them may be processed there and in other countries. Each provides its own safeguards for international transfers under its terms.',
+        text: 'Our hosting, our issue tracker, our content and Clownbot database, the AI service used by the mood chat and Clownbot, and the email service used for the weekly email are all operated by companies based in the United States, and information sent to them may be processed there and in other countries. Each provides its own safeguards for international transfers under its terms.',
       },
     ],
   },

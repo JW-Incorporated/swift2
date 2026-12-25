@@ -22,11 +22,11 @@ export const PRIVACY_SECTIONS_A: LegalSection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'You browse Long Live anonymously. There is no sign-up, no sign-in, no profile, no password, no payment, and no newsletter. We never ask for your name, email address, phone number, postal address, date of birth, photos, contacts, or precise location, and there is no way to give them to us through a form.',
+        text: "You browse Long Live anonymously. There is no sign-in, no profile, no password, and no payment. We never ask for your name, phone number, postal address, date of birth, photos, contacts, or precise location, and there is no way to give them to us through a form. Once the weekly email's sign-up is switched on, that form is the one place an email address can be typed in; it is optional and has its own section below.",
       },
       {
         kind: 'p',
-        text: 'Because there is no account, there is also no account to delete. The only information we ever hold that could be traced back to you is whatever you choose to type into the feedback box, or — if its memory feature is switched on — into Clownbot. See below for both.',
+        text: 'Because there is no account, there is also no account to delete. The only information we ever hold that could be traced back to you is whatever you choose to type into the feedback box, or — if its memory feature is switched on — into Clownbot. See below for both. An email address given to the weekly email is held for us by Buttondown, the service that sends it; see that section.',
       },
     ],
   },
@@ -126,6 +126,35 @@ export const PRIVACY_SECTIONS_A: LegalSection[] = [
       {
         kind: 'p',
         text: 'As with the mood chat, please treat Clownbot as you would any message typed into a website: it is processed by us and by Anthropic, and, once the memory system above is active, may be held for a period of time.',
+      },
+    ],
+  },
+  {
+    id: 'newsletter',
+    heading: 'The weekly email',
+    blocks: [
+      {
+        // Added 2026-12-24 with the sign-up itself (docs/specs/2026-12-24-audience.md):
+        // apps/web/app/api/newsletter/route.ts, apps/web/lib/longlive/newsletter.ts,
+        // apps/web/components/findable/NewsletterSignup.tsx. Written, like the
+        // Clownbot section, for the capability and not for today's switch
+        // position (`NEWSLETTER_ENABLED`, off), and without leaning on the
+        // policy's effective date, so it stays true on either side of go-live.
+        // The go-live change rewrites this first paragraph (spec §9).
+        kind: 'p',
+        text: "The website can offer a free weekly email, The Long Live Weekly: what happened in the coming week in Taylor Swift history, with links back to the site. It is optional, and it exists on the website only; the mobile app has no sign-up for it. The sign-up sits behind a switch. While the switch is off there is no form anywhere on the site and nothing else in this section happens; once it is on, the rest of this section applies. We describe it here either way, as it is built into our code, because that switch can be changed without a new release of the site.",
+      },
+      {
+        kind: 'p',
+        text: 'Once it is switched on: if you type your email address into the sign-up form and send it, the address goes to our server and, from there, straight to Buttondown, the email service that keeps the list and sends the emails for us. Our server does not store the address and does not write it to a log. Your IP address is read when you send the form, to enforce a short-term rate limit (a few tries per minute), and is passed to Buttondown together with the address so that it can screen out automated sign-ups. We do not store it.',
+      },
+      {
+        kind: 'p',
+        text: 'Buttondown then sends you one email asking you to confirm. Nothing else is sent unless you click the link in it. After that, Buttondown holds your address, when you signed up, and its delivery records for the emails it sends you. Like most email services, it can also record whether an email was opened and which links in it were clicked. The links in the email carry a tag that tells our analytics a visit came from the weekly email; the tag is the same for every reader and does not identify you.',
+      },
+      {
+        kind: 'p',
+        text: `We use the address to send the weekly email and for nothing else. We do not sell it, share it, or add it to any other list. Every email carries an unsubscribe link, and unsubscribing stops the emails. Buttondown then keeps a record that the address unsubscribed, so that it never emails that address again. Retention: your address stays on the list until you unsubscribe, and the unsubscribed record stays until you ask us to remove it. To have the record deleted outright, write to ${LEGAL_FACTS.privacyEmail} from that address.`,
       },
     ],
   },

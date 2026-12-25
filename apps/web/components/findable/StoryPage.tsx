@@ -7,6 +7,7 @@ import { DailyGameInvite } from '@/components/daily/DailyGameInvite';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { eraPath, eraPhrase, skyStarPath, storyExperiencePath, storyPath, threadPath } from '@/lib/longlive/findable';
 import { momentDay, onThisDayPath } from '@/lib/longlive/on-this-day-paths';
+import { NewsletterInvite } from './NewsletterSignup';
 import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
 import { StoryBody } from './StoryBody';
 import {
@@ -179,6 +180,7 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
           </p>
 
           <DailyGameInvite className="mt-10" />
+          <NewsletterInvite className="mt-4" />
         </article>
 
         {(related.length > 0 || threads.length > 0) && (

@@ -5,6 +5,7 @@ import { storyPath } from '@/lib/longlive/findable-paths';
 import { onThisDayPath, type HubModel } from '@/lib/longlive/on-this-day';
 import { dayHolds, topMoments } from '@/lib/longlive/on-this-day-meta';
 import { BirthdayPicker, LocalToday } from './BirthdayPicker';
+import { NewsletterInvite } from './NewsletterSignup';
 import {
   Qualifier,
   SiteHeader,
@@ -122,6 +123,8 @@ export function OnThisDayHub({ model }: { model: HubModel }) {
               <BirthdayPicker />
             </div>
           </section>
+
+          <NewsletterInvite className="mt-12" />
 
           <section aria-labelledby="year-heading" className="mt-14">
             <p className={eyebrow}>The whole year</p>
