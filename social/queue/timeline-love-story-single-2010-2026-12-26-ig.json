@@ -33,6 +33,31 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T11:07:22.173Z",
+      "bodyHash": "sha256:6bb9edc8088cd52526395e9dad4b08b50dab9cffaeb29dbf29055b24696ee854",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about Taylor writing all of Speak Now alone, as her answer to people saying others wrote her hits. Two pas…",
+          "engaging": "Fans love the story of her answering the critics by writing the whole album herself. Details like her age, writing on t…",
+          "voice": "It's lowercase and warm, with real fan touches like \"my favorite kind of comeback\", \"both hers, start to finish!!\" and …"
+        }
+      },
+      "sig": "1e3ec3e7cde55380b448f965edd2690bf724e060f9d5080ef37f7b8127c88d3f"
+    }
   }
 }

@@ -14,7 +14,7 @@
   "photoEra": "speak-now",
   "scheduledAt": "2026-12-26T22:00:00Z",
   "campaign": "timeline:love-story:single-2010:2026-12-26",
-  "body": "i get chills remembering how she answered the whispers: she wrote every song on standard Speak Now herself, all fourteen!!\n\nshe was 18 to 20, collecting ideas on the Fearless Tour, and it's still her only album with no co-writer 🎤\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=timeline",
+  "body": "the whispers said someone else wrote her songs. so, aged 18 to 20, she gathered ideas on the Fearless Tour and wrote all fourteen standard Speak Now tracks by herself. her only album with zero co-writers and i'm still unreasonably proud 🤍\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=timeline",
   "why": "Dec 26 Blank Spaces timeline beat, chapter single-2010 (2010-02-01 to 2010-10-01, supabase/seed/lenses/single-periods.mjs: 'Wrote all of Speak Now solo, a deliberate statement of authorship after whispers that others wrote her hits'). Facts from the Vault moment speak-now-the-only-album-taylor-swift-has-ever-written-entirely-alone (supabase/seed/content/speak-now.mjs, source Wikipedia: Speak Now): all 14 standard-edition tracks credited to Taylor alone, ideas gathered during the Fearless Tour, the only album in her catalog with no co-writer (the deluxe bonus If This Was a Movie is the one co-write, hence 'standard edition'); written between 18 and 20 is from the Speak Now era record's own snippet ('fourteen tracks written alone between 18 and 20'). Subject is the writing only, no second person, per the calendar. Photo: beats[].photo, viewed via fetch-photo (Taylor on the Speak Now tour balcony, Sydney 2012); credit dropped on X for length, carried on IG. Timeline item, so no forced share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -33,6 +33,38 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-25T11:08:34.711Z",
+      "fromBodyHash": "sha256:e6a6d9a8beb23f4882fd451eaa20d3bf2f39e83639bc834018eb185112873d9c",
+      "changes": "I rewrote the clipped middle as one story you could say out loud: the whispers, then the tour, then the album. The facts are all still there: all fourteen standard tracks, written solo, at 18 to 20, ideas gathered on the Fearless Tour, and her only album with no co-writer. I cut the reflex question at the end and the stock phrase \"still get chills\". It now ends on a first-person line of pride with one emoji. The link is unchanged. It no longer shares the sibling post's wording (\"between 18 and 20\", \"no co-writer at all\", \"collecting ideas on the road\") or its opener. It comes to about 257 of the 280 weighted characters.",
+      "round": 2
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T11:08:45.095Z",
+      "bodyHash": "sha256:ede97271e823929d16b1f535b6f09aa1063ee0cd489d7ab9db1cb10b3dda4867",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "Post 1 brings up Speak Now having zero co-writers, but only in passing. Its real subject is 'Dear John' and the John Ma…",
+          "engaging": "The 'she proved the doubters wrong' story always lands with fans. Speak Now pride is a reliable trigger for replies and…",
+          "voice": "It's lowercase and warm, and 'unreasonably proud 🤍' sounds like a real fan. 'The whispers' quietly nods to her own lyr…"
+        }
+      },
+      "sig": "5c9d649b72440794169c23867c6d5a562876c4298f983edbf589572655ca8760"
+    }
   }
 }
