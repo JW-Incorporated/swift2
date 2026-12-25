@@ -12,7 +12,7 @@
 //     partner terms, one a line (or a JSON list); without it the kit has no such section. The
 //     folder must be outside the checkout, or under .scratch/: a kit carries what the owner chose
 //     to say to one partner, and is never committed or published.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
@@ -37,10 +37,33 @@ export function parseArgs(argv) {
   return { command: rest[0], flags };
 }
 
-/** True when `dir` would put a kit where git could pick it up: inside the checkout and not under .scratch/. */
+/**
+ * Where `target` really is: links and junctions followed on the part of the path that exists, the
+ * rest (folders the command would make) put back on the end.
+ */
+export function realLocation(target) {
+  let existing = path.resolve(target);
+  const rest = [];
+  for (;;) {
+    try {
+      return path.join(realpathSync(existing), ...rest);
+    } catch {
+      const parent = path.dirname(existing);
+      if (parent === existing) return path.resolve(target);
+      rest.unshift(path.basename(existing));
+      existing = parent;
+    }
+  }
+}
+
+/**
+ * True when `dir` would put a kit where git could pick it up: inside the checkout and not under
+ * .scratch/. Judged on the real location, so a link or junction that points into the checkout is
+ * inside it, and on whole path parts, so a folder named `..kit` in the checkout is inside too.
+ */
 export function insideCheckout(dir, root = ROOT) {
-  const rel = path.relative(root, path.resolve(dir));
-  if (rel.startsWith('..') || path.isAbsolute(rel)) return false;
+  const rel = path.relative(realLocation(root), realLocation(dir));
+  if (rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) return false;
   return rel.split(path.sep)[0] !== '.scratch';
 }
 

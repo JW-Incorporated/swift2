@@ -1,12 +1,12 @@
 // The sponsor command against a checkout on disk, the real one included.
 // Spec: docs/specs/2026-12-24-sponsor.md.
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkout } from './lib/checkout.test-helper';
 import { readCommitted, readPrograms, ROOT } from './lib/read.mjs';
-import { insideCheckout, main, mediaKit, NOT_READY, parseArgs, readRules, tracker } from './report.mjs';
+import { insideCheckout, main, mediaKit, NOT_READY, parseArgs, readRules, realLocation, tracker } from './report.mjs';
 
 const run = (argv: string[], root: string) => {
   const out: string[] = [];
@@ -81,6 +81,42 @@ describe('report.mjs media-kit', () => {
     expect(insideCheckout(path.join(root, '.scratchy'), root)).toBe(true);
     expect(insideCheckout(root, root)).toBe(true);
     expect(insideCheckout(path.join(root, '..', 'elsewhere'), root)).toBe(false);
+  });
+
+  it('a folder in the checkout whose name starts with two dots is still inside it', () => {
+    const root = checkout(1200);
+    const dir = path.join(root, '..kit');
+    expect(insideCheckout(dir, root)).toBe(true);
+    expect(insideCheckout(path.join(root, '..kit', 'deep'), root)).toBe(true);
+    expect(run(['media-kit', '--out-dir', dir, '--draft'], root)).toMatchObject({ code: 2 });
+    expect(existsSync(dir)).toBe(false);
+    expect(insideCheckout(path.join(root, '..'), root)).toBe(false);
+    expect(insideCheckout(`${root}..kit`, root)).toBe(false);
+  });
+
+  it('a link or junction that points into the checkout does not get a kit past the guard', (ctx) => {
+    const root = checkout(1200);
+    mkdirSync(path.join(root, 'docs'));
+    const outside = mkdtempSync(path.join(tmpdir(), 'sponsor-link-'));
+    const link = path.join(outside, 'looks-outside');
+    const rootLink = path.join(outside, 'root-link');
+    try {
+      symlinkSync(path.join(root, 'docs'), link, 'junction');
+      symlinkSync(root, rootLink, 'junction');
+    } catch {
+      ctx.skip(); // this machine does not let a test make a link
+    }
+    expect(realLocation(path.join(link, 'kit', 'new'))).toBe(path.join(realLocation(root), 'docs', 'kit', 'new'));
+    expect(insideCheckout(link, root)).toBe(true);
+    expect(insideCheckout(path.join(link, 'kit'), root)).toBe(true);
+    expect(run(['media-kit', '--out-dir', path.join(link, 'kit')], root)).toMatchObject({ code: 2 });
+    expect(readdirSync(path.join(root, 'docs'))).toEqual([]);
+    // The checkout itself reached through a link: its real folders are still inside it.
+    expect(insideCheckout(path.join(root, 'docs'), rootLink)).toBe(true);
+    expect(insideCheckout(path.join(rootLink, 'docs', 'kit'), root)).toBe(true);
+    // A real folder outside stays outside, whichever way the checkout is named.
+    expect(insideCheckout(path.join(outside, 'kit'), rootLink)).toBe(false);
+    expect(run(['media-kit', '--out-dir', path.join(outside, 'kit')], rootLink).code).toBe(0);
   });
 
   it('takes partner terms only from a local file handed to it', () => {

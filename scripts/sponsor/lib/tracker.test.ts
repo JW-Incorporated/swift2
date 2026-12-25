@@ -90,6 +90,18 @@ describe('distance and arrival', () => {
     expect(evaluateRequirement({ metric: 'followers.tiktok', label: 'followers', target: 1 }, metrics)).toMatchObject({ status: 'not-collected', current: null, gap: null, eta: null });
   });
 
+  it('a ceiling can show a bar is not met, never that it is met or half way', () => {
+    const x = { metric: 'followers.x', label: 'verified followers', target: 4, ceilingOnly: true };
+    expect(evaluateRequirement({ ...x, target: 3 }, metrics)).toMatchObject({ current: 2, status: 'far', share: 0.6667, ceilingOnly: true });
+    expect(evaluateRequirement({ ...x, target: 2 }, metrics)).toMatchObject({ current: 2, status: 'not-collected', gap: null });
+    expect(evaluateRequirement({ ...x, target: 3, ceilingOnly: false }, metrics).status).toBe('approaching');
+    const programs = { ...PROGRAMS, programs: [{ id: 'x', platform: 'x', name: 'X', pays: 'p', source: 's', sourceKind: 'secondary', requirements: [{ ...x, target: 3 }] }] };
+    const t = buildTracker({ metrics, programs });
+    expect(t.fired).not.toContain('approaching');
+    expect(t.nearest).toBeNull();
+    expect(buildTracker({ metrics, programs: { ...programs, programs: [{ ...programs.programs[0], requirements: [{ ...x, target: 2 }] }] } }).fired).not.toContain('program-eligible');
+  });
+
   it('a views total has a multiple and no arrival date', () => {
     expect(evaluateRequirement({ metric: 'views30d.tiktok', label: 'views', target: 1000 }, metrics)).toMatchObject({ current: 250, multiple: 4, eta: null, status: 'far' });
   });

@@ -1,5 +1,5 @@
 {
-  "_readme": "What each creator program and sponsor tier asks for, read by scripts/sponsor/lib/tracker.mjs. Numbers were checked on `checkedOn`; platforms change them, so re-check a program's `source` before anyone applies. `sourceKind` says how good the source is: official (the platform's own page) or secondary (press and guides, because the platform's page could not be read by a script). Spec: docs/specs/2026-12-24-sponsor.md.",
+  "_readme": "What each creator program and sponsor tier asks for, read by scripts/sponsor/lib/tracker.mjs. Numbers were checked on `checkedOn`; platforms change them, so re-check a program's `source` before anyone applies. `sourceKind` says how good the source is: official (the platform's own page) or secondary (press and guides, because the platform's page could not be read by a script). A requirement marked `ceilingOnly` is measured by a larger number than the one asked for, so it can show the bar is not met but never that it is met or close. Spec: docs/specs/2026-12-24-sponsor.md.",
   "checkedOn": "2026-12-24",
   "kitFloor": {
     "metric": "followers.largest",
@@ -63,7 +63,7 @@
       "sourceKind": "secondary",
       "source": "https://techcrunch.com/2026/08/08/x-replaces-misaligned-revenue-sharing-program-with-original-content-rewards/",
       "requirements": [
-        { "metric": "followers.x", "label": "verified followers (we only count all followers, which is the ceiling)", "target": 500 },
+        { "metric": "followers.x", "label": "verified followers (we only count all followers, which is the ceiling)", "target": 500, "ceilingOnly": true },
         { "metric": "impressions90d.x", "label": "Home timeline impressions from verified users in 90 days", "target": 500000 }
       ],
       "blockers": [

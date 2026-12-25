@@ -24,11 +24,14 @@ export function arrival(gap, rate, asOf) {
 /** One requirement against the metrics: where we are, how far, and at what pace we would arrive. */
 export function evaluateRequirement(req, metrics) {
   const current = metrics.values[req.metric] ?? null;
-  const out = { metric: req.metric, label: req.label, target: req.target, current };
-  if (current === null) return { ...out, status: 'not-collected', gap: null, share: null, multiple: null, eta: null, perDayForOneYear: null };
+  const out = { metric: req.metric, label: req.label, target: req.target, current, ...(req.ceilingOnly ? { ceilingOnly: true } : {}) };
+  // A ceiling stands in for a number we do not hold (all followers, for verified followers). Under the
+  // target it proves the bar is not met. At or over it, it proves nothing: the real number is not collected.
+  if (current === null || (req.ceilingOnly && current >= req.target)) return { ...out, status: 'not-collected', gap: null, share: null, multiple: null, eta: null, perDayForOneYear: null };
   const gap = Math.max(0, req.target - current);
   const share = round(Math.min(1, current / req.target), 4);
-  const status = gap === 0 ? 'met' : share >= APPROACH_SHARE ? 'approaching' : 'far';
+  // A ceiling is never 'approaching': half of all followers says nothing about half of the verified ones.
+  const status = gap === 0 ? 'met' : share >= APPROACH_SHARE && !req.ceilingOnly ? 'approaching' : 'far';
   const rate = metrics.rates[req.metric];
   return {
     ...out,
@@ -56,9 +59,9 @@ export function evaluateProgram(program, metrics) {
   };
 }
 
-/** The unmet requirement we are nearest to, by share of the target, then by the smaller gap. */
+/** The unmet requirement we are nearest to, by share of the target, then by the smaller gap. A ceiling overstates its share, so it is never the nearest. */
 export function nearest(programs) {
-  const open = programs.flatMap((p) => p.requirements.filter((r) => r.status === 'far' || r.status === 'approaching').map((r) => ({ program: p.id, name: p.name, ...r })));
+  const open = programs.flatMap((p) => p.requirements.filter((r) => (r.status === 'far' || r.status === 'approaching') && !r.ceilingOnly).map((r) => ({ program: p.id, name: p.name, ...r })));
   open.sort((a, b) => b.share - a.share || a.gap - b.gap || a.program.localeCompare(b.program));
   return open[0] ?? null;
 }
