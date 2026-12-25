@@ -1,0 +1,39 @@
+{
+  "postId": "P4m2Rb8BMTo",
+  "platform": "youtube",
+  "mediaKind": "reel",
+  "reelId": "site-theme-fashion-2026-12-24",
+  "format": "site-cut",
+  "campaign": "reel:site-cut",
+  "postedAt": "2026-12-24T20:54:06.024Z",
+  "url": "https://www.youtube.com/shorts/P4m2Rb8BMTo",
+  "durationSec": 12,
+  "reach": null,
+  "views": 448,
+  "avg_watch_sec": null,
+  "held_3s_pct": null,
+  "like_count": 2,
+  "saved": null,
+  "shares": null,
+  "comments_count": 0,
+  "follows": null,
+  "profile_visits": null,
+  "status": {
+    "reach": "not_offered",
+    "views": "ok",
+    "avg_watch_sec": "not_offered",
+    "held_3s_pct": "not_offered",
+    "like_count": "ok",
+    "saved": "not_offered",
+    "shares": "not_offered",
+    "comments_count": "ok",
+    "follows": "not_offered",
+    "profile_visits": "not_offered"
+  },
+  "readAt": {
+    "views": "2026-12-25T13:41:12.926Z",
+    "like_count": "2026-12-25T13:41:12.926Z",
+    "comments_count": "2026-12-25T13:41:12.926Z"
+  },
+  "fetchedAt": "2026-12-25T13:41:12.926Z"
+}
