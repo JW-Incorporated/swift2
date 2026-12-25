@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 63
+Stories: 61
 
 ## Robert Pattinson Takes on James Bond Role
 
@@ -525,19 +525,3 @@ Stories: 63
 - summary: Taylor Swift was seen supporting her husband Travis at a Chiefs game while wearing a baggy red jacket, which has sparked speculation about a rumored baby bump. Her appearance at the game drew attention despite the casual attire.
 - sources:
   - [unverified] The Sun — https://www.the-sun.com/sport/17483989/taylor-swift-baby-bump-travis-kelce-chiefs-patriots/
-
-## 'The Debut' Cast Discusses Competing With Taylor Swift at Awards
-
-- first seen: 2026-12-22 22:46 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Cast members of 'The Debut' share their thoughts on competing with Taylor Swift during the awards season. They express their perspectives on the challenges faced in the industry while being nominated alongside her.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/debut-stars-got-real-being-220555571.html
-
-## Choreographer Responds to Pregnancy Rumors Involving Taylor Swift
-
-- first seen: 2026-12-22 22:46 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A choreographer for Taylor Swift addressed recent viral rumors regarding a potential pregnancy, opting to remain coy about the situation. The comments have sparked further speculation among fans and followers.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-plays-coy-181341191.html
