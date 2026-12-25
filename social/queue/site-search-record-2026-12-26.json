@@ -1,0 +1,206 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-search-record-2026-12-26",
+  "format": "site-cut",
+  "targets": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-26T20:00:00Z",
+  "title": "Site cut: site search record",
+  "body": "put the 59,157 people in that phoenix stadium at the top of this list\none direction's venue record gone by 2,633 seats. somebody read that to me slowly\n\nhttps://www.longlivets.com/story/reputation-stadium-tour-opens-to-a-record-crowd\nunofficial, fan-made video #taylorswift",
+  "media": [
+    "/social/library/reels/site-search-record-2026-12-26.jpg"
+  ],
+  "video": {
+    "sha256": "a287dadcfd4771512e942b482a017ea4a7b46a1ae1754ad63e0f3e981905c06e",
+    "bytes": 8046186,
+    "durationSec": 16.8,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "never type “record” at night",
+    "it gets better inside",
+    "somebody rank these",
+    "every word finds something",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 3,
+      "shows": "a search on the site",
+      "stories": [],
+      "words": [
+        "never type “record” at night"
+      ]
+    },
+    {
+      "at": 3,
+      "until": 3.6,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd"
+      ],
+      "picture": "The tour's giant animatronic snake, \"Karyn\" — the mascot the reclaimed symbol became a year after the Kimye leak.",
+      "words": [
+        "it gets better inside"
+      ]
+    },
+    {
+      "at": 3.6,
+      "until": 4.8,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd"
+      ]
+    },
+    {
+      "at": 4.8,
+      "until": 6,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-midnights-six-for-six-at-the-amas-and-past-40-career-wins"
+      ],
+      "picture": "Taylor accepting at the 2022 American Music Awards in Los Angeles, where she went six-for-six."
+    },
+    {
+      "at": 6,
+      "until": 7.2,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-midnights-six-for-six-at-the-amas-and-past-40-career-wins"
+      ]
+    },
+    {
+      "at": 7.2,
+      "until": 8.4,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-reputation-breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm"
+      ]
+    },
+    {
+      "at": 8.4,
+      "until": 9.6,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-reputation-breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm"
+      ]
+    },
+    {
+      "at": 9.6,
+      "until": 10.8,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-midnights-a-record-tying-9-vma-wins-in-one-night"
+      ]
+    },
+    {
+      "at": 10.8,
+      "until": 13.2,
+      "shows": "photos dealt out like cards",
+      "stories": [
+        "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd",
+        "vault-midnights-six-for-six-at-the-amas-and-past-40-career-wins",
+        "vault-reputation-breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm",
+        "vault-midnights-a-record-tying-9-vma-wins-in-one-night"
+      ],
+      "picture": "The tour's giant animatronic snake, \"Karyn\" — the mascot the reclaimed symbol became a year after the Kimye leak. | Taylor accepting at the 2022 American Music Awards in Los Angeles, where she went six-for-six.",
+      "words": [
+        "somebody rank these"
+      ]
+    },
+    {
+      "at": 13.2,
+      "until": 16.8,
+      "shows": "the page of an era",
+      "stories": [],
+      "words": [
+        "every word finds something",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd",
+    "vault-midnights-six-for-six-at-the-amas-and-past-40-career-wins",
+    "vault-reputation-breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm",
+    "vault-midnights-a-record-tying-9-vma-wins-in-one-night"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"search: type, looks, found\".",
+  "madeWith": {
+    "structure": "search",
+    "order": "type, looks, found",
+    "opening": "search",
+    "mood": "bank.nostalgic-waltz",
+    "track": "bank.nostalgic-waltz.28",
+    "feeling": 18,
+    "ask": 13,
+    "sign": 95,
+    "question": 828,
+    "eras": [
+      "red"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T12:19:30.896Z",
+    "tries": 1,
+    "bodyHash": "sha256:f7283e8d2d41c20df5941353505757e072ea5229a4476dd2e21202fcdf3f520c",
+    "afterJudge": {
+      "fromBodyHash": "sha256:59d7c10ab8027cd3245185b1f0f155ff4232da3b980663076d38232a26ce4477",
+      "failed": [
+        "notEmbarrassed"
+      ],
+      "round": 1
+    }
+  },
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T12:19:46.493Z",
+      "bodyHash": "sha256:29a91c0c3da2f40eb150ab4367532331afd34b31f2b3af70ddad09f73327559f",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about the Reputation Stadium Tour opening night in Phoenix setting a venue attendance record over One Dire…",
+          "engaging": "A concrete record with exact numbers and a One Direction comparison will get fans who were there or love the rep era to…",
+          "voice": "It's lowercase and playful, and \"somebody read that to me slowly\" sounds like a real fan gloating. It's specific, but i…"
+        }
+      },
+      "sig": "49cff8622d87e22b1255a067cb2b8e3e3d34182db132a8a096a260d7ee42eac2"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-25T12:28:58.799Z",
+    "pr": 8114,
+    "message": "social-tree-approve run 51785036710",
+    "contentHash": "sha256:213a8ac4d2ecafd73da87f0e461fa637537fad30b3b3b5ec30c6809b916cda21",
+    "mediaDigest": "sha256:a0cc1e03e75a6d2ac97d2eec38456d929e01c7429eaf07b26d5be621e6a7851d",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:06a2bf19bebd76d030b70998ad8d872f239e53bd0f1813610f50bd039fab683f",
+    "sig": "hmac-sha256:49b09893a84b37ed012559f571bc38a6600edf58ecaeaa38b0ad908c0e1369ce"
+  }
+}
