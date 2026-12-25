@@ -11,7 +11,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-26T20:00:00Z",
   "title": "Site cut: site search record",
-  "body": "camila and charli xcx jumping in for a three-way shake it off on reputation opening night\nbest end to an opening set ever, i decided. take it up with the snake\n\nhttps://www.longlivets.com/story/reputation-stadium-tour-opens-to-a-record-crowd\nunofficial, fan-made video #taylorswift",
+  "body": "put the 59,157 people in that phoenix stadium at the top of this list\none direction's venue record gone by 2,633 seats. somebody read that to me slowly\n\nhttps://www.longlivets.com/story/reputation-stadium-tour-opens-to-a-record-crowd\nunofficial, fan-made video #taylorswift",
   "media": [
     "/social/library/reels/site-search-record-2026-12-26.jpg"
   ],
@@ -152,9 +152,43 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-25T12:16:09.008Z",
+    "at": "2026-12-25T12:19:30.896Z",
     "tries": 1,
-    "bodyHash": "sha256:59d7c10ab8027cd3245185b1f0f155ff4232da3b980663076d38232a26ce4477"
+    "bodyHash": "sha256:f7283e8d2d41c20df5941353505757e072ea5229a4476dd2e21202fcdf3f520c",
+    "afterJudge": {
+      "fromBodyHash": "sha256:59d7c10ab8027cd3245185b1f0f155ff4232da3b980663076d38232a26ce4477",
+      "failed": [
+        "notEmbarrassed"
+      ],
+      "round": 1
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T12:19:46.493Z",
+      "bodyHash": "sha256:29a91c0c3da2f40eb150ab4367532331afd34b31f2b3af70ddad09f73327559f",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "This post is about the Reputation Stadium Tour opening night in Phoenix setting a venue attendance record over One Dire…",
+          "engaging": "A concrete record with exact numbers and a One Direction comparison will get fans who were there or love the rep era to…",
+          "voice": "It's lowercase and playful, and \"somebody read that to me slowly\" sounds like a real fan gloating. It's specific, but i…"
+        }
+      },
+      "sig": "49cff8622d87e22b1255a067cb2b8e3e3d34182db132a8a096a260d7ee42eac2"
+    }
+  }
 }
