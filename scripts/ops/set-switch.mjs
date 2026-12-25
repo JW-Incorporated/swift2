@@ -14,6 +14,7 @@ import { serviceClient } from '../lib/supabase.mjs';
 export const REPO = 'JW-Incorporated/swift2';
 
 export const BOOL_SWITCHES = new Set([
+  'ADS_READINESS_ENABLED',
   'AWARENESS_LANE_ENABLED',
   'BOT_CHAT_ENABLED',
   'COMMUNITY_CRAWL_ENABLED',

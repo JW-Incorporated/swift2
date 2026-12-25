@@ -36,6 +36,30 @@ describe('SPONSOR_TRACKER_ENABLED', () => {
     expect(on.sponsor.nearest).toMatchObject({ program: 'brand-deals-nano', current: 11, target: 1000 });
   });
 
+  it('does not touch the ads section: each switch adds its own key and neither hides the other', async () => {
+    const base = { root: checkout(4), nowMs: Date.parse('2026-12-24T12:00:00Z'), noGh: true };
+    const adsOnly = await collect({ ...base, env: { ADS_READINESS_ENABLED: 'true' } });
+    expect(adsOnly.money.ads).toMatchObject({ available: false });
+    expect('sponsor' in adsOnly).toBe(false);
+    const adsOnSponsorOff = await collect({ ...base, env: { ADS_READINESS_ENABLED: 'true', SPONSOR_TRACKER_ENABLED: 'false' } });
+    expect(JSON.stringify(adsOnSponsorOff)).toBe(JSON.stringify(adsOnly));
+    const both = await collect({ ...base, env: { ADS_READINESS_ENABLED: 'true', SPONSOR_TRACKER_ENABLED: 'true' } });
+    expect(both.money).toEqual(adsOnly.money);
+    expect(both.sponsor.asOf).toBe('2026-12-24');
+    const sponsorOnly = await collect({ ...base, env: { SPONSOR_TRACKER_ENABLED: 'true' } });
+    expect('money' in sponsorOnly).toBe(false);
+    expect(sponsorOnly.sponsor).toEqual(both.sponsor);
+  });
+
+  it('a failure inside the section is one warning: the ads section and the rest of the file stay', async () => {
+    const base = { root: checkout(4), nowMs: Date.parse('2026-12-24T12:00:00Z'), noGh: true, env: { ADS_READINESS_ENABLED: 'true', SPONSOR_TRACKER_ENABLED: 'true' } };
+    const broken = await collect({ ...base, sponsorSection: () => { throw new Error('thresholds file unreadable'); } });
+    expect('sponsor' in broken).toBe(false);
+    expect(broken.money.ads).toMatchObject({ available: false });
+    expect(broken.followers).toEqual((await collect(base)).followers);
+    expect(broken.warnings.join(' ')).toMatch(/sponsor tracker: thresholds file unreadable/);
+  });
+
   it('on, the section says what fired', () => {
     const { snapshots, postMetrics } = readCommitted(checkout(1200));
     const s = weeklySponsorSection({ snapshots, postMetrics, programs: readPrograms() });
