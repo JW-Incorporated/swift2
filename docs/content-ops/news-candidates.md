@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 73
+
+## Swifties Criticize Matt Friend's Joke About Swift and Kelce's Pregnancy
+
+- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift fans are reacting negatively to comedian Matt Friend's joke regarding Taylor Swift and Travis Kelce's reported pregnancy during a Prime Video Christmas segment. The comments have sparked discussions among the Swifties about the appropriateness of the humor.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/super-weird-swifties-slam-matt-131548248.html
+
+## NFL Broadcast Jokes About Travis and Taylor Baby Rumors
+
+- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A recent NFL broadcast reportedly made an inappropriate joke regarding baby rumors related to Taylor Swift and Travis Kelce, leaving fans surprised and disappointed. The remark has been criticized by Swifties as 'gross and pathetic.'
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/sport/nfl/article-16393769/taylor-swift-travis-kelce-baby-rumor-nfl-joke.html
 
 ## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
 
