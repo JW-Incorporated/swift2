@@ -21,6 +21,8 @@ import { fetchTraffic } from './lib/growth-traffic.mjs';
 import { fetchAwarenessCounts } from './lib/growth-awareness.mjs';
 import { fetchCampaignVisits } from './lib/growth-campaign-visits.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
+import { readCommitted, readPrograms } from '../sponsor/lib/read.mjs';
+import { sponsorTrackerEnabled, weeklySponsorSection } from '../sponsor/lib/weekly.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = 'JW-Incorporated/swift2';
@@ -104,12 +106,20 @@ export async function collect({ root = ROOT, weekEnding, nowMs = Date.now(), rep
     trafficResult = await fetchTraffic({ token: env.VERCEL_TOKEN, projectId: env.VERCEL_PROJECT_ID || cfg.projectId, teamId: env.VERCEL_TEAM_ID || cfg.teamId, win, fetchImpl });
   }
 
-  return buildGrowthData({
+  const data = buildGrowthData({
     win, series, posted, postMetrics, content, eventStatus, warnings,
     trafficResult, awareness, campaignVisits,
     coverage: timeSensitiveCoverage(intake, posted, win, mergedPRs),
     treeAsks: treeAsksSummary({ treeFiled, marjorieFiledForTree }, win),
   });
+  // Off unless SPONSOR_TRACKER_ENABLED is exactly "true"; off, the file is byte for byte what it was (docs/specs/2026-12-24-sponsor.md).
+  if (!sponsorTrackerEnabled(env)) return data;
+  try {
+    return { ...data, sponsor: weeklySponsorSection({ ...readCommitted(root), programs: readPrograms() }) };
+  } catch (err) {
+    warnings.push(`sponsor tracker: ${String(err?.message ?? err).slice(0, 200)}`);
+    return data;
+  }
 }
 
 async function main() {

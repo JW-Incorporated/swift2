@@ -77,6 +77,8 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Off until the owner says so: only the exact text "true" adds the sponsor section (docs/specs/2026-12-24-sponsor.md).
+          SPONSOR_TRACKER_ENABLED: ${{ vars.SPONSOR_TRACKER_ENABLED }}
         run: |
           mkdir -p .scratch
           timeout 600 node --use-env-proxy scripts/marjorie/growth-data.mjs --out .scratch/growth-data.json || true
