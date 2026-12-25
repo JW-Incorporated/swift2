@@ -27,6 +27,14 @@ so far".
 
 Stories: 71
 
+## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
+
+- first seen: 2026-12-25 13:06 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift spreads holiday cheer by gifting $100 bills to workers at Arrowhead Stadium, as reported by Sports Illustrated.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-gets-holiday-spirit-gifting-arrowhead-stadium-workers-100-bills
+
 ## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
 
 - first seen: 2026-12-25 05:25 UTC | category: relationship | importance: 5
@@ -597,11 +605,3 @@ Stories: 71
 - summary: InStyle reports on Taylor Swift's latest winter fashion choice, which has a special connection to her wedding with Travis Kelce.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-chiefs-game-red-dior-peacoat-12405898
-
-## Eras Tour choreographer comments on Taylor Swift pregnancy speculation
-
-- first seen: 2026-12-22 12:17 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift’s Eras Tour choreographer shared thoughts on recent rumors regarding her potential pregnancy, saying, 'Good for her if it is.' The comments come amid ongoing public interest in Swift's personal life.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/good-her-taylor-swift-eras-113033036.html
