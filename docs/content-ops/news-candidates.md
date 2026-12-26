@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 55
+Stories: 54
 
 ## Taylor Swift and Travis Kelce Reportedly Get Married in 2026
 
@@ -460,11 +460,3 @@ Stories: 55
 - summary: Taylor Swift has surprised workers at Arrowhead Stadium with holiday gifts, spreading cheer during the festive season. The gesture highlights her ongoing connection with fans and local communities.
 - sources:
   - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swift-gifts-arrowhead-workers-holiday-surprise/
-
-## Taylor Swift's Generous Gesture After Kelce Game Attracts Attention
-
-- first seen: 2026-12-23 13:12 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's kind action following Travis Kelce's game has gained notable media attention. The gesture, observed during the holiday season, showcases her thoughtful nature.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sweet-christmas-gesture-122116769.html
