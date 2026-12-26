@@ -8,11 +8,11 @@
   "postedAt": "2026-12-23T22:29:52.690Z",
   "url": "https://www.tiktok.com/@long.live.taylor2/video/7722630314903751950",
   "durationSec": 16,
-  "reach": 88,
-  "views": 191,
-  "avg_watch_sec": 2.74,
-  "held_3s_pct": 21,
-  "like_count": 9,
+  "reach": 172,
+  "views": 204,
+  "avg_watch_sec": 2.69,
+  "held_3s_pct": 20,
+  "like_count": 10,
   "saved": 0,
   "shares": 0,
   "comments_count": 0,
@@ -31,16 +31,16 @@
     "profile_visits": "ok"
   },
   "readAt": {
-    "reach": "2026-12-25T17:32:47.495Z",
-    "views": "2026-12-25T17:32:47.495Z",
-    "avg_watch_sec": "2026-12-25T17:32:47.495Z",
-    "held_3s_pct": "2026-12-25T17:32:47.495Z",
-    "like_count": "2026-12-25T17:32:47.495Z",
-    "saved": "2026-12-25T17:32:47.495Z",
-    "shares": "2026-12-25T17:32:47.495Z",
-    "comments_count": "2026-12-25T17:32:47.495Z",
-    "follows": "2026-12-25T17:32:47.495Z",
-    "profile_visits": "2026-12-25T17:32:47.495Z"
+    "reach": "2026-12-26T16:47:56.612Z",
+    "views": "2026-12-26T16:47:56.612Z",
+    "avg_watch_sec": "2026-12-26T16:47:56.612Z",
+    "held_3s_pct": "2026-12-26T16:47:56.612Z",
+    "like_count": "2026-12-26T16:47:56.612Z",
+    "saved": "2026-12-26T16:47:56.612Z",
+    "shares": "2026-12-26T16:47:56.612Z",
+    "comments_count": "2026-12-26T16:47:56.612Z",
+    "follows": "2026-12-26T16:47:56.612Z",
+    "profile_visits": "2026-12-26T16:47:56.612Z"
   },
-  "fetchedAt": "2026-12-25T17:32:47.495Z"
+  "fetchedAt": "2026-12-26T16:47:56.612Z"
 }
