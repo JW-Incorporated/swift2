@@ -32,5 +32,32 @@
     }
   ],
   "sources": [],
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T12:46:35.386Z",
+      "bodyHash": "sha256:848f0bf727f86d1679e93ab41f96465c8214df8bbe14e1ea110e05c955c6a681",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "The only other this-or-that story (12-23) set Fearless against Speak Now with Love Story vs Enchanted. This one sets Re…",
+          "engaging": "The red lip and the snake bodysuit are two of the most recognisable looks from any era, and Red vs reputation is a matc…",
+          "voice": "This is a question one fan would ask another. The poster idea is fannish and both looks are specific Taylor imagery tha…"
+        }
+      },
+      "sig": "c7a3ef6da15b55de0dded466f7fe9a35f272e32c215be785ca3ed8c1af22116d"
+    }
+  }
 }
