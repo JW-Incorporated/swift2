@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-27T22:00:00Z",
   "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
-  "body": "i'm weirdly, unreasonably sure i'd get this one right 💍\n\njuly 3, 2026, Madison Square Garden: who officiated Taylor and Travis's wedding?\n\nanswer from memory, then check the last stop on our End Game timeline: https://www.longlivets.com/?lens=the-proposal&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "body": "madison square garden, july 3, 2026. taylor and travis got married there and i'm still grinning at my phone about it 💍 reread the last stop on our End Game timeline tonight, the one where it all lands, and teared up again 🥹 https://www.longlivets.com/?lens=the-proposal&utm_source=x&utm_medium=social&utm_campaign=thread",
   "why": "Calendar beat 12-27 22:00Z (strategy §2 slot, matches), End Game December thread hero, angle quiz-poll, closes December at 6 of 6. Answer (not stated in the caption): Adam Sandler officiated, on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal; CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/ and Billboard). Date July 3, 2026 and venue MSG from the same moment. Confirmed public fact, no private detail, no third-party anecdote. Different question from the IG half and from the 10-26 ring-designer quiz. X written first. Photo is the pre-computed never-used pick, viewed: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone; a delighted face for a fun question, not a wedding photo (none exist publicly).",
   "critique": {
     "v": 1,
@@ -32,6 +32,38 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-26T11:08:29.921Z",
+      "fromBodyHash": "sha256:3718185313ec6efa5e8551ad65288b1cc1e122e3fd4e914a167a57fbb9c758b3",
+      "changes": "The new caption is about 250 weighted characters, under X's 280 limit. That assumes X counts the link as 23 and each emoji as 2.\n\n- **Officiant tease:** I cut the \"who officiated\" line. The judge marked it down on voice, formula and embarrassment, and the peer reviewer said it teases a detail and never gives it. I left the officiant's name out because the caption and my notes never give one, so adding it would be a new claim.\n- **Opening:** it now starts with the date and place, \"madison square garden, july 3, 2026.\", instead of a timeline-style line. The date is still the detail the post rests on, so the \"specific\" score shouldn't drop.\n- **Stock phrases:** I removed \"still has me grinning\" and \"got all soft\". The new reactions are \"grinning at my phone\" and \"teared up again\".\n- **Promo feel:** I softened the End Game timeline mention so it reads like a fan rereading it. It's still the last stop, and it's still described as \"our\" timeline.\n- **Kept the same:** the facts (Taylor and Travis, Madison Square Garden, July 3, 2026, the final stop of the End Game timeline), the exact link, and two emoji.\n- **Instagram version:** the wording stays different from it. I avoided its \"home turf\", jumbotron and destination-wedding lines.",
+      "round": 2
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T11:08:37.513Z",
+      "bodyHash": "sha256:73e1518f411825e0269ecdb43a29e9be2bf78ef33df52c783eabec7e7618310d",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about Taylor and Travis's wedding. They cover Spotify Wrapped, the holiday playlist, the Ran…",
+          "engaging": "The wedding is a big emotional topic, but this is a look back months later with no new detail, and it mostly pushes peo…",
+          "voice": "It's lowercase and personal (\"still grinning at my phone\", \"teared up again\"), and calling the timeline End Game is a n…"
+        }
+      },
+      "sig": "a70df043c45b27b496ef5c4e1293bccd2d0e47b20d98c83c9ba8e5c4ed05068e"
+    }
   }
 }

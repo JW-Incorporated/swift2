@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-27T22:00:00Z",
   "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
-  "body": "this is the exact kind of question i'd answer SO fast and then panic and double check 😭\n\nafter months of everyone guessing at a destination wedding, the destination turned out to be Madison Square Garden. so once it was done on july 3, what did the jumbotron outside the arena say?\n\ncomment your answer from memory, no googling. then check yourself at the very last stop of our End Game timeline on longlivets.com.\n\nlonglivets.com/?lens=the-proposal&utm_source=instagram&utm_medium=social&utm_campaign=thread (link in bio)\n\n📷 via Rolling Stone\n\n#TaylorSwift #Swifties #TaylorAndTravis",
+  "body": "my heart did a full somersault going back through this one 💍\n\nmonths of all of us swearing it'd be some faraway destination wedding, and the destination ended up being Madison Square Garden. her own home turf the whole time. and once it was done on july 3, the jumbotron outside the arena got the last word, and honestly i'd frame it if i could 🥹\n\nit's waiting at the very last stop of our End Game timeline on longlivets.com, and seeing it again made me tear up a little.\n\nlonglivets.com/?lens=the-proposal&utm_source=instagram&utm_medium=social&utm_campaign=thread (link in bio)\n\n📷 via Rolling Stone\n\n#TaylorSwift #Swifties #TaylorAndTravis",
   "why": "Calendar beat 12-27 22:00Z (strategy §2 slot, matches), End Game December thread hero, angle quiz-poll, closes December at 6 of 6. Answer (not stated in the caption): the jumbotron outside the arena read \"JUST&T MARRIED!\", on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal), which also states the months of destination-wedding speculation, the MSG venue and the July 3, 2026 date; sources CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/ and Billboard. A public sign on a public street, no private detail, no third-party anecdote. Different question from the X half (officiant) and from the 10-26 ring-designer quiz. Comment prompt is the share hook. Photo is the pre-computed never-used pick, viewed: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone.",
   "critique": {
     "v": 1,
@@ -32,6 +32,38 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-26T11:07:12.443Z",
+      "fromBodyHash": "sha256:580a52374ccb3a02beda727dbabf9071f0ab35dfba3234d6dacb098b23d25068",
+      "changes": "I cut the quiz lead and the \"comment your answer, no googling\" call to action, which were the two frames that pulled formula down to 2. The caption now opens on a first-person feeling and runs as one warm gush, so it doesn't read like a quiz host. The link now sits at the end as the place to see the jumbotron again, not as a test to check your answer, so it feels less like a funnel. I kept every fact: the destination-wedding guessing, Madison Square Garden, july 3 and the jumbotron outside the arena. The link, the Rolling Stone credit and the hashtags are unchanged too. I didn't invent what the jumbotron said. There are no em dashes and no closing aphorism, and the wording and structure are different from the X sibling.\n\nOne thing to check: \"her own home turf the whole time\" is a new characterization of Madison Square Garden as her home ground, and nothing in your notes backs it. It's also closer to a fact than the rule against adding new ones really allows. If you want to stay strictly inside your source notes, delete that line. The caption reads fine without it.",
+      "round": 1
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T11:07:35.557Z",
+      "bodyHash": "sha256:1eb33c705ef9291bea3a3a7c7bd43bdd1bd7abb67a6de01680ea648465fa9f52",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about the wedding or proposal. They cover the Nils Sjoberg pen name, the voice trademark fil…",
+          "engaging": "A wedding reveal at Madison Square Garden is a big moment fans will stop for, and the twist that \"we all guessed a dest…",
+          "voice": "It's lowercase and warm, with emotional asides (\"my heart did a full somersault,\" \"i'd frame it if i could 🥹\") and sha…"
+        }
+      },
+      "sig": "bc1027dd8d8611b69ebe1c0d4173a18908b9b598c5196c48a64c49d96d23c8dc"
+    }
   }
 }
