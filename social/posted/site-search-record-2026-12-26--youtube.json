@@ -2,12 +2,6 @@
   "mediaKind": "reel",
   "reelId": "site-search-record-2026-12-26",
   "format": "site-cut",
-  "targets": [
-    "instagram",
-    "facebook",
-    "youtube",
-    "tiktok"
-  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-26T20:00:00Z",
   "title": "Site cut: site search record",
@@ -202,5 +196,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:06a2bf19bebd76d030b70998ad8d872f239e53bd0f1813610f50bd039fab683f",
     "sig": "hmac-sha256:49b09893a84b37ed012559f571bc38a6600edf58ecaeaa38b0ad908c0e1369ce"
-  }
+  },
+  "platform": "youtube",
+  "postedAt": "2026-12-26T20:32:55.542Z",
+  "platformPostId": "VISG65E41PE",
+  "url": "https://www.youtube.com/shorts/VISG65E41PE"
 }
