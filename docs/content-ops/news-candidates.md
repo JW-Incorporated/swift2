@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 61
+Stories: 60
 
 ## Robert Pattinson Takes on James Bond Role
 
@@ -517,11 +517,3 @@ Stories: 61
 - summary: Taylor Swift's choreographer has addressed the ongoing pregnancy rumors surrounding the singer, stating that they cannot provide any details on the matter. The comments come amid increasing speculation about Taylor's personal life.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-choreographer-awkwardly-addresses-235240469.html
-
-## Taylor Swift Attends Chiefs Game in Baggy Jacket
-
-- first seen: 2026-12-22 23:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen supporting her husband Travis at a Chiefs game while wearing a baggy red jacket, which has sparked speculation about a rumored baby bump. Her appearance at the game drew attention despite the casual attire.
-- sources:
-  - [unverified] The Sun — https://www.the-sun.com/sport/17483989/taylor-swift-baby-bump-travis-kelce-chiefs-patriots/
