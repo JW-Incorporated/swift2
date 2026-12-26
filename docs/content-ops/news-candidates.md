@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 54
+Stories: 52
 
 ## Taylor Swift and Travis Kelce Reportedly Get Married in 2026
 
@@ -444,19 +444,3 @@ Stories: 54
 - summary: Taylor Swift attended a Chiefs game wearing a festive red coat, which has led to speculation about her possible pregnancy. The outfit has caught the attention of fans and media alike.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-fuels-pregnancy-rumors-in-festive-red-coat-at-chiefs-game
-
-## Taylor Swift Surprises Arrowhead Stadium Staff with Gifts on Game Day
-
-- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: An employee from Arrowhead Stadium has disclosed that Taylor Swift surprised the staff with gifts during game day. The gesture highlights her thoughtfulness towards those working at the venue.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74780791/taylor-swift-gift-arrowhead-stadium-staff/
-
-## Taylor Swift Surprises Arrowhead Workers with Holiday Gifts
-
-- first seen: 2026-12-23 14:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has surprised workers at Arrowhead Stadium with holiday gifts, spreading cheer during the festive season. The gesture highlights her ongoing connection with fans and local communities.
-- sources:
-  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swift-gifts-arrowhead-workers-holiday-surprise/
