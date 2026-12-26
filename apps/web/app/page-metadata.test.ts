@@ -32,6 +32,8 @@ interface Route {
   internal?: true;
   /** The picture is a file-based `opengraph-image` beside the page (home, the daily game), which Next adds at render. */
   fileImage?: true;
+  /** A page behind a switch: it has metadata only with these set, and is asked with them set. */
+  env?: Record<string, string>;
 }
 
 const story = stories().find(isIndexableStory)!;
@@ -46,6 +48,10 @@ const ROUTES: Record<string, Route> = {
     sample: { path: '/era/red', props: { params: Promise.resolve({ eraId: 'red' }) } },
   },
   '/internal/notifications': { load: () => import('./internal/notifications/page'), internal: true },
+  '/newsletter': {
+    load: () => import('./newsletter/page'),
+    env: { NEWSLETTER_ENABLED: 'true', BUTTONDOWN_API_KEY: 'test-key' },
+  },
   '/on-this-day': {
     load: () => import('./on-this-day/page'),
     sample: { path: '/on-this-day', props: { searchParams: Promise.resolve({}) } },
@@ -82,7 +88,12 @@ async function metadataOf(route: Route): Promise<Metadata> {
   const mod = await route.load();
   if (mod.metadata) return mod.metadata;
   const parent = Promise.resolve(await layoutParent());
-  return mod.generateMetadata!((route.sample?.props ?? {}) as never, parent as never);
+  for (const [name, value] of Object.entries(route.env ?? {})) vi.stubEnv(name, value);
+  try {
+    return await mod.generateMetadata!((route.sample?.props ?? {}) as never, parent as never);
+  } finally {
+    if (route.env) vi.unstubAllEnvs();
+  }
 }
 
 describe('every page states its own address', () => {
