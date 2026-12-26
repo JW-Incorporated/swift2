@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 56
+Stories: 54
 
 ## Taylor Swift Reacts to Travis Kelce's Career Achievement
 
@@ -460,27 +460,3 @@ Stories: 56
 - summary: Taylor Swift is reported to have given Christmas gifts to the announcer crew at Arrowhead Stadium. This gesture highlights her appreciation for the team's support during her performances.
 - sources:
   - [unverified] Complex — https://www.complex.com/sports/a/alex-ocho/taylor-swift-arrowhead-announcer-booth-christmas-gifts
-
-## Taylor Swift Donates Cash to Arrowhead Stadium Workers
-
-- first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: corroborated | source_count: 9
-- summary: After the Chiefs' Monday Night Football contest, Taylor Swift surprised Arrowhead Stadium workers with a cash gift. The gesture highlights her generosity towards those working at the venue.
-- sources:
-  - [established] Entertainment Weekly — https://ew.com/taylor-swift-tips-chiefs-stadium-workers-for-christmas-12410540
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-handed-100-bills-arrowhead-stadium-workers-chiefs-loss-patriots
-  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261223942827/taylor-swift-surprises-arrowhead-stadium-workers-with-generous-cash-gifts/
-  - [unverified] New York Post — https://nypost.com/2026/12/22/sports/taylor-swift-gets-chiefs-stadium-workers-surprise-cash-gift-after-mnf-contest/
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/the-big-lead-289607885/5086403931538-taylor-swift-gifts-arrowhead-stadium-workers-amazing-christmas-surprise
-  - [unverified] Page Six — https://pagesix.com/2026/12/23/entertainment/taylor-swift-surprises-arrowhead-stadium-staff-with-generous-holiday-gifts-after-chiefs-loss/
-  - [established] The Independent — https://www.independent.co.uk/life-style/taylor-swift-arrowhead-stadium-tips-chiefs-b3107836.html
-  - [unverified] Yahoo — https://uk.sports.yahoo.com/news/taylor-swift-spreads-christmas-cheer-052638534.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-generous-christmas-gifts-154540894.html
-
-## Taylor Swift Donates Cash Gifts to Arrowhead Stadium Crew Workers
-
-- first seen: 2026-12-23 04:23 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: After the Chiefs game, Taylor Swift surprised the crew workers at Arrowhead Stadium by giving them cash gifts, showing her appreciation for their hard work. This gesture highlights her generosity towards those behind the scenes.
-- sources:
-  - [established] People — https://people.com/taylor-swift-surprises-workers-with-cash-gifts-after-chiefs-game-12408505
