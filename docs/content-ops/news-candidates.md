@@ -27,6 +27,22 @@ so far".
 
 Stories: 55
 
+## Taylor Swift and Travis Kelce Reportedly Get Married in 2026
+
+- first seen: 2026-12-26 12:06 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A new article highlights the best photos of 2026, including the reported marriage of Taylor Swift and Travis Kelce. This event has captured significant attention amid other national celebrations.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/26/photos/knicks-champions-america-250-taylor-swift-wedding-and-more-the-best-photos-of-2026/
+
+## Taylor Swift Gifts Cash to Arrowhead Stadium Crew Workers After Chiefs Game
+
+- first seen: 2026-12-26 12:06 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: After the Chiefs game, Taylor Swift surprised the Arrowhead Stadium staff with cash gifts as holiday bonuses. Reports indicate that the workers felt appreciated by her generosity following the team's loss.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-surprises-arrowhead-stadium-012355119.html
+
 ## Taylor Swift Supports YouTube Show Focused on Funerals
 
 - first seen: 2026-12-26 10:12 UTC | category: business | importance: 5
@@ -452,19 +468,3 @@ Stories: 55
 - summary: Taylor Swift's kind action following Travis Kelce's game has gained notable media attention. The gesture, observed during the holiday season, showcases her thoughtful nature.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sweet-christmas-gesture-122116769.html
-
-## Taylor Swift Featured on Sports Illustrated Cover
-
-- first seen: 2026-12-23 11:27 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been featured on the cover of Sports Illustrated, though details on the catch are not provided in the snippet.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/taylor-swift-makes-sports-illustrated-100259584.html
-
-## Taylor Swift Donates Cash to Stadium Workers
-
-- first seen: 2026-12-23 11:27 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made headlines by distributing cash to workers at a stadium, showcasing her generosity and support for those behind the scenes.
-- sources:
-  - [unverified] FOX 8 News — https://fox8.com/news/taylor-swift-hands-out-cash-to-stadium-workers/
