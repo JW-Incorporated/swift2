@@ -39,3 +39,13 @@ it('allows a bounded real intake triage without changing its schedule', () => {
   expect(triage).toContain(numericAdapter);
   expect(triage).toContain('- cron: "27 16 * * *"');
 });
+
+it('keeps the triage turn cap above the sweep that already overran it', () => {
+  // Run 52002603867 (2026-12-26, issue #8139) ended error_max_turns at 41/40 turns
+  // with an empty untriaged queue: the reconciliation and override passes walk the
+  // whole, monotonically growing `marjorie-filed` history. Anything at or below 41
+  // reintroduces that failure, so the cap carries a floor rather than a fixed value.
+  const triage = readFileSync('.github/workflows/routine-marjorie-triage.yml', 'utf8').replace(/\r\n/g, '\n');
+  const maxTurns = Number(triage.match(/^\s+max_turns: (\d+)$/m)?.[1]);
+  expect(maxTurns).toBeGreaterThanOrEqual(60);
+});
