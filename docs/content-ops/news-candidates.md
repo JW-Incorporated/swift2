@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 57
+Stories: 56
 
 ## Taylor Swift Reacts to Travis Kelce's Career Achievement
 
@@ -484,12 +484,3 @@ Stories: 57
 - summary: After the Chiefs game, Taylor Swift surprised the crew workers at Arrowhead Stadium by giving them cash gifts, showing her appreciation for their hard work. This gesture highlights her generosity towards those behind the scenes.
 - sources:
   - [established] People — https://people.com/taylor-swift-surprises-workers-with-cash-gifts-after-chiefs-game-12408505
-
-## Taylor Swift and Selena Gomez Discuss Future Parenting Plans
-
-- first seen: 2026-12-23 02:16 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift and Selena Gomez have expressed their desire to raise children together, according to a report by Daily Mail.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16368647/Taylor-Swift-Selena-Gomez-babies-timeline.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/selena-gomez-20k-nursery-surprising-162551072.html
