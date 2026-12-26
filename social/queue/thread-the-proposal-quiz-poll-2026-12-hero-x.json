@@ -1,0 +1,62 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-39542fd033c9",
+  "media": [
+    "/social/library/photos/press-39542fd033c9.jpg"
+  ],
+  "mediaCredit": "via Rolling Stone",
+  "mediaSource": "https://www.rollingstone.com/music/music-country/taylor-swift-speech-cma-awards-brooks-and-dunn-1235660421/",
+  "altText": [
+    "Taylor Swift laughing beside a microphone stand on stage in a long-sleeved dark blue and green sequined dress with fringed cuffs, with a large black-and-white image of a man in a cowboy hat on the screen behind her."
+  ],
+  "scheduledAt": "2026-12-27T22:00:00Z",
+  "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
+  "body": "the officiant at taylor and travis's madison square garden wedding on july 3 was ADAM SANDLER and i will never be normal about it 💍 no bridesmaids, no groomsmen, just austin as her man of honor and jason kelce as best man 🥹 https://www.longlivets.com/?lens=the-proposal&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Redraft of the X half refused today on PR #8123 (judge engaging 3: 'a look back months later with no new detail'). Fix: the caption now carries the quiz's answer as its detail instead of withholding it. Every fact is on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal), whose snippet reads: 'A wedding officiated by their friend Adam Sandler, no bridesmaids or groomsmen, just Austin Swift as her Man of Honor and Jason Kelce as his best man.' Date July 3, 2026 and venue MSG from the same moment; source CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/. Public, adult, on-record facts; no private detail, no minors. Calendar beat 12-27 22:00Z (strategy §2 slot), End Game December hero, angle quiz-poll, closes December at 6 of 6. X written first. Photo: pre-computed never-used pick, viewed on PR #8123's run: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone; no public wedding photo exists.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the one wedding detail every fan delights in, Adam Sandler as officiant, in first-person disbelief, then adds the man-of-honor twist. Every fact sits on the End Game lens's final beat; the laughing Taylor photo matches the joy.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T11:15:26.562Z",
+      "bodyHash": "sha256:474e9aadbbc8470d8ac5d662c71dfbcf0f9748ab22af6ac30b02c4e0aced243a",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 5,
+        "voice": 5,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about the wedding. They cover the willow golden thread, the holiday playlist, Blank Spaces, …",
+          "engaging": "Adam Sandler officiating at MSG is the kind of surprise fans quote and argue about. Austin as man of honor and Kelce as…",
+          "voice": "It's lowercase with an all-caps burst of excitement, and \"i will never be normal about it\" is a familiar fan phrase. Th…"
+        }
+      },
+      "sig": "0828b8b1b5b65a1e8a6b2ebdbb7bd7ce3c8fe566f731445ad58d3c1e5007d199"
+    }
+  }
+}
