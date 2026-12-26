@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 51
+Stories: 48
+
+## Taylor Nation Reveals Taylor Swift's Wintry Mix Playlist
+
+- first seen: 2026-12-26 17:32 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Nation has unveiled a new playlist titled 'Wintry Mix' featuring songs by Taylor Swift. This playlist aims to showcase a fresh collection of Swift's music for the winter season.
+- sources:
+  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/26/taylor-nation-wintry-mix-spotify-taylor-swift/
 
 ## Taylor Swift's First Date with Travis Kelce Sparks Interest
 
@@ -404,35 +412,3 @@ Stories: 51
 - summary: Taylor Swift has officially released her Christmas playlist titled ‘Wintry Mix’. This new collection brings together festive songs for the holiday season.
 - sources:
   - [unverified] Holler Country — https://holler.country/news/breaking/taylor-swift-releases-official-christmas-wintry-mix-playlist/
-
-## Tribute Show Celebrating Taylor Swift Announced for Cape Girardeau
-
-- first seen: 2026-12-23 17:04 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A tribute show honoring Taylor Swift is set to take place in Cape Girardeau, as reported by KBSI Fox 23. Details regarding the event date and performers have yet to be revealed.
-- sources:
-  - [unverified] KBSI Fox 23 Cape Girardeau News | Paducah News — https://www.kbsi23.com/news/taylor-swift-tribute-show-coming-to-cape-girardeau/
-
-## Gigi Hadid Shows Off Festive Red Leather Boots at Taylor Swift's Birthday Event
-
-- first seen: 2026-12-23 17:04 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Gigi Hadid attended Taylor Swift's birthday party sporting festive red leather boots, which she paired with a satin dress for a seasonal look.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/gigi-hadid-red-leather-boots-taylor-swift-birthday-party-1239496963/
-
-## Taylor Swift Gives Cash Gifts to Stadium Workers After Chiefs Game
-
-- first seen: 2026-12-23 17:04 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: After the Chiefs' recent loss, Taylor Swift surprised workers at Arrowhead Stadium with cash gifts, as reported by E! News.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1439045/taylor-swift-gifts-arrowhead-stadium-workers-s100-bills
-
-## Top 13 Fashion Moments of 2026 Featured in ELLE
-
-- first seen: 2026-12-23 17:04 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: ELLE has compiled a list of the 13 key fashion moments that shaped 2026. The article highlights significant trends and styles from the year.
-- sources:
-  - [established] Elle — https://www.elle.com/fashion/a74722648/best-fashion-moments-2026/
