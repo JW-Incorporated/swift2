@@ -1,0 +1,37 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-39542fd033c9",
+  "media": [
+    "/social/library/photos/press-39542fd033c9.jpg"
+  ],
+  "mediaCredit": "via Rolling Stone",
+  "mediaSource": "https://www.rollingstone.com/music/music-country/taylor-swift-speech-cma-awards-brooks-and-dunn-1235660421/",
+  "altText": [
+    "Taylor Swift laughing beside a microphone stand on stage in a long-sleeved dark blue and green sequined dress with fringed cuffs, with a large black-and-white image of a man in a cowboy hat on the screen behind her."
+  ],
+  "scheduledAt": "2026-12-27T22:00:00Z",
+  "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
+  "body": "my heart did a full somersault going back through this one 💍\n\nmonths of all of us swearing it'd be some faraway destination wedding, and the destination ended up being Madison Square Garden. and once it was done on july 3, the jumbotron outside the arena got the last word, and honestly i'd frame it if i could 🥹\n\nit's waiting at the very last stop of our End Game timeline on longlivets.com, and seeing it again made me tear up a little.\n\nlonglivets.com/?lens=the-proposal&utm_source=instagram&utm_medium=social&utm_campaign=thread (link in bio)\n\n📷 via Rolling Stone\n\n#TaylorSwift #Swifties #TaylorAndTravis",
+  "why": "Re-queued after PR #8123 was closed: this IG half passed the judge (4/4/4/4) and peer review (engaging 4) there; the X half failed engaging, so the pair is redrafted together. One change from the passed text: cut 'her own home turf the whole time', which the rewrite pass flagged as an unsourced characterization. Answer the post points to: the jumbotron outside the arena read \"JUST&T MARRIED!\", on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal), which also states the months of destination-wedding speculation, the MSG venue and the July 3, 2026 date; source CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/. A public sign on a public street, no private detail. Different detail from the X half (officiant). Photo: pre-computed never-used pick, viewed: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "A first-person gush over the destination-wedding guessing landing on Madison Square Garden, with the jumbotron as the dated, checkable detail waiting on the lens. Real credited photo of a laughing Taylor fits the joy.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 2
+  }
+}
