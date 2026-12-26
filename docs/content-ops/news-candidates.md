@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 45
+Stories: 46
+
+## Taylor Swift Shares Unique Texting Habit with Stevie Nicks
+
+- first seen: 2026-12-26 22:47 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift reveals that Stevie Nicks responds to her texts with handwritten letters, showcasing their personal connection. This insight highlights the special bond between the two artists.
+- sources:
+  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-says-stevie-nicks-161602000.html
 
 ## Taylor Swift Honored for Songwriting in 2026
 
