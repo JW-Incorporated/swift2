@@ -7644,6 +7644,51 @@
       "sha256": "30a12cc04ff05e8c021b507cfd1d60684a47b286d27fc1fcfc414963bc38d0f1"
     },
     {
+      "id": "wikimedia-205374769",
+      "mediaPath": "/social/library/photos/wikimedia-205374769.jpg",
+      "credit": "Mark Runyon / ConcertTour.net (Concerttour) (CC BY 4.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_CMA_Music_Festival_2013_(1).jpg",
+      "alt": "Taylor Swift performing at CMA Music Festival 2013 (LP Field, Nashville, Tennessee), June 7, 2013. Seated on stage, singing.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 600,
+      "height": 900,
+      "bytes": 52688,
+      "sha256": "941fd67b867ec55aad600db32120ed799bb2dffe9ff4d27911f24411741004ee"
+    },
+    {
+      "id": "wikimedia-205374774",
+      "mediaPath": "/social/library/photos/wikimedia-205374774.jpg",
+      "credit": "Mark Runyon / ConcertTour.net (Concerttour) (CC BY 4.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_CMA_Music_Festival_2013_(2).jpg",
+      "alt": "Taylor Swift performing at CMA Music Festival 2013 (LP Field, Nashville, Tennessee), June 7, 2013. Singing into a sparkling red microphone.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 900,
+      "height": 600,
+      "bytes": 60440,
+      "sha256": "54fd628d7e843f830719eea3aedfa3b6283b7a13c317ee74ef9cb372c72ead4e"
+    },
+    {
+      "id": "wikimedia-205374779",
+      "mediaPath": "/social/library/photos/wikimedia-205374779.jpg",
+      "credit": "Mark Runyon / ConcertTour.net (Concerttour) (CC BY 4.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_CMA_Music_Festival_2013_(3).jpg",
+      "alt": "Taylor Swift performing at CMA Music Festival 2013 (LP Field, Nashville, Tennessee), June 7, 2013. Singing with one arm out, in a white lace top.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 900,
+      "height": 600,
+      "bytes": 60359,
+      "sha256": "750260a7d9ba472dd334396879ae5ece88c69ac724e28ebc444664e72cf86cd3"
+    },
+    {
       "id": "wikimedia-22459689",
       "mediaPath": "/social/library/photos/wikimedia-22459689.jpg",
       "credit": "Graceeey1447 (CC BY-SA 3.0), via Wikimedia Commons",
