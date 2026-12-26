@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-27",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-27T08:00:00.000Z",
+  "expiresAt": "2026-12-28T00:00:00.000Z",
+  "body": "This or that. On your wall: the red lip or the snake bodysuit? Red or reputation. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-27.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Red era. It reads: This or that. On your wall: the red lip or the snake bodysuit? Red or reputation. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "red",
+      "otherEraId": "reputation",
+      "title": "On your wall: the red lip or the snake bodysuit?",
+      "options": [
+        "Red",
+        "reputation"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "9264481818f2d6d2f68a196809fafcda10cbfe62fc16690d18c3cf1156bd4697",
+      "bytes": 381969
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
