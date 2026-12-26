@@ -33,7 +33,7 @@ Stories: 55
 - verification_status: rumor | source_count: 1
 - summary: A casket king known for his death-talk show, which has garnered 20 million YouTube views, identifies Taylor Swift as a fan. His unique approach aims to bring humor to the topic of funerals.
 - sources:
-  - [unverified] Fortune — http://fortune.com/2026/12/26/titan-casket-scott-ginsberg-fun-in-funeral-taylor-swift-everywhere-millionaire/
+  - [unverified] Fortune — https://fortune.com/2026/12/26/titan-casket-scott-ginsberg-fun-in-funeral-taylor-swift-everywhere-millionaire/
 
 ## Jamey Johnson to Perform at the Ryman in 2027
 
