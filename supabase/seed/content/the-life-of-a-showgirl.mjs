@@ -14988,6 +14988,25 @@ export default {
             kind: 'reference',
           },
         ],
+        // Rumor Desk 2026-12-26 (intake #8088): the release date moved in the
+        // reporting, from late February to March 12, 2027, and FN does not cite
+        // a Nike announcement. A product date resolves on release, so it is
+        // adjudicable. Read directly from FN's Yahoo syndication; the wwd.com
+        // original sits behind a bot paywall and was not worked around. Sneaker
+        // News (still "February") returned 403 and is not cited. No location.
+        rumors: [
+          {
+            claim:
+              'Footwear News reported that the Caitlin 1 Premium "Friendship Bracelet" will release on March 12, 2027, at $150 through Nike\'s SNKRS app and select Nike Basketball retailers. That is later than the late-February window WWD gave when the colorway was first shown. FN did not attribute the date to a Nike announcement.',
+            reportedBy: 'WWD Footwear News (Riley Jones)',
+            reportedOn: '2026-12-23',
+            status: 'unconfirmed',
+            url: 'https://sports.yahoo.com/collectibles/articles/nike-caitlin-1-premium-friendship-175342025.html',
+            note: 'One outlet, syndicated on Yahoo Sports; read directly 2026-12-26. FN says "March 12" with no year; 2027 is the next March after its Dec. 23, 2026 date. Confirmed if Nike lists the date on SNKRS or the shoe releases on March 12, 2027. Debunked if it releases on another date.',
+            sourceTier: 'established',
+            lastCheckedOn: '2026-12-26',
+          },
+        ],
       },
     },
     {
@@ -18409,10 +18428,10 @@ export default {
             accessed_at: '2026-12-12',
           },
         ],
-        // Rumor Desk 2026-11-14 (Vault Run lane 4), intake #6871. The suite
-        // sighting above is documented fact; only the reconciliation is
-        // unsettled, so it lives here and not in the narrative. No location
-        // in the claim.
+        // Rumor Desk 2026-11-14 (Vault Run lane 4), intake #6871 added a
+        // reconciliation rumor here; it has since been removed (no `rumors`
+        // remain on this moment, #6879). The suite sighting above is
+        // documented fact. Any new rumor here must declare locationSpecificity.
       },
     },
     {
