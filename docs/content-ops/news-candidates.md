@@ -27,6 +27,22 @@ so far".
 
 Stories: 48
 
+## Highlights from the 66th GRAMMYs Featuring Taylor Swift and Others
+
+- first seen: 2026-12-26 18:32 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The 66th GRAMMYs showcased performances and appearances from notable artists including Taylor Swift, Miley Cyrus, and Billie Eilish. The event celebrated various musical achievements and memorable moments.
+- sources:
+  - [established] GRAMMYs — YouTube channel — https://www.youtube.com/watch?v=E6_t-Lz2GSA
+
+## Taylor Swift Plans for Wedding Pictures with Travis Kelce
+
+- first seen: 2026-12-26 18:32 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift reportedly has a strategy for her wedding photos with Travis Kelce, indicating her meticulous approach to the event. Details on her plans remain undisclosed.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/she-s-sitting-on-a-gold-mine-taylor-swift-reportedly-has-a-plan-for-her-wedding-pictures-with-travis-kelce-12515981
+
 ## Taylor Nation Reveals Taylor Swift's Wintry Mix Playlist
 
 - first seen: 2026-12-26 17:32 UTC | category: music | importance: 5
@@ -396,19 +412,3 @@ Stories: 48
 - summary: Taylor Swift has provided financial support and gifts to workers at the Kansas City Chiefs’ stadium, showcasing her philanthropic efforts.
 - sources:
   - [unverified] NewsNation — https://www.newsnationnow.com/entertainment-news/taylor-swift-arrowhead-gifts-holidays/
-
-## Taylor Swift Donates Gifts to Kansas City Chiefs Workers for Christmas
-
-- first seen: 2026-12-23 18:04 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has secretly gifted Kansas City Chiefs workers for Christmas, with details shared by InStyle. The amount of her donations has garnered attention, highlighting her charitable spirit.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-gifted-kansas-city-chiefs-workers-cash-christmas-12409588
-
-## Taylor Swift Unveils New Christmas ‘Wintry Mix’ Playlist
-
-- first seen: 2026-12-23 18:04 UTC | category: release | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has officially released her Christmas playlist titled ‘Wintry Mix’. This new collection brings together festive songs for the holiday season.
-- sources:
-  - [unverified] Holler Country — https://holler.country/news/breaking/taylor-swift-releases-official-christmas-wintry-mix-playlist/
