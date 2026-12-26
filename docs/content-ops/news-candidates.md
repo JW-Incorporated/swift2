@@ -27,6 +27,14 @@ so far".
 
 Stories: 54
 
+## CD Sales Increase 16% in US, Driven by Artists Like Taylor Swift
+
+- first seen: 2026-12-26 06:13 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: CD sales in the US have seen a notable 16% increase, credited to the efforts of artists such as Taylor Swift and BTS in reigniting interest in compact discs.
+- sources:
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/business/international-business/cd-sales-jump-16-in-us-how-taylor-swift-bts-and-others-are-reviving-the-charm-of-compact-discs/articleshow/137052440.cms
+
 ## Taylor Swift Reacts to Travis Kelce's Career Achievement
 
 - first seen: 2026-12-26 01:05 UTC | category: relationship | importance: 5
@@ -452,11 +460,3 @@ Stories: 54
 - summary: After the Kansas City Chiefs' loss to the New England Patriots, Taylor Swift is reported to have provided cash gifts to employees at the Chiefs stadium. This gesture was noted in a recent Bleacher Report article.
 - sources:
   - [unverified] Bleacher Report — https://bleacherreport.com/articles/25548425-taylor-swift-reportedly-gave-cash-gifts-chiefs-stadium-employees-after-loss-vs-patriots
-
-## Taylor Swift Gifts Christmas Presents to Arrowhead Stadium Announcer Crew
-
-- first seen: 2026-12-23 05:09 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reported to have given Christmas gifts to the announcer crew at Arrowhead Stadium. This gesture highlights her appreciation for the team's support during her performances.
-- sources:
-  - [unverified] Complex — https://www.complex.com/sports/a/alex-ocho/taylor-swift-arrowhead-announcer-booth-christmas-gifts
