@@ -26,7 +26,9 @@ export const DEFAULT_PARAMS = Object.freeze({
   siteScreen: { allowedCampaignPrefixes: ['launch:'], requirePhotoGridTile: true },
   photoReuse: { scope: 'other-campaigns', igHistoryWindow: 10, shippedWindowDays: null },
   photoMix: { window: 10, minPhotoShare: 0.7 },
-  pairing: { requireBothPlatforms: true, simultaneousWindowMinutes: 5 },
+  // siblingOpenerWords — Rule C (#6539): the X half of a pair may not open on
+  // the IG half's first this-many words. See checkSiblingOpener.
+  pairing: { requireBothPlatforms: true, simultaneousWindowMinutes: 5, siblingOpenerWords: 3 },
   // firstWordWindow / firstWordMaxRepeats — the first-word diversity cap
   // (#6747): at most `firstWordMaxRepeats` of the last `firstWordWindow`
   // posted Instagram items may already open on this draft's first word, so
@@ -61,7 +63,7 @@ const FIELD_OK = {
     shippedWindowDays: (v) => v === null || isPosInt(v),
   },
   photoMix: { window: isPosInt, minPhotoShare: isFraction },
-  pairing: { requireBothPlatforms: (v) => typeof v === 'boolean', simultaneousWindowMinutes: isPosInt },
+  pairing: { requireBothPlatforms: (v) => typeof v === 'boolean', simultaneousWindowMinutes: isPosInt, siblingOpenerWords: isPosInt },
   openers: {
     wordWindow: isPosInt,
     postedLookbackDays: isPosInt,

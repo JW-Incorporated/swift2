@@ -108,9 +108,14 @@ planned subject — the branch, not a preference.
 > Different first three words, minimum.
 
 **It held on all thirteen pairs this fortnight**, a fourth consecutive clean
-fortnight (strategy §2's sibling rule, PR #7101). No checker enforces it yet —
-ask [#6539](https://github.com/JW-Incorporated/swift2/issues/6539) is open since
-11-02 — so the beat text stays the enforcement. Restate it in every pair's `why`.
+fortnight (strategy §2's sibling rule, PR #7101). **`check-drafts` now enforces
+it** (ask [#6539](https://github.com/JW-Incorporated/swift2/issues/6539), open
+since 11-02, closed 2026-12-21): the `sibling opener` finding fails an X draft
+whose first three words are its IG sibling's opening clause, compared without
+case or punctuation — the window is `pairing.siblingOpenerWords` in
+`social/strategy-params.json`. The beat text stays the first line of defence;
+restate the rule in every pair's `why` as before, but a slip is now red CI
+rather than a posted pair.
 
 ### Rule D — the link's `utm_campaign` is the campaign family, pasted (Rule 6a)
 
