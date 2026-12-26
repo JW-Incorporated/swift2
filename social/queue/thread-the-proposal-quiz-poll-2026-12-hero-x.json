@@ -1,0 +1,37 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-39542fd033c9",
+  "media": [
+    "/social/library/photos/press-39542fd033c9.jpg"
+  ],
+  "mediaCredit": "via Rolling Stone",
+  "mediaSource": "https://www.rollingstone.com/music/music-country/taylor-swift-speech-cma-awards-brooks-and-dunn-1235660421/",
+  "altText": [
+    "Taylor Swift laughing beside a microphone stand on stage in a long-sleeved dark blue and green sequined dress with fringed cuffs, with a large black-and-white image of a man in a cowboy hat on the screen behind her."
+  ],
+  "scheduledAt": "2026-12-27T22:00:00Z",
+  "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
+  "body": "i'm weirdly, unreasonably sure i'd get this one right 💍\n\njuly 3, 2026, Madison Square Garden: who officiated Taylor and Travis's wedding?\n\nanswer from memory, then check the last stop on our End Game timeline: https://www.longlivets.com/?lens=the-proposal&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Calendar beat 12-27 22:00Z (strategy §2 slot, matches), End Game December thread hero, angle quiz-poll, closes December at 6 of 6. Answer (not stated in the caption): Adam Sandler officiated, on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal; CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/ and Billboard). Date July 3, 2026 and venue MSG from the same moment. Confirmed public fact, no private detail, no third-party anecdote. Different question from the IG half and from the 10-26 ring-designer quiz. X written first. Photo is the pre-computed never-used pick, viewed: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone; a delighted face for a fun question, not a wedding photo (none exist publicly).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the first-person cockiness of knowing a fan answer, then asks one dated, checkable question whose answer sits on the End Game lens's final beat. The photo is a real, credited, joyful Taylor shot, loosely tied to the question.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

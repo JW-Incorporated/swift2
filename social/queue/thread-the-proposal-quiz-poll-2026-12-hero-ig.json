@@ -1,0 +1,37 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-39542fd033c9",
+  "media": [
+    "/social/library/photos/press-39542fd033c9.jpg"
+  ],
+  "mediaCredit": "via Rolling Stone",
+  "mediaSource": "https://www.rollingstone.com/music/music-country/taylor-swift-speech-cma-awards-brooks-and-dunn-1235660421/",
+  "altText": [
+    "Taylor Swift laughing beside a microphone stand on stage in a long-sleeved dark blue and green sequined dress with fringed cuffs, with a large black-and-white image of a man in a cowboy hat on the screen behind her."
+  ],
+  "scheduledAt": "2026-12-27T22:00:00Z",
+  "campaign": "thread:the-proposal:quiz-poll:2026-12-hero",
+  "body": "this is the exact kind of question i'd answer SO fast and then panic and double check 😭\n\nafter months of everyone guessing at a destination wedding, the destination turned out to be Madison Square Garden. so once it was done on july 3, what did the jumbotron outside the arena say?\n\ncomment your answer from memory, no googling. then check yourself at the very last stop of our End Game timeline on longlivets.com.\n\nlonglivets.com/?lens=the-proposal&utm_source=instagram&utm_medium=social&utm_campaign=thread (link in bio)\n\n📷 via Rolling Stone\n\n#TaylorSwift #Swifties #TaylorAndTravis",
+  "why": "Calendar beat 12-27 22:00Z (strategy §2 slot, matches), End Game December thread hero, angle quiz-poll, closes December at 6 of 6. Answer (not stated in the caption): the jumbotron outside the arena read \"JUST&T MARRIED!\", on the lens's final beat, the msg-wedding moment (supabase/seed/content/the-life-of-a-showgirl.mjs, threadIds the-proposal), which also states the months of destination-wedding speculation, the MSG venue and the July 3, 2026 date; sources CBS News https://www.cbsnews.com/news/taylor-swift-travis-kelce-wedding-day-madison-square-garden-nyc/ and Billboard. A public sign on a public street, no private detail, no third-party anecdote. Different question from the X half (officiant) and from the 10-26 ring-designer quiz. Comment prompt is the share hook. Photo is the pre-computed never-used pick, viewed: Taylor laughing on stage at the CMA Awards, credited via Rolling Stone.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the first-person panic-then-double-check feeling every fan knows, then sets up one dated, checkable question about a public detail from the wedding. Real credited photo of a laughing Taylor fits the playful tone; the answer lives on the lens.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 2
+  }
+}
