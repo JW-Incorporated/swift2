@@ -1,0 +1,63 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-24794717",
+  "media": [
+    "/social/library/photos/wikimedia-24794717.jpg"
+  ],
+  "mediaCredit": "Eva Rinaldi (CC BY-SA 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_(6820740076).jpg",
+  "altText": [
+    "Taylor Swift whipping her hair so it hides her face, leaning on an ornate bronze balcony railing with a microphone in one hand, in a red sequined dress with words written down her arm, on the Speak Now World Tour in Sydney, March 2012."
+  ],
+  "photoEra": "speak-now",
+  "scheduledAt": "2026-12-26T22:00:00Z",
+  "campaign": "timeline:love-story:single-2010:2026-12-26",
+  "body": "my favorite kind of comeback is the one where she just quietly does the work 🤍 people whispered that someone else wrote her hits, so she wrote a whole album with no co-writer at all\n\nevery song on the standard edition of Speak Now, all fourteen, carries her name alone. she was between 18 and 20 when she wrote them, collecting ideas on the road during the Fearless Tour\n\non our Blank Spaces timeline this stretch is february to october 2010, and the two songs filed there are Mine and Speak Now. both hers, start to finish!!\n\nand i love that this photo is her on the Speak Now World Tour in Sydney, 2012, words written down her arm, hair everywhere\n\ncome see it on the timeline at longlivets.com (link in bio) ✨\n\n📸 Eva Rinaldi (CC BY-SA 2.0), via Wikimedia Commons\n\n#TaylorSwift #SpeakNow #Swifties",
+  "why": "Redraft with refused PR #8111 (the X half failed onVoice; this IG half scored 4+ there and is carried over unchanged). Instagram sibling. Dec 26 Blank Spaces timeline beat, chapter single-2010 (2010-02-01 to 2010-10-01; songs Mine and Speak Now; note 'Wrote all of Speak Now solo, a deliberate statement of authorship after whispers that others wrote her hits', all from supabase/seed/lenses/single-periods.mjs). Facts from the Vault moment speak-now-the-only-album-taylor-swift-has-ever-written-entirely-alone (supabase/seed/content/speak-now.mjs, source Wikipedia: Speak Now): all 14 standard-edition tracks credited to Taylor alone, ideas gathered during the Fearless Tour, the only album in her catalog with no co-writer (deluxe bonus If This Was a Movie is the one co-write, hence 'standard edition'); 'between 18 and 20' is from the Speak Now era record's own snippet. Mine and Speak Now are both standard-edition tracks, so both sole-written. Photo: beats[].photo, viewed via fetch-photo, Speak Now World Tour, Sydney, March 2012 per its Commons source. Subject is the writing only, per the calendar. Link to /?lens=love-story (utm_campaign timeline) via the bio. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "The single-2010 chapter told as a fan: the nerve of answering doubters by writing alone, then the sourced details, fourteen sole-written tracks at 18 to 20 and the chapter's two songs. The credited Speak Now tour photo ties the post to the album it is about.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-25T11:15:25.421Z",
+      "bodyHash": "sha256:6bb9edc8088cd52526395e9dad4b08b50dab9cffaeb29dbf29055b24696ee854",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts covers Speak Now being written by Taylor alone. Past posts about Speak Now cover the Jake Gyllen…",
+          "engaging": "It tells a satisfying comeback story (people doubted she wrote her own songs, so she wrote a whole album by herself) th…",
+          "voice": "It's lowercase and warm, with real excitement ('both hers, start to finish!!') and loving detail about the photo (lyric…"
+        }
+      },
+      "sig": "ae3a31f023e8f152507daddeec779d2a1c09f14670f5eec80218ce23f693dfea"
+    }
+  }
+}
