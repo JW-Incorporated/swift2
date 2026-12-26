@@ -27,6 +27,14 @@ so far".
 
 Stories: 46
 
+## Taylor Swift and Travis Kelce's Wedding Planned for 2026
+
+- first seen: 2026-12-26 23:47 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The year 2026 is expected to feature major events in showbiz, including the anticipated wedding of Taylor Swift and Travis Kelce. This announcement is part of a larger discussion on future entertainment highlights.
+- sources:
+  - [unverified] Modern Diplomacy — https://moderndiplomacy.eu/2026/12/27/2026-in-showbiz-taylor-travis-wedding-celine-dions-comeback/
+
 ## Taylor Swift Shares Unique Texting Habit with Stevie Nicks
 
 - first seen: 2026-12-26 22:47 UTC | category: relationship | importance: 6
@@ -388,11 +396,3 @@ Stories: 46
 - sources:
   - [unverified] IMDb — https://www.imdb.com/news/ni66167136/?ref_=ttnw_art_perm
   - [unverified] TMZ — https://www.tmz.com/2026/12/23/taylor-swift-gifts-arrowhead-stadium-employees-cash/
-
-## Taylor Swift's Previous Cash Gifts to Workers Revealed
-
-- first seen: 2026-12-23 23:29 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: An article discusses instances where Taylor Swift has given financial bonuses, including $100 stadium tips and $100,000 bonuses for truckers. This highlights her philanthropic efforts towards workers in her industry.
-- sources:
-  - [unverified] Nacionale — https://www.nacionale.com/en/articles/how-much-has-taylor-swift-given-workers-eras-tour-bonuses-truck-drivers-stadium-tips
