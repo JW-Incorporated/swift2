@@ -32,6 +32,31 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T11:15:10.956Z",
+      "bodyHash": "sha256:5d490ce2f9c637a689c889a711caef42b99aab9c22f166d4528e70e78559dbd0",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover this. They're about the Nils Sjoberg pen name, the palm-tree Easter egg quiz, the voice tr…",
+          "engaging": "Taylor and Travis wedding content is about as high-interest as it gets for Swifties, and the twist from 'everyone guess…",
+          "voice": "It's lowercase, warm and emotional ('my heart did a full somersault', 'i'd frame it if i could 🥹'), and it nods to the…"
+        }
+      },
+      "sig": "1125ace004c309ba15344d3d0d84f711d93f3382d5059100588d6a4eb561ad68"
+    }
   }
 }
