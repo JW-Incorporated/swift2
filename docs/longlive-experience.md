@@ -878,6 +878,49 @@ prior lore. Explicit meta-questions such as `what is clowning?` are answered by
 `clown-explain.ts` before retrieval, memory, usage reservation, or the agent
 loop. Prefill taps never auto-send.
 
+### 7d. Song pages (`/song/<slug>`, `/songs`)
+
+Spec: `docs/specs/2026-12-24-growth.md`. Decision: `docs/decisions.md`
+2026-12-24. Every song in the track guide has a server-rendered page, and
+`/songs` lists them album by album. They are findable pages, so everything in
+§7b applies. `app/song/[slug]/page.tsx` renders
+`components/findable/SongPage.tsx` from `songPageModel`
+(`lib/longlive/song.ts`). Their own rules:
+
+- **The pages write nothing.** Every sentence is the track guide's, and the
+  page lists the guide's sources. Confirmed, supported and fan theory stay
+  under separate labels. A fix to a song page's words is a fix to the seed.
+- **No quoted line reaches the page.** The Sky's rule (`quotedSpans`,
+  `knownTitles()`): a paragraph that quotes three words or more, other than
+  a song or album title, is left off the page whole and counted
+  (`heldBack`); the page says so and links the song in the reader. Any new
+  text a song page prints goes through `quotesALine` first, source names
+  included (`song-sources.ts`). A quotation of one or two words passes, as
+  on the Sky.
+- **The filter only sees quotation marks.** Lyric wording written without
+  them is covered by the seed's rule (`supabase/seed/tracks/_example.mjs`:
+  describe a lyric, never reproduce it) and by the audit of 2026-12-24,
+  which rewrote every case found in the notes and in the paragraphs song
+  pages print. Paragraphs a song page holds back are still shown in the
+  reader and were not audited for unquoted wording; neither were quoted
+  lines the reader prints as written (tracked separately).
+  `app/song/[slug]/no-lyrics.test.tsx` reads the rendered pages with a
+  quotation finder of its own and holds the list of wordings the audit took
+  out. A wording found on a page later: fix the seed, then add it there.
+- **The floor counts what is printed.** A page may be indexed from a source
+  and `MIN_PAGE_WORDS` (120) words left after the rule. At launch
+  `isIndexableSong` asks for `MIN_INDEXABLE_WORDS` (300); the rest are
+  `noindex, follow` and out of the sitemap, and still linked from `/songs`.
+  `songsHeldForLater()` is what lowering it would add
+  (`song-held-for-later.json` is that list on 2026-12-24).
+- **A story is linked only when it names the song** (`song-stories.ts`). The
+  test errs toward no link: one-word titles and titles that are also a
+  person's name count only inside quotation marks, and a title that is also
+  an album's name is never matched.
+- **The 244 launch names are frozen** in `lib/longlive/song-names.json`. When
+  `song.test.ts` fails on a missing name, add a redirect from the old name;
+  do not edit the list.
+
 ---
 
 ## 8. Recipes

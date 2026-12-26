@@ -222,7 +222,7 @@ const TRACKS = [
             "Introducing the song in Philadelphia on May 12, 2023, Swift addressed the debate over the 'Eagles T-shirt hanging from the door' lyric, saying people had wondered whether it meant the band or the team: 'I love the band the Eagles, but guys, like, come on, I'm from Philly,' as Billboard quotes her. She did not spell out an answer beyond that."
           ],
           supported: [
-            "Billboard's critics heard Swift rapidly spilling jealous feelings and longstanding insecurities, asking what it must be like to grow up that beautiful, over drums, horns and violins.",
+            "Billboard's critics heard Swift rapidly spilling jealous feelings and longstanding insecurities, wondering aloud how life goes for someone born that good-looking, over drums, horns and violins.",
             "Variety's review read it as being about falling out of love with someone even prettier and more magnetic than the narrator, and expected it to spark fan speculation."
           ],
           fanTheories: [
@@ -286,7 +286,7 @@ const TRACKS = [
       producers: ['Aaron Dessner'],
       note: 'The hometown-for-the-holidays hookup — Dorothea’s side of evermore’s own two-song pairing, written in one night after a dinner party.',
       summary:
-        'An actress back home for Christmas offers an old flame the weekend, no strings, honesty included: the road not taken looks warm every December. Pairs with dorothea, the same story from the boy who stayed.',
+        'An actress back home for Christmas offers an old flame the weekend, no strings, honesty included: every winter the life she did not choose looks inviting. Pairs with dorothea, the same story from the boy who stayed.',
       inspiration:
         'Dessner told Billboard Taylor wrote it in the middle of the night at Long Pond and sang it to him the next morning; the Dorothea character is widely read as the link to the later song.',
       themes: ['hometown nostalgia', 'temporary love', 'choices and Decembers'],
@@ -303,7 +303,7 @@ const TRACKS = [
       dossier: {
         whyItMatters: [
           "Evermore's homecoming-for-the-holidays song, and by Aaron Dessner's account one of the album's quickest. He told Billboard that Swift wrote it when she arrived for the first day of rehearsal for the Long Pond Studio Sessions: they stayed up late, and the next morning at about nine she came to him and said she had to sing him a song, which she then did in his kitchen.",
-          "The music underneath is older. Dessner told Billboard he wrote it many years earlier and hid it away because he loved it so much, and told Rolling Stone it is a track that is very special to him. Billboard quotes him saying the feeling in it, an ache in one person put there by an ache in another, is one everyone can relate to, and Rolling Stone quotes him calling the song Swift wrote 'instantly relatable.'"
+          "The music underneath is older. Dessner told Billboard he wrote it many years earlier and hid it away because he loved it so much, and told Rolling Stone it is a track that is very special to him. Billboard quotes him saying the feeling in it, of hurt handed from one person to the next, is one everyone can relate to, and Rolling Stone quotes him calling the song Swift wrote 'instantly relatable.'"
         ],
         meaning: {
           confirmed: [
@@ -312,7 +312,7 @@ const TRACKS = [
           supported: [
             "Dessner told Rolling Stone that Swift wrote the lyrics overnight during The Long Pond Studio Sessions, and that hearing her sing it to him was a highlight of the whole period of working together.",
             "Dessner told Rolling Stone that a wintry nostalgia in much of the evermore music was intentional on his part. The interviewer heard it in this song's icy guitar line, and Dessner replied that the guitar part is simply how he sounds when he fingerpicks an electric guitar.",
-            "Teen Vogue pointed out that the song shares lyric echoes with two folklore songs: the road less traveled and the lingering perfume with 'illicit affairs', and the school reference with 'it's nice to have a friend'. That is the outlet's reading of the connections, not something Swift has said."
+            "Teen Vogue pointed out that the song shares lyric echoes with two folklore songs: the Frost-style fork in the road and the lingering perfume with 'illicit affairs', and the school reference with 'it's nice to have a friend'. That is the outlet's reading of the connections, not something Swift has said."
           ],
           fanTheories: [
             "Fans commonly pair this song with 'dorothea' as two halves of one story, the one who left and the one who stayed. None of the sources cited here has Swift confirming the link, so treat it as a fan reading."
@@ -448,7 +448,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The solo-written country-noir murder ballad with HAIM — Este gets killed off by name, her sisters get the harmonies, and the narrator gets away with it.',
       summary:
-        'A whodunit where everyone did it: a cheating husband, a vanished friend named Este, and a narrator with an alibi and a boating license. Swift invented the whole crime, casting her real friends as the fictional victims.',
+        'A whodunit where everyone did it: a cheating husband, a vanished friend named Este, and a narrator with an alibi and the paperwork to take a boat out. Swift invented the whole crime, casting her real friends as the fictional victims.',
       inspiration:
         'An invented infidelity-murder plot written solo and recorded with the HAIM sisters, with the victim named for Este.',
       themes: ['murder ballad', 'infidelity and comeuppance', 'female solidarity, armed'],
@@ -539,10 +539,10 @@ const TRACKS = [
       producers: ['Aaron Dessner'],
       note: 'Finished a week before release — a divorce song written from the exact middle of the grief, where both truths still hold.',
       summary:
-        'There was happiness, and there will be happiness again — but right now she is standing between the two, refusing to rewrite seven years as villainy. The Gatsby green light drifts through it.',
+        'Joy came before this and joy will come after — but right now she is standing between the two, refusing to rewrite seven years as villainy. The Gatsby green light drifts through it.',
       inspiration:
         'Recorded about a week before release, per Rolling Stone’s review; widely read as the rare breakup song written before the dust settles.',
-      themes: ['divorce and dignity', 'both things being true', 'grief mid-stream'],
+      themes: ['divorce and dignity', 'holding two truths at once', 'grief mid-stream'],
       sourceUrl: 'https://en.wikipedia.org/wiki/Happiness_(Taylor_Swift_song)',
       sources: [
         wiki(
@@ -560,7 +560,7 @@ const TRACKS = [
         ],
         meaning: {
           supported: [
-            "Elle read the song's lyrics as a breakup song that draws on The Great Gatsby, pointing to the green light and the 'beautiful fool' lines, and noted it was not clear who or what inspired it. That is the outlet's reading; Swift has not confirmed the allusions in the sources cited here.",
+            "Elle read the song's lyrics as a breakup song that draws on The Great Gatsby, pointing to the green light and a line echoing Daisy Buchanan, and noted it was not clear who or what inspired it. That is the outlet's reading; Swift has not confirmed the allusions in the sources cited here.",
             "Billboard's critic Jason Lipshutz heard it as capturing the post-split scramble of working out who you are now, inside one of the album's most ornate arrangements."
           ],
           fanTheories: [
@@ -964,7 +964,7 @@ const TRACKS = [
       producers: ['Aaron Dessner'],
       note: 'A fast-forward, past-tense montage of a hard stretch that ends happily.',
       summary:
-        'The pile-on years summarized at fast-forward: wrong fights, bad ground, a fall from the pedestal — survived, traded for a better present, and dispatched with a shrug and advice to her past self.',
+        'The pile-on years summarized at fast-forward: wrong fights, bad ground, a very public toppling — survived, traded for a better present, and dispatched with a shrug and advice to her past self.',
       inspiration:
         'Variety read it as revisiting the Reputation-era backlash; Swift hasn\'t explained it on record.',
       themes: ['surviving the pile-on', 'hindsight', 'peace as the punchline'],
@@ -985,7 +985,7 @@ const TRACKS = [
         meaning: {
           supported: [
             "Billboard's critics heard the song as framing Swift's personal redemption as the reason she has been able to open her heart to another person, over dense but uncrowded indie-rock instrumentation.",
-            "Variety's review heard advice to her past self that her enemies will undo themselves before she has to swing. Swift has not given her own account of the song in the sources cited here, so these are critics' readings."
+            "Variety's review heard advice to her past self that those who wronged her will bring about their own downfall without her help. Swift has not given her own account of the song in the sources cited here, so these are critics' readings."
           ]
         },
         live: [
@@ -1073,8 +1073,8 @@ const TRACKS = [
             "The Independent reports that Finlay died on June 1, 2003, in Swift's hometown of Reading, Pennsylvania."
           ],
           supported: [
-            "Capital describes the song as addressing a late grandmother, referencing sweet times they shared and regretting not finding out more about her life, a regret that the line about wishing she had asked her questions states directly.",
-            "Per Wikipedia, the verses read like chants of Finlay's advice, including a line about being kind but clever, while the refrain insists on her presence after death. The drone in its bridge is the one sampled in 'peace' on folklore."
+            "Capital describes the song as addressing a late grandmother, referencing sweet times they shared and regretting not finding out more about her life, a regret one line of the song states outright.",
+            "Per Wikipedia, the verses read like chants of Finlay's advice, including a line weighing kindness against shrewdness, while the refrain insists on her presence after death. The drone in its bridge is the one sampled in 'peace' on folklore."
           ],
           fanTheories: [
             "Fans like to note that Swift considers 13 her lucky number, that this is the 13th track on evermore, and that the matching 13th track on folklore, 'epiphany', honors her grandfather. Songfacts raises the pattern, but it's an observation about her habits, not something she has said about this song."

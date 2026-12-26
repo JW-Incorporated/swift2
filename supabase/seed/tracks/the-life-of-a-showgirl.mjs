@@ -1018,7 +1018,7 @@ const TRACKS = [
           {
             relatedId: "song:glitch",
             label: "Glitch",
-            why: "Glitch treats a good relationship as something improbable that somehow happened; Wood treats that same improbability as a reason to knock on wood and keep dancing."
+            why: "Glitch treats a good relationship as something improbable that somehow happened; Wood treats that same improbability as luck worth guarding."
           }
         ],
         sources: [
