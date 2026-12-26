@@ -27,6 +27,14 @@ so far".
 
 Stories: 46
 
+## Younger Fans Boost CD Sales in the US
+
+- first seen: 2026-12-26 20:27 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Recent trends show a resurgence in CD sales in the US, driven by younger fans. This shift highlights changing preferences in music consumption among these demographics.
+- sources:
+  - [unverified] Dawn — https://images.dawn.com/news/1196333
+
 ## Travis Kelce References Taylor Swift's Lyrics on Christmas Day
 
 - first seen: 2026-12-26 19:28 UTC | category: relationship | importance: 6
@@ -388,11 +396,3 @@ Stories: 46
 - summary: In a generous gesture, Taylor Swift gifted $100 to employees at Arrowhead Stadium, surprising them with cash gifts. This act of kindness highlights her appreciation for the staff's hard work.
 - sources:
   - [unverified] Extra — https://extratv.com/2026/12/23/taylor-swift-gifts-100-to-several-arrowhead-stadium-employees-report/
-
-## Taylor Swift and Travis Kelce Gift Christmas Presents to Chiefs Player and Partner
-
-- first seen: 2026-12-23 19:34 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce have given a Chiefs player and his girlfriend boxes of Christmas presents, showcasing their generosity during the holiday season.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-christmas-gifts-chiefs-player-12356883
