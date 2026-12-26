@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 48
+Stories: 46
+
+## Travis Kelce References Taylor Swift's Lyrics on Christmas Day
+
+- first seen: 2026-12-26 19:28 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce gives a playful nod to Taylor Swift's NSFW lyrics, coinciding with Christmas Day celebrations. The gesture has garnered attention from fans and media alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-cheeky-nod-taylor-170545505.html
 
 ## Highlights from the 66th GRAMMYs Featuring Taylor Swift and Others
 
@@ -388,27 +396,3 @@ Stories: 48
 - summary: Taylor Swift and Travis Kelce have given a Chiefs player and his girlfriend boxes of Christmas presents, showcasing their generosity during the holiday season.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-christmas-gifts-chiefs-player-12356883
-
-## Caitlin Clark to Release Taylor Swift-themed 'Friendship Bracelet' Sneakers
-
-- first seen: 2026-12-23 18:59 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: A new look at Caitlin Clark's upcoming Taylor Swift-themed 'Friendship Bracelet' sneakers has been revealed. Fans can look forward to these sneakers hitting the market soon.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/sneaker-news/nike-caitlin-1-premium-friendship-bracelet-release-date-jj9579-900-1239511419/
-
-## Taylor Swift's Song for 'Toy Story 5' Receives Phoenix Film Critics Award
-
-- first seen: 2026-12-23 18:59 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's song for the animated film 'Toy Story 5' has won a Phoenix Film Critics Award, showcasing her continued impact in the music and film industry.
-- sources:
-  - [unverified] Backstage Country — https://backstagecountry.com/2026/12/23/taylor-swifts-toy-story-5-song-wins-phoenix-film-critics-award/
-
-## Taylor Swift Donates to Kansas City Chiefs Stadium Workers
-
-- first seen: 2026-12-23 18:59 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has provided financial support and gifts to workers at the Kansas City Chiefs’ stadium, showcasing her philanthropic efforts.
-- sources:
-  - [unverified] NewsNation — https://www.newsnationnow.com/entertainment-news/taylor-swift-arrowhead-gifts-holidays/
