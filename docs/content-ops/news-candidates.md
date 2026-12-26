@@ -27,6 +27,22 @@ so far".
 
 Stories: 45
 
+## Taylor Swift Honored for Songwriting in 2026
+
+- first seen: 2026-12-26 21:47 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift received recognition for her songwriting contributions in the year 2026, as reported by Deseret News. This distinction highlights her continued impact and influence in the music industry.
+- sources:
+  - [unverified] Deseret News — https://www.deseret.com/entertainment/2026/12/26/taylor-swift-earns-songwriting-recognition-in-2026/
+
+## NFL Joke Involving Taylor Swift and Travis Kelce Raises Concerns
+
+- first seen: 2026-12-26 21:47 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent joke made by the NFL regarding Taylor Swift and Travis Kelce has sparked discussions about crossing boundaries in humor. The commentary has elicited mixed reactions from fans and critics alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-joke-taylor-swift-travis-205907718.html
+
 ## Younger Fans Boost CD Sales in the US
 
 - first seen: 2026-12-26 20:27 UTC | category: business | importance: 5
@@ -372,19 +388,3 @@ Stories: 45
 - summary: An article discusses instances where Taylor Swift has given financial bonuses, including $100 stadium tips and $100,000 bonuses for truckers. This highlights her philanthropic efforts towards workers in her industry.
 - sources:
   - [unverified] Nacionale — https://www.nacionale.com/en/articles/how-much-has-taylor-swift-given-workers-eras-tour-bonuses-truck-drivers-stadium-tips
-
-## Taylor Swift Wears $4,150 Jacket Igniting Baby Speculations
-
-- first seen: 2026-12-23 21:29 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen in a $4,150 jacket, which has led to rumors about a potential pregnancy right before Christmas.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-4-150-jacket-204555863.html
-
-## Top Wine Culture Moments of 2026 Highlighted
-
-- first seen: 2026-12-23 21:29 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Wine Spectator reviews the most notable wine-related pop culture moments of 2026, showcasing its relevance in entertainment and lifestyle.
-- sources:
-  - [unverified] Wine Spectator — https://www.winespectator.com/articles/the-top-wine-pop-culture-moments-of-2026
