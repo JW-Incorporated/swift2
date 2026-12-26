@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 54
+Stories: 53
 
 ## CD Sales Increase 16% in US, Driven by Artists Like Taylor Swift
 
@@ -452,11 +452,3 @@ Stories: 54
 - summary: Taylor Swift made headlines by distributing cash to workers at a stadium, showcasing her generosity and support for those behind the scenes.
 - sources:
   - [unverified] FOX 8 News — https://fox8.com/news/taylor-swift-hands-out-cash-to-stadium-workers/
-
-## Taylor Swift Reportedly Gave Cash Gifts to Stadium Employees
-
-- first seen: 2026-12-23 06:18 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: After the Kansas City Chiefs' loss to the New England Patriots, Taylor Swift is reported to have provided cash gifts to employees at the Chiefs stadium. This gesture was noted in a recent Bleacher Report article.
-- sources:
-  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25548425-taylor-swift-reportedly-gave-cash-gifts-chiefs-stadium-employees-after-loss-vs-patriots
