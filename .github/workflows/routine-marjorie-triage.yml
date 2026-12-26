@@ -61,7 +61,20 @@ jobs:
       model: claude-sonnet-5
       allowed_tools: "Bash,Read,Grep,Glob"
       timeout_minutes: 25
-      max_turns: 40
+      # `max_turns: 70` (2026-12-26, was 40, issue #8139): run 52002603867 ended
+      # `error_max_turns` at 41/40 turns. New-submission triage was not the cost —
+      # the untriaged queue was empty that day. The two passes that sweep issue
+      # history were: the accountability/reconciliation pass and the override
+      # discovery pass both walk every `marjorie-filed` issue, a label every
+      # Marjorie routine applies (278 closed ones as of this change), and the
+      # reconciled marker is deliberately NOT written for `NOT_PLANNED`/duplicate/
+      # missing closures, so those are re-checked every run. That set grows
+      # monotonically, which is why successful runs drifted 7 -> 18 -> 20 -> 24 ->
+      # 29 turns over the preceding five days and then went past the cap. 70 is
+      # ~1.7x the overrun; `timeout_minutes` stays 25 because turns are cheap in
+      # wall-clock here (those 41 turns took 5m20s). Shrinking the swept set is the
+      # real fix and is tracked separately — raising the cap only buys headroom.
+      max_turns: 70
       max_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'workflow_dispatch' && inputs.max_budget_usd || 0)) }}
       post_run_artifact: marjorie-triage-out
     secrets:
