@@ -1,0 +1,75 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-27",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-27T08:00:00.000Z",
+  "expiresAt": "2026-12-28T00:00:00.000Z",
+  "body": "This or that. On your wall: the red lip or the snake bodysuit? Red or reputation. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-27.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Red era. It reads: This or that. On your wall: the red lip or the snake bodysuit? Red or reputation. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "red",
+      "otherEraId": "reputation",
+      "title": "On your wall: the red lip or the snake bodysuit?",
+      "options": [
+        "Red",
+        "reputation"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "9264481818f2d6d2f68a196809fafcda10cbfe62fc16690d18c3cf1156bd4697",
+      "bytes": 381969
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-26T12:46:35.386Z",
+      "bodyHash": "sha256:848f0bf727f86d1679e93ab41f96465c8214df8bbe14e1ea110e05c955c6a681",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "The only other this-or-that story (12-23) set Fearless against Speak Now with Love Story vs Enchanted. This one sets Re…",
+          "engaging": "The red lip and the snake bodysuit are two of the most recognisable looks from any era, and Red vs reputation is a matc…",
+          "voice": "This is a question one fan would ask another. The poster idea is fannish and both looks are specific Taylor imagery tha…"
+        }
+      },
+      "sig": "c7a3ef6da15b55de0dded466f7fe9a35f272e32c215be785ca3ed8c1af22116d"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "at": "2026-12-26T12:47:44.767Z",
+    "pr": 8126,
+    "message": "social-tree-approve run 51949781340",
+    "contentHash": "sha256:c179321dd8f679a6094dd40913c21e2e3e067adc3dc6bbf3dddce22b051da481",
+    "mediaDigest": "sha256:b616e028217f47104604105fe3b5ba8a096021aab26c04199410696d02ef4fc7",
+    "kind": "peer-review",
+    "by": "judge:peer-review",
+    "verdict": "sha256:839a1b7d0bbf8a3019d1583dca1966818a2023309b7201b40e6803cc7ee76aea",
+    "sig": "hmac-sha256:0885dc6d51b1d26f277dc42d9cfba03ac6b1ff3dc440e1a26189031a668061cf"
+  }
+}
