@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 53
+Stories: 54
+
+## Jamey Johnson to Perform at the Ryman in 2027
+
+- first seen: 2026-12-26 07:27 UTC | category: tour | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Country artist Jamey Johnson is set to return to the Ryman Auditorium in 2027 for a performance. Details on tickets and specific dates have yet to be announced.
+- sources:
+  - [established] The Tennessean — https://www.tennessean.com/story/entertainment/music/country/2026/12/25/jamey-johnson-ryman-2027-music/93050515007/
 
 ## CD Sales Increase 16% in US, Driven by Artists Like Taylor Swift
 
