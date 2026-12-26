@@ -1,0 +1,69 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-midnights-4b7550b306",
+  "media": [
+    "/social/library/photos/site-midnights-4b7550b306.jpg"
+  ],
+  "mediaCredit": "Kevin Mazur/Getty Images for TAS Rights Management (via Billboard)",
+  "mediaSource": "https://www.billboard.com/wp-content/uploads/2023/03/taylor-swift-eras-tour-glendale-1-2023-billboard-1548.png?w=1024",
+  "altText": [
+    "Opening the Lover set in the crystal bodysuit on night one in Glendale, March 17, 2023 — the first minutes of the tour that would define the next two years."
+  ],
+  "scheduledAt": "2026-12-25T22:00:00Z",
+  "campaign": "heartbeat:site-moment:christmas-tree-farm:2026-12-25",
+  "body": "merry christmas, swifties 🎄 there is nothing like a holiday song from somebody who actually had that childhood.\n\nshe made Christmas Tree Farm in a matter of days: written December 1, vocals December 2, a choir session December 3, out December 6.\n\nand the video is cut entirely from real home movies shot at Pine Ridge Farm in Pennsylvania, where she grew up. sledding. Santa visits. a tiny Taylor unwrapping her first guitar on Christmas morning.\n\nHER FIRST GUITAR. on CHRISTMAS MORNING. that little girl tearing into the box had no clue what was coming, and i am crying into my cocoa about it 🥹\n\n📷 Kevin Mazur/Getty Images for TAS Rights Management (via Billboard), opening the Lover set on night one of the Eras Tour\n\nhttps://www.longlivets.com/story/christmas-tree-farm-single?utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar 2026-12-25 beat (Christmas Day), heartbeat:site-moment, IG sibling; answers Marjorie's ask #7751. Every fact is on the linked story page https://www.longlivets.com/story/christmas-tree-farm-single (supabase/seed/content/lover.mjs, christmas-tree-farm-single; sources Billboard and Wikipedia): written December 1, vocals recorded December 2, choir session December 3, out December 6 (2019); self-directed video cut entirely from real Taylor-family home movies shot at Pine Ridge Farm, the Pennsylvania farm where she spent her childhood: sledding, Santa visits, a young Taylor unwrapping her first guitar on Christmas morning. Nothing about family members or where anyone lives now. Photo credit/scene from the library entry (Eras night one, Glendale, Lover set). Manual pre-flight score (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 5,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 23,
+    "rationale": "Christmas-Day warmth first, then the real six-day timeline and the home-movie details off the moment record, with the first-guitar beat as the gush. The share hook fits the day, and the Lover-set photo is a credited Taylor shot from the song's era.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-24T11:08:31.462Z",
+      "fromBodyHash": "sha256:794c9b74071e42c9d8f11d53fc31b5aa0097256fb363837267ad5f265ef99354",
+      "changes": "I fixed the two formula problems the judge flagged and left everything else alone.\n\n- **Tag-a-friend line:** I cut \"send this to whoever you're curled up with tonight.\"\n- **Stock reaction phrase:** I swapped \"i will never be normal about this\" for a new first-person reaction about the little girl opening the guitar box with no clue what was coming. It adds no new facts.\n\nThe parts that already passed stay the same: the warm opener, the December 1/2/3/6 timeline, the Pine Ridge Farm home-movie detail, the photo credit and the Instagram link. There are still two emoji (🎄 and 🥹) and no em dashes. The wording is still clearly different from the X version, which doesn't use the timeline, and it's far under the 2,200-character limit.",
+      "round": 1
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T11:09:00.612Z",
+      "bodyHash": "sha256:262932541c531513714378ea11560a01db5cd8ec249a4e0855c20d79ad52903c",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts are about Christmas Tree Farm, how fast it was made, or the home-movie video. The closest is the…",
+          "engaging": "It lands on Christmas Eve and hits the soft spot: real childhood home movies and a tiny Taylor opening her first guitar…",
+          "voice": "It's mostly lowercase and warm, and the all-caps 'HER FIRST GUITAR. on CHRISTMAS MORNING.' plus 'crying into my cocoa' …"
+        }
+      },
+      "sig": "1dda1b39bc1a8ac30f25a7518907fcfcf9bf148e63671b153a243a1f662da445"
+    }
+  }
+}

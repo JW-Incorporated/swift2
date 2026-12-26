@@ -1,0 +1,69 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-24T22:00:00Z",
+  "campaign": "launch:story-pages:day8",
+  "body": "my favorite Taylor moment to hand to people is the one where she has to watch herself dance 😂\n\nLate Night with Seth Meyers, Aug. 14, 2014. Seth rolls a clip of her at an awards show, dancing to \"Cruise,\" and her verdict is instant: \"That's worse than I thought it was.\"\n\nthen she explains it, and this is the part i love. awards shows used to make her nervous, so she decided they were \"the coolest concert you could ever go to\" and she'd dance because she felt like it, \"not because it looks cool, because it doesn't.\"\n\nfour days later she was announcing 1989.\n\nthis one has its own page now, so next time i'm handing it to someone it's just one link 💛\n\n📷 via CinemaBlend (not from that night)\n\nhttps://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-24 beat: launch:story-pages day +8, the callback; IG sibling as its own post. Every fact is on the linked story page https://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing (supabase/seed/content/red.mjs, source E! Online): Late Night with Seth Meyers, Aug. 14, 2014; clip of awards-show dancing to \"Cruise\"; quotes \"That's worse than I thought it was\", \"the coolest concert you could ever go to\", \"not because it looks cool, because it doesn't\"; four days later she was on a livestream announcing 1989. No reply quoted. Photo is the precomputed beat pick, viewed via fetch-photo, labelled as not from that night. Manual pre-flight score (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the joy of a moment you keep passing on, then tells it with her own sourced words and the 1989 timing. The feature gets one clause and the ask invites real replies; the photo is a credited Taylor shot, honestly labelled.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-24T11:08:40.362Z",
+      "fromBodyHash": "sha256:8caf5338695395f666a1372449020985e167e4ba595a2a2cc026c15fdcc986ad",
+      "changes": "I cut the closing question (\"so tell me, which moment do you keep sending somebody?\"), which the judge marked as a reflex call to action. In its place the ending now comes back to the opening: the account owner's own habit of handing this clip to people, which ties into the \"has its own page now\" line. Everything else is unchanged: the same facts, quotes, date, photo credit and link. The voice and the detail that scored well are still there. One trade-off: without the question, there's less of a direct prompt for fans to reply.",
+      "round": 1
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T11:09:18.734Z",
+      "bodyHash": "sha256:1220c79343926beca8f4adaf5a335b4f2d304d8b2fd0d4e0974b07a6f83ab5df",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the 2014 Seth Meyers clip where she watches herself dance to \"Cruise\". Post 2 also pitches…",
+          "engaging": "It's a funny, easy-to-love moment with a quotable punchline (\"That's worse than I thought it was\") and a sweet reason b…",
+          "voice": "It reads like a real fan: mostly lowercase, warm, with a personal hook (\"my favorite Taylor moment to hand to people\", …"
+        }
+      },
+      "sig": "e7f6cfd411fed6b40da620363e78083c737a04e4f377f66924bc35f753ef4e22"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-2aed23b54ae7",
+  "media": [
+    "/social/library/photos/press-2aed23b54ae7.jpg"
+  ],
+  "mediaCredit": "via CinemaBlend",
+  "mediaSource": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
+  "altText": [
+    "Taylor Swift smiling and looking off to one side behind a microphone on an angled stand, in a sleeveless blue-purple sequined dress, with blurred green and red lights behind her."
+  ],
+  "scheduledAt": "2026-12-24T22:00:00Z",
+  "campaign": "launch:story-pages:day8",
+  "body": "my most-sent Taylor clip, forever: 2014, Seth Meyers makes her rewatch herself dancing her heart out to Florida Georgia Line at an awards show and she just goes \"That's worse than I thought it was\" 😂 every group chat of mine has had it twice https://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-24 beat: launch:story-pages day +8, the callback (X-led, invite a reply: which moment did you send somebody). Example moment is the story page https://www.longlivets.com/story/late-night-seth-meyers-2014-awards-show-dancing (new on site 12-23; supabase/seed/content/red.mjs, source E! Online): Late Night with Seth Meyers, Thursday Aug. 14, 2014; Meyers played a clip of Taylor's awards-show dancing to Florida Georgia Line's \"Cruise\"; her verdict \"That's worse than I thought it was.\" Every fact is on that page. No reply is quoted or screenshotted. Photo is the precomputed beat pick (viewed via fetch-photo), not from that night; the caption claims nothing about it. Manual pre-flight score (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the feeling the beat asks for, the one clip you keep handing people, and makes it a dated, quotable Taylor moment with its own page. Ends on a genuine reply ask; the photo is a real Taylor shot that supports rather than carries it.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-24T11:08:51.764Z",
+      "fromBodyHash": "sha256:2e4aebd02446f7053b05478fe13c8b8e383a35cb0b30949a65e75c01fad28de0",
+      "changes": "I cut the closing question (\"what's the one you keep sending your friends?\"), which the judge marked as a stock call to action. That was the only formula problem. In its place is a first-person line about how often I send the clip, so the post still ends on feeling and not on a prompt. It adds no new facts and doesn't sum up the post like a closing one-liner. The opening, the details (2014, Seth Meyers, the awards show, Florida Georgia Line), the quote, the single 😂 and the link are all unchanged, so the parts that passed on voice, specificity and not being embarrassing should still pass. By my rough count it's about 265 of the 280 characters on X, with the link counting as 23. That's close to the limit, so please confirm the count before posting. The wording also stays well apart from the Instagram version.",
+      "round": 1
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 5,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 5
+      },
+      "at": "2026-12-24T11:09:34.552Z",
+      "bodyHash": "sha256:6c55ec675aa7f711467ad4f54d19e573ea95a61e5725f68c67e8db952b2ca2fc",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover the 2014 Seth Meyers clip where she rewatches her awards-show dancing. The past posts are …",
+          "engaging": "This is a well-loved, funny, very shareable moment. The quote and the group-chat framing make fans want to reply with t…",
+          "voice": "It's lowercase, personal and warm, with a relatable group-chat line and specific details about the clip. It reads like …"
+        }
+      },
+      "sig": "40588fb3aa7d8675b3857c500715fd33ebc07f41ced3eed0aa2ccafea0fe587b"
+    }
+  }
+}

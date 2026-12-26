@@ -1,0 +1,62 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-midnights-4b7550b306",
+  "media": [
+    "/social/library/photos/site-midnights-4b7550b306.jpg"
+  ],
+  "mediaCredit": "Kevin Mazur/Getty Images for TAS Rights Management (via Billboard)",
+  "mediaSource": "https://www.billboard.com/wp-content/uploads/2023/03/taylor-swift-eras-tour-glendale-1-2023-billboard-1548.png?w=1024",
+  "altText": [
+    "Opening the Lover set in the crystal bodysuit on night one in Glendale, March 17, 2023 — the first minutes of the tour that would define the next two years."
+  ],
+  "scheduledAt": "2026-12-25T22:00:00Z",
+  "campaign": "heartbeat:site-moment:christmas-tree-farm:2026-12-25",
+  "body": "i go so soft every 25th knowing the girl who sang about a tree farm really grew up on one 🎄 her whole video is family home movies of it: tiny Taylor sledding, meeting Santa, tearing the paper off her very first guitar 🥹 https://www.longlivets.com/story/christmas-tree-farm-single?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar 2026-12-25 beat (Christmas Day), heartbeat:site-moment; also the answer to Marjorie's ask #7751. Every fact is on the linked story page https://www.longlivets.com/story/christmas-tree-farm-single (supabase/seed/content/lover.mjs, christmas-tree-farm-single; sources Billboard and Wikipedia): self-directed video cut entirely from real Taylor-family home movies shot at the Pennsylvania tree farm where she grew up, with sledding, Santa visits and a young Taylor unwrapping her first guitar on Christmas morning. The YouTube Fallon clip is not cited. Photo is the precomputed beat pick (Lover set, Eras night one, Glendale), viewed via fetch-photo; the caption claims nothing about it. Manual pre-flight score (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 22,
+    "rationale": "Opens on the Christmas-Day feeling the beat asks for, a holiday song from someone who lived it, then lands the home-movie details straight off the moment record. The Lover-set photo is a real credited Taylor shot that fits the era rather than the scene.",
+    "rulesChecked": [
+      "L005",
+      "L004",
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-24T11:07:45.043Z",
+      "bodyHash": "sha256:f48ce3025d2bc7f3bd245232479fb8a066669d54c9ed6688bbcb35f8afe16cc5",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 4,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "None of the past posts cover Christmas Tree Farm or its home-movie video. They are about the Hall of Fame induction, th…",
+          "engaging": "It's posted right on Christmas Eve, and the details (tiny Taylor sledding, meeting Santa, her first guitar) are warm an…",
+          "voice": "It's lowercase and soft, with 'i go so soft' and the 🥹, and it reads like a real fan. The tracking link adds a slight …"
+        }
+      },
+      "sig": "17bd6ac6c115336ab08439a67e2d07a6cb11fee7a52169e62b4417c2ebdbe6e5"
+    }
+  }
+}
