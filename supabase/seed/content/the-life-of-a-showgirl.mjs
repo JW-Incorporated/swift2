@@ -18428,10 +18428,10 @@ export default {
             accessed_at: '2026-12-12',
           },
         ],
-        // Rumor Desk 2026-11-14 (Vault Run lane 4), intake #6871. The suite
-        // sighting above is documented fact; only the reconciliation is
-        // unsettled, so it lives here and not in the narrative. No location
-        // in the claim.
+        // Rumor Desk 2026-11-14 (Vault Run lane 4), intake #6871 added a
+        // reconciliation rumor here; it has since been removed (no `rumors`
+        // remain on this moment, #6879). The suite sighting above is
+        // documented fact. Any new rumor here must declare locationSpecificity.
       },
     },
     {
