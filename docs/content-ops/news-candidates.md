@@ -27,6 +27,14 @@ so far".
 
 Stories: 41
 
+## Cultural Influences Highlighted in Irish Times Article for 2026
+
+- first seen: 2026-12-27 08:01 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: An Irish Times article discusses various cultural figures, including Taylor Swift and Travis, and their influence during 2026. This exploration reflects on society's engagement with these personalities.
+- sources:
+  - [established] The Irish Times — https://www.irishtimes.com/culture/2026/12/27/beckham-rooney-timothee-taylor-and-travis-the-nonsense-that-powered-us-through-2026/
+
 ## Taylor Swift Loses Billboard 200 Chart Race to Olivia Rodrigo
 
 - first seen: 2026-12-27 03:38 UTC | category: music | importance: 7
@@ -348,11 +356,3 @@ Stories: 41
 - summary: A reporter faced backlash from Taylor Swift fans after reporting on matters related to the artist. The incident has sparked discussions about the responsibilities of media coverage concerning celebrities.
 - sources:
   - [unverified] Jezebel — https://www.jezebel.com/swifties-doxxed-a-reporter-for-reporting-about-taylor-swift
-
-## Taylor Swift Tips Stadium Staff in Kansas City for Christmas
-
-- first seen: 2026-12-24 07:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showed generosity by surprising the staff at a Kansas City stadium with Christmas tips, spreading holiday cheer. The gesture highlights her appreciation for those working in the entertainment industry.
-- sources:
-  - [unverified] Riviera Radio — https://www.rivieraradio.mc/article/taylor-swift-surprises-kansas-city-stadium-staff-with-christmas-tips-5Hjdprx_2/
