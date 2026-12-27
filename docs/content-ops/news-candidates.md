@@ -27,6 +27,14 @@ so far".
 
 Stories: 43
 
+## Taylor Swift Loses Billboard 200 Chart Race to Olivia Rodrigo
+
+- first seen: 2026-12-27 03:38 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a surprising turn of events, Taylor Swift was beaten by Olivia Rodrigo in the 2026 Billboard 200 chart race at the last minute, according to Daily Mail. This outcome marks a significant moment in the ongoing music competition between the two artists.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16395435/Taylor-Swift-Ella-Langley-defeated-olivia-rodrigo-chart-record.html
+
 ## Taylor Swift Set to Achieve Career Milestone Ahead of Chiefs-49ers Game
 
 - first seen: 2026-12-27 02:36 UTC | category: business | importance: 7
@@ -364,11 +372,3 @@ Stories: 43
 - summary: Taylor Swift is featured on the cover of Sports Illustrated with a Knicks theme, showcasing her stylish look courtside. This appearance highlights her continued relevance in both sports and fashion.
 - sources:
   - [unverified] ClutchPoints — https://clutchpoints.com/nba/new-york-knicks/knicks-news-taylor-swift-sports-illustrated-new-york-themed-cover
-
-## Taylor Swift and Selena Gomez Coordinate in Unexpected Color for NYE
-
-- first seen: 2026-12-24 03:23 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article discusses a fashion choice inspired by Taylor Swift and Selena Gomez, who matched outfits in an unexpected color for New Year's Eve. It highlights how this style is influencing others ahead of the holiday.
-- sources:
-  - [established] People — https://people.com/taylor-swift-selena-gomez-inspired-quince-dresses-december-2026-12407090
