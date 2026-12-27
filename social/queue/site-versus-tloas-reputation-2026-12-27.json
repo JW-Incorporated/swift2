@@ -1,0 +1,155 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-versus-tloas-reputation-2026-12-27",
+  "format": "site-cut",
+  "targets": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-27T20:00:00Z",
+  "title": "Site cut: site versus tloas reputation",
+  "body": "same mert and marcus who shot reputation in black and white newsprint, and i'm so glad they came back for feathers\nshowgirl takes it. full vegas color over monochrome menace and i'm not sorry\n\nhttps://www.longlivets.com/story/showgirl-mert-marcus-portraits\nunofficial, fan-made video #taylorswift",
+  "media": [
+    "/social/library/reels/site-versus-tloas-reputation-2026-12-27.jpg"
+  ],
+  "video": {
+    "sha256": "4887450f06256a43daa69c13d4bd7cb307136990c096782506d7b29b8d44d8ef",
+    "bytes": 7974759,
+    "durationSec": 19.767,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "Showgirl against reputation",
+    "wait, hear them out",
+    "in this corner: Showgirl",
+    "in this corner: reputation",
+    "this is closer than it looks",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "film": [
+    {
+      "at": 0,
+      "until": 2.8,
+      "shows": "side by side: a photo, edge to edge | a photo, edge to edge",
+      "stories": [
+        "vault-tloas-the-showgirl-portraits-mert-and-marcus-rhinestones-and-an-op",
+        "vault-reputation-a-snake-bodysuit-and-red-camo-jacket-for-the-shawn-mendes-du"
+      ],
+      "picture": "From the album shoot: Taylor in vintage Bob Mackie feathers at a dressing-room mirror, surrounded by showgirls in matching plumes — Mert and Marcus's backstage-glamour thesis for the era.",
+      "words": [
+        "Showgirl against reputation"
+      ]
+    },
+    {
+      "at": 2.8,
+      "until": 6.4,
+      "shows": "the menu of eras, switching",
+      "stories": [],
+      "words": [
+        "wait, hear them out"
+      ]
+    },
+    {
+      "at": 6.4,
+      "until": 7.8,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-tloas-twelve-weeks-at-no-1-through-the-entire-holiday-season"
+      ],
+      "picture": "From the album's press shoot — the bob-wigged showgirl with a coupe in a hall of mirrors, still on top of the Billboard 200 twelve weeks later.",
+      "words": [
+        "in this corner: Showgirl"
+      ]
+    },
+    {
+      "at": 7.8,
+      "until": 9.2,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-reputation-snakes-everywhere-on-purpose"
+      ],
+      "words": [
+        "in this corner: reputation"
+      ]
+    },
+    {
+      "at": 9.2,
+      "until": 11.3,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-tloas-twelve-weeks-at-no-1-through-the-entire-holiday-season"
+      ]
+    },
+    {
+      "at": 11.3,
+      "until": 13.4,
+      "shows": "the card of a story: its headline",
+      "stories": [
+        "vault-reputation-snakes-everywhere-on-purpose"
+      ]
+    },
+    {
+      "at": 13.4,
+      "until": 14.8,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-tloas-the-showgirl-portraits-mert-and-marcus-rhinestones-and-an-op"
+      ],
+      "picture": "From the album shoot: Taylor in vintage Bob Mackie feathers at a dressing-room mirror, surrounded by showgirls in matching plumes — Mert and Marcus's backstage-glamour thesis for the era."
+    },
+    {
+      "at": 14.8,
+      "until": 16.2,
+      "shows": "a photo, edge to edge",
+      "stories": [
+        "vault-reputation-a-snake-bodysuit-and-red-camo-jacket-for-the-shawn-mendes-du"
+      ]
+    },
+    {
+      "at": 16.2,
+      "until": 19.8,
+      "shows": "side by side: the tile of an era | the tile of an era",
+      "stories": [],
+      "words": [
+        "this is closer than it looks",
+        "longlivets.com",
+        "made by fans"
+      ]
+    }
+  ],
+  "sources": [
+    "vault-tloas-the-showgirl-portraits-mert-and-marcus-rhinestones-and-an-op",
+    "vault-reputation-a-snake-bodysuit-and-red-camo-jacket-for-the-shawn-mendes-du",
+    "vault-tloas-twelve-weeks-at-no-1-through-the-entire-holiday-season",
+    "vault-reputation-snakes-everywhere-on-purpose"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"versus: or, switch, duel, side\".",
+  "madeWith": {
+    "structure": "versus",
+    "order": "or, switch, duel, side",
+    "opening": "strips",
+    "mood": "bank.dusty-road",
+    "track": "bank.dusty-road.28",
+    "feeling": 10,
+    "ask": 1,
+    "sign": 118,
+    "question": 815,
+    "eras": [
+      "tloas",
+      "reputation"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-27T11:44:50.124Z",
+    "tries": 1,
+    "bodyHash": "sha256:8980aee2f8b7eba305e6e7006b0c26f5097becfb77353b58378fadb36f9a7cad"
+  },
+  "madeBy": "planner"
+}
