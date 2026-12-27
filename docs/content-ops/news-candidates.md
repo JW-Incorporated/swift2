@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 43
+Stories: 44
+
+## Taylor Swift Fan Requests Amazon Apology for Pregnancy Joke
+
+- first seen: 2026-12-27 01:37 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A fan of Taylor Swift is calling for an apology from Amazon regarding a pregnancy joke made on Christmas Eve. The incident has sparked reactions among the Swiftie community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fan-demands-apology-003045784.html
+
+## Taylor Swift's Connection to MGK and Dakota Johnson's Meet-Cute
+
+- first seen: 2026-12-27 01:37 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports highlight Taylor Swift's involvement in the meet-cute between Machine Gun Kelly and Dakota Johnson. This connection has caught the attention of fans and media alike.
+- sources:
+  - [unverified] Cinemablend — https://www.cinemablend.com/television/taylor-swift-involved-mgk-dakota-johnson-meet-cute
 
 ## Taylor Swift and Travis Kelce's Wedding Planned for 2026
 
@@ -70,9 +86,10 @@ Stories: 43
 ## Travis Kelce References Taylor Swift's Lyrics on Christmas Day
 
 - first seen: 2026-12-26 19:28 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce gives a playful nod to Taylor Swift's NSFW lyrics, coinciding with Christmas Day celebrations. The gesture has garnered attention from fans and media alike.
 - sources:
+  - [established] BBC News — https://www.bbc.com/news/articles/cmd773pyq2pyo
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-cheeky-nod-taylor-170545505.html
 
 ## Highlights from the 66th GRAMMYs Featuring Taylor Swift and Others
@@ -363,11 +380,3 @@ Stories: 43
 - summary: A video captures Taylor Swift being cautious with her movements while celebrating during a Chiefs event. The footage highlights her awareness in a lively setting.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/23/video-shows-taylor-swift-being-careful-with-her-moves-during-chiefs-celebrations.html
-
-## Taylor Swift and Travis Kelce Lead 2026 Celebrity Weddings List
-
-- first seen: 2026-12-24 01:23 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce have been highlighted as leading figures in the celebrity weddings of 2026. The article also speculates on which celebrities might be tying the knot in 2027.
-- sources:
-  - [unverified] extratv.com — https://extratv.com/2026/12/23/taylor-swift-and-travis-kelce-top-2026-celeb-weddings-who-s-saying-i-do-in-2027/
