@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 40
+Stories: 41
+
+## Taylor Swift's Deluxe Albums Keep Fans Engaged
+
+- first seen: 2026-12-27 11:52 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article from BBC discusses the impact of deluxe albums on fan engagement, using Taylor Swift's work as an example.
+- sources:
+  - [established] BBC News — https://www.bbc.com/news/articles/cwkgrr57p8l2o
 
 ## Deluxe Albums Spark Debate on Quality of Music
 
