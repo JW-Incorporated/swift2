@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 41
+Stories: 42
+
+## Chiefs' Performance With Taylor Swift Present Examined
+
+- first seen: 2026-12-27 12:52 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Athlon Sports analyzes the Kansas City Chiefs' record during games attended by Taylor Swift, highlighting her impact on the team's performance.
+- sources:
+  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/chiefs-record-with-taylor-swift
 
 ## Taylor Swift's Deluxe Albums Keep Fans Engaged
 
