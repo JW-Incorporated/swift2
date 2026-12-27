@@ -27,6 +27,14 @@ so far".
 
 Stories: 45
 
+## Insider Claims Confirmation of Taylor Swift and Travis Kelce Baby Buzz
+
+- first seen: 2026-12-27 15:46 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Recent claims from an insider suggest baby buzz surrounding Taylor Swift and Travis Kelce is intensifying ahead of a key game for the Chiefs. The speculation comes amidst their ongoing public relationship.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-buzz-roundup/
+
 ## Taylor Swift Fans Displeased with NFL Christmas Game Joke
 
 - first seen: 2026-12-27 14:48 UTC | category: sighting | importance: 5
@@ -381,11 +389,3 @@ Stories: 45
 - summary: A writer has reportedly relocated following harassment from Taylor Swift fans in response to an article. The situation highlights the intense reactions from devoted fans regarding media coverage.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-force-writer-153059585.html
-
-## Travis Kelce Celebrates First Christmas with Taylor Swift
-
-- first seen: 2026-12-24 15:08 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce and Taylor Swift are celebrating their first Christmas together as an engaged couple, as noted by InStyle. The couple is making special memories during the holiday season.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/travis-kelce-spoiled-taylor-swift-gifts-first-christmas-after-engagement-12325695
