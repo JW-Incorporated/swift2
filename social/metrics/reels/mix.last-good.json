@@ -1,7 +1,7 @@
 {
   "_readme": "Written by scripts/social/growth-snapshot.mjs, read by the reel planner through loadMix (scripts/social/lib/reel-mix.mjs). It divides the open reel slots and nothing else. See docs/social/results.md.",
-  "forWeek": "2026-W52",
-  "decidedAt": "2026-12-20T16:00:54.007Z",
+  "forWeek": "2026-W53",
+  "decidedAt": "2026-12-27T12:52:24.402Z",
   "outcome": "not enough data",
   "shares": {
     "site-cut": 0.375,
@@ -22,7 +22,7 @@
   "trialFrom": {},
   "evidenceFrom": null,
   "reasons": [
-    "Not enough data yet. A format is judged from 5 pieces with 50 views each; so far: Site cut 0, On this day 0, Clue file 0, This week in Taylor 0, Then / Now 0.",
+    "Not enough data yet. A format is judged from 5 pieces with 50 views each; so far: Site cut 0, On this day 0, Clue file 1, This week in Taylor 0, Then / Now 0.",
     "So the mix stays."
   ],
   "evidence": {
@@ -39,7 +39,7 @@
       "lowWeeks": 0
     },
     "clue-file": {
-      "pieces": 0,
+      "pieces": 1,
       "score": null,
       "z": null,
       "lowWeeks": 0
