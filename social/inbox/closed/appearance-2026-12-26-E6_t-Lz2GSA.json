@@ -5,7 +5,7 @@
   "lane": "appearance",
   "createdAt": "2026-12-26T18:20:54.645Z",
   "deadline": "2026-12-28T18:20:54.645Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "channelName": "GRAMMYs",
     "videoTitle": "Relive: The 66th GRAMMYs (2024) | Taylor Swift, Miley Cyrus, Victoria Monét, Billie Eilish & More",
@@ -18,5 +18,6 @@
   "links": {
     "pr": null,
     "issue": 8134
-  }
+  },
+  "declinedReason": "A GRAMMYs \"Relive\" recap of the February 2024 ceremony reads the same next month (timely 2 of 5, floor 4), so it has no claim on a fast-lane slot."
 }
