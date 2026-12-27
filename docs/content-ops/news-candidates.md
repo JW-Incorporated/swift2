@@ -120,10 +120,12 @@ Stories: 46
 ## Chiefs' Performance With Taylor Swift Present Examined
 
 - first seen: 2026-12-27 12:52 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 4
 - summary: Athlon Sports analyzes the Kansas City Chiefs' record during games attended by Taylor Swift, highlighting her impact on the team's performance.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/chiefs-record-with-taylor-swift
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74735856/taylor-swift-travis-kelce-chiefs-49ers-game-december-2026-attendance/
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093860607292-travis-kelce-taylor-swift-hit-with-bizarre-lavender-marriage-conspiracy-theory-on-social-media
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-hit-sudden-career-181025921.html
 
 ## Taylor Swift's Deluxe Albums Keep Fans Engaged
