@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **16 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **18 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #204 🟡 [DECIDE] #7941 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-27 -->
+<!-- marjorie-chase: 96h issue=7941 -->
+<!-- ha verify: issue-closed 7941 -->
+
+**Why:** Marjorie dispatched it on 2026-12-20 (Marjorie → Tree: Put each day's pair in its own draft PR: #7897 bundled the Dec 19 Oscar …). Nothing has moved since 2026-12-23. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7941 under stalled.
+
+## #203 🟡 [DECIDE] #8041 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-27 -->
+<!-- marjorie-chase: 96h issue=8041 -->
+<!-- ha verify: issue-closed 8041 -->
+
+**Why:** Marjorie dispatched it on 2026-12-22 (Marjorie → Tree: judge pass rate at 58%, under the 60% floor (issue #8035)). Nothing has moved since 2026-12-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #8041 under stalled.
 
 ## #202 🟡 [DECIDE] #7899 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-26 -->
