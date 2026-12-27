@@ -1,9 +1,6 @@
 {
   "mediaKind": "story",
   "pieceId": "story-2026-12-27",
-  "targets": [
-    "instagram"
-  ],
   "timing": "dated",
   "scheduledAt": "2026-12-27T08:00:00.000Z",
   "expiresAt": "2026-12-28T00:00:00.000Z",
@@ -71,5 +68,9 @@
     "by": "judge:peer-review",
     "verdict": "sha256:839a1b7d0bbf8a3019d1583dca1966818a2023309b7201b40e6803cc7ee76aea",
     "sig": "hmac-sha256:0885dc6d51b1d26f277dc42d9cfba03ac6b1ff3dc440e1a26189031a668061cf"
-  }
+  },
+  "platform": "instagram",
+  "postedAt": "2026-12-27T08:16:45.435Z",
+  "platformPostId": "18164205409519222",
+  "url": "https://www.instagram.com/stories/longlivetscom/4061255532983825009"
 }
