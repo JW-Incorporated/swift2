@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 42
+Stories: 43
+
+## Taylor Swift's Attendance at Chiefs vs 49ers This Sunday
+
+- first seen: 2026-12-27 13:52 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Speculation surrounds Taylor Swift's potential attendance at the Chiefs vs 49ers game at Arrowhead Stadium this Sunday. Current details about her plans remain unclear.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/27/will-taylor-swift-be-at-the-chiefs-vs-49ers-what-we-know-about-her-attendance-this-sunday-at-arrowhead-stadium.html
 
 ## Chiefs' Performance With Taylor Swift Present Examined
 
