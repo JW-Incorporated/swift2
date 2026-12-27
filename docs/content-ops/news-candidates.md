@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 43
+Stories: 44
+
+## Taylor Swift and Travis Kelce Celebrate First Christmas Together
+
+- first seen: 2026-12-27 18:56 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce mark their first Christmas as a married couple, highlighted by a special surprise. Details about the surprise are not disclosed in the item.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-first-christmas-married-couple-sweet-surprise
+
+## Details on Streaming 49ers vs. Chiefs Match Including Taylor Swift Info
+
+- first seen: 2026-12-27 18:56 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article outlines how to watch the 49ers vs. Chiefs game for free, mentioning relevant information about Taylor Swift.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/27/entertainment/how-to-watch-49ers-vs-chiefs-for-free-time-taylor-swift-intel/
 
 ## NFL Holiday Segment Featuring Taylor Swift Sparks Fan Reactions
 
@@ -70,10 +86,11 @@ Stories: 43
 ## Chiefs' Performance With Taylor Swift Present Examined
 
 - first seen: 2026-12-27 12:52 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Athlon Sports analyzes the Kansas City Chiefs' record during games attended by Taylor Swift, highlighting her impact on the team's performance.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/chiefs-record-with-taylor-swift
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-hit-sudden-career-181025921.html
 
 ## Taylor Swift's Deluxe Albums Keep Fans Engaged
 
@@ -365,11 +382,3 @@ Stories: 43
 - summary: Taylor Swift has revealed that she surprised stadium staff with a generous Christmas gift of $800 each. This generous act showcases her appreciation for those who support her events.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-800-christmas-surprise-170547054.html
-
-## Taylor Swift Generously Tips Chiefs Stadium Workers After Game
-
-- first seen: 2026-12-24 18:03 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: After a game, Taylor Swift surprised workers at the Chiefs stadium by giving them $100 bills. This generous act was reported by NBC Los Angeles.
-- sources:
-  - [unverified] NBC Los Angeles — https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-surprises-chiefs-stadium-workers-100-bills-after-game/3986111/
