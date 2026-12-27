@@ -27,6 +27,14 @@ so far".
 
 Stories: 44
 
+## Is Taylor Swift Attending Chiefs vs. 49ers Game?
+
+- first seen: 2026-12-27 20:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The article discusses whether Taylor Swift will attend the Kansas City Chiefs versus San Francisco 49ers game featuring Travis Kelce. Further details about her presence at the event are explored.
+- sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66169320/?ref_=nwc_art_perm
+
 ## Taylor Swift and Travis Kelce Celebrate First Christmas Together
 
 - first seen: 2026-12-27 18:56 UTC | category: relationship | importance: 7
@@ -78,9 +86,10 @@ Stories: 44
 ## Taylor Swift's Attendance at Chiefs vs 49ers This Sunday
 
 - first seen: 2026-12-27 13:52 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Speculation surrounds Taylor Swift's potential attendance at the Chiefs vs 49ers game at Arrowhead Stadium this Sunday. Current details about her plans remain unclear.
 - sources:
+  - [unverified] Diario AS — https://en.as.com/nfl/will-taylor-swift-be-at-the-chiefs-game-today-latest-update-on-49ers-matchup-f202612-n/
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/27/will-taylor-swift-be-at-the-chiefs-vs-49ers-what-we-know-about-her-attendance-this-sunday-at-arrowhead-stadium.html
 
 ## Chiefs' Performance With Taylor Swift Present Examined
@@ -374,11 +383,3 @@ Stories: 44
 - summary: A recent article highlights the best red carpet outfits of 2026, featuring notable looks from Taylor Swift among other celebrities. The piece showcases various fashion statements made at high-profile events this year.
 - sources:
   - [unverified] Page Six — https://pagesix.com/style/best-red-carpet-outfits-2026/
-
-## Taylor Swift Gifts $800 to Stadium Staff for Christmas
-
-- first seen: 2026-12-24 20:29 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has revealed that she surprised stadium staff with a generous Christmas gift of $800 each. This generous act showcases her appreciation for those who support her events.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-800-christmas-surprise-170547054.html
