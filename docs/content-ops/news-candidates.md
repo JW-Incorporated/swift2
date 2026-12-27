@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 45
+Stories: 43
 
 ## Insider Claims Confirmation of Taylor Swift and Travis Kelce Baby Buzz
 
@@ -373,19 +373,3 @@ Stories: 45
 - summary: After the Chiefs' loss, Taylor Swift shows generosity by gifting $100 bills to the staff at Arrowhead Stadium. This act highlights her support for those working at the venue.
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/942907/taylor-swifts-christmas-surprise-arrowhead-staff-revealed/
-
-## Taylor Swift gives holiday bonuses to Chiefs stadium crew
-
-- first seen: 2026-12-24 16:03 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has distributed holiday cash bonuses to the stadium crew at the Chiefs' venue, as reported by Marin Independent Journal. This act of generosity highlights her appreciation for the hard work of the staff.
-- sources:
-  - [unverified] Marin Independent Journal — https://www.marinij.com/2026/12/24/taylor-swift-doles-holiday-cash-gifts-arrowhead-stadium-crew/
-
-## Writer Relocates Due to Harassment from Taylor Swift Fans
-
-- first seen: 2026-12-24 16:03 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A writer has reportedly relocated following harassment from Taylor Swift fans in response to an article. The situation highlights the intense reactions from devoted fans regarding media coverage.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-force-writer-153059585.html
