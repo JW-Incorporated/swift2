@@ -25,14 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 44
+Stories: 45
+
+## Taylor Swift Attends Chiefs Games, Examining All-Time Record
+
+- first seen: 2026-12-27 21:25 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been spotted attending Kansas City Chiefs games, prompting a look into the team's all-time record. The attendance of the pop star has garnered attention in sports news.
+- sources:
+  - [unverified] The Big Lead — https://www.thebiglead.com/taylor-swift-attendance-chiefs-games-kansas-city-all-time-record/
 
 ## Is Taylor Swift Attending Chiefs vs. 49ers Game?
 
 - first seen: 2026-12-27 20:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: The article discusses whether Taylor Swift will attend the Kansas City Chiefs versus San Francisco 49ers game featuring Travis Kelce. Further details about her presence at the event are explored.
 - sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/san-francisco-49ers/taylor-swift-attending-chiefs-49ers/
   - [unverified] IMDb — https://www.imdb.com/news/ni66169320/?ref_=nwc_art_perm
 
 ## Taylor Swift and Travis Kelce Celebrate First Christmas Together
