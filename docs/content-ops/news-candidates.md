@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 43
+Stories: 45
+
+## Taylor Swift Fans Displeased with NFL Christmas Game Joke
+
+- first seen: 2026-12-27 14:48 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans of Taylor Swift express their dissatisfaction with a joke made during an NFL Christmas game, describing it as 'gross'. The reaction highlights the strong emotional connection between Swift and her fanbase.
+- sources:
+  - [unverified] The Spun — https://thespun.com/nfl/taylor-swift-fans-not-happy-with-gross-nfl-christmas-game-joke
+
+## Taylor Swift and Karlie Kloss appear to be close again
+
+- first seen: 2026-12-27 14:48 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The New York Daily News discusses the relationship between Taylor Swift and Karlie Kloss, indicating they seem to have reconciled any previous conflicts and are closer than ever.
+- sources:
+  - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/27/johnson-what-falling-out-taylor-swift-and-karlie-kloss-seem-to-be-closer-than-ever/
 
 ## Taylor Swift's Attendance at Chiefs vs 49ers This Sunday
 
