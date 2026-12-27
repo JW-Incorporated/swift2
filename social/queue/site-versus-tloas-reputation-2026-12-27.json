@@ -11,7 +11,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-27T20:00:00Z",
   "title": "Site cut: site versus tloas reputation",
-  "body": "same mert and marcus who shot reputation in black and white newsprint, and i'm so glad they came back for feathers\nshowgirl takes it. full vegas color over monochrome menace and i'm not sorry\n\nhttps://www.longlivets.com/story/showgirl-mert-marcus-portraits\nunofficial, fan-made video #taylorswift",
+  "body": "a whole dressing room of showgirls in matching plumes and my eyes only go to the vintage bob mackie feathers\nsnake bodysuit people, the red camo sequin jacket was a great try. showgirl takes it 🪶\n\nhttps://www.longlivets.com/story/showgirl-mert-marcus-portraits\nunofficial, fan-made video #taylorswift",
   "media": [
     "/social/library/reels/site-versus-tloas-reputation-2026-12-27.jpg"
   ],
@@ -147,9 +147,43 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-27T11:44:50.124Z",
+    "at": "2026-12-27T11:49:04.242Z",
     "tries": 1,
-    "bodyHash": "sha256:8980aee2f8b7eba305e6e7006b0c26f5097becfb77353b58378fadb36f9a7cad"
+    "bodyHash": "sha256:007e1a07d731a205a239400309f3ce19a3680661ae0b54a554c48bd8d6deb0c0",
+    "afterJudge": {
+      "fromBodyHash": "sha256:b20106e6aa767fb188f7cc9c5e6c072eea5ef44a6c5bd8760613a5e0a2923d46",
+      "failed": [
+        "peer review engaging"
+      ],
+      "round": 2
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-27T11:49:22.136Z",
+      "bodyHash": "sha256:27803e624768b9cc38ce9f355cd4266715251bcfc7aa886215a83876dd5181fd",
+      "review": {
+        "v": 1,
+        "duplicateHit": null,
+        "sameAsPast": false,
+        "engaging": 3,
+        "voice": 4,
+        "speaksAsTaylor": false,
+        "notes": {
+          "duplicate": "Past post 1 also mentions the snake bodysuit, but it's a red-vs-reputation poll. This caption makes a different point: …",
+          "engaging": "Ranking costumes and naming a winner is a mild hot take, and fans who love the snake bodysuit may reply. But the first …",
+          "voice": "It's lowercase and opinionated, with specific costume details (vintage Bob Mackie, snake bodysuit, red camo sequin jack…"
+        }
+      },
+      "sig": "d4ddc1875e8e2025532caa12d42e470a5cf83c0c31743c94fc4a2f53bd55e97d"
+    }
+  }
 }
