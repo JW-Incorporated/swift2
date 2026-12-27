@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 44
+Stories: 43
+
+## Taylor Swift Set to Achieve Career Milestone Ahead of Chiefs-49ers Game
+
+- first seen: 2026-12-27 02:36 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is on the verge of reaching a significant career milestone shortly before the Chiefs-49ers football game. This event is generating buzz regarding her impact in the entertainment industry.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-career-news-49ers-game/
 
 ## Taylor Swift Fan Requests Amazon Apology for Pregnancy Joke
 
@@ -364,19 +372,3 @@ Stories: 44
 - summary: The article discusses a fashion choice inspired by Taylor Swift and Selena Gomez, who matched outfits in an unexpected color for New Year's Eve. It highlights how this style is influencing others ahead of the holiday.
 - sources:
   - [established] People — https://people.com/taylor-swift-selena-gomez-inspired-quince-dresses-december-2026-12407090
-
-## Taylor Swift Surprises Arrowhead Stadium Staff with Holiday Gifts
-
-- first seen: 2026-12-24 02:30 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has gifted holiday surprises to the staff at Arrowhead Stadium, showing her appreciation for their hard work. This gesture highlights her thoughtful nature and connection with her team during the festive season.
-- sources:
-  - [unverified] American Top 40 — https://www.americantop40.com/content/2026-12-23-taylor-swift-gifts-staff-at-arrowhead-stadium-a-special-holiday-surprise/
-
-## Taylor Swift Observed During Chiefs Celebrations
-
-- first seen: 2026-12-24 02:30 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A video captures Taylor Swift being cautious with her movements while celebrating during a Chiefs event. The footage highlights her awareness in a lively setting.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/23/video-shows-taylor-swift-being-careful-with-her-moves-during-chiefs-celebrations.html
