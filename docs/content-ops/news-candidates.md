@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 42
+Stories: 40
 
 ## Deluxe Albums Spark Debate on Quality of Music
 
@@ -86,10 +86,11 @@ Stories: 42
 ## Taylor Swift Shares Unique Texting Habit with Stevie Nicks
 
 - first seen: 2026-12-26 22:47 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift reveals that Stevie Nicks responds to her texts with handwritten letters, showcasing their personal connection. This insight highlights the special bond between the two artists.
 - sources:
   - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-says-stevie-nicks-161602000.html
+  - [unverified] BuzzFeed — https://www.buzzfeed.com/annasgood/stevie-nicks-hand-writes-taylor-swift-letters
 
 ## Taylor Swift Honored for Songwriting in 2026
 
@@ -348,19 +349,3 @@ Stories: 42
 - summary: Travis Kelce and Taylor Swift are celebrating their first Christmas together as an engaged couple, as noted by InStyle. The couple is making special memories during the holiday season.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/travis-kelce-spoiled-taylor-swift-gifts-first-christmas-after-engagement-12325695
-
-## Taylor Swift's Oscars Outfit Predictions Explored
-
-- first seen: 2026-12-24 10:05 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new article from Who What Wear explores potential outfit choices for Taylor Swift's first appearance at the Oscars. The piece shares insights and predictions about her fashion style for the prestigious event.
-- sources:
-  - [unverified] Who What Wear — https://www.whowhatwear.com/fashion/runway/taylor-swift-oscars-red-carpet-dress-prediction
-
-## Swifties Criticize Reporter for Coverage on Taylor Swift
-
-- first seen: 2026-12-24 10:05 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A reporter faced backlash from Taylor Swift fans after reporting on matters related to the artist. The incident has sparked discussions about the responsibilities of media coverage concerning celebrities.
-- sources:
-  - [unverified] Jezebel — https://www.jezebel.com/swifties-doxxed-a-reporter-for-reporting-about-taylor-swift
