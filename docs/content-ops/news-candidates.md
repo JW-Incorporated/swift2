@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 45
+Stories: 46
+
+## Negative News Surrounds Taylor Swift Before Chiefs-49ers Game
+
+- first seen: 2026-12-27 22:21 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Recent news regarding Taylor Swift has emerged ahead of the Chiefs-49ers game, described as disappointing. Details of the news have not been specified, leaving fans concerned.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-disappointing-news-emerges-before-49ers-game/
+
+## Dancer Reflects on Memorable Tour with Taylor Swift
+
+- first seen: 2026-12-27 22:21 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A dancer who has performed for stars including Taylor Swift shares his thoughts on a tour that remains significant to him. He highlights the lasting impact of this particular experience in his career.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/dancer-worked-stars-taylor-swift-210000696.html
 
 ## Taylor Swift Attends Chiefs Games, Examining All-Time Record
 
@@ -137,10 +153,11 @@ Stories: 45
 ## Taylor Swift Loses Billboard 200 Chart Race to Olivia Rodrigo
 
 - first seen: 2026-12-27 03:38 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: In a surprising turn of events, Taylor Swift was beaten by Olivia Rodrigo in the 2026 Billboard 200 chart race at the last minute, according to Daily Mail. This outcome marks a significant moment in the ongoing music competition between the two artists.
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16395435/Taylor-Swift-Ella-Langley-defeated-olivia-rodrigo-chart-record.html
+  - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/olivia-rodrigo-has-surpassed-taylor-swift-for-most-weeks-at-no-1-in-2026.html
 
 ## Taylor Swift Set to Achieve Career Milestone Ahead of Chiefs-49ers Game
 
@@ -384,11 +401,3 @@ Stories: 45
 - summary: Taylor Swift has surprised workers at Arrowhead Stadium by providing them with Christmas cash gifts. This gesture highlights her appreciation for the staff who contribute to her events.
 - sources:
   - [unverified] 95.7 BEN FM — https://957benfm.com/2026/12/24/taylor-swift-surprises-arrowhead-stadium-workers-with-christmas-cash-gifts/
-
-## Top Red Carpet Outfits of 2026 Include Taylor Swift
-
-- first seen: 2026-12-24 21:38 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent article highlights the best red carpet outfits of 2026, featuring notable looks from Taylor Swift among other celebrities. The piece showcases various fashion statements made at high-profile events this year.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/style/best-red-carpet-outfits-2026/
