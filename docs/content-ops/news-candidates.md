@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 67
+Stories: 66
+
+## Fearless: The Taylor Swift Experience Show Announced
+
+- first seen: 2026-12-28 22:56 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Centenary Stage Company is set to present an event titled 'Fearless: The Taylor Swift Experience'. The announcement comes from NewJerseyStage.com, highlighting the event's focus on Taylor Swift's music and career.
+- sources:
+  - [unverified] NewJerseyStage.com — https://www.newjerseystage.com/articles3/2026/12/28/centenary-stage-company-presents-fearless-the-taylor-swift-experience
 
 ## Taylor Swift Achieves Three Songs in SoundExchange's 2026 Top 20
 
@@ -562,19 +570,3 @@ Stories: 67
 - summary: Taylor Swift was captured on camera reacting to Travis Kelce's recent career accomplishment. The moment highlights their relationship in the public eye.
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/cameras-caught-taylor-swifts-reaction-123500450.html
-
-## Robert Pattinson Takes on James Bond Role
-
-- first seen: 2026-12-25 22:16 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: In a significant turn of events in the entertainment industry, Robert Pattinson has been announced as the new James Bond. This news marks an exciting development in the realm of cinematic casting for the iconic franchise.
-- sources:
-  - [unverified] London Evening Standard — https://www.standard.co.uk/showbiz/celebrity-news/david-attenborough-ed-sheeran-travis-kelce-robert-pattinson-taylor-swift-b1310189.html
-
-## Fans Respond to Taylor Swift's Song Line About Pregnancy
-
-- first seen: 2026-12-25 22:16 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift and Travis Kelce are reacting to a line in a recent Thursday Night Football song that references pregnancy. The response highlights the connection between the artists and their public personas.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-fans-213400045.html
