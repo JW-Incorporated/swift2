@@ -27,6 +27,14 @@ so far".
 
 Stories: 68
 
+## Reason for Taylor Swift's Absence at Travis Kelce's Game Revealed
+
+- first seen: 2026-12-28 18:52 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new report discusses the reason why Taylor Swift did not attend Travis Kelce's first home game of the season. The details shed light on her choice not to be present at the event.
+- sources:
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977830/why-taylor-swift-not-at-travis-kelce-49ers-game/
+
 ## Taylor Swift's No. 1 Record Challenged by Another Artist
 
 - first seen: 2026-12-28 17:51 UTC | category: music | importance: 7
@@ -577,11 +585,3 @@ Stories: 68
 - summary: A detail inspired by Taylor Swift can be found on Caitlin Clark's upcoming Nike shoe. This collaboration highlights Swift's growing presence in the fashion and sports world.
 - sources:
   - [unverified] Lyndy's Sports Annuals — https://lindyssports.com/wnba/nike-caitlin-1-friendship-bracelet-release-date-taylor-swift
-
-## Nostalgia Leads to Unexpected CD Revival
-
-- first seen: 2026-12-25 18:01 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: A report highlights a surprising resurgence in CD sales, attributed to consumers' nostalgia and their desire to have physical ownership of music. This trend reflects a broader shift in music consumption habits.
-- sources:
-  - [established] The Irish Times — https://www.irishtimes.com/world/us/2026/12/25/unlikely-cd-revival-driven-by-nostalgia-and-desire-to-physically-own-music/
