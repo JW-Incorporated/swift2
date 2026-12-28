@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 61
+Stories: 62
+
+## Taylor Swift and Selena Gomez plan to raise their children together
+
+- first seen: 2026-12-28 12:56 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Selena Gomez are reportedly planning to involve their children in each other's lives. This development suggests a close friendship and shared parenting vision between the two stars.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/kids-involved-other-lives-taylor-123023124.html
 
 ## Taylor Swift Featured in '30 Greatest Living American Songwriters'
 
@@ -43,14 +51,6 @@ Stories: 61
 - sources:
   - [established] USA Today — https://www.usatoday.com/videos/news/nation/2026/12/28/is-robert-pattinson-hollywoods-biggest-star-right-nowthe-biggest-celebrity-surprises-of-2026/93365304007/
 
-## Taylor Swift Reportedly Breaks Tradition at Chiefs Game After Travis Kelce's Win
-
-- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report suggests that Taylor Swift may have broken a tradition associated with the Kansas City Chiefs during a recent game where Travis Kelce achieved a victory. Details on what tradition was broken were not specified.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-seemingly-breaks-chiefs-074924369.html
-
 ## Taylor Swift absent from Chiefs game during pregnancy speculation
 
 - first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 6
@@ -58,6 +58,14 @@ Stories: 61
 - summary: Taylor Swift was not present at the Chiefs’ victory over the 49ers, which fueled ongoing rumors about her possible pregnancy. The absence comes amidst heightened media attention surrounding her personal life.
 - sources:
   - [unverified] BVM Sports — https://bvmsports.com/2026/12/28/taylor-swift-misses-chiefs-win-over-49ers-amid-pregnancy-rumors/
+
+## Taylor Swift Reportedly Breaks Tradition at Chiefs Game After Travis Kelce's Win
+
+- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A report suggests that Taylor Swift may have broken a tradition associated with the Kansas City Chiefs during a recent game where Travis Kelce achieved a victory. Details on what tradition was broken were not specified.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-seemingly-breaks-chiefs-074924369.html
 
 ## Taylor Swift Absent at 49ers-Chiefs Game Amid Rumors
 
@@ -126,10 +134,11 @@ Stories: 61
 ## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
 
 - first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
+  - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
   - [unverified] Yahoo — https://uk.sports.yahoo.com/news/fans-credit-taylor-swift-travis-095758000.html
 
 ## Disappointing Taylor Swift News Before Chiefs-49ers Game
