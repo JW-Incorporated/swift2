@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 66
+Stories: 67
+
+## Examining Celebrity Weddings in 2023
+
+- first seen: 2026-12-28 23:52 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: SheKnows explores the trends and notable events surrounding celebrity weddings in the year 2023.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106158/celebrity-weddings-2026/
 
 ## Fearless: The Taylor Swift Experience Show Announced
 
