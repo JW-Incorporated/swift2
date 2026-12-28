@@ -27,14 +27,6 @@ so far".
 
 Stories: 59
 
-## Taylor Swift absent from Chiefs game during pregnancy speculation
-
-- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was not present at the Chiefs’ victory over the 49ers, which fueled ongoing rumors about her possible pregnancy. The absence comes amidst heightened media attention surrounding her personal life.
-- sources:
-  - [unverified] BVM Sports — https://bvmsports.com/2026/12/28/taylor-swift-misses-chiefs-win-over-49ers-amid-pregnancy-rumors/
-
 ## Taylor Swift Reportedly Breaks Tradition at Chiefs Game After Travis Kelce's Win
 
 - first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 5
@@ -42,6 +34,14 @@ Stories: 59
 - summary: A report suggests that Taylor Swift may have broken a tradition associated with the Kansas City Chiefs during a recent game where Travis Kelce achieved a victory. Details on what tradition was broken were not specified.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-seemingly-breaks-chiefs-074924369.html
+
+## Taylor Swift absent from Chiefs game during pregnancy speculation
+
+- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was not present at the Chiefs’ victory over the 49ers, which fueled ongoing rumors about her possible pregnancy. The absence comes amidst heightened media attention surrounding her personal life.
+- sources:
+  - [unverified] BVM Sports — https://bvmsports.com/2026/12/28/taylor-swift-misses-chiefs-win-over-49ers-amid-pregnancy-rumors/
 
 ## Taylor Swift Absent at 49ers-Chiefs Game Amid Rumors
 
