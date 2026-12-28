@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 50
+Stories: 51
+
+## Taylor Swift Not Present at Chiefs Game Against 49ers
+
+- first seen: 2026-12-28 02:12 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports confirm that Taylor Swift was not spotted at Arrowhead Stadium during the Chiefs game against the 49ers. Speculation about her attendance has circulated, but official sources indicate she was absent.
+- sources:
+  - [unverified] Nacionale — https://www.nacionale.com/en/articles/is-taylor-swift-at-the-chiefs-game-today-49ers-arrowhead-december-27
 
 ## Disappointing Taylor Swift News Before Chiefs-49ers Game
 
