@@ -25,15 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 67
+Stories: 68
 
-## Taylor Swift Misses Chiefs Game, Sparking Discussion
+## Taylor Swift's No. 1 Record Challenged by Another Artist
 
-- first seen: 2026-12-28 16:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's absence from a recent Chiefs game has caught attention and raised discussions among fans. The timing of her absence coincides with various events, leading to speculation among her followers.
+- first seen: 2026-12-28 17:51 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Forbes reports that Taylor Swift has been prevented from extending her record of No. 1 hits due to competition from another pop icon. This situation highlights the ongoing dynamics within the music industry.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
+  - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/28/taylor-swift-blocked-from-extending-her-no-1s-record-by-another-pop-icon/
 
 ## Taylor Swift's Influence Boosts Kansas City Businesses
 
@@ -54,10 +54,19 @@ Stories: 67
 ## Taylor Swift Announces Marriage in 2026 Entertainment Highlights
 
 - first seen: 2026-12-28 16:51 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: In the 2026 year-end entertainment roundup, Taylor Swift is noted for her marriage announcement. The story highlights her significant life event during the year.
 - sources:
   - [unverified] 101.9fm The MIX - WTMX Chicago — https://wtmx.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
+  - [unverified] KS95 94.5 — https://www.ks95.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
+
+## Taylor Swift Misses Chiefs Game, Sparking Discussion
+
+- first seen: 2026-12-28 16:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's absence from a recent Chiefs game has caught attention and raised discussions among fans. The timing of her absence coincides with various events, leading to speculation among her followers.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
 
 ## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
 
@@ -206,12 +215,14 @@ Stories: 67
 ## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
 
 - first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
   - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318740898.html
   - [unverified] Yahoo — https://uk.sports.yahoo.com/news/fans-credit-taylor-swift-travis-095758000.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/fans-think-nick-bosa-roasted-170215977.html
 
 ## Disappointing Taylor Swift News Before Chiefs-49ers Game
 
