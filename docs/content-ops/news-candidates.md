@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 57
+Stories: 56
 
 ## Taylor Swift Absent During Chiefs Game Against 49ers
 
@@ -33,7 +33,7 @@ Stories: 57
 - verification_status: single_source | source_count: 0
 - summary: Taylor Swift did not attend the Kansas City Chiefs game against the San Francisco 49ers. This absence comes amid discussions and speculation regarding her potential pregnancy.
 - sources:
-  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMioAFBVV95cUxQV2FjY3JWQ3dPTkVOWE42cGtBNmVMUmNlSVhmZTFSS1BIOXM1NWw1WjBOYWFITkhUZGpGcDM1VWxnNnpRNkZlamtjYUE0SEVZSmpfOVpQeE9xTEE4dF92WDAwc3h3YlhwUmNGM1dWLWN3RnRETU93N3E5ZDZoNDZtazdrMEtiVjl3dU1SYmxoVEh1clZKaEJhck9HdEtIT1Zz?oc=5
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-skips-chiefs-win-025211813.html
 
 ## Chiefs' Record with Taylor Swift in Attendance: 6-1 This Season
 
@@ -41,7 +41,7 @@ Stories: 57
 - verification_status: single_source | source_count: 0
 - summary: The Kansas City Chiefs have a 6-1 record this season with Taylor Swift present at their games, prompting fans to track this statistic.
 - sources:
-  - [unverified] Nacionale — https://news.google.com/rss/articles/CBMitAFBVV95cUxPa3o4RXdMWVdJMDNkOUc3dkxpaTdOME5VTGNldFQySWtSeFBJWVFfQnl1WjJUTnVQdkpiWjdrU3ZuM3hDQ3hYSnNqZzl1c3NjLUZVZDgyMkJIM05aYzdBSjIyREFZMVFONm1QYk1ibEJOd0JPaFNBZWJZQTZDZzJyeG5laThMMU1GbExjUG53cUJXc1lrZjFGMVJzcEY5bG5ZVzVRai1fZE1LQWxyYld4b0xvbm4?oc=5
+  - [unverified] Nacionale — https://www.nacionale.com/en/articles/chiefs-record-with-taylor-swift-in-attendance-why-fans-track-her-games-49ers
 
 ## Prime Video Faces Backlash Over Taylor Swift and Travis Kelce Joke
 
@@ -484,11 +484,3 @@ Stories: 57
 - summary: Taylor Swift spreads holiday cheer by gifting $100 bills to workers at Arrowhead Stadium, as reported by Sports Illustrated.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-gets-holiday-spirit-gifting-arrowhead-stadium-workers-100-bills
-
-## New rumors about Taylor Swift and Travis Kelce's potential pregnancy arise
-
-- first seen: 2026-12-25 05:25 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Recent comments during an Amazon Prime NFL broadcast have led to new speculation concerning Travis Kelce and Taylor Swift's possible pregnancy. Fans are reacting to the rumors sparked by the broadcast.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-fans-stunned-amazon-prime-025712033.html
