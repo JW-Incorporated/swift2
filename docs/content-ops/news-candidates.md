@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 56
+Stories: 57
+
+## Taylor Swift Absent at 49ers-Chiefs Game Amid Rumors
+
+- first seen: 2026-12-28 08:00 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was not spotted at the recent 49ers-Chiefs game, leading to speculation surrounding her personal life and pregnancy rumors. The absence has sparked interest among fans and media alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-mystery-not-seen-072647012.html
 
 ## Taylor Swift Absent During Chiefs Game Against 49ers
 
