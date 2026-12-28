@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 46
+Stories: 50
+
+## Disappointing Taylor Swift News Before Chiefs-49ers Game
+
+- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A news item regarding Taylor Swift has emerged, leading to concerns among fans ahead of the Chiefs-49ers game. The specifics of the news are not detailed in the snippet provided.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/disappointing-taylor-swift-news-emerges-002420070.html
+
+## Travis Kelce's $9K Outfit Gains Attention
+
+- first seen: 2026-12-28 01:16 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
+
+## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
+
+- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
+
+## Taylor Swift Misses Chiefs vs. 49ers Game After Christmas
+
+- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was reportedly absent from the Kansas City Chiefs-San Francisco 49ers game held two days after Christmas, according to Us Weekly.
+- sources:
+  - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
 
 ## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
 
