@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 62
+Stories: 64
+
+## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
+
+- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently received unexpected good news amid ongoing rumors regarding her pregnancy during her absence from attending a Chiefs game.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-news-rumors-travis-kelce-chiefs/
+
+## Travis Kelce Shares Insight on Taylor Swift's Initial Unawareness
+
+- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has disclosed an interesting fact about Taylor Swift that she was unaware of when they began their relationship. This revelation sheds light on their connection as a couple.
+- sources:
+  - [unverified] PureWow — https://www.purewow.com/news/travis-kelce-reveals-taylor-swift-didnt-know-football
 
 ## Olivia Rodrigo Celebrates Major Achievement Over Taylor Swift
 
