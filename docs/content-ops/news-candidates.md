@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 68
+Stories: 66
 
 ## Reason for Taylor Swift's Absence at Travis Kelce's Game Revealed
 
@@ -220,12 +220,21 @@ Stories: 68
 - sources:
   - [unverified] Nacionale — https://www.nacionale.com/en/articles/is-taylor-swift-at-the-chiefs-game-today-49ers-arrowhead-december-27
 
+## Taylor Swift Misses Chiefs vs. 49ers Game After Christmas
+
+- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was reportedly absent from the Kansas City Chiefs-San Francisco 49ers game held two days after Christmas, according to Us Weekly.
+- sources:
+  - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
+
 ## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
 
 - first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
 - sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/28/standing-up-for-his-wife-taylor-swift-nfl-fans-are-convinced-that-travis-kelce-flipped-nick-bosa-the-bird-because-of-donald-trump.html
   - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
   - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318740898.html
@@ -247,14 +256,6 @@ Stories: 68
 - summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
-
-## Taylor Swift Misses Chiefs vs. 49ers Game After Christmas
-
-- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was reportedly absent from the Kansas City Chiefs-San Francisco 49ers game held two days after Christmas, according to Us Weekly.
-- sources:
-  - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
 
 ## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
 
@@ -569,19 +570,3 @@ Stories: 68
 - summary: Fans of Taylor Swift and Travis Kelce are reacting to a line in a recent Thursday Night Football song that references pregnancy. The response highlights the connection between the artists and their public personas.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-fans-213400045.html
-
-## Exploring Swiftmas: The Holiday Phenomenon Sparked by Taylor Swift's Emoji
-
-- first seen: 2026-12-25 19:17 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The article discusses ‘Swiftmas’, a holiday trend that began with an emoji from Taylor Swift. It examines how this phenomenon has evolved and the cultural impact it has had.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/entertainment/what-is-swiftmas-the-christmas-phenomenon-that-started-with-a-single-emoji-from-taylor-swift
-
-## Taylor Swift's Influence Appears on Caitlin Clark's Nike Shoe
-
-- first seen: 2026-12-25 19:17 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A detail inspired by Taylor Swift can be found on Caitlin Clark's upcoming Nike shoe. This collaboration highlights Swift's growing presence in the fashion and sports world.
-- sources:
-  - [unverified] Lyndy's Sports Annuals — https://lindyssports.com/wnba/nike-caitlin-1-friendship-bracelet-release-date-taylor-swift
