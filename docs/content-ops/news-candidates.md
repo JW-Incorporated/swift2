@@ -27,6 +27,22 @@ so far".
 
 Stories: 62
 
+## Olivia Rodrigo Celebrates Major Achievement Over Taylor Swift
+
+- first seen: 2026-12-28 14:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Olivia Rodrigo concludes 2026 by celebrating a significant victory in her career, which is noted in a recent Yahoo article. The article highlights her triumph in the music scene, particularly in relation to Taylor Swift.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/olivia-rodrigo-ends-2026-high-140000058.html
+
+## Taylor Swift and Karlie Kloss appear to strengthen their friendship
+
+- first seen: 2026-12-28 14:51 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Recent reports suggest that Taylor Swift and Karlie Kloss are looking closer than ever, dispelling rumors of a falling out. Their renewed bond is making headlines as they are seen together again.
+- sources:
+  - [unverified] East Bay Times — https://www.eastbaytimes.com/2026/12/28/johnson-what-falling-out-taylor-swift-and-karlie-kloss-seem-to-be-closer-than-ever/
+
 ## Taylor Swift Misses First Chiefs Home Game of the Season
 
 - first seen: 2026-12-28 13:51 UTC | category: sighting | importance: 6
@@ -518,20 +534,3 @@ Stories: 62
 - summary: Taylor Swift has reacted to recent news regarding Travis Kelce's career. The update has garnered attention from fans and media alike.
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/taylor-swift-reacts-travis-kelce-career-update
-
-## NFL Broadcast Jokes About Travis and Taylor Baby Rumors
-
-- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent NFL broadcast reportedly made an inappropriate joke regarding baby rumors related to Taylor Swift and Travis Kelce, leaving fans surprised and disappointed. The remark has been criticized by Swifties as 'gross and pathetic.'
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/sport/nfl/article-16393769/taylor-swift-travis-kelce-baby-rumor-nfl-joke.html
-
-## Swifties Criticize Matt Friend's Joke About Swift and Kelce's Pregnancy
-
-- first seen: 2026-12-25 14:06 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift fans are reacting negatively to comedian Matt Friend's joke regarding Taylor Swift and Travis Kelce's reported pregnancy during a Prime Video Christmas segment. The comments have sparked discussions among the Swifties about the appropriateness of the humor.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/travis-kelce-christmas-outfit-referenced-taylor-swift-wood-12352460
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/super-weird-swifties-slam-matt-131548248.html
