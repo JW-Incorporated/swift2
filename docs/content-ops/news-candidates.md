@@ -27,6 +27,14 @@ so far".
 
 Stories: 62
 
+## Taylor Swift Misses First Chiefs Home Game of the Season
+
+- first seen: 2026-12-28 13:51 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was not in attendance at the first Kansas City Chiefs home game of the season, raising curiosity about her absence. The timing of her nonappearance has garnered attention, particularly in relation to her connection with NFL player Travis Kelce.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74798648/why-taylor-swift-skipped-chiefs-49ers-game/
+
 ## Taylor Swift and Selena Gomez plan to raise their children together
 
 - first seen: 2026-12-28 12:56 UTC | category: relationship | importance: 6
@@ -527,11 +535,3 @@ Stories: 62
 - sources:
   - [unverified] InStyle — https://www.instyle.com/travis-kelce-christmas-outfit-referenced-taylor-swift-wood-12352460
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/super-weird-swifties-slam-matt-131548248.html
-
-## Taylor Swift Gifts $100 Bills to Arrowhead Stadium Workers
-
-- first seen: 2026-12-25 13:06 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift spreads holiday cheer by gifting $100 bills to workers at Arrowhead Stadium, as reported by Sports Illustrated.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-gets-holiday-spirit-gifting-arrowhead-stadium-workers-100-bills
