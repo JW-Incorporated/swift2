@@ -236,6 +236,14 @@ Stories: 67
 - sources:
   - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
 
+## Travis Kelce's $9K Outfit Gains Attention
+
+- first seen: 2026-12-28 01:16 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
+
 ## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
 
 - first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
@@ -256,14 +264,6 @@ Stories: 67
 - summary: A news item regarding Taylor Swift has emerged, leading to concerns among fans ahead of the Chiefs-49ers game. The specifics of the news are not detailed in the snippet provided.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/disappointing-taylor-swift-news-emerges-002420070.html
-
-## Travis Kelce's $9K Outfit Gains Attention
-
-- first seen: 2026-12-28 01:16 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
 
 ## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
 
