@@ -99,14 +99,6 @@ Stories: 56
 - sources:
   - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
 
-## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
-
-- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
-
 ## Taylor Swift Misses Chiefs vs. 49ers Game After Christmas
 
 - first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
@@ -114,6 +106,15 @@ Stories: 56
 - summary: Taylor Swift was reportedly absent from the Kansas City Chiefs-San Francisco 49ers game held two days after Christmas, according to Us Weekly.
 - sources:
   - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
+
+## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
+
+- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-appears-skip-travis-063619552.html
 
 ## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
 
