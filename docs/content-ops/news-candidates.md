@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 55
+Stories: 57
+
+## Taylor Swift Absent During Chiefs Game Against 49ers
+
+- first seen: 2026-12-28 05:13 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift did not attend the Kansas City Chiefs game against the San Francisco 49ers. This absence comes amid discussions and speculation regarding her potential pregnancy.
+- sources:
+  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMioAFBVV95cUxQV2FjY3JWQ3dPTkVOWE42cGtBNmVMUmNlSVhmZTFSS1BIOXM1NWw1WjBOYWFITkhUZGpGcDM1VWxnNnpRNkZlamtjYUE0SEVZSmpfOVpQeE9xTEE4dF92WDAwc3h3YlhwUmNGM1dWLWN3RnRETU93N3E5ZDZoNDZtazdrMEtiVjl3dU1SYmxoVEh1clZKaEJhck9HdEtIT1Zz?oc=5
+
+## Chiefs' Record with Taylor Swift in Attendance: 6-1 This Season
+
+- first seen: 2026-12-28 05:13 UTC | category: sighting | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: The Kansas City Chiefs have a 6-1 record this season with Taylor Swift present at their games, prompting fans to track this statistic.
+- sources:
+  - [unverified] Nacionale — https://news.google.com/rss/articles/CBMitAFBVV95cUxPa3o4RXdMWVdJMDNkOUc3dkxpaTdOME5VTGNldFQySWtSeFBJWVFfQnl1WjJUTnVQdkpiWjdrU3ZuM3hDQ3hYSnNqZzl1c3NjLUZVZDgyMkJIM05aYzdBSjIyREFZMVFONm1QYk1ibEJOd0JPaFNBZWJZQTZDZzJyeG5laThMMU1GbExjUG53cUJXc1lrZjFGMVJzcEY5bG5ZVzVRai1fZE1LQWxyYld4b0xvbm4?oc=5
 
 ## Prime Video Faces Backlash Over Taylor Swift and Travis Kelce Joke
 
