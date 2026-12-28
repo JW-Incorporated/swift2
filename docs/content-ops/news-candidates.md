@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 51
+Stories: 52
+
+## Travis Kelce Receives Praise for Gesture Towards Taylor Swift at Game
+
+- first seen: 2026-12-28 03:20 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce was commended for a gesture directed at Taylor Swift during the Chiefs-49ers game. The incident has garnered wide attention from fans and media alike.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-gesture-49ers-game/
 
 ## Taylor Swift Not Present at Chiefs Game Against 49ers
 
