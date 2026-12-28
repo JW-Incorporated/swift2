@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 64
+Stories: 67
+
+## Taylor Swift Misses Chiefs Game, Sparking Discussion
+
+- first seen: 2026-12-28 16:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's absence from a recent Chiefs game has caught attention and raised discussions among fans. The timing of her absence coincides with various events, leading to speculation among her followers.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
+
+## Taylor Swift's Influence Boosts Kansas City Businesses
+
+- first seen: 2026-12-28 16:51 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's support for Travis Kelce's team has positively impacted local businesses in Kansas City, creating a demand for boutiques and salons. The couple's romance is fostering a new industry centered around their public appearances.
+- sources:
+  - [established] The New York Times — https://www.nytimes.com/2026/12/28/business/media/taylor-swift-kansas-city.html
+
+## Taylor Swift Allegedly Skips Chiefs vs 49ers Game
+
+- first seen: 2026-12-28 16:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A report discusses the alleged reasons behind Taylor Swift's decision to skip the Chiefs vs 49ers game where Travis Kelce was playing. The details of her absence are explored in the article.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106425/taylor-swift-travis-kelce-chiefs-49ers-2026/
+
+## Taylor Swift Announces Marriage in 2026 Entertainment Highlights
+
+- first seen: 2026-12-28 16:51 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In the 2026 year-end entertainment roundup, Taylor Swift is noted for her marriage announcement. The story highlights her significant life event during the year.
+- sources:
+  - [unverified] 101.9fm The MIX - WTMX Chicago — https://wtmx.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
 
 ## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
 
@@ -542,11 +574,3 @@ Stories: 64
 - summary: A report highlights a surprising resurgence in CD sales, attributed to consumers' nostalgia and their desire to have physical ownership of music. This trend reflects a broader shift in music consumption habits.
 - sources:
   - [established] The Irish Times — https://www.irishtimes.com/world/us/2026/12/25/unlikely-cd-revival-driven-by-nostalgia-and-desire-to-physically-own-music/
-
-## Taylor Swift Comments on Travis Kelce's Career Update
-
-- first seen: 2026-12-25 16:01 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has reacted to recent news regarding Travis Kelce's career. The update has garnered attention from fans and media alike.
-- sources:
-  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/taylor-swift-reacts-travis-kelce-career-update
