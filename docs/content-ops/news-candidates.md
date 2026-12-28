@@ -27,6 +27,14 @@ so far".
 
 Stories: 46
 
+## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
+
+- first seen: 2026-12-28 00:16 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: There is speculation about whether Taylor Swift might attend the 49ers-Chiefs game today, as the Chiefs are facing challenges in the late season. No confirmation has been made regarding her attendance.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/will-taylor-swift-show-up-at-49ers-chiefs-game-today-amid-late-season-kc-slide/
+
 ## Negative News Surrounds Taylor Swift Before Chiefs-49ers Game
 
 - first seen: 2026-12-27 22:21 UTC | category: sighting | importance: 5
@@ -125,6 +133,7 @@ Stories: 46
 - sources:
   - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/chiefs-record-with-taylor-swift
   - [established] Elle — https://www.elle.com/culture/celebrities/a74735856/taylor-swift-travis-kelce-chiefs-49ers-game-december-2026-attendance/
+  - [unverified] Just Jared — https://www.justjared.com/2026/12/27/is-taylor-swift-going-to-chiefs-49ers-game-today/
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093860607292-travis-kelce-taylor-swift-hit-with-bizarre-lavender-marriage-conspiracy-theory-on-social-media
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-hit-sudden-career-181025921.html
 
@@ -395,11 +404,3 @@ Stories: 46
 - summary: Recent comments during an Amazon Prime NFL broadcast have led to new speculation concerning Travis Kelce and Taylor Swift's possible pregnancy. Fans are reacting to the rumors sparked by the broadcast.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-fans-stunned-amazon-prime-025712033.html
-
-## Taylor Swift Gifts Christmas Cash to Arrowhead Stadium Workers
-
-- first seen: 2026-12-24 23:31 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has surprised workers at Arrowhead Stadium by providing them with Christmas cash gifts. This gesture highlights her appreciation for the staff who contribute to her events.
-- sources:
-  - [unverified] 95.7 BEN FM — https://957benfm.com/2026/12/24/taylor-swift-surprises-arrowhead-stadium-workers-with-christmas-cash-gifts/
