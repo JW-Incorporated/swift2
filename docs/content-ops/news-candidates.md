@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 65
+Stories: 68
+
+## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
+
+- first seen: 2026-12-29 11:31 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A photo has led fans to believe that Taylor Swift attended the recent Chiefs-49ers game. The speculation has generated buzz among her followers on social media.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/fans-convinced-taylor-swift-attended-49ers-game-after-photo-emerges/
+
+## Taylor Swift's 2012 $4 Million Pledge Supports Nashville Education Center
+
+- first seen: 2026-12-29 11:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's pledge of $4 million in 2012 for a Nashville education center continues to benefit local children and artists with disabilities, showcasing their work 14 years later.
+- sources:
+  - [unverified] Grazia — https://graziamagazine.com/us/articles/in-2012-taylor-swift-pledged-4-million-for-a-nashville-education-center-14-years-later-its-showcasing-work-by-local-kids-and-artists-with-disabilities/
+
+## Taylor Swift's Beverly Hills estate sells for $6.9 million
+
+- first seen: 2026-12-29 11:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's former estate, where she wrote her album '1989', has been sold for $6.9 million.
+- sources:
+  - [unverified] MarketWatch — https://www.marketwatch.com/story/taylor-swifts-former-beverly-hills-estate-where-she-wrote-1989-sells-for-6-9-million-6523fbca
 
 ## Taylor Swift's Marriage Highlights Music Events of 2026
 
