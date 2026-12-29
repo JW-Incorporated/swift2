@@ -98,7 +98,7 @@ Stories: 67
 - summary: In the 2026 year-end entertainment roundup, Taylor Swift is noted for her marriage announcement. The story highlights her significant life event during the year.
 - sources:
   - [unverified] 101.9fm The MIX - WTMX Chicago — https://wtmx.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
-  - [unverified] KS95 94.5 — https://www.ks95.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
+  - [unverified] ABC Audio Digital Syndication — https://digital.abcaudio.com/news/year-entertainment-2026-taylor-swift-says-i-do
 
 ## Taylor Swift Misses Chiefs Game, Sparking Discussion
 
@@ -108,14 +108,6 @@ Stories: 67
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
 
-## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
-
-- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently received unexpected good news amid ongoing rumors regarding her pregnancy during her absence from attending a Chiefs game.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-news-rumors-travis-kelce-chiefs/
-
 ## Travis Kelce Shares Insight on Taylor Swift's Initial Unawareness
 
 - first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 6
@@ -123,6 +115,14 @@ Stories: 67
 - summary: Travis Kelce has disclosed an interesting fact about Taylor Swift that she was unaware of when they began their relationship. This revelation sheds light on their connection as a couple.
 - sources:
   - [unverified] PureWow — https://www.purewow.com/news/travis-kelce-reveals-taylor-swift-didnt-know-football
+
+## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
+
+- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently received unexpected good news amid ongoing rumors regarding her pregnancy during her absence from attending a Chiefs game.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-news-rumors-travis-kelce-chiefs/
 
 ## Olivia Rodrigo Celebrates Major Achievement Over Taylor Swift
 
