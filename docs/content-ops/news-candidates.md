@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 75
+
+## Taylor Swift's Marriage Boosts Kansas City Economy
+
+- first seen: 2026-12-29 18:21 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: The marriage of Taylor Swift is reported to have positively impacted Kansas City's local businesses, contributing to an economic boost. This development highlights the intersection of celebrity influence and local commerce.
+- sources:
+  - [unverified] BroadwayWorld — https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdWg2MTN3bVowajJRcGlEYnNVSHFyMGZKaG94bEFIWUgxVnJ6cmhsV2JuSjB3VFZvbXRxZ0xKdnd3dl9EV0hSanpxQW83ekJlX3hYV3lIck1Dak5jZlFETWQzWU1Nek9hTFhRd25BRFR6dExCZXE2RmJtcWFlWlJFWHV1NUR3bDBmUjNyWjIzN0pUcmQtS2xqam1UWnpVX2ZtZWFSNHpHbWdBMEE?oc=5
+
+## Ronnie Dunn Praises Young Taylor Swift Without Giving Advice
+
+- first seen: 2026-12-29 18:21 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Ronnie Dunn expressed his admiration for young Taylor Swift, stating that her work was already commendable and he had no advice to offer. His comments highlight the positive recognition Swift received early in her career.
+- sources:
+  - [unverified] Whiskey Riff — https://www.whiskeyriff.com/2026/12/29/ronnie-dunn-had-zero-advice-for-a-young-taylor-swift-what-youre-doing-is-great/
+
+## Travis Kelce's Gesture Towards Nick Bosa Sparks Speculation
+
+- first seen: 2026-12-29 18:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce's alleged middle finger gesture directed at Nick Bosa has raised questions regarding comments related to Taylor Swift. The incident has attracted attention in the media, highlighting the intersection of sports and celebrity culture.
+- sources:
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977941/travis-kelce-nick-bosa-taylor-swift/
 
 ## Oscar Buzz May Benefit Grammy Contenders Like Taylor Swift
 
@@ -358,19 +382,6 @@ Stories: 73
 - sources:
   - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
 
-## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
-
-- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 6
-- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/28/standing-up-for-his-wife-taylor-swift-nfl-fans-are-convinced-that-travis-kelce-flipped-nick-bosa-the-bird-because-of-donald-trump.html
-  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
-  - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318740898.html
-  - [unverified] Yahoo — https://uk.sports.yahoo.com/news/fans-credit-taylor-swift-travis-095758000.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/fans-think-nick-bosa-roasted-170215977.html
-
 ## Travis Kelce's $9K Outfit Gains Attention
 
 - first seen: 2026-12-28 01:16 UTC | category: fashion | importance: 6
@@ -378,6 +389,20 @@ Stories: 73
 - summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
+
+## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
+
+- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 7
+- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/28/standing-up-for-his-wife-taylor-swift-nfl-fans-are-convinced-that-travis-kelce-flipped-nick-bosa-the-bird-because-of-donald-trump.html
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/they-ve-essentially-made-a-pact-taylor-swift-and-selena-gomez-make-future-family-plans-as-pregnancy-rumors-surround-the-pop-star-and-travis-kelce-12523222
+  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
+  - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318740898.html
+  - [unverified] Yahoo — https://uk.sports.yahoo.com/news/fans-credit-taylor-swift-travis-095758000.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/fans-think-nick-bosa-roasted-170215977.html
 
 ## Disappointing Taylor Swift News Before Chiefs-49ers Game
 
@@ -620,11 +645,3 @@ Stories: 73
 - summary: Taylor Swift reportedly has a strategy for her wedding photos with Travis Kelce, indicating her meticulous approach to the event. Details on her plans remain undisclosed.
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/she-s-sitting-on-a-gold-mine-taylor-swift-reportedly-has-a-plan-for-her-wedding-pictures-with-travis-kelce-12515981
-
-## Taylor Nation Reveals Taylor Swift's Wintry Mix Playlist
-
-- first seen: 2026-12-26 17:32 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Nation has unveiled a new playlist titled 'Wintry Mix' featuring songs by Taylor Swift. This playlist aims to showcase a fresh collection of Swift's music for the winter season.
-- sources:
-  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/26/taylor-nation-wintry-mix-spotify-taylor-swift/
