@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-30",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-30T08:00:00.000Z",
+  "expiresAt": "2026-12-31T00:00:00.000Z",
+  "body": "This or that. Style or The Fate of Ophelia? 1989 or The Life of a Showgirl. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-30.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the 1989 era. It reads: This or that. Style or The Fate of Ophelia? 1989 or The Life of a Showgirl. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "1989",
+      "otherEraId": "tloas",
+      "title": "Style or The Fate of Ophelia?",
+      "options": [
+        "1989",
+        "The Life of a Showgirl"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "186f894eef42f7e37f993174da6cffe04a3708061c229e5bb16b57c8dfb0429f",
+      "bytes": 277887
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
