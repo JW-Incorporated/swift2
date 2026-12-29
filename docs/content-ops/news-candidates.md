@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 65
+Stories: 66
+
+## Taylor Swift's Marriage Highlights Music Events of 2026
+
+- first seen: 2026-12-29 08:31 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's marriage is noted as a significant event in the music landscape of 2026, alongside Ed Sheeran facing backlash. This overview captures key moments in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-marries-ed-sheeran-074820020.html
 
 ## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
 
