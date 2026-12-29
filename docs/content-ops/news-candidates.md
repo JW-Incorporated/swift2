@@ -27,6 +27,14 @@ so far".
 
 Stories: 75
 
+## Taylor Swift Prefers Traditional Gossip Over Social Media
+
+- first seen: 2026-12-29 23:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent article, Taylor Swift expresses her preference for receiving gossip in traditional ways rather than through social media. This insight highlights her views on modern communication methods.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-gets-her-gossip-the-same-way-people-did-before-social-media-and-she-loves-it
+
 ## Fan Claim Raises Questions About NFL Impact
 
 - first seen: 2026-12-29 22:11 UTC | category: business | importance: 5
@@ -635,12 +643,3 @@ Stories: 75
 - summary: The year 2026 is expected to feature major events in showbiz, including the anticipated wedding of Taylor Swift and Travis Kelce. This announcement is part of a larger discussion on future entertainment highlights.
 - sources:
   - [unverified] Modern Diplomacy — https://moderndiplomacy.eu/2026/12/27/2026-in-showbiz-taylor-travis-wedding-celine-dions-comeback/
-
-## Taylor Swift Shares Unique Texting Habit with Stevie Nicks
-
-- first seen: 2026-12-26 22:47 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift reveals that Stevie Nicks responds to her texts with handwritten letters, showcasing their personal connection. This insight highlights the special bond between the two artists.
-- sources:
-  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-says-stevie-nicks-161602000.html
-  - [unverified] BuzzFeed — https://www.buzzfeed.com/annasgood/stevie-nicks-hand-writes-taylor-swift-letters
