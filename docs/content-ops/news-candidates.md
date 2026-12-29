@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
+
+## Taylor Swift Possibly Spotted at Chiefs Game Against 49ers
+
+- first seen: 2026-12-29 19:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A TikTok video suggests that Taylor Swift may have attended the Kansas City Chiefs' game against the San Francisco 49ers. The speculation has gone viral among fans.
+- sources:
+  - [unverified] ClutchPoints — https://clutchpoints.com/nfl/kansas-city-chiefs/chiefs-news-maybe-taylor-swift-made-it-to-win-vs-49ers-swiftie-tiktok
 
 ## Taylor Swift's Marriage Boosts Kansas City Economy
 
@@ -629,19 +637,3 @@ Stories: 75
 - sources:
   - [established] BBC News — https://www.bbc.com/news/articles/cmd773pyq2pyo
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-cheeky-nod-taylor-170545505.html
-
-## Highlights from the 66th GRAMMYs Featuring Taylor Swift and Others
-
-- first seen: 2026-12-26 18:32 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The 66th GRAMMYs showcased performances and appearances from notable artists including Taylor Swift, Miley Cyrus, and Billie Eilish. The event celebrated various musical achievements and memorable moments.
-- sources:
-  - [established] GRAMMYs — YouTube channel — https://www.youtube.com/watch?v=E6_t-Lz2GSA
-
-## Taylor Swift Plans for Wedding Pictures with Travis Kelce
-
-- first seen: 2026-12-26 18:32 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift reportedly has a strategy for her wedding photos with Travis Kelce, indicating her meticulous approach to the event. Details on her plans remain undisclosed.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/she-s-sitting-on-a-gold-mine-taylor-swift-reportedly-has-a-plan-for-her-wedding-pictures-with-travis-kelce-12515981
