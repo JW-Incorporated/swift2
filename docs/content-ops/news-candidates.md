@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 70
+
+## Taylor Swift's Game-Day Move Sparks Speculation Amid Pregnancy Claims
+
+- first seen: 2026-12-29 16:26 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance at a Kansas City Chiefs game has led to new speculation following insider reports about possible pregnancy. Fans are abuzz with theories regarding her relationship status amidst these claims.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swifts-unexpected-kansas-city-chiefs-game-day-move-fuels-fresh-speculation-after-insiders-pregnancy-claims-12527440
+
+## Taylor Swift's Impact on Kansas City's Economy Highlighted
+
+- first seen: 2026-12-29 16:26 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: A report from ABC News discusses how Taylor Swift is contributing to the local economy in Kansas City. Her presence is expected to stimulate various sectors of business in the area.
+- sources:
+  - [established] ABC News — https://abcnews.com/video/139232674/
 
 ## Celebrities Share Quotes in 2026 Match-Up Challenge
 
@@ -51,14 +67,6 @@ Stories: 69
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-skips-home-game-pregnancy-confirmation/
 
-## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
-
-- first seen: 2026-12-29 11:31 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A photo has led fans to believe that Taylor Swift attended the recent Chiefs-49ers game. The speculation has generated buzz among her followers on social media.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/fans-convinced-taylor-swift-attended-49ers-game-after-photo-emerges/
-
 ## Taylor Swift's 2012 $4 Million Pledge Supports Nashville Education Center
 
 - first seen: 2026-12-29 11:31 UTC | category: business | importance: 7
@@ -74,6 +82,14 @@ Stories: 69
 - summary: Taylor Swift's former estate, where she wrote her album '1989', has been sold for $6.9 million.
 - sources:
   - [unverified] MarketWatch — https://www.marketwatch.com/story/taylor-swifts-former-beverly-hills-estate-where-she-wrote-1989-sells-for-6-9-million-6523fbca
+
+## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
+
+- first seen: 2026-12-29 11:31 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A photo has led fans to believe that Taylor Swift attended the recent Chiefs-49ers game. The speculation has generated buzz among her followers on social media.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/fans-convinced-taylor-swift-attended-49ers-game-after-photo-emerges/
 
 ## Taylor Swift's Marriage Highlights Music Events of 2026
 
@@ -587,11 +603,3 @@ Stories: 69
 - summary: Taylor Nation has unveiled a new playlist titled 'Wintry Mix' featuring songs by Taylor Swift. This playlist aims to showcase a fresh collection of Swift's music for the winter season.
 - sources:
   - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/26/taylor-nation-wintry-mix-spotify-taylor-swift/
-
-## Taylor Swift's First Date with Travis Kelce Sparks Interest
-
-- first seen: 2026-12-26 15:39 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: On their first date, Taylor Swift reportedly asked Travis Kelce a humorous question, attracting media attention. The light-hearted moment highlights their budding relationship.
-- sources:
-  - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-question-travis-kelce-first-date
