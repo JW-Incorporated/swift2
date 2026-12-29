@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "appearance-2026-12-29-l-vDgG013Bg",
+  "source": "appearance-discovery",
+  "lane": "appearance",
+  "createdAt": "2026-12-29T20:57:16.245Z",
+  "deadline": "2026-12-31T20:57:16.245Z",
+  "status": "open",
+  "facts": {
+    "channelName": "Good Morning America",
+    "videoTitle": "Taylor Swift is bringing big business to Kansas City",
+    "publishedAt": "2026-12-29T16:50:31+00:00",
+    "videoId": "l-vDgG013Bg",
+    "url": "https://www.youtube.com/watch?v=l-vDgG013Bg",
+    "videoDescription": "Kansas City is seeing a financial boom following Swift's marriage to Kansas City Chiefs tight end Travis Kelce."
+  },
+  "media": [],
+  "links": {
+    "pr": null,
+    "issue": 8218
+  }
+}
