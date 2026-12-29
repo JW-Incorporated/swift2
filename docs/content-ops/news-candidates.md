@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 76
+
+## Ranking Taylor Swift's Football Fashion from Worst to Best
+
+- first seen: 2026-12-29 21:11 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A new Business Insider article ranks Taylor Swift's football fashion choices, showcasing a range from vintage Chiefs gear to high-end ensembles costing up to $60,000.
+- sources:
+  - [unverified] Business Insider — https://www.businessinsider.com/taylor-swift-chiefs-games-outfits-ranked-2026-12
+
+## Taylor Swift Drops from Top of Celebrity Calendar Sales for 2027
+
+- first seen: 2026-12-29 21:11 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has fallen from the top position in the celebrity calendar sales charts, as her ex-boyfriend, a music legend, takes the lead for 2027. The shift highlights changes in the celebrity market.
+- sources:
+  - [unverified] The Sun — https://www.thesun.co.uk/tvandshowbiz/41543619/taylor-swift-toppled-popular-calendar/
 
 ## Taylor Swift Explores Themes in 'New Year's Day'
 
@@ -636,11 +652,3 @@ Stories: 75
 - summary: A recent joke made by the NFL regarding Taylor Swift and Travis Kelce has sparked discussions about crossing boundaries in humor. The commentary has elicited mixed reactions from fans and critics alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-joke-taylor-swift-travis-205907718.html
-
-## Younger Fans Boost CD Sales in the US
-
-- first seen: 2026-12-26 20:27 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Recent trends show a resurgence in CD sales in the US, driven by younger fans. This shift highlights changing preferences in music consumption among these demographics.
-- sources:
-  - [unverified] Dawn — https://images.dawn.com/news/1196333
