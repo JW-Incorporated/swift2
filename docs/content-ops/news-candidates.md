@@ -27,6 +27,14 @@ so far".
 
 Stories: 67
 
+## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
+
+- first seen: 2026-12-29 01:46 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce's recent heated exchange with Nick Bosa has fueled new speculation regarding Taylor Swift's involvement. The situation has gained attention, connecting the athletes to the pop star's fans.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-nick-bosa-taylor-swift/
+
 ## Examining Celebrity Weddings in 2023
 
 - first seen: 2026-12-28 23:52 UTC | category: relationship | importance: 6
@@ -570,11 +578,3 @@ Stories: 67
 - summary: CD sales in the US have seen a notable 16% increase, credited to the efforts of artists such as Taylor Swift and BTS in reigniting interest in compact discs.
 - sources:
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/business/international-business/cd-sales-jump-16-in-us-how-taylor-swift-bts-and-others-are-reviving-the-charm-of-compact-discs/articleshow/137052440.cms
-
-## Taylor Swift Reacts to Travis Kelce's Career Achievement
-
-- first seen: 2026-12-26 01:05 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was captured on camera reacting to Travis Kelce's recent career accomplishment. The moment highlights their relationship in the public eye.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/cameras-caught-taylor-swifts-reaction-123500450.html
