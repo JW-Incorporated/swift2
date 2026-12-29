@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 75
+
+## Fan Claim Raises Questions About NFL Impact
+
+- first seen: 2026-12-29 22:11 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A fan's claim regarding Taylor Swift has emerged, stirring discussions about its potential implications for the NFL. Details on the specific nature of the claim remain limited.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106685/did-taylor-swift-secretly-attend-travis-kelces-home-game/
 
 ## Ranking Taylor Swift's Football Fashion from Worst to Best
 
@@ -67,14 +75,6 @@ Stories: 76
 - sources:
   - [unverified] ClutchPoints — https://clutchpoints.com/nfl/kansas-city-chiefs/chiefs-news-maybe-taylor-swift-made-it-to-win-vs-49ers-swiftie-tiktok
 
-## Taylor Swift's Marriage Boosts Kansas City Economy
-
-- first seen: 2026-12-29 18:21 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: The marriage of Taylor Swift is reported to have positively impacted Kansas City's local businesses, contributing to an economic boost. This development highlights the intersection of celebrity influence and local commerce.
-- sources:
-  - [unverified] BroadwayWorld — https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdWg2MTN3bVowajJRcGlEYnNVSHFyMGZKaG94bEFIWUgxVnJ6cmhsV2JuSjB3VFZvbXRxZ0xKdnd3dl9EV0hSanpxQW83ekJlX3hYV3lIck1Dak5jZlFETWQzWU1Nek9hTFhRd25BRFR6dExCZXE2RmJtcWFlWlJFWHV1NUR3bDBmUjNyWjIzN0pUcmQtS2xqam1UWnpVX2ZtZWFSNHpHbWdBMEE?oc=5
-
 ## Ronnie Dunn Praises Young Taylor Swift Without Giving Advice
 
 - first seen: 2026-12-29 18:21 UTC | category: music | importance: 7
@@ -90,6 +90,14 @@ Stories: 76
 - summary: Travis Kelce's alleged middle finger gesture directed at Nick Bosa has raised questions regarding comments related to Taylor Swift. The incident has attracted attention in the media, highlighting the intersection of sports and celebrity culture.
 - sources:
   - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977941/travis-kelce-nick-bosa-taylor-swift/
+
+## Taylor Swift's Marriage Boosts Kansas City Economy
+
+- first seen: 2026-12-29 18:21 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The marriage of Taylor Swift is reported to have positively impacted Kansas City's local businesses, contributing to an economic boost. This development highlights the intersection of celebrity influence and local commerce.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/broadwayworld-417742930/5097448160646-taylor-swift-s-marriage-fuels-kansas-city-business-boom
 
 ## Oscar Buzz May Benefit Grammy Contenders Like Taylor Swift
 
@@ -636,19 +644,3 @@ Stories: 76
 - sources:
   - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-says-stevie-nicks-161602000.html
   - [unverified] BuzzFeed — https://www.buzzfeed.com/annasgood/stevie-nicks-hand-writes-taylor-swift-letters
-
-## Taylor Swift Honored for Songwriting in 2026
-
-- first seen: 2026-12-26 21:47 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift received recognition for her songwriting contributions in the year 2026, as reported by Deseret News. This distinction highlights her continued impact and influence in the music industry.
-- sources:
-  - [unverified] Deseret News — https://www.deseret.com/entertainment/2026/12/26/taylor-swift-earns-songwriting-recognition-in-2026/
-
-## NFL Joke Involving Taylor Swift and Travis Kelce Raises Concerns
-
-- first seen: 2026-12-26 21:47 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent joke made by the NFL regarding Taylor Swift and Travis Kelce has sparked discussions about crossing boundaries in humor. The commentary has elicited mixed reactions from fans and critics alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nfl-joke-taylor-swift-travis-205907718.html
