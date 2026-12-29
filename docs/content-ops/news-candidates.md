@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 75
+
+## Taylor Swift Explores Themes in 'New Year's Day'
+
+- first seen: 2026-12-29 20:16 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift reflects on the concepts surrounding what follows festivities in her song 'New Year's Day'. The meaning and themes of the track are analyzed.
+- sources:
+  - [unverified] Song Meanings at Songfacts — https://www.songfacts.com/articles/taylor-swift-questions-what-comes-after-the-party-on-new-years-day/
+
+## Top Entertainment Stories of 2026 Include Taylor Swift's Wedding
+
+- first seen: 2026-12-29 20:16 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: The year 2026 featured significant entertainment stories, including Taylor Swift's wedding, alongside the farewell to Stephen Colbert's 'Late Show'.
+- sources:
+  - [established] CNN — https://www.cnn.com/2026/12/29/us/video/top-10-2026-entertainment
 
 ## Taylor Swift Possibly Spotted at Chiefs Game Against 49ers
 
@@ -628,12 +644,3 @@ Stories: 74
 - summary: Recent trends show a resurgence in CD sales in the US, driven by younger fans. This shift highlights changing preferences in music consumption among these demographics.
 - sources:
   - [unverified] Dawn — https://images.dawn.com/news/1196333
-
-## Travis Kelce References Taylor Swift's Lyrics on Christmas Day
-
-- first seen: 2026-12-26 19:28 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Travis Kelce gives a playful nod to Taylor Swift's NSFW lyrics, coinciding with Christmas Day celebrations. The gesture has garnered attention from fans and media alike.
-- sources:
-  - [established] BBC News — https://www.bbc.com/news/articles/cmd773pyq2pyo
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-cheeky-nod-taylor-170545505.html
