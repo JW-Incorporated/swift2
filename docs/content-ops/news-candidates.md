@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 66
+Stories: 68
+
+## Ariana Grande's 'Petal' Prevents Taylor Swift from Extending Airplay Record
+
+- first seen: 2026-12-29 13:28 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's attempt to extend her record of 16 songs on the Pop Airplay chart was thwarted by Ariana Grande's track 'Petal'. This latest development highlights the competitive landscape of pop music charts.
+- sources:
+  - [unverified] International Business Times UK — https://www.ibtimes.co.uk/taylor-swift-blocked-extending-her-16-song-pop-airplay-record-ariana-grandes-hit-petal-1841556
+
+## Taylor Swift Breaks Chiefs Tradition Amid Rumors
+
+- first seen: 2026-12-29 13:28 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has ended a season-long tradition with the Kansas City Chiefs, sparking speculation regarding her personal life. The change comes amid discussions around a potential pregnancy confirmation.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-skips-home-game-pregnancy-confirmation/
 
 ## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
 
