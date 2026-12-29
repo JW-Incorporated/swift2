@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 67
+Stories: 66
 
 ## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
 
@@ -570,11 +570,3 @@ Stories: 67
 - summary: Country artist Jamey Johnson is set to return to the Ryman Auditorium in 2027 for a performance. Details on tickets and specific dates have yet to be announced.
 - sources:
   - [established] The Tennessean — https://www.tennessean.com/story/entertainment/music/country/2026/12/25/jamey-johnson-ryman-2027-music/93050515007/
-
-## CD Sales Increase 16% in US, Driven by Artists Like Taylor Swift
-
-- first seen: 2026-12-26 06:13 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: CD sales in the US have seen a notable 16% increase, credited to the efforts of artists such as Taylor Swift and BTS in reigniting interest in compact discs.
-- sources:
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/business/international-business/cd-sales-jump-16-in-us-how-taylor-swift-bts-and-others-are-reviving-the-charm-of-compact-discs/articleshow/137052440.cms
