@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 68
+Stories: 66
 
 ## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
 
@@ -570,19 +570,3 @@ Stories: 68
 - summary: On their first date, Taylor Swift reportedly asked Travis Kelce a humorous question, attracting media attention. The light-hearted moment highlights their budding relationship.
 - sources:
   - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-question-travis-kelce-first-date
-
-## Taylor Swift and Travis Kelce Reportedly Get Married in 2026
-
-- first seen: 2026-12-26 12:06 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A new article highlights the best photos of 2026, including the reported marriage of Taylor Swift and Travis Kelce. This event has captured significant attention amid other national celebrations.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/26/photos/knicks-champions-america-250-taylor-swift-wedding-and-more-the-best-photos-of-2026/
-
-## Taylor Swift Gifts Cash to Arrowhead Stadium Crew Workers After Chiefs Game
-
-- first seen: 2026-12-26 12:06 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: After the Chiefs game, Taylor Swift surprised the Arrowhead Stadium staff with cash gifts as holiday bonuses. Reports indicate that the workers felt appreciated by her generosity following the team's loss.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-surprises-arrowhead-stadium-012355119.html
