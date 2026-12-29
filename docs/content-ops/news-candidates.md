@@ -25,15 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 70
+Stories: 73
 
-## Taylor Swift's Game-Day Move Sparks Speculation Amid Pregnancy Claims
+## Oscar Buzz May Benefit Grammy Contenders Like Taylor Swift
 
-- first seen: 2026-12-29 16:26 UTC | category: relationship | importance: 6
+- first seen: 2026-12-29 17:21 UTC | category: music | importance: 5
 - verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance at a Kansas City Chiefs game has led to new speculation following insider reports about possible pregnancy. Fans are abuzz with theories regarding her relationship status amidst these claims.
+- summary: An article explores the potential impact of Oscar buzz on Grammy hopefuls such as Taylor Swift and Charli XCX, discussing how crossover recognition might enhance their chances.
 - sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swifts-unexpected-kansas-city-chiefs-game-day-move-fuels-fresh-speculation-after-insiders-pregnancy-claims-12527440
+  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/oscar-best-original-song-grammy-visual-media-overlap-campaigns-analysis-odds/
+
+## Fan Suggests Taylor Swift Attended Chiefs vs 49ers Game
+
+- first seen: 2026-12-29 17:21 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A Taylor Swift fan has provided a significant hint indicating that the pop star may have attended the recent NFL game between the Chiefs and the 49ers. Details remain unconfirmed as speculation circulates.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fan-drops-major-165217642.html
+
+## Taylor Swift's Personal News Comes Amid Kelce Retirement Rumors
+
+- first seen: 2026-12-29 17:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is in the spotlight as personal news surfaces alongside speculation regarding Kansas City Chiefs player Travis Kelce's potential retirement. The situation has garnered attention in the media.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-pregnancy-rumors-travis-kelce-retirement/
 
 ## Taylor Swift's Impact on Kansas City's Economy Highlighted
 
@@ -42,6 +58,14 @@ Stories: 70
 - summary: A report from ABC News discusses how Taylor Swift is contributing to the local economy in Kansas City. Her presence is expected to stimulate various sectors of business in the area.
 - sources:
   - [established] ABC News — https://abcnews.com/video/139232674/
+
+## Taylor Swift's Game-Day Move Sparks Speculation Amid Pregnancy Claims
+
+- first seen: 2026-12-29 16:26 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance at a Kansas City Chiefs game has led to new speculation following insider reports about possible pregnancy. Fans are abuzz with theories regarding her relationship status amidst these claims.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swifts-unexpected-kansas-city-chiefs-game-day-move-fuels-fresh-speculation-after-insiders-pregnancy-claims-12527440
 
 ## Celebrities Share Quotes in 2026 Match-Up Challenge
 
@@ -102,10 +126,11 @@ Stories: 70
 ## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
 
 - first seen: 2026-12-29 01:46 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Travis Kelce's recent heated exchange with Nick Bosa has fueled new speculation regarding Taylor Swift's involvement. The situation has gained attention, connecting the athletes to the pop star's fans.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-nick-bosa-taylor-swift/
+  - [established] People — https://people.com/al-roker-jokingly-reveals-his-wedding-gift-to-taylor-swift-and-travis-kelce-12427108
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-clash-nick-bosa-132956243.html
 
 ## Examining Celebrity Weddings in 2023
