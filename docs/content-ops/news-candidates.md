@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 68
+Stories: 69
+
+## Celebrities Share Quotes in 2026 Match-Up Challenge
+
+- first seen: 2026-12-29 14:26 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A feature invites readers to match celebrities, including Amanda Seyfried and Jesse Eisenberg, to their quotes from 2026. The article highlights the quirky and relatable nature of celebrities through their unique sayings.
+- sources:
+  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/lifeandstyle/2026/dec/30/amanda-seyfried-jesse-eisenberg-match-celebrity-quotes-2026
 
 ## Ariana Grande's 'Petal' Prevents Taylor Swift from Extending Airplay Record
 
@@ -78,10 +86,11 @@ Stories: 68
 ## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
 
 - first seen: 2026-12-29 01:46 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce's recent heated exchange with Nick Bosa has fueled new speculation regarding Taylor Swift's involvement. The situation has gained attention, connecting the athletes to the pop star's fans.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-nick-bosa-taylor-swift/
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-clash-nick-bosa-132956243.html
 
 ## Examining Celebrity Weddings in 2023
 
