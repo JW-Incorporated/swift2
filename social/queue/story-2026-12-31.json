@@ -1,0 +1,35 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-31",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-31T08:00:00.000Z",
+  "expiresAt": "2026-12-31T16:00:00.000Z",
+  "body": "On this day. December 31, 2018. The reputation Stadium Tour film premieres on Netflix, New Year's Eve. Announced on her 29th birthday, filmed secretly at her last North American tour stop, released globally at 12:01 a.m. on New Year's Eve.",
+  "why": "The format planner chose the best story of this day.",
+  "media": [
+    "/social/library/stories/story-2026-12-31.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the reputation era. It reads: December 31, 2018. On this day. The reputation Stadium Tour film premieres on Netflix, New Year's Eve. Announced on her 29th birthday, filmed secretly at her last North American tour stop, released globally at 12:01 a.m. on New Year's Eve."
+  ],
+  "slides": [
+    {
+      "kind": "day",
+      "label": "On this day",
+      "eraId": "reputation",
+      "story": "vault-reputation-the-reputation-stadium-tour-film-premieres-on-netflix-new-ye",
+      "kicker": "December 31, 2018",
+      "title": "The reputation Stadium Tour film premieres on Netflix, New Year's Eve",
+      "note": "Announced on her 29th birthday, filmed secretly at her last North American tour stop, released globally at 12:01 a.m. on New Year's Eve.",
+      "sha256": "fe2f06dc14387b0b5918712fefea156c3a847c31ab5cdaed2b1251524834626c",
+      "bytes": 291421
+    }
+  ],
+  "sources": [
+    "vault-reputation-the-reputation-stadium-tour-film-premieres-on-netflix-new-ye"
+  ],
+  "madeBy": "planner"
+}
