@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 66
+Stories: 65
 
 ## Taylor Swift's Marriage Highlights Music Events of 2026
 
@@ -562,11 +562,3 @@ Stories: 66
 - summary: After the Chiefs game, Taylor Swift surprised the Arrowhead Stadium staff with cash gifts as holiday bonuses. Reports indicate that the workers felt appreciated by her generosity following the team's loss.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-surprises-arrowhead-stadium-012355119.html
-
-## Taylor Swift Supports YouTube Show Focused on Funerals
-
-- first seen: 2026-12-26 10:12 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A casket king known for his death-talk show, which has garnered 20 million YouTube views, identifies Taylor Swift as a fan. His unique approach aims to bring humor to the topic of funerals.
-- sources:
-  - [unverified] Fortune — https://fortune.com/2026/12/26/titan-casket-scott-ginsberg-fun-in-funeral-taylor-swift-everywhere-millionaire/
