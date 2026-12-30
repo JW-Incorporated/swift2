@@ -27,6 +27,22 @@ so far".
 
 Stories: 82
 
+## Travis Kelce Discusses Christmas Gift Exchange with Taylor Swift
+
+- first seen: 2026-12-30 21:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has shared insights into his first Christmas gift exchange with Taylor Swift as a married couple. The details highlight their experiences during the festive season together.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/travis-kelce-shares-details-first-married-christmas-gift-exchange-taylor-swift
+
+## Taylor Swift Sparks Fan Excitement with Mysterious Message
+
+- first seen: 2026-12-30 21:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has intrigued her fans with a mysterious and 'suspicious' message, leading to speculation and excitement among her followers. The message has garnered attention, highlighting her significant influence on her fanbase.
+- sources:
+  - [unverified] Geo News — https://www.geo.tv/latest/697080-taylor-swift
+
 ## Tribute Show Closing Hackettstown Winter Thaw Music Festival
 
 - first seen: 2026-12-30 20:52 UTC | category: music | importance: 5
@@ -138,17 +154,18 @@ Stories: 82
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 9
+- verification_status: corroborated | source_count: 10
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
   - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/taylor-swift-kelce-kids-joke
   - [established] Entertainment Weekly — https://ew.com/travis-kelce-taylor-swift-dad-christmas-present-12431020
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
   - [unverified] New York Post — https://nypost.com/2026/12/30/sports/the-christmas-gifts-travis-kelce-taylor-swift-got-to-celebrate-their-marriage/
-  - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] PinkNews — https://www.thepinknews.com/2026/12/30/travis-kelce-christmas-present-taylor-swift-dad/
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106852/travis-kelce-favorite-christmas-present-taylor-swift/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
   - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/30/taylor-swift-travis-kelce-christmas-gifts-new-heights/93424348007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-awesome-gifts-151422049.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
@@ -691,20 +708,3 @@ Stories: 82
 - sources:
   - [established] People — https://people.com/dancer-reveals-which-a-list-star-tour-still-holds-special-place-for-him-exclusive-11951935
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/dancer-worked-stars-taylor-swift-210000696.html
-
-## Taylor Swift Attends Chiefs Games, Examining All-Time Record
-
-- first seen: 2026-12-27 21:25 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been spotted attending Kansas City Chiefs games, prompting a look into the team's all-time record. The attendance of the pop star has garnered attention in sports news.
-- sources:
-  - [unverified] The Big Lead — https://www.thebiglead.com/taylor-swift-attendance-chiefs-games-kansas-city-all-time-record/
-
-## Is Taylor Swift Attending Chiefs vs. 49ers Game?
-
-- first seen: 2026-12-27 20:56 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: The article discusses whether Taylor Swift will attend the Kansas City Chiefs versus San Francisco 49ers game featuring Travis Kelce. Further details about her presence at the event are explored.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/san-francisco-49ers/taylor-swift-attending-chiefs-49ers/
-  - [unverified] IMDb — https://www.imdb.com/news/ni66169320/?ref_=nwc_art_perm
