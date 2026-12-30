@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 73
 
 ## Brooks & Dunn Discuss Early Encounters with Taylor Swift and NYE Plans
 
@@ -627,19 +627,3 @@ Stories: 75
 - summary: Taylor Swift is on the verge of reaching a significant career milestone shortly before the Chiefs-49ers football game. This event is generating buzz regarding her impact in the entertainment industry.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-career-news-49ers-game/
-
-## Taylor Swift Fan Requests Amazon Apology for Pregnancy Joke
-
-- first seen: 2026-12-27 01:37 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A fan of Taylor Swift is calling for an apology from Amazon regarding a pregnancy joke made on Christmas Eve. The incident has sparked reactions among the Swiftie community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fan-demands-apology-003045784.html
-
-## Taylor Swift's Connection to MGK and Dakota Johnson's Meet-Cute
-
-- first seen: 2026-12-27 01:37 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Reports highlight Taylor Swift's involvement in the meet-cute between Machine Gun Kelly and Dakota Johnson. This connection has caught the attention of fans and media alike.
-- sources:
-  - [unverified] Cinemablend — https://www.cinemablend.com/television/taylor-swift-involved-mgk-dakota-johnson-meet-cute
