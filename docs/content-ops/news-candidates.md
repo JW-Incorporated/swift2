@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
 
 ## Paapa Essiedu Discusses Taylor Swift's Connection to HBO's 'Harry Potter'
 
@@ -634,11 +634,3 @@ Stories: 75
 - summary: The trend of artists releasing deluxe albums to retain listener interest is growing, although some critics express concerns about the quality of the added music. This has led to discussions about the impact of deluxe versions on the music industry.
 - sources:
   - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss
-
-## Cultural Influences Highlighted in Irish Times Article for 2026
-
-- first seen: 2026-12-27 08:01 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: An Irish Times article discusses various cultural figures, including Taylor Swift and Travis, and their influence during 2026. This exploration reflects on society's engagement with these personalities.
-- sources:
-  - [established] The Irish Times — https://www.irishtimes.com/culture/2026/12/27/beckham-rooney-timothee-taylor-and-travis-the-nonsense-that-powered-us-through-2026/
