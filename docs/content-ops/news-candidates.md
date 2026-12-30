@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 82
+Stories: 81
 
 ## Travis Kelce Discusses Taylor Swift's Dad's Christmas Gesture
 
@@ -113,9 +113,11 @@ Stories: 82
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 7
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
+  - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/taylor-swift-kelce-kids-joke
+  - [established] Entertainment Weekly — https://ew.com/travis-kelce-taylor-swift-dad-christmas-present-12431020
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
   - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
@@ -694,11 +696,3 @@ Stories: 82
 - summary: An article outlines how to watch the 49ers vs. Chiefs game for free, mentioning relevant information about Taylor Swift.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/27/entertainment/how-to-watch-49ers-vs-chiefs-for-free-time-taylor-swift-intel/
-
-## NFL Holiday Segment Featuring Taylor Swift Sparks Fan Reactions
-
-- first seen: 2026-12-27 17:56 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent NFL holiday segment involving Taylor Swift has prompted strong reactions from fans, who are seeking clarification on the content. The segment has drawn attention online, leading to discussions among Swifties.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093728509894-swifties-are-demanding-answers-after-an-nfl-holiday-segment-crossed-the-line-with-taylor-swift-video
