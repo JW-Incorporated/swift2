@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 80
+
+## Taylor Swift and Travis Kelce's Christmas Gifts Uncovered
+
+- first seen: 2026-12-30 18:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Details about the Christmas gifts exchanged between Taylor Swift and Travis Kelce have been revealed. The revelation is part of their ongoing relationship coverage.
+- sources:
+  - [unverified] Howl.Link — https://t.co/zQyu44Z8uo
 
 ## Travis Kelce Discusses Taylor Swift's Dad's Christmas Gesture
 
@@ -86,9 +94,10 @@ Stories: 81
 ## Travis Kelce Shares Christmas Gift from Taylor Swift's Dad
 
 - first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Travis Kelce has disclosed the ‘awesome’ present he received from Taylor Swift’s father for Christmas. This revelation highlights the growing connection between the families.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-gifts-first-christmas-married-1236414990/
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817138/travis-kelce-taylor-swift-christmas-gifts/
   - [unverified] InStyle — https://www.instyle.com/travis-kelce-taylor-swift-gifts-first-christmas-newlyweds-12430467
   - [established] People — https://people.com/travis-kelce-reveals-awesome-present-taylor-swift-dad-got-him-for-christmas-12430310
@@ -680,19 +689,3 @@ Stories: 81
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/san-francisco-49ers/taylor-swift-attending-chiefs-49ers/
   - [unverified] IMDb — https://www.imdb.com/news/ni66169320/?ref_=nwc_art_perm
-
-## Taylor Swift and Travis Kelce Celebrate First Christmas Together
-
-- first seen: 2026-12-27 18:56 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce mark their first Christmas as a married couple, highlighted by a special surprise. Details about the surprise are not disclosed in the item.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-travis-kelce-first-christmas-married-couple-sweet-surprise
-
-## Details on Streaming 49ers vs. Chiefs Match Including Taylor Swift Info
-
-- first seen: 2026-12-27 18:56 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article outlines how to watch the 49ers vs. Chiefs game for free, mentioning relevant information about Taylor Swift.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/27/entertainment/how-to-watch-49ers-vs-chiefs-for-free-time-taylor-swift-intel/
