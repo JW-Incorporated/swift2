@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## Taylor Swift Possibly Hints at Attending Chiefs-Patriots Game
+
+- first seen: 2026-12-30 04:40 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift dropped hints about possibly attending the recent Chiefs-Patriots game. The news has sparked interest among fans regarding her presence at the event.
+- sources:
+  - [unverified] Sporting News AU — https://www.sportingnews.com/us/culture/trending/news/how-taylor-swift-dropped-hint-she-might-have-secretly-attended-chiefs-patriots-game/a9c0b1d6c84bfe2151964639
 
 ## Fans React to Jason Kelce's Wife Seeking Escape with Travis Kelce and Taylor Swift
 
