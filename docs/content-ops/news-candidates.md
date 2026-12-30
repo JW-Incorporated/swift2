@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 75
+
+## Paapa Essiedu Discusses Taylor Swift's Connection to HBO's 'Harry Potter'
+
+- first seen: 2026-12-30 07:43 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Paapa Essiedu has revealed an unexpected connection between Taylor Swift and HBO's 'Harry Potter'. The details of this connection were shared in a recent article by Parade Magazine.
+- sources:
+  - [unverified] Parade Magazine — https://news.google.com/rss/articles/CBMif0FVX3lxTFAwSVVnVGhaM0QyNG0xUmJkbENiNW5yemFjVDctSnFLNlQ3MC1nVG9Jbl9vRUlNbXRsZ0dSTXdrSFk3WkF0MVlYbHFkVVpSRFZIM05lY3I3bm5FdjVSaVNuTk5WNHlySkQwTG9TUERYLXlzRks5SV9MTlpaZllkNEU?oc=5
 
 ## Ronnie Dunn Shares Advice Given to Young Taylor Swift
 
