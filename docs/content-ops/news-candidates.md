@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 82
+
+## Travis Kelce Discusses Taylor Swift's Dad's Christmas Gesture
+
+- first seen: 2026-12-30 16:57 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce shares insights about a Christmas moment involving Taylor Swift's father, highlighting his gesture that stood out during the holiday season.
+- sources:
+  - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/travis-kelce-reveals-christmas-winner
 
 ## Top 7 Moments of Taylor Swift and Travis Kelce from 2026
 
@@ -105,12 +113,13 @@ Stories: 81
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
   - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/christmas-gifts-travis-kelce-taylor-162222688.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
@@ -169,7 +178,7 @@ Stories: 81
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift dropped hints about possibly attending the recent Chiefs-Patriots game. The news has sparked interest among fans regarding her presence at the event.
 - sources:
-  - [unverified] Sporting News AU — https://www.sportingnews.com/us/culture/trending/news/how-taylor-swift-dropped-hint-she-might-have-secretly-attended-chiefs-patriots-game/a9c0b1d6c84bfe2151964639
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dropped-hint-she-032548426.html
 
 ## Fans React to Jason Kelce's Wife Seeking Escape with Travis Kelce and Taylor Swift
 
