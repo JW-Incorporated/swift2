@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 82
+Stories: 83
+
+## Travis Kelce Shares Gift Details from First Christmas with Taylor Swift
+
+- first seen: 2026-12-30 23:41 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce spoke about the thoughtful gifts exchanged with Taylor Swift during their first Christmas as a married couple. The couple's holiday celebration highlights their new life together.
+- sources:
+  - [unverified] Rip City Radio 620 Portland — https://ripcityradio.iheart.com/content/2026-12-30-travis-kelce-details-sweet-gifts-from-his-taylor-swifts-first-christmas-as-newlyweds/
 
 ## Upcoming Wedding of Taylor and Travis Discussed in KOMO Article
 
