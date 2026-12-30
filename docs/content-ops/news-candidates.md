@@ -27,6 +27,14 @@ so far".
 
 Stories: 74
 
+## Report Reveals Twist on Taylor Swift's Chiefs Game Absence
+
+- first seen: 2026-12-30 09:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent report discusses an unexpected angle regarding Taylor Swift's absence from a Chiefs game, capturing fans' attention. The details in the report suggest there is more to the story than initially perceived.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-085018642.html
+
 ## Paapa Essiedu Discusses Taylor Swift's Connection to HBO's 'Harry Potter'
 
 - first seen: 2026-12-30 07:43 UTC | category: business | importance: 5
@@ -626,11 +634,3 @@ Stories: 74
 - summary: An article from BBC discusses the impact of deluxe albums on fan engagement, using Taylor Swift's work as an example.
 - sources:
   - [established] BBC News — https://www.bbc.com/news/articles/cwkgrr57p8l2o
-
-## Deluxe Albums Spark Debate on Quality of Music
-
-- first seen: 2026-12-27 09:01 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: The trend of artists releasing deluxe albums to retain listener interest is growing, although some critics express concerns about the quality of the added music. This has led to discussions about the impact of deluxe versions on the music industry.
-- sources:
-  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss
