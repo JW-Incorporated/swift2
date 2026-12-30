@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 78
+
+## Travis Kelce Discusses Gifts from Their First Christmas Together
+
+- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce reveals the thoughtful gifts he and Taylor Swift exchanged for their first Christmas as a married couple. This intimate glimpse highlights their relationship during the holiday season.
+- sources:
+  - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
+
+## Taylor Swift's Dad Gifts Travis Kelce for the Holiday Season
+
+- first seen: 2026-12-30 12:41 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's father has given Travis Kelce a notable Christmas gift, making headlines in the process. The gesture has caught the attention of fans and media alike.
+- sources:
+  - [unverified] ClutchPoints — https://clutchpoints.com/celebrity/taylor-swift-dad-scott-christmas-travis-kelce-best-gift
+
+## Taylor Swift's Dad Gifts Travis Kelce Special Present
+
+- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Taylor Swift's Career May Face Challenges in 2027
 
@@ -642,11 +666,3 @@ Stories: 76
   - [unverified] Just Jared — https://www.justjared.com/2026/12/27/is-taylor-swift-going-to-chiefs-49ers-game-today/
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093860607292-travis-kelce-taylor-swift-hit-with-bizarre-lavender-marriage-conspiracy-theory-on-social-media
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-hit-sudden-career-181025921.html
-
-## Taylor Swift's Deluxe Albums Keep Fans Engaged
-
-- first seen: 2026-12-27 11:52 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: An article from BBC discusses the impact of deluxe albums on fan engagement, using Taylor Swift's work as an example.
-- sources:
-  - [established] BBC News — https://www.bbc.com/news/articles/cwkgrr57p8l2o
