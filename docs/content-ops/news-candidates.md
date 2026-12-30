@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 77
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
 
@@ -46,9 +46,10 @@ Stories: 78
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
+  - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Taylor Swift's Career May Face Challenges in 2027
@@ -78,10 +79,10 @@ Stories: 78
 ## Paapa Essiedu Discusses Taylor Swift's Connection to HBO's 'Harry Potter'
 
 - first seen: 2026-12-30 07:43 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: Paapa Essiedu has revealed an unexpected connection between Taylor Swift and HBO's 'Harry Potter'. The details of this connection were shared in a recent article by Parade Magazine.
 - sources:
-  - [unverified] Parade Magazine — https://news.google.com/rss/articles/CBMif0FVX3lxTFAwSVVnVGhaM0QyNG0xUmJkbENiNW5yemFjVDctSnFLNlQ3MC1nVG9Jbl9vRUlNbXRsZ0dSTXdrSFk3WkF0MVlYbHFkVVpSRFZIM05lY3I3bm5FdjVSaVNuTk5WNHlySkQwTG9TUERYLXlzRks5SV9MTlpaZllkNEU?oc=5
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-holds-a-surprising-guinness-world-record-and-its-not-exactly-a-compliment
 
 ## Ronnie Dunn Shares Advice Given to Young Taylor Swift
 
@@ -654,15 +655,3 @@ Stories: 78
 - sources:
   - [unverified] Diario AS — https://en.as.com/nfl/will-taylor-swift-be-at-the-chiefs-game-today-latest-update-on-49ers-matchup-f202612-n/
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/27/will-taylor-swift-be-at-the-chiefs-vs-49ers-what-we-know-about-her-attendance-this-sunday-at-arrowhead-stadium.html
-
-## Chiefs' Performance With Taylor Swift Present Examined
-
-- first seen: 2026-12-27 12:52 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 4
-- summary: Athlon Sports analyzes the Kansas City Chiefs' record during games attended by Taylor Swift, highlighting her impact on the team's performance.
-- sources:
-  - [unverified] Athlon Sports — https://athlonsports.com/nfl/trending/chiefs-record-with-taylor-swift
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74735856/taylor-swift-travis-kelce-chiefs-49ers-game-december-2026-attendance/
-  - [unverified] Just Jared — https://www.justjared.com/2026/12/27/is-taylor-swift-going-to-chiefs-49ers-game-today/
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093860607292-travis-kelce-taylor-swift-hit-with-bizarre-lavender-marriage-conspiracy-theory-on-social-media
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-hit-sudden-career-181025921.html
