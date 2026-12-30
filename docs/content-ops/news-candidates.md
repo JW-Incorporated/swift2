@@ -128,17 +128,18 @@ Stories: 80
   - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/taylor-swift-kelce-kids-joke
   - [established] Entertainment Weekly — https://ew.com/travis-kelce-taylor-swift-dad-christmas-present-12431020
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
+  - [unverified] New York Post — https://nypost.com/2026/12/30/sports/the-christmas-gifts-travis-kelce-taylor-swift-got-to-celebrate-their-marriage/
   - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/christmas-gifts-travis-kelce-taylor-162222688.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Travis Kelce reveals the thoughtful gifts he and Taylor Swift exchanged for their first Christmas as a married couple. This intimate glimpse highlights their relationship during the holiday season.
 - sources:
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74819044/taylor-swift-travis-kelce-first-christmas-married-gifts-2026/
   - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
   - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/travis-kelce-taylor-swift-christmas-gifts-marital-home/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-160653739.html
