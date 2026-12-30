@@ -25,7 +25,32 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 79
+
+## Travis Kelce Shares Christmas Gift from Taylor Swift's Dad
+
+- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Travis Kelce has disclosed the ‘awesome’ present he received from Taylor Swift’s father for Christmas. This revelation highlights the growing connection between the families.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817138/travis-kelce-taylor-swift-christmas-gifts/
+  - [established] People — https://people.com/travis-kelce-reveals-awesome-present-taylor-swift-dad-got-him-for-christmas-12430310
+
+## Taylor Swift Allegedly Spotted at Chiefs vs 49ers Game
+
+- first seen: 2026-12-30 14:37 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A fan claims to have proof that Taylor Swift was secretly present at the Chiefs vs 49ers game. This sighting has intrigued many of her fans, sparking discussions online.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817067/taylor-swift-secretly-at-chiefs-game/
+
+## Taylor Swift Among Celebrities Highlighted for 2026 Weddings
+
+- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is featured alongside Zendaya and Lainey Wilson in a Fox News article discussing the celebrity weddings that defined 2026. The list showcases significant moments in the lives of these stars.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/entertainment/taylor-swift-zendaya-lainey-wilson-top-celebrity-weddings-defined-2026
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
 
@@ -646,12 +671,3 @@ Stories: 77
 - summary: Fans of Taylor Swift express their dissatisfaction with a joke made during an NFL Christmas game, describing it as 'gross'. The reaction highlights the strong emotional connection between Swift and her fanbase.
 - sources:
   - [unverified] The Spun — https://thespun.com/nfl/taylor-swift-fans-not-happy-with-gross-nfl-christmas-game-joke
-
-## Taylor Swift's Attendance at Chiefs vs 49ers This Sunday
-
-- first seen: 2026-12-27 13:52 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Speculation surrounds Taylor Swift's potential attendance at the Chiefs vs 49ers game at Arrowhead Stadium this Sunday. Current details about her plans remain unclear.
-- sources:
-  - [unverified] Diario AS — https://en.as.com/nfl/will-taylor-swift-be-at-the-chiefs-game-today-latest-update-on-49ers-matchup-f202612-n/
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/27/will-taylor-swift-be-at-the-chiefs-vs-49ers-what-we-know-about-her-attendance-this-sunday-at-arrowhead-stadium.html
