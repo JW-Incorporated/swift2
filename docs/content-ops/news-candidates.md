@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 82
+
+## Tribute Show Closing Hackettstown Winter Thaw Music Festival
+
+- first seen: 2026-12-30 20:52 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Taylor Swift tribute show will conclude the Winter Thaw Music Festival in Hackettstown, New Jersey. This event highlights the ongoing popularity of Swift's music at local festivals.
+- sources:
+  - [unverified] News12 | New Jersey — https://newjersey.news12.com/2026/12/30/taylor-swift-tribute-show-to-close-hackettstowns-winter-thaw-music-festival/7L9BtB1OJhWrBMQG8nMsIe
+
+## Travis Kelce Shares Insights About Christmas with Taylor Swift
+
+- first seen: 2026-12-30 20:52 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce discusses spending his first Christmas with Taylor Swift. The conversation also mentions a Harry Potter-themed pinball gift received by Jason.
+- sources:
+  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25550636-travis-kelce-dishes-1st-christmas-wife-taylor-swift-jason-got-harry-potter-themed-pinball
 
 ## Taylor Swift and Travis Kelce's Christmas Gifts Uncovered
 
@@ -122,7 +138,7 @@ Stories: 80
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 7
+- verification_status: corroborated | source_count: 9
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
   - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/taylor-swift-kelce-kids-joke
@@ -130,7 +146,9 @@ Stories: 80
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
   - [unverified] New York Post — https://nypost.com/2026/12/30/sports/the-christmas-gifts-travis-kelce-taylor-swift-got-to-celebrate-their-marriage/
   - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
+  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/30/travis-kelce-christmas-present-taylor-swift-dad/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/30/taylor-swift-travis-kelce-christmas-gifts-new-heights/93424348007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
