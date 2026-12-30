@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 74
+
+## Ronnie Dunn Shares Advice Given to Young Taylor Swift
+
+- first seen: 2026-12-30 05:44 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Ronnie Dunn discussed the advice he offered to a young Taylor Swift, which she later praised as 'sage advice.' This highlights the mentorship and influence experienced artists have on emerging talent.
+- sources:
+  - [unverified] Country Thang Daily — https://www.countrythangdaily.com/ronnie-dunn-reveals-what-he-told-a-young-taylor-swift-long-before-she-praised-his-sage-advice/
 
 ## Taylor Swift Possibly Hints at Attending Chiefs-Patriots Game
 
