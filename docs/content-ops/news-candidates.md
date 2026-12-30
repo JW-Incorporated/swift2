@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 72
+
+## Fans React to Jason Kelce's Wife Seeking Escape with Travis Kelce and Taylor Swift
+
+- first seen: 2026-12-30 03:44 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans have shared their reactions as Jason Kelce's wife looks to spend time with Travis Kelce and Taylor Swift while discussing her husband's new hobby. The situation has drawn a variety of relatable responses from the public.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/family-relationships/articles/relatable-m-kylie-fans-react-022923977.html
 
 ## Brooks & Dunn Discuss Early Encounters with Taylor Swift and NYE Plans
 
@@ -610,20 +618,3 @@ Stories: 73
 - summary: An Irish Times article discusses various cultural figures, including Taylor Swift and Travis, and their influence during 2026. This exploration reflects on society's engagement with these personalities.
 - sources:
   - [established] The Irish Times — https://www.irishtimes.com/culture/2026/12/27/beckham-rooney-timothee-taylor-and-travis-the-nonsense-that-powered-us-through-2026/
-
-## Taylor Swift Loses Billboard 200 Chart Race to Olivia Rodrigo
-
-- first seen: 2026-12-27 03:38 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: In a surprising turn of events, Taylor Swift was beaten by Olivia Rodrigo in the 2026 Billboard 200 chart race at the last minute, according to Daily Mail. This outcome marks a significant moment in the ongoing music competition between the two artists.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16395435/Taylor-Swift-Ella-Langley-defeated-olivia-rodrigo-chart-record.html
-  - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/olivia-rodrigo-has-surpassed-taylor-swift-for-most-weeks-at-no-1-in-2026.html
-
-## Taylor Swift Set to Achieve Career Milestone Ahead of Chiefs-49ers Game
-
-- first seen: 2026-12-27 02:36 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is on the verge of reaching a significant career milestone shortly before the Chiefs-49ers football game. This event is generating buzz regarding her impact in the entertainment industry.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-career-news-49ers-game/
