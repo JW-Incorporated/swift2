@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 81
+
+## Top 7 Moments of Taylor Swift and Travis Kelce from 2026
+
+- first seen: 2026-12-30 16:36 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A recap of the significant moments shared by Taylor Swift and Travis Kelce throughout 2026, highlighting their relationship milestones as reported by the Kansas City Star.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318779310.html
+
+## Travis Kelce Discusses Christmas Present Not From Taylor Swift
+
+- first seen: 2026-12-30 16:36 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce recently shared that his favorite Christmas gift did not come from Taylor Swift. This revelation highlights aspects of Kelce's personal life and holiday experiences.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1439168/taylor-swifts-dad-scott-got-travis-kelces-favorite-christmas-present
 
 ## Travis Kelce Discusses Gift from Taylor Swift's Father
 
@@ -78,14 +94,6 @@ Stories: 80
 - sources:
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-secretly-chiefs-vs-134427481.html
 
-## Travis Kelce Discusses Gifts from Their First Christmas Together
-
-- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Travis Kelce reveals the thoughtful gifts he and Taylor Swift exchanged for their first Christmas as a married couple. This intimate glimpse highlights their relationship during the holiday season.
-- sources:
-  - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
-
 ## Taylor Swift's Dad Gifts Travis Kelce for the Holiday Season
 
 - first seen: 2026-12-30 12:41 UTC | category: business | importance: 5
@@ -97,12 +105,23 @@ Stories: 80
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
+  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
   - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
+
+## Travis Kelce Discusses Gifts from Their First Christmas Together
+
+- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 7
+- verification_status: corroborated | source_count: 3
+- summary: Travis Kelce reveals the thoughtful gifts he and Taylor Swift exchanged for their first Christmas as a married couple. This intimate glimpse highlights their relationship during the holiday season.
+- sources:
+  - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
+  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/travis-kelce-taylor-swift-christmas-gifts-marital-home/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-160653739.html
 
 ## Taylor Swift's Career May Face Challenges in 2027
 
@@ -674,11 +693,3 @@ Stories: 80
 - summary: A recent NFL holiday segment involving Taylor Swift has prompted strong reactions from fans, who are seeking clarification on the content. The segment has drawn attention online, leading to discussions among Swifties.
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5093728509894-swifties-are-demanding-answers-after-an-nfl-holiday-segment-crossed-the-line-with-taylor-swift-video
-
-## Insider Claims Confirmation of Taylor Swift and Travis Kelce Baby Buzz
-
-- first seen: 2026-12-27 15:46 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Recent claims from an insider suggest baby buzz surrounding Taylor Swift and Travis Kelce is intensifying ahead of a key game for the Chiefs. The speculation comes amidst their ongoing public relationship.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-buzz-roundup/
