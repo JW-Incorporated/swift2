@@ -27,6 +27,22 @@ so far".
 
 Stories: 82
 
+## Upcoming Wedding of Taylor and Travis Discussed in KOMO Article
+
+- first seen: 2026-12-30 22:45 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: KOMO reports on the anticipated wedding of Taylor Swift and Travis Kelce, highlighting its significance for fans and the entertainment community, alongside mentions of other stars. This event is billed as the biggest wedding of 2026.
+- sources:
+  - [unverified] KOMO — https://komonews.com/news/entertainment/the-biggest-wedding-of-2026-from-taylor-and-travis-to-reality-and-country-stars-and-more
+
+## Graham Norton Shares Details About Taylor Swift's Wedding
+
+- first seen: 2026-12-30 22:45 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Graham Norton discusses his insights on Taylor Swift's wedding, providing details about the event. The report offers a glimpse into the celebration without revealing personal or private information.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/graham-norton-reveals-taylor-swift-113024607.html
+
 ## Travis Kelce Discusses Christmas Gift Exchange with Taylor Swift
 
 - first seen: 2026-12-30 21:51 UTC | category: relationship | importance: 6
@@ -691,20 +707,3 @@ Stories: 82
 - summary: There is speculation about whether Taylor Swift might attend the 49ers-Chiefs game today, as the Chiefs are facing challenges in the late season. No confirmation has been made regarding her attendance.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/will-taylor-swift-show-up-at-49ers-chiefs-game-today-amid-late-season-kc-slide/
-
-## Negative News Surrounds Taylor Swift Before Chiefs-49ers Game
-
-- first seen: 2026-12-27 22:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Recent news regarding Taylor Swift has emerged ahead of the Chiefs-49ers game, described as disappointing. Details of the news have not been specified, leaving fans concerned.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-disappointing-news-emerges-before-49ers-game/
-
-## Dancer Reflects on Memorable Tour with Taylor Swift
-
-- first seen: 2026-12-27 22:21 UTC | category: tour | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: A dancer who has performed for stars including Taylor Swift shares his thoughts on a tour that remains significant to him. He highlights the lasting impact of this particular experience in his career.
-- sources:
-  - [established] People — https://people.com/dancer-reveals-which-a-list-star-tour-still-holds-special-place-for-him-exclusive-11951935
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/dancer-worked-stars-taylor-swift-210000696.html
