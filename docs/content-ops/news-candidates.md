@@ -27,6 +27,14 @@ so far".
 
 Stories: 75
 
+## Brooks & Dunn Discuss Early Encounters with Taylor Swift and NYE Plans
+
+- first seen: 2026-12-30 00:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Brooks & Dunn reflect on their early interactions with Taylor Swift and share insights about their Willie Nelson Lifetime Achievement Honor along with their plans for New Year's Eve.
+- sources:
+  - [unverified] Woman's World — https://www.womansworld.com/entertainment/celebrities/brooks-dunn-on-taylor-swift-their-cma-lifetime-honor-and-nye-plans
+
 ## Taylor Swift Prefers Traditional Gossip Over Social Media
 
 - first seen: 2026-12-29 23:36 UTC | category: business | importance: 5
@@ -635,11 +643,3 @@ Stories: 75
 - summary: Reports highlight Taylor Swift's involvement in the meet-cute between Machine Gun Kelly and Dakota Johnson. This connection has caught the attention of fans and media alike.
 - sources:
   - [unverified] Cinemablend — https://www.cinemablend.com/television/taylor-swift-involved-mgk-dakota-johnson-meet-cute
-
-## Taylor Swift and Travis Kelce's Wedding Planned for 2026
-
-- first seen: 2026-12-26 23:47 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The year 2026 is expected to feature major events in showbiz, including the anticipated wedding of Taylor Swift and Travis Kelce. This announcement is part of a larger discussion on future entertainment highlights.
-- sources:
-  - [unverified] Modern Diplomacy — https://moderndiplomacy.eu/2026/12/27/2026-in-showbiz-taylor-travis-wedding-celine-dions-comeback/
