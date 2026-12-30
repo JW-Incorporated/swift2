@@ -25,24 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 79
+Stories: 80
 
-## Travis Kelce Shares Christmas Gift from Taylor Swift's Dad
+## Travis Kelce Discusses Gift from Taylor Swift's Father
 
-- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Travis Kelce has disclosed the ‘awesome’ present he received from Taylor Swift’s father for Christmas. This revelation highlights the growing connection between the families.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817138/travis-kelce-taylor-swift-christmas-gifts/
-  - [established] People — https://people.com/travis-kelce-reveals-awesome-present-taylor-swift-dad-got-him-for-christmas-12430310
-
-## Taylor Swift Allegedly Spotted at Chiefs vs 49ers Game
-
-- first seen: 2026-12-30 14:37 UTC | category: sighting | importance: 6
+- first seen: 2026-12-30 15:36 UTC | category: relationship | importance: 5
 - verification_status: rumor | source_count: 1
-- summary: A fan claims to have proof that Taylor Swift was secretly present at the Chiefs vs 49ers game. This sighting has intrigued many of her fans, sparking discussions online.
+- summary: Travis Kelce has shared details about a Christmas gift he received from the father of Taylor Swift. The mention highlights his connection with Swift's family during the holiday season.
 - sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817067/taylor-swift-secretly-at-chiefs-game/
+  - [unverified] Extra — https://extratv.com/2026/12/30/travis-kelce-reveals-his-christmas-gift-from-taylor-swift-s-dad/
+
+## Fan Suggests Taylor Swift Attended Chiefs Game Based on Detail
+
+- first seen: 2026-12-30 15:36 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Taylor Swift fan claims to have found a detail that indicates she may have been present at a recent Chiefs game. The discussion highlights the ongoing interest in Swift's potential appearances at sporting events.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fan-says-one-131407334.html
+
+## Taylor Swift and Travis Kelce Exchange Gifts for First Christmas Together
+
+- first seen: 2026-12-30 15:36 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce and Taylor Swift celebrated their first Christmas as a married couple by exchanging gifts. Details on the gifts they shared have been reported by Cinemablend.
+- sources:
+  - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/adorable-gifts-travis-kelce-taylor-swift-first-christmas-married-couple
 
 ## Taylor Swift Among Celebrities Highlighted for 2026 Weddings
 
@@ -51,6 +58,25 @@ Stories: 79
 - summary: Taylor Swift is featured alongside Zendaya and Lainey Wilson in a Fox News article discussing the celebrity weddings that defined 2026. The list showcases significant moments in the lives of these stars.
 - sources:
   - [established] Fox News — https://www.foxnews.com/entertainment/taylor-swift-zendaya-lainey-wilson-top-celebrity-weddings-defined-2026
+
+## Travis Kelce Shares Christmas Gift from Taylor Swift's Dad
+
+- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 4
+- summary: Travis Kelce has disclosed the ‘awesome’ present he received from Taylor Swift’s father for Christmas. This revelation highlights the growing connection between the families.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817138/travis-kelce-taylor-swift-christmas-gifts/
+  - [unverified] InStyle — https://www.instyle.com/travis-kelce-taylor-swift-gifts-first-christmas-newlyweds-12430467
+  - [established] People — https://people.com/travis-kelce-reveals-awesome-present-taylor-swift-dad-got-him-for-christmas-12430310
+  - [unverified] TMZ — https://www.tmz.com/2026/12/30/travis-kelce-taylor-swift-dad-christmas-gift/
+
+## Taylor Swift Allegedly Spotted at Chiefs vs 49ers Game
+
+- first seen: 2026-12-30 14:37 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A fan claims to have proof that Taylor Swift was secretly present at the Chiefs vs 49ers game. This sighting has intrigued many of her fans, sparking discussions online.
+- sources:
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-secretly-chiefs-vs-134427481.html
 
 ## Travis Kelce Discusses Gifts from Their First Christmas Together
 
@@ -71,9 +97,10 @@ Stories: 79
 ## Taylor Swift's Dad Gifts Travis Kelce Special Present
 
 - first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
 - sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/30/entertainment/travis-kelce-reveals-gifts-he-and-taylor-swift-got-on-first-christmas-as-husband-and-wife/
   - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
 
@@ -655,19 +682,3 @@ Stories: 79
 - summary: Recent claims from an insider suggest baby buzz surrounding Taylor Swift and Travis Kelce is intensifying ahead of a key game for the Chiefs. The speculation comes amidst their ongoing public relationship.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-baby-buzz-roundup/
-
-## Taylor Swift and Karlie Kloss appear to be close again
-
-- first seen: 2026-12-27 14:48 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The New York Daily News discusses the relationship between Taylor Swift and Karlie Kloss, indicating they seem to have reconciled any previous conflicts and are closer than ever.
-- sources:
-  - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/27/johnson-what-falling-out-taylor-swift-and-karlie-kloss-seem-to-be-closer-than-ever/
-
-## Taylor Swift Fans Displeased with NFL Christmas Game Joke
-
-- first seen: 2026-12-27 14:48 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift express their dissatisfaction with a joke made during an NFL Christmas game, describing it as 'gross'. The reaction highlights the strong emotional connection between Swift and her fanbase.
-- sources:
-  - [unverified] The Spun — https://thespun.com/nfl/taylor-swift-fans-not-happy-with-gross-nfl-christmas-game-joke
