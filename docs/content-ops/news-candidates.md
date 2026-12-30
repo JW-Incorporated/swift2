@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 76
+
+## Taylor Swift's Career May Face Challenges in 2027
+
+- first seen: 2026-12-30 10:47 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: A recent article from Newsweek discusses potential challenges facing Taylor Swift's career in 2027. The analysis suggests that her long-standing success may encounter significant obstacles in the future.
+- sources:
+  - [established] Newsweek — https://www.newsweek.com/entertainment/taylor-swift-biggest-challengers-2027-12859641
+
+## Taylor Swift's Music Engages Kids on HBO's Harry Potter Set
+
+- first seen: 2026-12-30 10:47 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's music played a role in keeping 350 kids engaged during filming on the set of HBO's Harry Potter. The involvement showcases the positive impact of her songs in various settings.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swifts-music-helped-keep-064835977.html
 
 ## Report Reveals Twist on Taylor Swift's Chiefs Game Absence
 
