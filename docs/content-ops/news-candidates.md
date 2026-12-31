@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 72
+
+## Study Finds Taylor Swift's Beauty Scores 83.54% Ideal
+
+- first seen: 2026-12-31 22:38 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Hollywood study has determined that Taylor Swift's beauty is mathematically assessed at 83.54% ideal. The findings suggest a quantifiable standard for beauty in the entertainment industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/83-54-hollywood-study-finds-222838058.html
 
 ## Brooks & Dunn Discuss Advising Taylor Swift on Her Early Career
 
