@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 71
 
 ## Most-Googled Celebrity Wedding of 2026 Revealed
 
@@ -615,11 +615,3 @@ Stories: 72
 - summary: Recent reports suggest that Taylor Swift and Karlie Kloss are looking closer than ever, dispelling rumors of a falling out. Their renewed bond is making headlines as they are seen together again.
 - sources:
   - [unverified] East Bay Times — https://www.eastbaytimes.com/2026/12/28/johnson-what-falling-out-taylor-swift-and-karlie-kloss-seem-to-be-closer-than-ever/
-
-## Taylor Swift Misses First Chiefs Home Game of the Season
-
-- first seen: 2026-12-28 13:51 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was not in attendance at the first Kansas City Chiefs home game of the season, raising curiosity about her absence. The timing of her nonappearance has garnered attention, particularly in relation to her connection with NFL player Travis Kelce.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74798648/why-taylor-swift-skipped-chiefs-49ers-game/
