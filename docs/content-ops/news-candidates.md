@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 82
+Stories: 80
+
+## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
+
+- first seen: 2026-12-31 01:36 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A recap highlights significant events in the relationship between Taylor Swift and Travis Kelce throughout 2026, speculating on future possibilities for 2027.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-2026-moments/
+
+## 2026 Highlights Include Major Cultural Moments
+
+- first seen: 2026-12-31 01:36 UTC | category: music | importance: 2
+- verification_status: single_source | source_count: 1
+- summary: The year 2026 is noted for significant cultural events, including anticipated releases and public figures' actions. While the article references a broad cultural landscape, no specific mention of Taylor Swift is included.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/lists/2026-wtf-moments-gta-vi-elon-musk-bachelorette/
 
 ## Travis Kelce Shares Gift Details from First Christmas with Taylor Swift
 
@@ -313,7 +329,7 @@ Stories: 82
 - verification_status: single_source | source_count: 1
 - summary: The year 2026 featured significant entertainment stories, including Taylor Swift's wedding, alongside the farewell to Stephen Colbert's 'Late Show'.
 - sources:
-  - [established] CNN — https://www.cnn.com/2026/12/29/us/video/top-10-2026-entertainment
+  - [established] CNN — https://edition.cnn.com/2026/12/29/us/video/top-10-2026-entertainment
 
 ## Taylor Swift Possibly Spotted at Chiefs Game Against 49ers
 
@@ -669,41 +685,3 @@ Stories: 82
 - summary: Reports confirm that Taylor Swift was not spotted at Arrowhead Stadium during the Chiefs game against the 49ers. Speculation about her attendance has circulated, but official sources indicate she was absent.
 - sources:
   - [unverified] Nacionale — https://www.nacionale.com/en/articles/is-taylor-swift-at-the-chiefs-game-today-49ers-arrowhead-december-27
-
-## Taylor Swift Misses Chiefs vs. 49ers Game After Christmas
-
-- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was reportedly absent from the Kansas City Chiefs-San Francisco 49ers game held two days after Christmas, according to Us Weekly.
-- sources:
-  - [unverified] Us Weekly — https://www.usmagazine.com/sports/news/is-taylor-swift-at-the-kansas-city-chiefs-49ers-game-2/
-
-## Travis Kelce's $9K Outfit Gains Attention
-
-- first seen: 2026-12-28 01:16 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce, Taylor Swift's husband, made headlines with his nearly $9,000 outfit, drawing significant attention at a recent event. The high-fashion ensemble highlights his prominence in both the sports and entertainment worlds.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/celebrities/taylor-swift-husband-travis-kelce-steals-the-spotlight-with-nearly-9k-outfit
-
-## Taylor Swift reportedly absent at Travis Kelce's Chiefs game
-
-- first seen: 2026-12-28 01:16 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 7
-- summary: Taylor Swift was notably absent from the audience during her husband Travis Kelce's recent victory with the Chiefs over the 49ers. This has raised questions about her support at his sporting events.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/28/standing-up-for-his-wife-taylor-swift-nfl-fans-are-convinced-that-travis-kelce-flipped-nick-bosa-the-bird-because-of-donald-trump.html
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/they-ve-essentially-made-a-pact-taylor-swift-and-selena-gomez-make-future-family-plans-as-pregnancy-rumors-surround-the-pop-star-and-travis-kelce-12523222
-  - [unverified] New York Post — https://nypost.com/2026/12/27/sports/taylor-swift-appears-to-skip-husband-travis-kelce-chiefs-win-over-49ers/
-  - [unverified] The Comeback — https://thecomeback.com/nfl/taylor-swift-appears-to-skip-travis-kelces-game-for-the-first-time-this-year-amidst-pregnancy-rumors.html
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318740898.html
-  - [unverified] Yahoo — https://uk.sports.yahoo.com/news/fans-credit-taylor-swift-travis-095758000.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/fans-think-nick-bosa-roasted-170215977.html
-
-## Disappointing Taylor Swift News Before Chiefs-49ers Game
-
-- first seen: 2026-12-28 01:16 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A news item regarding Taylor Swift has emerged, leading to concerns among fans ahead of the Chiefs-49ers game. The specifics of the news are not detailed in the snippet provided.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/disappointing-taylor-swift-news-emerges-002420070.html
