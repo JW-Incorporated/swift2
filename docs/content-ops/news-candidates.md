@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 72
 
 ## Exploring Taylor Swift's Style Evolution Over the Years
 
@@ -623,11 +623,3 @@ Stories: 73
 - summary: The article highlights Taylor Swift among other notable music legends, including Jay-Z, sharing insights in their own words.
 - sources:
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/28/podcasts/the-daily/30-greatest-american-songwriters.html
-
-## Key Moments Featuring Taylor Swift and Bad Bunny in 2026
-
-- first seen: 2026-12-28 10:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: USA Today highlights significant events from 2026 that involve Taylor Swift and Bad Bunny. The article discusses their influence and contributions to the music scene during that year.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/videos/news/nation/2026/12/28/is-robert-pattinson-hollywoods-biggest-star-right-nowthe-biggest-celebrity-surprises-of-2026/93365304007/
