@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 83
+Stories: 82
 
 ## Travis Kelce Shares Gift Details from First Christmas with Taylor Swift
 
@@ -707,11 +707,3 @@ Stories: 83
 - summary: A news item regarding Taylor Swift has emerged, leading to concerns among fans ahead of the Chiefs-49ers game. The specifics of the news are not detailed in the snippet provided.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/disappointing-taylor-swift-news-emerges-002420070.html
-
-## Taylor Swift's Possible Appearance at 49ers-Chiefs Game Today
-
-- first seen: 2026-12-28 00:16 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: There is speculation about whether Taylor Swift might attend the 49ers-Chiefs game today, as the Chiefs are facing challenges in the late season. No confirmation has been made regarding her attendance.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/will-taylor-swift-show-up-at-49ers-chiefs-game-today-amid-late-season-kc-slide/
