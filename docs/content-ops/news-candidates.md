@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 70
+Stories: 69
 
 ## Study Declares Taylor Swift Mathematically Ideal in Beauty
 
@@ -600,11 +600,3 @@ Stories: 70
 - summary: Centenary Stage Company is set to present an event titled 'Fearless: The Taylor Swift Experience'. The announcement comes from NewJerseyStage.com, highlighting the event's focus on Taylor Swift's music and career.
 - sources:
   - [unverified] NewJerseyStage.com — https://www.newjerseystage.com/articles3/2026/12/28/centenary-stage-company-presents-fearless-the-taylor-swift-experience
-
-## Taylor Swift Achieves Three Songs in SoundExchange's 2026 Top 20
-
-- first seen: 2026-12-28 20:57 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has secured three songs on SoundExchange’s Top 20 list for 2026, showcasing her continued impact in the music industry.
-- sources:
-  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/28/taylor-swift-three-songs-soundexchange-2026/
