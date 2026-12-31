@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 75
+
+## Nikki Glaser Discusses Hosting the Golden Globes
+
+- first seen: 2026-12-31 07:44 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Nikki Glaser shares insights into her role as the host of the Golden Globes, describing the job as 'risky' and revealing her thoughts on the challenges it presents.
+- sources:
+  - [established] People — https://people.com/golden-globes-host-nikki-glaser-on-her-risky-job-and-joking-about-beloved-taylor-swift-and-tom-cruise-exclusive-12427884
 
 ## 2026 Highlights: Taylor Swift Mentioned Alongside Major Celebrity Moments
 
