@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 69
+
+## Nikki Glaser to Avoid Roasting Taylor Swift at 2027 Golden Globes
+
+- first seen: 2026-12-31 16:51 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Nikki Glaser has announced that she will not include Taylor Swift in her roast during the 2027 Golden Globes monologue, according to IMDb. The reasoning behind this decision has not been detailed.
+- sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66173030/?ref_=nmnw_art_perm
+
+## Nikki Glaser Will Not Roast Taylor Swift at 2027 Golden Globes
+
+- first seen: 2026-12-31 16:51 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Nikki Glaser announced her decision to avoid roasting Taylor Swift during the 2027 Golden Globes. The comment highlights the dynamics of celebrity interactions at major events.
+- sources:
+  - [unverified] dukagjini.com — https://www.dukagjini.com/en/2026/12/nikki-glaser-avoid-roasting-taylor-swift-2027-golden-globes/
 
 ## Taylor Swift and Travis Kelce Celebrate Romantic New Year's Eve Tradition
 
@@ -99,15 +115,6 @@ Stories: 71
 - sources:
   - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/culture/audio/2026/dec/31/best-of-2026-the-year-in-film-tv-music-and-pop-culture-the-close-up
 
-## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
-
-- first seen: 2026-12-31 01:36 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: A recap highlights significant events in the relationship between Taylor Swift and Travis Kelce throughout 2026, speculating on future possibilities for 2027.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-2026-moments/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-034311455.html
-
 ## 2026 Highlights Include Major Cultural Moments
 
 - first seen: 2026-12-31 01:36 UTC | category: music | importance: 2
@@ -115,6 +122,16 @@ Stories: 71
 - summary: The year 2026 is noted for significant cultural events, including anticipated releases and public figures' actions. While the article references a broad cultural landscape, no specific mention of Taylor Swift is included.
 - sources:
   - [established] Deadline — Taylor Swift tag — https://deadline.com/lists/2026-wtf-moments-gta-vi-elon-musk-bachelorette/
+
+## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
+
+- first seen: 2026-12-31 01:36 UTC | category: relationship | importance: 7
+- verification_status: corroborated | source_count: 3
+- summary: A recap highlights significant events in the relationship between Taylor Swift and Travis Kelce throughout 2026, speculating on future possibilities for 2027.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-2026-moments/
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234978254/taylor-swift-travis-kelce-new-years-eve/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-034311455.html
 
 ## Travis Kelce Shares Gift Details from First Christmas with Taylor Swift
 
@@ -582,36 +599,3 @@ Stories: 71
 - summary: Forbes reports that Taylor Swift has been prevented from extending her record of No. 1 hits due to competition from another pop icon. This situation highlights the ongoing dynamics within the music industry.
 - sources:
   - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/28/taylor-swift-blocked-from-extending-her-no-1s-record-by-another-pop-icon/
-
-## Taylor Swift's Influence Boosts Kansas City Businesses
-
-- first seen: 2026-12-28 16:51 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's support for Travis Kelce's team has positively impacted local businesses in Kansas City, creating a demand for boutiques and salons. The couple's romance is fostering a new industry centered around their public appearances.
-- sources:
-  - [established] The New York Times — https://www.nytimes.com/2026/12/28/business/media/taylor-swift-kansas-city.html
-
-## Taylor Swift Allegedly Skips Chiefs vs 49ers Game
-
-- first seen: 2026-12-28 16:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report discusses the alleged reasons behind Taylor Swift's decision to skip the Chiefs vs 49ers game where Travis Kelce was playing. The details of her absence are explored in the article.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106425/taylor-swift-travis-kelce-chiefs-49ers-2026/
-
-## Taylor Swift Announces Marriage in 2026 Entertainment Highlights
-
-- first seen: 2026-12-28 16:51 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: In the 2026 year-end entertainment roundup, Taylor Swift is noted for her marriage announcement. The story highlights her significant life event during the year.
-- sources:
-  - [unverified] 101.9fm The MIX - WTMX Chicago — https://wtmx.com/the-year-in-entertainment-2026-taylor-swift-says-i-do/
-  - [unverified] ABC Audio Digital Syndication — https://digital.abcaudio.com/news/year-entertainment-2026-taylor-swift-says-i-do
-
-## Taylor Swift Misses Chiefs Game, Sparking Discussion
-
-- first seen: 2026-12-28 16:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's absence from a recent Chiefs game has caught attention and raised discussions among fans. The timing of her absence coincides with various events, leading to speculation among her followers.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
