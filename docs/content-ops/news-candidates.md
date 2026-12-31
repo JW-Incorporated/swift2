@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 74
+
+## 2026 Highlights: Taylor Swift Mentioned Alongside Major Celebrity Moments
+
+- first seen: 2026-12-31 05:40 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: The year 2026 is summarized with notable highlights from TV, film, and music, featuring a mention of Taylor Swift in relation to her interaction with Vanity Fair. Other highlights include Bad Bunny's Super Bowl performance and the Oscars.
+- sources:
+  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/culture/audio/2026/dec/31/best-of-2026-the-year-in-film-tv-music-and-pop-culture-the-close-up
 
 ## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
 
@@ -630,19 +638,3 @@ Stories: 75
 - summary: Taylor Swift was not spotted at the recent 49ers-Chiefs game, leading to speculation surrounding her personal life and pregnancy rumors. The absence has sparked interest among fans and media alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-mystery-not-seen-072647012.html
-
-## Taylor Swift Absent During Chiefs Game Against 49ers
-
-- first seen: 2026-12-28 05:13 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift did not attend the Kansas City Chiefs game against the San Francisco 49ers. This absence comes amid discussions and speculation regarding her potential pregnancy.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-skips-chiefs-win-025211813.html
-
-## Chiefs' Record with Taylor Swift in Attendance: 6-1 This Season
-
-- first seen: 2026-12-28 05:13 UTC | category: sighting | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: The Kansas City Chiefs have a 6-1 record this season with Taylor Swift present at their games, prompting fans to track this statistic.
-- sources:
-  - [unverified] Nacionale — https://www.nacionale.com/en/articles/chiefs-record-with-taylor-swift-in-attendance-why-fans-track-her-games-49ers
