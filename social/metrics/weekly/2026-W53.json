@@ -1,0 +1,365 @@
+{
+  "_readme": "Written every Thursday by scripts/social/learning/collect.mjs (routine-fable-thursday-learning.yml). Numbers only; null means not measured, never zero. Read by the Thursday review and by Tree on Monday.",
+  "schema": 1,
+  "week": "2026-W53",
+  "window": {
+    "start": "2026-12-24T00:00:00.000Z",
+    "end": "2026-12-31T00:00:00.000Z"
+  },
+  "generatedAt": "2026-12-31T14:12:42.901Z",
+  "visits": {
+    "total": 3,
+    "byChannel": {
+      "x": 3
+    },
+    "byFamily": {
+      "heartbeat": 2,
+      "news": 1
+    },
+    "note": "Visits are first-party counts of arriving utm_medium=social page loads (usage_daily scope utm-visit:<family>:<source>, UTC days, crawlers/prefetch excluded), grouped by campaign family and by channel (utm_source; rows from before the channel was recorded read unknown). Pageviews (best-effort, spoofable, throttled per instance); unique visitors are not collected. Counting began when the site first shipped the counter, so earlier weeks read 0."
+  },
+  "site": {
+    "visitors": 126,
+    "pageviews": 304,
+    "topReferrers": [
+      {
+        "referrer": "(direct)",
+        "pageviews": 284
+      },
+      {
+        "referrer": "facebook.com",
+        "pageviews": 11
+      },
+      {
+        "referrer": "m.baidu.com",
+        "pageviews": 8
+      },
+      {
+        "referrer": "m.facebook.com",
+        "pageviews": 4
+      },
+      {
+        "referrer": "chatgpt.com",
+        "pageviews": 2
+      },
+      {
+        "referrer": "l.meta.ai",
+        "pageviews": 2
+      },
+      {
+        "referrer": "google.com",
+        "pageviews": 1
+      }
+    ],
+    "searchPageviews": 9,
+    "note": null
+  },
+  "posts": {
+    "total": 12,
+    "x": 1,
+    "instagram": 4,
+    "facebook": 4
+  },
+  "followers": {
+    "x": {
+      "start": 1,
+      "end": 1,
+      "delta": 0
+    },
+    "instagram": {
+      "start": 4,
+      "end": 4,
+      "delta": 0
+    },
+    "facebook": {
+      "start": 11,
+      "end": 12,
+      "delta": 1
+    }
+  },
+  "pieces": [
+    {
+      "platform": "instagram",
+      "postId": "18295566169293606",
+      "mediaKind": "photo",
+      "campaign": "heartbeat:event-news:wintry-mix-playlist-2026-12-24",
+      "postedAt": "2026-12-24T17:23:47.611Z",
+      "url": "https://www.instagram.com/longlivetscom/",
+      "reach": 0,
+      "views": 0,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": 0,
+      "saves": 0,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "platform": "facebook",
+      "postId": "1304111085603496",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-24T20:23:50.825Z",
+      "url": "https://www.facebook.com/reel/1304111085603496",
+      "reach": null,
+      "views": null,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "platform": "instagram",
+      "postId": "18117936971675477",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-24T20:23:50.825Z",
+      "url": "https://www.instagram.com/reel/DhWDfXryU4Y/",
+      "reach": 104,
+      "views": 114,
+      "avgWatchSec": 3.22,
+      "held3sPct": 39.8,
+      "shares": 0,
+      "saves": 0,
+      "follows": null,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "platform": "youtube",
+      "postId": "P4m2Rb8BMTo",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-24T20:54:06.024Z",
+      "url": "https://www.youtube.com/shorts/P4m2Rb8BMTo",
+      "reach": null,
+      "views": 1092,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 4,
+      "comments": 0
+    },
+    {
+      "platform": "facebook",
+      "postId": "1153096117498512",
+      "mediaKind": "reel",
+      "campaign": "reel:blank-spaces-rel-harris",
+      "postedAt": "2026-12-25T20:17:13.692Z",
+      "url": "https://www.facebook.com/reel/1153096117498512",
+      "reach": null,
+      "views": null,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "platform": "instagram",
+      "postId": "18125319809071881",
+      "mediaKind": "reel",
+      "campaign": "reel:blank-spaces-rel-harris",
+      "postedAt": "2026-12-25T20:17:13.692Z",
+      "url": "https://www.instagram.com/reel/DhYnhyRiKSJ/",
+      "reach": 111,
+      "views": 140,
+      "avgWatchSec": 6.36,
+      "held3sPct": 39.4,
+      "shares": 0,
+      "saves": 0,
+      "follows": null,
+      "likes": 3,
+      "comments": 0
+    },
+    {
+      "platform": "youtube",
+      "postId": "4rbVrTCv1Xg",
+      "mediaKind": "reel",
+      "campaign": "reel:blank-spaces-rel-harris",
+      "postedAt": "2026-12-25T20:46:59.079Z",
+      "url": "https://www.youtube.com/shorts/4rbVrTCv1Xg",
+      "reach": null,
+      "views": 1168,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "platform": "instagram",
+      "postId": "18488182843118655",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-26T20:02:53.461Z",
+      "url": "https://www.instagram.com/reel/DhbKrZjSBvy/",
+      "reach": 103,
+      "views": 110,
+      "avgWatchSec": 1.89,
+      "held3sPct": 15.5,
+      "shares": 0,
+      "saves": 0,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "platform": "facebook",
+      "postId": "965304823215017",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-26T20:02:53.461Z",
+      "url": "https://www.facebook.com/reel/965304823215017",
+      "reach": null,
+      "views": null,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "platform": "youtube",
+      "postId": "VISG65E41PE",
+      "mediaKind": "reel",
+      "campaign": "reel:site-cut",
+      "postedAt": "2026-12-26T20:32:55.542Z",
+      "url": "https://www.youtube.com/shorts/VISG65E41PE",
+      "reach": null,
+      "views": 81,
+      "avgWatchSec": null,
+      "held3sPct": null,
+      "shares": null,
+      "saves": null,
+      "follows": null,
+      "likes": 0,
+      "comments": 0
+    }
+  ],
+  "pipeline": {
+    "reel": {
+      "made": 3,
+      "passed": 2,
+      "approved": 2,
+      "posted": [
+        {
+          "name": "\"The song with the fake name\"",
+          "links": [
+            {
+              "platform": "facebook",
+              "url": "https://www.facebook.com/reel/1153096117498512"
+            },
+            {
+              "platform": "instagram",
+              "url": "https://www.instagram.com/reel/DhYnhyRiKSJ/"
+            },
+            {
+              "platform": "youtube",
+              "url": "https://www.youtube.com/shorts/4rbVrTCv1Xg"
+            }
+          ]
+        },
+        {
+          "name": "\"Site cut: site search record\"",
+          "links": [
+            {
+              "platform": "facebook",
+              "url": "https://www.facebook.com/reel/965304823215017"
+            },
+            {
+              "platform": "instagram",
+              "url": "https://www.instagram.com/reel/DhbKrZjSBvy/"
+            },
+            {
+              "platform": "youtube",
+              "url": "https://www.youtube.com/shorts/VISG65E41PE"
+            }
+          ]
+        },
+        {
+          "name": "\"Site cut: site theme fashion\"",
+          "links": [
+            {
+              "platform": "facebook",
+              "url": "https://www.facebook.com/reel/1304111085603496"
+            },
+            {
+              "platform": "instagram",
+              "url": "https://www.instagram.com/reel/DhWDfXryU4Y/"
+            },
+            {
+              "platform": "youtube",
+              "url": "https://www.youtube.com/shorts/P4m2Rb8BMTo"
+            }
+          ]
+        }
+      ],
+      "down": [
+        "\"Site cut: site versus tloas reputation\" (the judge: a fan would scroll past it)"
+      ],
+      "waiting": 0
+    },
+    "carousel": {
+      "made": 0,
+      "passed": 0,
+      "approved": 0,
+      "posted": [],
+      "down": [],
+      "waiting": 0
+    },
+    "story": {
+      "made": 4,
+      "passed": 2,
+      "approved": 2,
+      "posted": [
+        {
+          "name": "\"evermore makes her the first artist to top both charts at o…\"",
+          "links": [
+            {
+              "platform": "instagram",
+              "url": "https://www.instagram.com/stories/longlivetscom/4060523193161855542"
+            }
+          ]
+        },
+        {
+          "name": "\"On your wall: the red lip or the snake bodysuit?\"",
+          "links": [
+            {
+              "platform": "instagram",
+              "url": "https://www.instagram.com/stories/longlivetscom/4061255532983825009"
+            }
+          ]
+        }
+      ],
+      "down": [],
+      "waiting": 2
+    }
+  },
+  "pipelineNote": null,
+  "groups": {
+    "offered": 0,
+    "pressed": 0,
+    "removals": 0,
+    "warnings": 0,
+    "readBack": null,
+    "stillUp": null,
+    "reactions": null,
+    "replies": null,
+    "days": 1,
+    "note": null
+  },
+  "warnings": []
+}
