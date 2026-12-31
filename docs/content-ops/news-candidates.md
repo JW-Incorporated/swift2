@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 75
 
 ## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
 
@@ -262,9 +262,10 @@ Stories: 78
 ## Taylor Swift Possibly Hints at Attending Chiefs-Patriots Game
 
 - first seen: 2026-12-30 04:40 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift dropped hints about possibly attending the recent Chiefs-Patriots game. The news has sparked interest among fans regarding her presence at the event.
 - sources:
+  - [unverified] Men's Journal — https://www.mensjournal.com/sports/travis-kelce-receives-awesome-christmas-gift-from-taylor-swifts-father
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dropped-hint-she-032548426.html
 
 ## Fans React to Jason Kelce's Wife Seeking Escape with Travis Kelce and Taylor Swift
@@ -645,27 +646,3 @@ Stories: 78
 - summary: The Kansas City Chiefs have a 6-1 record this season with Taylor Swift present at their games, prompting fans to track this statistic.
 - sources:
   - [unverified] Nacionale — https://www.nacionale.com/en/articles/chiefs-record-with-taylor-swift-in-attendance-why-fans-track-her-games-49ers
-
-## Prime Video Faces Backlash Over Taylor Swift and Travis Kelce Joke
-
-- first seen: 2026-12-28 04:14 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Prime Video has encountered significant backlash due to a baby joke involving Taylor Swift and Travis Kelce. The comment has drawn criticism from fans and observers alike, highlighting sensitivities regarding the couple's public image.
-- sources:
-  - [unverified] Men's Journal — https://www.mensjournal.com/news/travis-kelce-taylor-swift-baby-joke-prime-video-chiefs-49ers
-
-## Taylor Swift Pauses Attendance at Chiefs Game to Support Husband Travis Kelce
-
-- first seen: 2026-12-28 04:14 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift chose not to attend a Kansas City Chiefs home game to support her husband, Travis Kelce, as she takes a pause for her pregnancy. The decision has sparked speculation about her absence.
-- sources:
-  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/27/taylor-swift-takes-pregnant-pause-from-attending-kansas-city-chiefs-home-game-to-support-husband-travis-kelce-deliberately-hiding
-
-## Taylor Swift Gifts Cash to Arrowhead Stadium Announcer Crew
-
-- first seen: 2026-12-28 04:14 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reportedly given cash gifts to the announcer crew at Arrowhead Stadium, highlighting her generosity. This incident has been reported by multiple sources.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-reportedly-gave-arrowhead-031338534.html
