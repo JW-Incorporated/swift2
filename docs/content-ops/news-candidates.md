@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 70
+
+## Study Declares Taylor Swift Mathematically Ideal in Beauty
+
+- first seen: 2026-12-31 19:06 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new study claims that Taylor Swift is not only attractive but also fits the criteria of mathematical beauty. The findings highlight her appeal through a scientific lens.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-isn-t-just-182744758.html
+
+## Study Declares Taylor Swift Mathematically Ideal in Appearance
+
+- first seen: 2026-12-31 19:06 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new study claims that Taylor Swift's physical appearance is not only attractive but can be classified as mathematically ideal. The findings were reported by the New York Post.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/31/lifestyle/new-hollywood-golden-ratio-beauty-list-ranked-by-surgeon/
 
 ## Travis Kelce Approves of Family Member Moving in with Him and Taylor Swift
 
@@ -592,11 +608,3 @@ Stories: 69
 - summary: Taylor Swift has secured three songs on SoundExchange’s Top 20 list for 2026, showcasing her continued impact in the music industry.
 - sources:
   - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/28/taylor-swift-three-songs-soundexchange-2026/
-
-## Reason for Taylor Swift's Absence at Travis Kelce's Game Revealed
-
-- first seen: 2026-12-28 18:52 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new report discusses the reason why Taylor Swift did not attend Travis Kelce's first home game of the season. The details shed light on her choice not to be present at the event.
-- sources:
-  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977830/why-taylor-swift-not-at-travis-kelce-49ers-game/
