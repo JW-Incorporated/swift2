@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 70
+
+## Travis Kelce Approves of Family Member Moving in with Him and Taylor Swift
+
+- first seen: 2026-12-31 17:07 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce expressed his approval for a family member to move in with him and Taylor Swift, suggesting a positive step in their relationship. This indicates a level of comfort and openness in their partnership.
+- sources:
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234978291/kylie-kelce-taylor-swift-move-in/
 
 ## Nikki Glaser to Avoid Roasting Taylor Swift at 2027 Golden Globes
 
