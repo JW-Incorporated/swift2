@@ -25,7 +25,24 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 69
+Stories: 71
+
+## Brooks & Dunn Discuss Advising Taylor Swift on Her Early Career
+
+- first seen: 2026-12-31 22:01 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Brooks & Dunn reflect on the guidance they offered to Taylor Swift at the beginning of her career, commending her authenticity. Their insights highlight the support and recognition she received from established artists.
+- sources:
+  - [unverified] Merced Sun-Star — https://news.google.com/rss/articles/CBMic0FVX3lxTE1EcmwtNDFpU21zNGZucEM5TzJWT1RJdDNkZ3FRdTNnV21MNm45OHhRNkdFRGY4bGNuUXVWYTNvMDdfNlBFNTBvMldJcVRnRVhoMkNWblk1VUFoYWFSUTdTZjJLRW5aWElBZ1MzeG95ZWltU3M?oc=5
+  - [unverified] Miami Herald — https://www.miamiherald.com/entertainment/article318781404.html
+
+## Taylor Swift Anticipated to Achieve Major Career Milestone
+
+- first seen: 2026-12-31 22:01 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A new report suggests that Taylor Swift is on track to achieve a significant career milestone, coinciding with ongoing media attention surrounding her relationship with Travis Kelce.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-predicted-earn-major-204344843.html
 
 ## Study Declares Taylor Swift Mathematically Ideal in Beauty
 
@@ -67,6 +84,7 @@ Stories: 69
 - sources:
   - [unverified] dukagjini.com — https://www.dukagjini.com/en/2026/12/nikki-glaser-avoid-roasting-taylor-swift-2027-golden-globes/
   - [unverified] E! News — https://www.eonline.com/news/1439186/golden-globes-2027-will-nikki-glaser-roast-taylor-swift-host-says
+  - [unverified] Us Weekly — https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMHNsR2dKRE93aF9uQmJNZTczZUNZRGQ4NG9oaTZXTm40Z1VXSzBvVG1kNmZ6bHkzSGxxZzVVQ09MdEZzOFA5STZ4WG1CWXE2cUl3Vy1JUGp2S29oTUp1aWN0ZXlyVFdmb0lNUnJDYUhYaW51NEVBUEtnVkVDQWI2a1l0UUFOcDEteDRQWnRPTjMyU19NczNCN0RKak90aEo1NHZwTUhYeUk?oc=5
 
 ## Taylor Swift and Travis Kelce Celebrate Romantic New Year's Eve Tradition
 
