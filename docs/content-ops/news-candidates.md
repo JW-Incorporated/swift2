@@ -38,10 +38,11 @@ Stories: 74
 ## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
 
 - first seen: 2026-12-31 01:36 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: A recap highlights significant events in the relationship between Taylor Swift and Travis Kelce throughout 2026, speculating on future possibilities for 2027.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-2026-moments/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-034311455.html
 
 ## 2026 Highlights Include Major Cultural Moments
 
