@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 71
 
 ## Exploring Taylor Swift's Style Evolution Over the Years
 
@@ -615,11 +615,3 @@ Stories: 72
 - summary: Taylor Swift and Selena Gomez are reportedly planning to involve their children in each other's lives. This development suggests a close friendship and shared parenting vision between the two stars.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/kids-involved-other-lives-taylor-123023124.html
-
-## Taylor Swift Featured in '30 Greatest Living American Songwriters'
-
-- first seen: 2026-12-28 11:57 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: The article highlights Taylor Swift among other notable music legends, including Jay-Z, sharing insights in their own words.
-- sources:
-  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/28/podcasts/the-daily/30-greatest-american-songwriters.html
