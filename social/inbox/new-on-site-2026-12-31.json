@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "kind": "new-on-site",
+  "date": "2026-12-31",
+  "windowDays": 7,
+  "since": "2026-12-24T00:00:00.000Z",
+  "count": 2,
+  "media": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png/960px-Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png",
+    "https://www.youtube.com/watch?v=mN3rDTAdM2o"
+  ],
+  "moments": [
+    {
+      "id": "vault-tloas-a-wintry-mix-for-christmas-and-every-song-on-it-is-hers",
+      "eraId": "tloas",
+      "title": "A \"Wintry Mix\" for Christmas, and every song on it is hers",
+      "year": 2026,
+      "month": 12,
+      "day": 23,
+      "category": "release",
+      "significance": "routine",
+      "slug": "showgirl-taylor-nation-wintry-mix-christmas-playlist",
+      "deepLink": "https://longlivets.com/?item=showgirl-taylor-nation-wintry-mix-christmas-playlist",
+      "storyLink": "https://www.longlivets.com/story/showgirl-taylor-nation-wintry-mix-christmas-playlist",
+      "mediaKind": "video",
+      "media": "https://www.youtube.com/watch?v=mN3rDTAdM2o"
+    },
+    {
+      "id": "vault-tloas-the-showgirl-fight-gets-a-second-lawsuit-maren-wade-asks-a-c",
+      "eraId": "tloas",
+      "title": "The \"Showgirl\" fight gets a second lawsuit: Maren Wade asks a court to clear her TikToks",
+      "year": 2026,
+      "month": 12,
+      "day": 15,
+      "category": "business",
+      "significance": "routine",
+      "slug": "showgirl-maren-wade-trademark-suits",
+      "deepLink": "https://longlivets.com/?item=showgirl-maren-wade-trademark-suits",
+      "storyLink": "https://www.longlivets.com/story/showgirl-maren-wade-trademark-suits",
+      "mediaKind": "photo",
+      "media": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png/960px-Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png"
+    }
+  ]
+}
