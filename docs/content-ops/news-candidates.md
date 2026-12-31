@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 70
+Stories: 69
 
 ## Travis Kelce Approves of Family Member Moving in with Him and Taylor Swift
 
@@ -46,10 +46,11 @@ Stories: 70
 ## Nikki Glaser Will Not Roast Taylor Swift at 2027 Golden Globes
 
 - first seen: 2026-12-31 16:51 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Nikki Glaser announced her decision to avoid roasting Taylor Swift during the 2027 Golden Globes. The comment highlights the dynamics of celebrity interactions at major events.
 - sources:
   - [unverified] dukagjini.com — https://www.dukagjini.com/en/2026/12/nikki-glaser-avoid-roasting-taylor-swift-2027-golden-globes/
+  - [unverified] E! News — https://www.eonline.com/news/1439186/golden-globes-2027-will-nikki-glaser-roast-taylor-swift-host-says
 
 ## Taylor Swift and Travis Kelce Celebrate Romantic New Year's Eve Tradition
 
@@ -599,11 +600,3 @@ Stories: 70
 - summary: A new report discusses the reason why Taylor Swift did not attend Travis Kelce's first home game of the season. The details shed light on her choice not to be present at the event.
 - sources:
   - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977830/why-taylor-swift-not-at-travis-kelce-49ers-game/
-
-## Taylor Swift's No. 1 Record Challenged by Another Artist
-
-- first seen: 2026-12-28 17:51 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Forbes reports that Taylor Swift has been prevented from extending her record of No. 1 hits due to competition from another pop icon. This situation highlights the ongoing dynamics within the music industry.
-- sources:
-  - [established] Forbes — https://www.forbes.com/sites/hughmcintyre/2026/12/28/taylor-swift-blocked-from-extending-her-no-1s-record-by-another-pop-icon/
