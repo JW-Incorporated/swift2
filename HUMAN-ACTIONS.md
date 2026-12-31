@@ -67,14 +67,17 @@
 6. Close that Chrome window.
 **Worked if:** Claude's first Quen check run reports your profile name instead of `not-signed-in` or `extension-not-connected`.
 
-## #197 🔴 [BLOCKING] Confirm Tree's Claude subscription token is actually set (~3 min)
+## #197 🔴 [BLOCKING] Make a new Claude token: nothing has posted since Dec 27 (~3 min)
 <!-- ha filed=2026-12-21 -->
+<!-- ha verify: workflow-green social-draft-judge.yml pull_request_target -->
 
-**Why:** Tree's daily draft (routine-tree-daily-draft.yml) ran green on 2026-12-20 and 2026-12-21 but drafted nothing both days — its own log shows routine-template.yml's guard logging "CLAUDE_CODE_OAUTH_TOKEN is not set", so the run skips cleanly instead of failing, which hides the outage from every other alarm. The two open tree/draft PRs (#7975, #7964) are healthy, so stale drafts aren't the cause.
+**Why:** The Claude token every automation signs in with was revoked (log: "OAuth token revoked"). Since about Dec 27 the judge cannot clear any draft, so nothing posts; Tree, Marjorie, news triage and the Thursday learning run all fail too. Only your sign-in can make a new one.
 **Steps:**
-1. Open https://github.com/JW-Incorporated/swift2/actions/workflows/routine-tree-daily-draft.yml and run it now via "Run workflow" (main branch).
-2. If its log still shows "CLAUDE_CODE_OAUTH_TOKEN is not set", run `claude setup-token` and paste the new value into Settings → Secrets and variables → Actions → `CLAUDE_CODE_OAUTH_TOKEN`, then re-run.
-**Worked if:** the manually run routine-tree-daily-draft.yml opens a `tree/draft/*` PR instead of logging the OAUTH_TOKEN warning.
+1. On the PC, open a terminal and run `claude setup-token`; sign in with your Claude account in the browser it opens.
+2. Copy the token it prints.
+3. Open https://github.com/JW-Incorporated/swift2/settings/secrets/actions, click `CLAUDE_CODE_OAUTH_TOKEN` → Update secret, paste, Save.
+4. Tell Claude in chat; it re-runs the judge on the waiting drafts.
+**Worked if:** the next social-draft-judge.yml run is green and comments a score instead of "NOT judged (Claude CLI unavailable)".
 
 ## #196 🔴 [BLOCKING] Renew the Meta key before Dec 28 (~10 min)
 <!-- ha filed=2026-12-21 -->
