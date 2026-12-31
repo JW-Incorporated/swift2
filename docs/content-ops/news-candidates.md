@@ -27,6 +27,46 @@ so far".
 
 Stories: 71
 
+## Taylor Swift and Travis Kelce Celebrate Romantic New Year's Eve Tradition
+
+- first seen: 2026-12-31 15:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce shared a special romantic tradition to ring in the New Year together, highlighting their laidback celebration.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-romantic-new-years-eve-tradition-12382942
+
+## Taylor Swift and Travis Kelce Share Unique Christmas Gifts
+
+- first seen: 2026-12-31 15:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift and Travis Kelce's Christmas gifts for each other include a surprise element, as reported by USA Today. The details of the gifts and the nature of the surprise were not disclosed.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/videos/entertainment/2026/12/31/taylor-swift-travis-kelce-christmas-gifts/93435678007/
+
+## Celebrities' Unique Proposal Stories Include Taylor Swift
+
+- first seen: 2026-12-31 15:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A list highlighting 15 celebrity proposals known for their unexpected twists features Taylor Swift among others. The article showcases the variety and creativity in celebrity engagements.
+- sources:
+  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/31/celebrity-proposal-stories/
+
+## Exploring Taylor Swift's Approach to Brand Ownership
+
+- first seen: 2026-12-31 15:51 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: This article discusses Taylor Swift's strategies for managing her brand and ownership in the music industry. It highlights her unique approach and the implications for artists in today's market.
+- sources:
+  - [unverified] That Eric Alper — https://www.thatericalper.com/2026/12/31/the-taylor-swift-playbook-for-brand-ownership/
+
+## Travis Kelce Discusses First Christmas with Taylor Swift
+
+- first seen: 2026-12-31 13:46 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce shares insights about spending his first married Christmas with Taylor Swift. The couple reflects on their holiday experience together.
+- sources:
+  - [unverified] Power 106 — https://www.power106.com/2026/12/31/travis-kelce-opens-up-about-his-first-married-christmas-with-taylor-swift/
+
 ## Most-Googled Celebrity Wedding of 2026 Revealed
 
 - first seen: 2026-12-31 13:46 UTC | category: relationship | importance: 5
@@ -34,14 +74,6 @@ Stories: 71
 - summary: A new report indicates that the most-searched celebrity wedding of 2026 does not involve Taylor Swift and Travis Kelce. Details about the wedding are featured in an exclusive piece by TODAY.com.
 - sources:
   - [established] Today — https://www.today.com/popculture/most-googled-celebrity-wedding-2026-rcna617216
-
-## Travis Kelce Discusses First Christmas with Taylor Swift
-
-- first seen: 2026-12-31 13:46 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: Travis Kelce shares insights about spending his first married Christmas with Taylor Swift. The couple reflects on their holiday experience together.
-- sources:
-  - [unverified] WPRO — https://news.google.com/rss/articles/CBMirgFBVV95cUxOdmFpaHdSZmdBdUZvbGFoZUF0Z2FucXJ2WWpkQS1FbDRDUzFIMEpxcVk4cjlRUlE5T2gwRVE1SzdZNEV1LVJZZkxZaEZyM1BNYXhkSFJFVl9RWkw4WTFvZEM1R1czaHppQVdGTTdiT1NIME5IWVdaVm5kMjlWUzVrUldQMnJmYXJtQmZSQzBKSHdCeTN0VnU4X1N4elkwaFcybjIxdUN6UU1qU0o2Z0E?oc=5
 
 ## Exploring Taylor Swift's Style Evolution Over the Years
 
@@ -583,35 +615,3 @@ Stories: 71
 - summary: Taylor Swift's absence from a recent Chiefs game has caught attention and raised discussions among fans. The timing of her absence coincides with various events, leading to speculation among her followers.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-132241352.html
-
-## Travis Kelce Shares Insight on Taylor Swift's Initial Unawareness
-
-- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has disclosed an interesting fact about Taylor Swift that she was unaware of when they began their relationship. This revelation sheds light on their connection as a couple.
-- sources:
-  - [unverified] PureWow — https://www.purewow.com/news/travis-kelce-reveals-taylor-swift-didnt-know-football
-
-## Taylor Swift Receives Positive News as Pregnancy Speculations Continue
-
-- first seen: 2026-12-28 15:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently received unexpected good news amid ongoing rumors regarding her pregnancy during her absence from attending a Chiefs game.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-pregnancy-news-rumors-travis-kelce-chiefs/
-
-## Olivia Rodrigo Celebrates Major Achievement Over Taylor Swift
-
-- first seen: 2026-12-28 14:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Olivia Rodrigo concludes 2026 by celebrating a significant victory in her career, which is noted in a recent Yahoo article. The article highlights her triumph in the music scene, particularly in relation to Taylor Swift.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/olivia-rodrigo-ends-2026-high-140000058.html
-
-## Taylor Swift and Karlie Kloss appear to strengthen their friendship
-
-- first seen: 2026-12-28 14:51 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Recent reports suggest that Taylor Swift and Karlie Kloss are looking closer than ever, dispelling rumors of a falling out. Their renewed bond is making headlines as they are seen together again.
-- sources:
-  - [unverified] East Bay Times — https://www.eastbaytimes.com/2026/12/28/johnson-what-falling-out-taylor-swift-and-karlie-kloss-seem-to-be-closer-than-ever/
