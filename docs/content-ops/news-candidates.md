@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 74
+Stories: 73
+
+## Exploring Taylor Swift's Style Evolution Over the Years
+
+- first seen: 2026-12-31 09:47 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Yahoo discusses the evolution of Taylor Swift's fashion style throughout her career. The article highlights key moments and changes in her fashion choices.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-style-evolution-years-090000993.html
 
 ## Nikki Glaser Discusses Hosting the Golden Globes
 
@@ -623,19 +631,3 @@ Stories: 74
 - summary: USA Today highlights significant events from 2026 that involve Taylor Swift and Bad Bunny. The article discusses their influence and contributions to the music scene during that year.
 - sources:
   - [established] USA Today — https://www.usatoday.com/videos/news/nation/2026/12/28/is-robert-pattinson-hollywoods-biggest-star-right-nowthe-biggest-celebrity-surprises-of-2026/93365304007/
-
-## Taylor Swift absent from Chiefs game during pregnancy speculation
-
-- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was not present at the Chiefs’ victory over the 49ers, which fueled ongoing rumors about her possible pregnancy. The absence comes amidst heightened media attention surrounding her personal life.
-- sources:
-  - [unverified] BVM Sports — https://bvmsports.com/2026/12/28/taylor-swift-misses-chiefs-win-over-49ers-amid-pregnancy-rumors/
-
-## Taylor Swift Reportedly Breaks Tradition at Chiefs Game After Travis Kelce's Win
-
-- first seen: 2026-12-28 08:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report suggests that Taylor Swift may have broken a tradition associated with the Kansas City Chiefs during a recent game where Travis Kelce achieved a victory. Details on what tradition was broken were not specified.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-seemingly-breaks-chiefs-074924369.html
