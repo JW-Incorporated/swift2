@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 71
+Stories: 72
+
+## Most-Googled Celebrity Wedding of 2026 Revealed
+
+- first seen: 2026-12-31 13:46 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A new report indicates that the most-searched celebrity wedding of 2026 does not involve Taylor Swift and Travis Kelce. Details about the wedding are featured in an exclusive piece by TODAY.com.
+- sources:
+  - [established] Today — https://www.today.com/popculture/most-googled-celebrity-wedding-2026-rcna617216
+
+## Travis Kelce Discusses First Christmas with Taylor Swift
+
+- first seen: 2026-12-31 13:46 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: Travis Kelce shares insights about spending his first married Christmas with Taylor Swift. The couple reflects on their holiday experience together.
+- sources:
+  - [unverified] WPRO — https://news.google.com/rss/articles/CBMirgFBVV95cUxOdmFpaHdSZmdBdUZvbGFoZUF0Z2FucXJ2WWpkQS1FbDRDUzFIMEpxcVk4cjlRUlE5T2gwRVE1SzdZNEV1LVJZZkxZaEZyM1BNYXhkSFJFVl9RWkw4WTFvZEM1R1czaHppQVdGTTdiT1NIME5IWVdaVm5kMjlWUzVrUldQMnJmYXJtQmZSQzBKSHdCeTN0VnU4X1N4elkwaFcybjIxdUN6UU1qU0o2Z0E?oc=5
 
 ## Exploring Taylor Swift's Style Evolution Over the Years
 
@@ -607,11 +623,3 @@ Stories: 71
 - summary: Taylor Swift was not in attendance at the first Kansas City Chiefs home game of the season, raising curiosity about her absence. The timing of her nonappearance has garnered attention, particularly in relation to her connection with NFL player Travis Kelce.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74798648/why-taylor-swift-skipped-chiefs-49ers-game/
-
-## Taylor Swift and Selena Gomez plan to raise their children together
-
-- first seen: 2026-12-28 12:56 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Selena Gomez are reportedly planning to involve their children in each other's lives. This development suggests a close friendship and shared parenting vision between the two stars.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/kids-involved-other-lives-taylor-123023124.html
