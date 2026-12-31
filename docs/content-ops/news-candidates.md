@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 79
 
 ## Taylor Swift and Travis Kelce Celebrate Key Moments of 2026
 
@@ -677,11 +677,3 @@ Stories: 80
 - summary: Travis Kelce was commended for a gesture directed at Taylor Swift during the Chiefs-49ers game. The incident has garnered wide attention from fans and media alike.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-gesture-49ers-game/
-
-## Taylor Swift Not Present at Chiefs Game Against 49ers
-
-- first seen: 2026-12-28 02:12 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Reports confirm that Taylor Swift was not spotted at Arrowhead Stadium during the Chiefs game against the 49ers. Speculation about her attendance has circulated, but official sources indicate she was absent.
-- sources:
-  - [unverified] Nacionale — https://www.nacionale.com/en/articles/is-taylor-swift-at-the-chiefs-game-today-49ers-arrowhead-december-27
