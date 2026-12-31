@@ -27,6 +27,14 @@ so far".
 
 Stories: 72
 
+## Taylor Swift's 'New Year's Day' Analysis and Kelce Milestone
+
+- first seen: 2026-12-31 23:36 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An analysis of the emotional impact of Taylor Swift's song 'New Year's Day' was featured, alongside a mention of Travis Kelce surpassing Jerry Rice's record. The piece highlights the connection between Swift's music and current sports achievements.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/general/videos/why-taylor-swifts-years-day-220003971.html
+
 ## Study Finds Taylor Swift's Beauty Scores 83.54% Ideal
 
 - first seen: 2026-12-31 22:38 UTC | category: business | importance: 5
@@ -618,11 +626,3 @@ Stories: 72
 - summary: SheKnows explores the trends and notable events surrounding celebrity weddings in the year 2023.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106158/celebrity-weddings-2026/
-
-## Fearless: The Taylor Swift Experience Show Announced
-
-- first seen: 2026-12-28 22:56 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Centenary Stage Company is set to present an event titled 'Fearless: The Taylor Swift Experience'. The announcement comes from NewJerseyStage.com, highlighting the event's focus on Taylor Swift's music and career.
-- sources:
-  - [unverified] NewJerseyStage.com — https://www.newjerseystage.com/articles3/2026/12/28/centenary-stage-company-presents-fearless-the-taylor-swift-experience
