@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 75
 
 ## Taylor Swift Shares Mysterious New Year's Message
 
@@ -87,7 +87,7 @@ Stories: 76
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 7
+- verification_status: corroborated | source_count: 9
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
@@ -96,8 +96,10 @@ Stories: 76
   - [established] People — https://people.com/taylor-swift-makes-surprise-appearance-on-dick-clarks-new-years-rockin-eve-12436346
   - [unverified] PinkNews — https://news.google.com/rss/articles/CBMilwFBVV95cUxOeTcwX1plRUM5bXoxSjVXQVFDMmNiRTNEQWp2OXZGYmFQQ3J1VlJkU0VWVnc1QWFaaWlZWmd1RzVDUTlMdEFvOWxzVl9ReF9UVUc5blVpYXExVUtkNmczNzh3U21NUG1jSlpublNYR2NVUHc5eHpPSkpvajR1amE0SXpHcWhEU0FNMGI2U0wweW5UaXZ5cmxj?oc=5
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
+  - [established] Today — https://www.today.com/popculture/taylor-swift-new-years-message-2027-rcna617341
   - [unverified] Us Weekly — https://www.usmagazine.com/entertainment/news/taylor-swift-shares-surprise-rockin-new-years-eve-message/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-dick-clarks-new-years-rockin-eve-seacrest-1236987136/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-breaks-cover-surprise-133146680.html
 
 ## Debut Album Leak Sparks Debate Among Fans
 
@@ -656,11 +658,3 @@ Stories: 76
 - summary: Taylor Swift's recent appearance at a Kansas City Chiefs game has led to new speculation following insider reports about possible pregnancy. Fans are abuzz with theories regarding her relationship status amidst these claims.
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swifts-unexpected-kansas-city-chiefs-game-day-move-fuels-fresh-speculation-after-insiders-pregnancy-claims-12527440
-
-## Celebrities Share Quotes in 2026 Match-Up Challenge
-
-- first seen: 2026-12-29 14:26 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A feature invites readers to match celebrities, including Amanda Seyfried and Jesse Eisenberg, to their quotes from 2026. The article highlights the quirky and relatable nature of celebrities through their unique sayings.
-- sources:
-  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/lifeandstyle/2026/dec/30/amanda-seyfried-jesse-eisenberg-match-celebrity-quotes-2026
