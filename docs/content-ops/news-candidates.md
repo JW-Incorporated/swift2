@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 77
+
+## Taylor Swift's Birthday Coat Features Luxe Design
+
+- first seen: 2027-01-01 10:01 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's birthday coat is priced at $2,450, showcasing a luxurious design. The article also highlights more affordable winter lookalikes starting at just $40 for those interested in similar styles.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-birthday-winter-coat-12390688
 
 ## Taylor Swift Shares Special Message with Fans for 2027
 
