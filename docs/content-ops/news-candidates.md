@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 78
 
 ## Taylor Swift's Career Connection to the Number 13 Explored
 
@@ -199,7 +199,7 @@ Stories: 80
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 12
+- verification_status: corroborated | source_count: 13
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-surprise-appearance-new-years-rockin-eve-2027-1236415901/
@@ -208,6 +208,7 @@ Stories: 80
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-surprise-new-years-eve-appearance-12436478
+  - [unverified] Page Six — https://pagesix.com/2027/01/01/celebrity-news/most-googled-celebrity-wedding-of-2026-revealed/
   - [established] People — https://people.com/taylor-swift-makes-surprise-appearance-on-dick-clarks-new-years-rockin-eve-12436346
   - [unverified] PinkNews — https://news.google.com/rss/articles/CBMilwFBVV95cUxOeTcwX1plRUM5bXoxSjVXQVFDMmNiRTNEQWp2OXZGYmFQQ3J1VlJkU0VWVnc1QWFaaWlZWmd1RzVDUTlMdEFvOWxzVl9ReF9UVUc5blVpYXExVUtkNmczNzh3U21NUG1jSlpublNYR2NVUHc5eHpPSkpvajR1amE0SXpHcWhEU0FNMGI2U0wweW5UaXZ5cmxj?oc=5
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
@@ -685,19 +686,3 @@ Stories: 80
 - summary: Taylor Swift has fallen from the top position in the celebrity calendar sales charts, as her ex-boyfriend, a music legend, takes the lead for 2027. The shift highlights changes in the celebrity market.
 - sources:
   - [unverified] The Sun — https://www.thesun.co.uk/tvandshowbiz/41543619/taylor-swift-toppled-popular-calendar/
-
-## Taylor Swift Explores Themes in 'New Year's Day'
-
-- first seen: 2026-12-29 20:16 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift reflects on the concepts surrounding what follows festivities in her song 'New Year's Day'. The meaning and themes of the track are analyzed.
-- sources:
-  - [unverified] Song Meanings at Songfacts — https://www.songfacts.com/articles/taylor-swift-questions-what-comes-after-the-party-on-new-years-day/
-
-## Top Entertainment Stories of 2026 Include Taylor Swift's Wedding
-
-- first seen: 2026-12-29 20:16 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: The year 2026 featured significant entertainment stories, including Taylor Swift's wedding, alongside the farewell to Stephen Colbert's 'Late Show'.
-- sources:
-  - [established] CNN — https://edition.cnn.com/2026/12/29/us/video/top-10-2026-entertainment
