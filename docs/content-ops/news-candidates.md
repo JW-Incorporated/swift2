@@ -27,6 +27,23 @@ so far".
 
 Stories: 78
 
+## Anne Hathaway discusses awards buzz and Taylor Swift as a director wish
+
+- first seen: 2027-01-01 21:16 UTC | category: business | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Anne Hathaway talks about the buzz surrounding 'The Odyssey' Awards and shares her insights on a potential 'Devil Wears Prada 3'. She also mentions adding Taylor Swift to her wish list of directors, highlighting her admiration for Swift's creative direction.
+- sources:
+  - [established] Variety — https://variety.com/2027/film/features/anne-hathaway-the-odyssey-devil-wears-prada-3-taylor-swift-1236987303/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-anne-hathaway-list-210046389.html
+
+## Anne Hathaway Discusses Possible Collaboration with Taylor Swift
+
+- first seen: 2027-01-01 21:16 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Anne Hathaway shared her thoughts on the possibility of collaborating with Taylor Swift, highlighting her admiration for the artist.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/anne-hathaway-said-potential-taylor-204929701.html
+
 ## Taylor Swift's Career Connection to the Number 13 Explored
 
 - first seen: 2027-01-01 19:16 UTC | category: music | importance: 5
@@ -670,19 +687,3 @@ Stories: 78
 - summary: A fan's claim regarding Taylor Swift has emerged, stirring discussions about its potential implications for the NFL. Details on the specific nature of the claim remain limited.
 - sources:
   - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106685/did-taylor-swift-secretly-attend-travis-kelces-home-game/
-
-## Ranking Taylor Swift's Football Fashion from Worst to Best
-
-- first seen: 2026-12-29 21:11 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A new Business Insider article ranks Taylor Swift's football fashion choices, showcasing a range from vintage Chiefs gear to high-end ensembles costing up to $60,000.
-- sources:
-  - [unverified] Business Insider — https://www.businessinsider.com/taylor-swift-chiefs-games-outfits-ranked-2026-12
-
-## Taylor Swift Drops from Top of Celebrity Calendar Sales for 2027
-
-- first seen: 2026-12-29 21:11 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has fallen from the top position in the celebrity calendar sales charts, as her ex-boyfriend, a music legend, takes the lead for 2027. The shift highlights changes in the celebrity market.
-- sources:
-  - [unverified] The Sun — https://www.thesun.co.uk/tvandshowbiz/41543619/taylor-swift-toppled-popular-calendar/
