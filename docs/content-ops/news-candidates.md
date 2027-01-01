@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 77
+
+## Highlights from New Year's Rockin' Eve 2027
+
+- first seen: 2027-01-01 15:51 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The event featured performances and notable announcements, including news related to Alicia Keys and Lainey Wilson. However, details specifically about Taylor Swift were not mentioned in this coverage.
+- sources:
+  - [unverified] Nacionale — https://www.nacionale.com/en/articles/what-happened-on-new-years-rockin-eve-2027-moments-you-missed-taylor-swift-hilary-duff
+
+## Taylor Swift Surprises Fans at New Year's Rockin' Eve Amid Rumors
+
+- first seen: 2027-01-01 15:51 UTC | category: sighting | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprising appearance at 'New Year's Rockin' Eve', generating buzz amid ongoing pregnancy rumors. The event drew significant attention due to her unexpected presence.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2027/01/01/taylor-swift-new-years-eve-appearance-amid-pregnancy-rumors/
 
 ## Taylor Swift Shares Mysterious New Year's Message
 
