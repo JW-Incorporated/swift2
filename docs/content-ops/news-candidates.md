@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 73
+Stories: 72
 
 ## Nikki Glaser Hesitant to Roast Taylor Swift at Golden Globes
 
@@ -624,13 +624,3 @@ Stories: 73
 - summary: Taylor Swift's marriage is noted as a significant event in the music landscape of 2026, alongside Ed Sheeran facing backlash. This overview captures key moments in the music industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-marries-ed-sheeran-074820020.html
-
-## Travis Kelce and Nick Bosa's Exchange Sparks Taylor Swift Speculation
-
-- first seen: 2026-12-29 01:46 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 3
-- summary: Travis Kelce's recent heated exchange with Nick Bosa has fueled new speculation regarding Taylor Swift's involvement. The situation has gained attention, connecting the athletes to the pop star's fans.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-nick-bosa-taylor-swift/
-  - [established] People — https://people.com/al-roker-jokingly-reveals-his-wedding-gift-to-taylor-swift-and-travis-kelce-12427108
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-clash-nick-bosa-132956243.html
