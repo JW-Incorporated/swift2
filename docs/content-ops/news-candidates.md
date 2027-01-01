@@ -38,10 +38,11 @@ Stories: 76
 ## Taylor Swift's New Year's Eve Surprise Sparks Music Speculation
 
 - first seen: 2027-01-01 11:01 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: On New Year's Eve, Taylor Swift surprised fans with a mysterious word that has led to speculation about upcoming music. The hint has generated excitement among her fanbase regarding new releases.
 - sources:
   - [unverified] JubileeCast — https://news.google.com/rss/articles/CBMi7wFBVV95cUxORUdRM084UmMtTHBmQkZUT2VpOU1wb0xfVWdpMVQzbk9oeFk3MlVYeXNfZUFfekNKeGs0YkltNndvY1pEX19kdTRvNjNWUHVkRzFvdkNQZUoxMGo2cHNKYVpUMHE0cXBCQ1FqTW1fck96ZW92c1J6MHkyQXZuWjJiMnMyU1R6RXRiOTY1RHpGci1QNTBmWnUxWjNWWHFwQ25ybVZISkE3M1FyYzlvblBsY0pIV0lScU5pcEFncEVMRHlycXQ3TUo4b0phWnRKZU9WOE5mY1FaSi0yZEFXUThNTHhETFRaUmF1bzFwOGdKNA?oc=5
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-delivers-surprise-video-111125457.html
 
 ## Taylor Swift's Birthday Coat Features Luxe Design
 
