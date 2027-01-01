@@ -27,22 +27,30 @@ so far".
 
 Stories: 78
 
+## Taylor Swift Appears Publicly Amid Pregnancy Speculations
+
+- first seen: 2027-01-01 22:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted making a surprise appearance, coinciding with ongoing rumors about her possible pregnancy. No confirmation or details were provided about the rumors during the sighting.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-surprise-appearance-220123304.html
+
+## Anne Hathaway Discusses Possible Collaboration with Taylor Swift
+
+- first seen: 2027-01-01 21:16 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Anne Hathaway shared her thoughts on the possibility of collaborating with Taylor Swift, highlighting her admiration for the artist.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/anne-hathaway-taylor-swift-potential-collaboration-1236415929/
+
 ## Anne Hathaway discusses awards buzz and Taylor Swift as a director wish
 
 - first seen: 2027-01-01 21:16 UTC | category: business | importance: 5
 - verification_status: corroborated | source_count: 2
 - summary: Anne Hathaway talks about the buzz surrounding 'The Odyssey' Awards and shares her insights on a potential 'Devil Wears Prada 3'. She also mentions adding Taylor Swift to her wish list of directors, highlighting her admiration for Swift's creative direction.
 - sources:
+  - [established] People — https://people.com/taylor-swift-anne-hathaway-collaborator-so-down-12437925
   - [established] Variety — https://variety.com/2027/film/features/anne-hathaway-the-odyssey-devil-wears-prada-3-taylor-swift-1236987303/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-anne-hathaway-list-210046389.html
-
-## Anne Hathaway Discusses Possible Collaboration with Taylor Swift
-
-- first seen: 2027-01-01 21:16 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Anne Hathaway shared her thoughts on the possibility of collaborating with Taylor Swift, highlighting her admiration for the artist.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/anne-hathaway-said-potential-taylor-204929701.html
 
 ## Taylor Swift's Career Connection to the Number 13 Explored
 
@@ -679,11 +687,3 @@ Stories: 78
 - summary: In a recent article, Taylor Swift expresses her preference for receiving gossip in traditional ways rather than through social media. This insight highlights her views on modern communication methods.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-gets-her-gossip-the-same-way-people-did-before-social-media-and-she-loves-it
-
-## Fan Claim Raises Questions About NFL Impact
-
-- first seen: 2026-12-29 22:11 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A fan's claim regarding Taylor Swift has emerged, stirring discussions about its potential implications for the NFL. Details on the specific nature of the claim remain limited.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106685/did-taylor-swift-secretly-attend-travis-kelces-home-game/
