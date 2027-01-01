@@ -27,6 +27,22 @@ so far".
 
 Stories: 76
 
+## Taylor Swift Shares Mysterious New Year's Message
+
+- first seen: 2027-01-01 13:56 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has caught the attention of her fans with a cryptic message related to the New Year, sparking curiosity among her followers. The details of the message remain unclear, leaving fans eager for more information.
+- sources:
+  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/taylor-swift-intrigued-fans-with-a-mysterious-new-years-message
+
+## Taylor Swift Surprises with Message on 'New Year's Rockin' Eve'
+
+- first seen: 2027-01-01 13:56 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: During 'New Year's Rockin' Eve', Taylor Swift delivered a surprise sequined message, stating she would be ringing in 2027 'from the couch' like others. This unexpected appearance added an exciting element to the event.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-crashes-new-years-rockin-eve-with-a-surprise-sequined-message-saying-she-was-ringing-in-2027-from-the-couch-like-everyone-else
+
 ## Taylor Swift Appears Surprise on New Year’s Eve TV Special
 
 - first seen: 2027-01-01 11:57 UTC | category: sighting | importance: 5
@@ -71,11 +87,12 @@ Stories: 76
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 6
+- verification_status: corroborated | source_count: 7
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-surprise-new-years-eve-appearance-12436478
   - [established] People — https://people.com/taylor-swift-makes-surprise-appearance-on-dick-clarks-new-years-rockin-eve-12436346
   - [unverified] PinkNews — https://news.google.com/rss/articles/CBMilwFBVV95cUxOeTcwX1plRUM5bXoxSjVXQVFDMmNiRTNEQWp2OXZGYmFQQ3J1VlJkU0VWVnc1QWFaaWlZWmd1RzVDUTlMdEFvOWxzVl9ReF9UVUc5blVpYXExVUtkNmczNzh3U21NUG1jSlpublNYR2NVUHc5eHpPSkpvajR1amE0SXpHcWhEU0FNMGI2U0wweW5UaXZ5cmxj?oc=5
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
@@ -647,19 +664,3 @@ Stories: 76
 - summary: A feature invites readers to match celebrities, including Amanda Seyfried and Jesse Eisenberg, to their quotes from 2026. The article highlights the quirky and relatable nature of celebrities through their unique sayings.
 - sources:
   - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/lifeandstyle/2026/dec/30/amanda-seyfried-jesse-eisenberg-match-celebrity-quotes-2026
-
-## Ariana Grande's 'Petal' Prevents Taylor Swift from Extending Airplay Record
-
-- first seen: 2026-12-29 13:28 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's attempt to extend her record of 16 songs on the Pop Airplay chart was thwarted by Ariana Grande's track 'Petal'. This latest development highlights the competitive landscape of pop music charts.
-- sources:
-  - [unverified] International Business Times UK — https://www.ibtimes.co.uk/taylor-swift-blocked-extending-her-16-song-pop-airplay-record-ariana-grandes-hit-petal-1841556
-
-## Taylor Swift Breaks Chiefs Tradition Amid Rumors
-
-- first seen: 2026-12-29 13:28 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has ended a season-long tradition with the Kansas City Chiefs, sparking speculation regarding her personal life. The change comes amid discussions around a potential pregnancy confirmation.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-skips-home-game-pregnancy-confirmation/
