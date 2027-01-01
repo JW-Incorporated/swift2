@@ -25,14 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 75
+Stories: 76
+
+## Taylor Swift Shares Special Message with Fans for 2027
+
+- first seen: 2027-01-01 09:06 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift, celebrating a successful year and her recent marriage, has shared a special message for her fans in anticipation of 2027. The announcement was made via Facebook.
+- sources:
+  - [unverified] Facebook — https://www.facebook.com/deadline/photos/after-a-big-year-for-taylor-swift-the-newlywed-graced-fans-with-a-special-messag/1541011077899227/
+
+## Bold Predictions for 2027 Include Taylor Swift's Involvement
+
+- first seen: 2027-01-01 09:06 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A recent article from Guardian US outlines bold predictions for the sports year of 2027, mentioning Taylor Swift's potential involvement in the sports industry. The predictions are made with a light-hearted approach, highlighting surprises in American sports over the coming years.
+- sources:
+  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/sport/2027/jan/01/bold-sports-predictions-2027
 
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
+  - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
   - [unverified] Us Weekly — https://www.usmagazine.com/entertainment/news/taylor-swift-shares-surprise-rockin-new-years-eve-message/
@@ -643,11 +660,3 @@ Stories: 75
 - summary: A photo has led fans to believe that Taylor Swift attended the recent Chiefs-49ers game. The speculation has generated buzz among her followers on social media.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/fans-convinced-taylor-swift-attended-49ers-game-after-photo-emerges/
-
-## Taylor Swift's Marriage Highlights Music Events of 2026
-
-- first seen: 2026-12-29 08:31 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's marriage is noted as a significant event in the music landscape of 2026, alongside Ed Sheeran facing backlash. This overview captures key moments in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-marries-ed-sheeran-074820020.html
