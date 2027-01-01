@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## Nikki Glaser Hesitant to Roast Taylor Swift at Golden Globes
+
+- first seen: 2027-01-01 00:36 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Nikki Glaser expresses caution about roasting Taylor Swift during her Golden Globes appearance, recalling Swift's prompt response to her previous apology.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/nikki-glaser-wary-roasting-taylor-001533464.html
+
+## Exploring Future Pop-Culture Trends for 2027
+
+- first seen: 2027-01-01 00:36 UTC | category: music | importance: 4
+- verification_status: rumor | source_count: 1
+- summary: An article speculates on the potential trends in pop culture for the year 2027, including music. It encourages readers to consider what shifts might occur in the entertainment landscape.
+- sources:
+  - [unverified] SMH.com.au — https://www.smh.com.au/culture/celebrity/what-pop-culture-high-jinks-will-2027-bring-let-s-check-the-crystal-ball-20270101-p61lrm.html
 
 ## Taylor Swift's 'New Year's Day' Analysis and Kelce Milestone
 
@@ -618,11 +634,3 @@ Stories: 72
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-nick-bosa-taylor-swift/
   - [established] People — https://people.com/al-roker-jokingly-reveals-his-wedding-gift-to-taylor-swift-and-travis-kelce-12427108
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-clash-nick-bosa-132956243.html
-
-## Examining Celebrity Weddings in 2023
-
-- first seen: 2026-12-28 23:52 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: SheKnows explores the trends and notable events surrounding celebrity weddings in the year 2023.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106158/celebrity-weddings-2026/
