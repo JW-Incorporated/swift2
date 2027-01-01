@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 72
+Stories: 73
+
+## Taylor Swift Wishes Fans Well in New Year’s Rockin’ Eve Surprise Message
+
+- first seen: 2027-01-01 04:44 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift made a surprise video appearance during Dick Clark’s New Year’s Rockin’ Eve, wishing fans 'high hopes and good vibes' as they welcomed 2027. This marks another engaging moment in her successful year.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/taylor-swift-surprises-new-years-rockin-eve-audience-video-1237261113/
 
 ## Nikki Glaser Hesitant to Roast Taylor Swift at Golden Globes
 
