@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 76
+Stories: 79
+
+## Taylor Swift Discusses New Year’s Eve 2027 and Hopeful Message
+
+- first seen: 2027-01-01 17:18 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift shared insights on her New Year’s Eve 2027 celebrations and conveyed a hopeful message in an interview with ELLE.
+- sources:
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74826823/how-taylor-swift-spent-new-years-2027/
+
+## Taylor Swift Shares Surprise New Year's Eve Message
+
+- first seen: 2027-01-01 17:18 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift delivered a surprise message for New Year's Eve, as reported by American Top 40. Details of her message were discussed in the article.
+- sources:
+  - [unverified] American Top 40 — https://www.americantop40.com/content/2027-01-01-taylor-swift-crashes-new-years-rockin-eve-with-a-surprise-message/
+
+## Taylor Swift Sends Positive Messages for 2027 in TV Appearance
+
+- first seen: 2027-01-01 17:18 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a surprise television appearance, Taylor Swift shared her well wishes for 'good vibes' heading into 2027, captivating viewers with her message.
+- sources:
+  - [unverified] azcentral.com and The Arizona Republic — http://www.azcentral.com/story/entertainment/music/2027/01/01/watch-taylor-swift-surprise-new-years-eve-appearance-abc/93446946007/
 
 ## Taylor Swift Makes Surprise TV Appearance, Shares Positive Wishes for 2027
 
