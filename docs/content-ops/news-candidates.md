@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 76
+
+## Taylor Swift Makes Surprise TV Appearance, Shares Positive Wishes for 2027
+
+- first seen: 2027-01-01 16:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a surprise TV appearance, Taylor Swift expressed her hopes for 'good vibes' in 2027. The segment highlights her optimistic outlook for the future.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-wishes-good-vibes-161348010.html
 
 ## Highlights from New Year's Rockin' Eve 2027
 
@@ -103,9 +111,11 @@ Stories: 77
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 9
+- verification_status: corroborated | source_count: 11
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-surprise-appearance-new-years-rockin-eve-2027-1236415901/
+  - [established] Entertainment Weekly — https://ew.com/taylor-swift-surprises-fans-new-years-eve-message-12436609
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-surprise-new-years-eve-appearance-12436478
@@ -658,19 +668,3 @@ Stories: 77
 - summary: Taylor Swift is in the spotlight as personal news surfaces alongside speculation regarding Kansas City Chiefs player Travis Kelce's potential retirement. The situation has garnered attention in the media.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-pregnancy-rumors-travis-kelce-retirement/
-
-## Taylor Swift's Impact on Kansas City's Economy Highlighted
-
-- first seen: 2026-12-29 16:26 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: A report from ABC News discusses how Taylor Swift is contributing to the local economy in Kansas City. Her presence is expected to stimulate various sectors of business in the area.
-- sources:
-  - [established] ABC News — https://abcnews.com/video/139232674/
-
-## Taylor Swift's Game-Day Move Sparks Speculation Amid Pregnancy Claims
-
-- first seen: 2026-12-29 16:26 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance at a Kansas City Chiefs game has led to new speculation following insider reports about possible pregnancy. Fans are abuzz with theories regarding her relationship status amidst these claims.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swifts-unexpected-kansas-city-chiefs-game-day-move-fuels-fresh-speculation-after-insiders-pregnancy-claims-12527440
