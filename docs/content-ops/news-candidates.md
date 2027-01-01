@@ -25,7 +25,47 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 79
+Stories: 80
+
+## Taylor Swift's Career Connection to the Number 13 Explored
+
+- first seen: 2027-01-01 19:16 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from Yahoo delves into Taylor Swift's intriguing link to the number 13, highlighting its significance throughout her career.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/discover-taylor-swifts-fascinating-connection-145600561.html
+
+## Taylor Swift's 2027 Message Sparks Pregnancy Speculations
+
+- first seen: 2027-01-01 19:16 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent message from Taylor Swift regarding the year 2027 has led to increased speculation about the possibility of her pregnancy. The discussion was highlighted by MARCA, focusing on the implications of her message.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2027/01/01/taylor-swift-s-sweet-message-for-2027-may-have-dropped-another-hint-that-her-pregnancy-could-be-real.html
+
+## Taylor Swift Appears on TV, Wishing Good Vibes for 2027
+
+- first seen: 2027-01-01 19:16 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a surprise television appearance, Taylor Swift sent positive wishes for the year 2027. The unexpected moment has captured attention among fans and media alike.
+- sources:
+  - [unverified] Central Oregon Daily — https://www.centraloregondaily.com/news/entertainment/taylor-swift-wishes-good-vibes-for-2027-in-surprise-tv-appearance/article_49853baa-48ff-5ea5-8a0d-4e7584cfea79.html
+
+## Travis Kelce Discusses First Christmas with Taylor Swift as Newlyweds
+
+- first seen: 2027-01-01 19:16 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce shares insights on how he and Taylor Swift celebrated their first Christmas together as a married couple in a recent interview with Harper's BAZAAR.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74827041/travis-kelce-taylor-swift-first-christmas-newlyweds/
+
+## Anne Hathaway Open to Collaborating with Taylor Swift on Film
+
+- first seen: 2027-01-01 19:16 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Anne Hathaway has expressed eagerness to collaborate with Taylor Swift, who announced her intention to direct her first feature film back in 2022. This potential partnership signals interest in crossover projects between established actresses and pop stars.
+- sources:
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/anne-hathaway-taylor-swift-collaboration-interview-1235687381/
 
 ## Taylor Swift's Hit Songs Inspired by Paul McCartney
 
@@ -159,10 +199,11 @@ Stories: 79
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 11
+- verification_status: corroborated | source_count: 12
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-surprise-appearance-new-years-rockin-eve-2027-1236415901/
+  - [unverified] E! News — https://www.eonline.com/news/1439203/taylor-swift-reveals-new-years-plans-in-surprise-rockin-eve-appearance
   - [established] Entertainment Weekly — https://ew.com/taylor-swift-surprises-fans-new-years-eve-message-12436609
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
@@ -660,35 +701,3 @@ Stories: 79
 - summary: The year 2026 featured significant entertainment stories, including Taylor Swift's wedding, alongside the farewell to Stephen Colbert's 'Late Show'.
 - sources:
   - [established] CNN — https://edition.cnn.com/2026/12/29/us/video/top-10-2026-entertainment
-
-## Taylor Swift Possibly Spotted at Chiefs Game Against 49ers
-
-- first seen: 2026-12-29 19:16 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A TikTok video suggests that Taylor Swift may have attended the Kansas City Chiefs' game against the San Francisco 49ers. The speculation has gone viral among fans.
-- sources:
-  - [unverified] ClutchPoints — https://clutchpoints.com/nfl/kansas-city-chiefs/chiefs-news-maybe-taylor-swift-made-it-to-win-vs-49ers-swiftie-tiktok
-
-## Ronnie Dunn Praises Young Taylor Swift Without Giving Advice
-
-- first seen: 2026-12-29 18:21 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Ronnie Dunn expressed his admiration for young Taylor Swift, stating that her work was already commendable and he had no advice to offer. His comments highlight the positive recognition Swift received early in her career.
-- sources:
-  - [unverified] Whiskey Riff — https://www.whiskeyriff.com/2026/12/29/ronnie-dunn-had-zero-advice-for-a-young-taylor-swift-what-youre-doing-is-great/
-
-## Travis Kelce's Gesture Towards Nick Bosa Sparks Speculation
-
-- first seen: 2026-12-29 18:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce's alleged middle finger gesture directed at Nick Bosa has raised questions regarding comments related to Taylor Swift. The incident has attracted attention in the media, highlighting the intersection of sports and celebrity culture.
-- sources:
-  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234977941/travis-kelce-nick-bosa-taylor-swift/
-
-## Taylor Swift's Marriage Boosts Kansas City Economy
-
-- first seen: 2026-12-29 18:21 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The marriage of Taylor Swift is reported to have positively impacted Kansas City's local businesses, contributing to an economic boost. This development highlights the intersection of celebrity influence and local commerce.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/broadwayworld-417742930/5097448160646-taylor-swift-s-marriage-fuels-kansas-city-business-boom
