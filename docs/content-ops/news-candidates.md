@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 76
+
+## Taylor Swift Appears Surprise on New Year’s Eve TV Special
+
+- first seen: 2027-01-01 11:57 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance on a New Year’s Eve television special, raising questions about the absence of Travis Kelce. The performance has garnered attention from fans and media alike.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-new-years/
 
 ## Taylor Swift's New Year's Eve Surprise Sparks Music Speculation
 
@@ -62,11 +70,12 @@ Stories: 78
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [unverified] Extra — https://extratv.com/2027/01/01/taylor-swift-surprises-on-dick-clark/
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
+  - [established] People — https://people.com/taylor-swift-makes-surprise-appearance-on-dick-clarks-new-years-rockin-eve-12436346
   - [unverified] PinkNews — https://news.google.com/rss/articles/CBMilwFBVV95cUxOeTcwX1plRUM5bXoxSjVXQVFDMmNiRTNEQWp2OXZGYmFQQ3J1VlJkU0VWVnc1QWFaaWlZWmd1RzVDUTlMdEFvOWxzVl9ReF9UVUc5blVpYXExVUtkNmczNzh3U21NUG1jSlpublNYR2NVUHc5eHpPSkpvajR1amE0SXpHcWhEU0FNMGI2U0wweW5UaXZ5cmxj?oc=5
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
   - [unverified] Us Weekly — https://www.usmagazine.com/entertainment/news/taylor-swift-shares-surprise-rockin-new-years-eve-message/
@@ -653,27 +662,3 @@ Stories: 78
 - summary: Taylor Swift has ended a season-long tradition with the Kansas City Chiefs, sparking speculation regarding her personal life. The change comes amid discussions around a potential pregnancy confirmation.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-skips-home-game-pregnancy-confirmation/
-
-## Taylor Swift's 2012 $4 Million Pledge Supports Nashville Education Center
-
-- first seen: 2026-12-29 11:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's pledge of $4 million in 2012 for a Nashville education center continues to benefit local children and artists with disabilities, showcasing their work 14 years later.
-- sources:
-  - [unverified] Grazia — https://graziamagazine.com/us/articles/in-2012-taylor-swift-pledged-4-million-for-a-nashville-education-center-14-years-later-its-showcasing-work-by-local-kids-and-artists-with-disabilities/
-
-## Taylor Swift's Beverly Hills estate sells for $6.9 million
-
-- first seen: 2026-12-29 11:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's former estate, where she wrote her album '1989', has been sold for $6.9 million.
-- sources:
-  - [unverified] MarketWatch — https://www.marketwatch.com/story/taylor-swifts-former-beverly-hills-estate-where-she-wrote-1989-sells-for-6-9-million-6523fbca
-
-## Fans Think Taylor Swift Was at Chiefs-49ers Game After Photo Surfaces
-
-- first seen: 2026-12-29 11:31 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A photo has led fans to believe that Taylor Swift attended the recent Chiefs-49ers game. The speculation has generated buzz among her followers on social media.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/fans-convinced-taylor-swift-attended-49ers-game-after-photo-emerges/
