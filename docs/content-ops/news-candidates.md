@@ -27,6 +27,30 @@ so far".
 
 Stories: 79
 
+## Taylor Swift's Hit Songs Inspired by Paul McCartney
+
+- first seen: 2027-01-01 18:16 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: An article discusses how Taylor Swift consistently performs her hit songs live, attributing part of this practice to the influence of Paul McCartney. The piece highlights the benefits of giving fans what they love during concerts.
+- sources:
+  - [unverified] Cinemablend — https://news.google.com/rss/articles/CBMimgFBVV95cUxOZWMzQmNuX1hsbXpqNUJGV0xuWjByYjNUT095QW1oNlFCUzYwam1RaTc0ZWVnYmp3dE02WjZTczA3bGJxcUo4MG5KYU5yRk5CcmhBb0ZuVm5sU0RDTy04M3paRVQwT3hTc3BuYlBzd2FYOEs2RDVSTE5JU0NkdDdpMEliM0lxVlNTX2N5U2dUZVFwYTRjZWwwWDBB?oc=5
+
+## Taylor Swift Appears on New Year's Eve TV Special
+
+- first seen: 2027-01-01 18:16 UTC | category: sighting | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift made a surprise appearance on a New Year's Eve television special without her husband, Travis Kelce. This unexpected moment captured the attention of fans and media alike.
+- sources:
+  - [unverified] Sports Illustrated — https://news.google.com/rss/articles/CBMiugFBVV95cUxNZzREQThLRmd5RkEtcTZfZFd6WlRxZDNMdDB6cVhwREotNEhON2ZkdHE0U19QYzZtaVNoX2hsbWE5YndyVjlkZ3djSHNZQ0p1ZE9qZDkyQkhzQVQ1WUljLUhacmJNaWRwaWMwWVprY0tQOTZZbk5YNTZfaWlmSzY2Rkt1RWJNVmNQYUp0RDFTdHhTT1FjVUh5ekJZTDA3TGM0aVEzVkdyQ2k2a21GU2l1OXY3aWdjMTg3Qnc?oc=5
+
+## Taylor Swift Shares Positive Wishes for 2027 in Surprise TV Appearance
+
+- first seen: 2027-01-01 18:16 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: In a recent surprise appearance on television, Taylor Swift expressed her hopes for 'good vibes' in the year 2027. Her positive message was well-received by fans and viewers.
+- sources:
+  - [unverified] USA Today — https://news.google.com/rss/articles/CBMiywFBVV95cUxPQTNkY1ZGNTV5eC1xRDdyeGc0MHFUM05ING9IRkZKdkp4N3pVUldpd0JVUXAtc2xlTF9rRy1nRHVJNXR4a0RwZWxRUUdOMnFWV1hFWlBzTVdkZ2dKYUd4NlRsTkk5RDZpWFJ4cEFPM3I4M0ZYNXRJU2NubEVYaDBXeTRHSUVsazV3M0pvaFNlUzJtY253UkhUVEZMVjV2YThibTdxN1F5dVdLaGUzX09EQl85NGZjTVBqMTk1UF9BUnZOeWNfX2VXb0FOYw?oc=5
+
 ## Taylor Swift Discusses New Year’s Eve 2027 and Hopeful Message
 
 - first seen: 2027-01-01 17:18 UTC | category: business | importance: 6
@@ -668,27 +692,3 @@ Stories: 79
 - summary: The marriage of Taylor Swift is reported to have positively impacted Kansas City's local businesses, contributing to an economic boost. This development highlights the intersection of celebrity influence and local commerce.
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/broadwayworld-417742930/5097448160646-taylor-swift-s-marriage-fuels-kansas-city-business-boom
-
-## Oscar Buzz May Benefit Grammy Contenders Like Taylor Swift
-
-- first seen: 2026-12-29 17:21 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article explores the potential impact of Oscar buzz on Grammy hopefuls such as Taylor Swift and Charli XCX, discussing how crossover recognition might enhance their chances.
-- sources:
-  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/oscar-best-original-song-grammy-visual-media-overlap-campaigns-analysis-odds/
-
-## Fan Suggests Taylor Swift Attended Chiefs vs 49ers Game
-
-- first seen: 2026-12-29 17:21 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A Taylor Swift fan has provided a significant hint indicating that the pop star may have attended the recent NFL game between the Chiefs and the 49ers. Details remain unconfirmed as speculation circulates.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fan-drops-major-165217642.html
-
-## Taylor Swift's Personal News Comes Amid Kelce Retirement Rumors
-
-- first seen: 2026-12-29 17:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is in the spotlight as personal news surfaces alongside speculation regarding Kansas City Chiefs player Travis Kelce's potential retirement. The situation has garnered attention in the media.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-pregnancy-rumors-travis-kelce-retirement/
