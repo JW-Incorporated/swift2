@@ -30,11 +30,12 @@ Stories: 75
 ## Taylor Swift Makes Surprise Appearance on New Year's Eve Telecast
 
 - first seen: 2027-01-01 05:42 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: During the 'New Year’s Rockin’ Eve' broadcast, Taylor Swift made a brief and unexpected appearance to celebrate the arrival of the New Year. Her message added a special moment to the festivities of the event.
 - sources:
   - [unverified] IMDb — https://www.imdb.com/es/news/ni66173571/?ref_=nwc_art_perm
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/taylor-swift-surprise-message-new-years-rockin-eve-1235685995/
+  - [unverified] Us Weekly — https://www.usmagazine.com/entertainment/news/taylor-swift-shares-surprise-rockin-new-years-eve-message/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-dick-clarks-new-years-rockin-eve-seacrest-1236987136/
 
 ## Debut Album Leak Sparks Debate Among Fans
@@ -100,7 +101,7 @@ Stories: 75
 - verification_status: rumor | source_count: 1
 - summary: A new report suggests that Taylor Swift is on track to achieve a significant career milestone, coinciding with ongoing media attention surrounding her relationship with Travis Kelce.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-predicted-earn-major-204344843.html
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-predicted-to-earn-major-career-achievement-amid-travis-kelce-uncertainty/
 
 ## Study Declares Taylor Swift Mathematically Ideal in Beauty
 
