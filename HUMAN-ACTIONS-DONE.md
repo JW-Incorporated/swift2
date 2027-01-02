@@ -3,6 +3,8 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #201 · 2027-01-02 · skip · #7746 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7746 -->
+- #202 · 2027-01-02 · skip · #7899 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7899 -->
 - #200 · 2026-12-31 · skip · #7751 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7751 -->
 - #199 · 2026-12-22 · done · Make a YouTube channel on Marjorie's Google account — "auto-closed: variable-equals YOUTUBE_ENABLED true passed 2026-12-22" · by auto-close
 - #193 · 2026-12-21 · done · Add a card in Zernio, then pick the new YouTube channel — "auto-closed: variable-equals YOUTUBE_ENABLED true passed 2026-12-21" · by auto-close
