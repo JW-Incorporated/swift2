@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-24 — A supporter page is built and switched off; turning it on is the owner's decision
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-24, "find a way to do something that might make us money in the future"; reversible, see below; spec `docs/specs/2026-12-24-supporter.md`).** The website gets a page, `/supporters`, where a fan can leave a tip through a payment service's own page. It answers 404, with no title, description or address of its own, until the server variable `SUPPORTER_ENABLED` is exactly `true` and `SUPPORTER_URL` is an https address on a known payment host (Ko-fi, Buy Me a Coffee or a Stripe payment link). Both are unset. Nothing is charged, stored or sent by this change.
+
+- **Turning it on is the owner's decision.** Taking money is a product-direction call, and legal review is required before go-live (the 2026-07-08 rule: nothing monetized ships without it). The variables are Vercel's. An agent sets them only on the owner's explicit instruction, never via `scripts/ops/set-switch.mjs`.
+- **When is the owner's call too.** Nothing in the repo turns it on at a date or at a traffic level.
+- **The page makes one promise: everything that is free today stays free.** A tip buys nothing extra. Whatever is offered later may only add; it may not take a free thing away.
+- **A tip, never a donation.** The page says it is not a charity, that no money reaches Taylor Swift or her team, and asks for tips from adults only.
+- **Website only.** Nothing in `packages/ui`, so nothing in the apps.
+
+**Alternatives considered:** a tip link live now (the owner has not decided to take money, and the legal review has not happened); a payment flow of our own (secrets, webhooks and refunds before there is a decision to charge); anything paid that locks content (the vault stays free).
+
+**Reversing it:** delete `app/supporters`, `components/supporter`, `lib/longlive/supporter.ts` and the one line in `DailyGamePage.tsx`. Nothing else reads them and no data exists.
+
+---
+
 ## 2026-12-23 — A daily game at /daily: Long Story Short
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; a product addition, so recorded before the code; reversible, see below).** The website gets a daily game at `/daily`. Five moments from the vault are shown out of order; the player puts them in order, earliest first, in four tries, and can share a grid of squares that gives nothing away. Spec: `docs/specs/2026-12-23-daily-game.md`.

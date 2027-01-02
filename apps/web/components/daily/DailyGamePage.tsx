@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { vaultStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
 import { SiteHeader, SkipLink, eyebrow, textLink } from '@/components/findable/shared';
+import { SupporterInvite } from '@/components/supporter/SupporterPage';
 import { DAILY_GAME_NAME, DAILY_MAX_TRIES } from '@/lib/longlive/daily-game';
 import type { SealedDay } from '@/lib/longlive/daily-game-state';
 import { BLANK_SPACES_PATH } from '@/lib/longlive/findable-paths';
@@ -97,6 +98,7 @@ export function DailyGamePage({ days }: { days: SealedDay[] }) {
               </Link>
               .
             </p>
+            <SupporterInvite />
           </section>
         </div>
       </main>
