@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 82
+
+## Taylor Swift Discusses New Year Aspirations in Surprise TV Appearance
+
+- first seen: 2027-01-02 04:04 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a surprise television appearance, Taylor Swift expressed her 'high hopes' for the New Year. The moment was unexpected for viewers and showcased her optimistic outlook.
+- sources:
+  - [unverified] dukagjini.com — https://www.dukagjini.com/en/2027/1/taylor-swift-shares-hopes-surprise-appearance/
+
+## Travis Kelce Seen Publicly After New Year’s with Taylor Swift
+
+- first seen: 2027-01-02 04:04 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce made a public appearance following New Year’s celebrations with Taylor Swift, attracting significant attention.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-first-appearance-after-new-years-taylor-swift-turns-heads/
 
 ## Taylor Swift's Future Projects May Include Collaborations with Kelce and Hathaway
 
@@ -703,11 +719,3 @@ Stories: 81
 - sources:
   - [unverified] Men's Journal — https://www.mensjournal.com/sports/travis-kelce-receives-awesome-christmas-gift-from-taylor-swifts-father
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dropped-hint-she-032548426.html
-
-## Fans React to Jason Kelce's Wife Seeking Escape with Travis Kelce and Taylor Swift
-
-- first seen: 2026-12-30 03:44 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans have shared their reactions as Jason Kelce's wife looks to spend time with Travis Kelce and Taylor Swift while discussing her husband's new hobby. The situation has drawn a variety of relatable responses from the public.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/family-relationships/articles/relatable-m-kylie-fans-react-022923977.html
