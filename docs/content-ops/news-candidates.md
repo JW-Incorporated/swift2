@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 81
+
+## Taylor Swift's Future Projects May Include Collaborations with Kelce and Hathaway
+
+- first seen: 2027-01-02 03:00 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's potential career moves could include collaborations with Travis Kelce and Anne Hathaway, as reported. The specifics of these projects remain unclear at this time.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-next-career-move-012036249.html
 
 ## Taylor Swift Surprises Fans with Unannounced Appearance
 
