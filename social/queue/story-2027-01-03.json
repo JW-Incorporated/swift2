@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2027-01-03",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2027-01-03T08:00:00.000Z",
+  "expiresAt": "2027-01-04T00:00:00.000Z",
+  "body": "This or that. One live tonight: You Belong with Me or 22? Fearless or Red. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2027-01-03.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Fearless era. It reads: This or that. One live tonight: You Belong with Me or 22? Fearless or Red. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "fearless",
+      "otherEraId": "red",
+      "title": "One live tonight: You Belong with Me or 22?",
+      "options": [
+        "Fearless",
+        "Red"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "2d8a5ff72f95b26bc9c58ba3981750afa8eb0a0268e14eb7cdee368370f8dde9",
+      "bytes": 385830
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
