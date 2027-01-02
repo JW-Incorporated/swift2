@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 76
+
+## Taylor Swift May Receive First Oscar Nomination After Prior Snubs
+
+- first seen: 2027-01-02 15:06 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's potential first nomination for an Oscar comes after multiple years of being snubbed and facing ineligibility. This situation highlights her evolving career and recognition in the film industry.
+- sources:
+  - [unverified] Gold Derby — https://www.goldderby.com/film/2027/taylor-swift-1st-oscar-nomination-snubs-ineligibility-rules/
 
 ## Taylor Swift and Travis Kelce Connected to Other Stars
 
@@ -646,31 +654,3 @@ Stories: 78
 - summary: Travis Kelce and Taylor Swift celebrated their first Christmas as a married couple by exchanging gifts. Details on the gifts they shared have been reported by Cinemablend.
 - sources:
   - [unverified] Cinemablend — https://www.cinemablend.com/streaming-news/adorable-gifts-travis-kelce-taylor-swift-first-christmas-married-couple
-
-## Taylor Swift Among Celebrities Highlighted for 2026 Weddings
-
-- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is featured alongside Zendaya and Lainey Wilson in a Fox News article discussing the celebrity weddings that defined 2026. The list showcases significant moments in the lives of these stars.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/entertainment/taylor-swift-zendaya-lainey-wilson-top-celebrity-weddings-defined-2026
-
-## Travis Kelce Shares Christmas Gift from Taylor Swift's Dad
-
-- first seen: 2026-12-30 14:37 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 5
-- summary: Travis Kelce has disclosed the ‘awesome’ present he received from Taylor Swift’s father for Christmas. This revelation highlights the growing connection between the families.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-gifts-first-christmas-married-1236414990/
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74817138/travis-kelce-taylor-swift-christmas-gifts/
-  - [unverified] InStyle — https://www.instyle.com/travis-kelce-taylor-swift-gifts-first-christmas-newlyweds-12430467
-  - [established] People — https://people.com/travis-kelce-reveals-awesome-present-taylor-swift-dad-got-him-for-christmas-12430310
-  - [unverified] TMZ — https://www.tmz.com/2026/12/30/travis-kelce-taylor-swift-dad-christmas-gift/
-
-## Taylor Swift Allegedly Spotted at Chiefs vs 49ers Game
-
-- first seen: 2026-12-30 14:37 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A fan claims to have proof that Taylor Swift was secretly present at the Chiefs vs 49ers game. This sighting has intrigued many of her fans, sparking discussions online.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-secretly-chiefs-vs-134427481.html
