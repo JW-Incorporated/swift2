@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bodySimilarity, checkSchema, checkVoice, checkOpeners, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkFastLaneDisplacement, checkNewsExtra, checkLength, weightedTweetLength, checkMedia, checkCritique, checkUtmCampaign, checkDraft } from './check-drafts.mjs';
+import { bodySimilarity, checkSchema, checkVoice, checkOpeners, openerClause, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkSiblingOpener, checkFastLaneDisplacement, checkNewsExtra, checkLength, weightedTweetLength, checkMedia, checkCritique, checkUtmCampaign, checkDraft } from './check-drafts.mjs';
 import { contentHash } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 
@@ -543,6 +543,110 @@ describe('checkCrossPostCopy', () => {
       ];
       expect(checkCrossPostCopy('x.json', all[1].data, all)).toEqual([]);
     });
+  });
+});
+
+describe('checkSiblingOpener (Rule C — #6539)', () => {
+  // The two real pairs that shipped sharing an opening clause, a fortnight
+  // apart, each of which cleared every gate we had: Rule 3's 6-word match
+  // sees words 4-6 differ, and checkCrossPostCopy needs ~80% whole-body
+  // overlap while these halves genuinely diverge after the first clause.
+  const pair = (igBody: string, xBody: string, campaign = 'c1') => [
+    { file: 'ig.json', data: { platform: 'instagram', campaign, body: igBody } },
+    { file: 'x.json', data: { platform: 'x', campaign, body: xBody } },
+  ];
+
+  it('fails the 2026-10-24 pair — both halves open on "twenty years ago tomorrow"', () => {
+    const all = pair(
+      "twenty years ago tomorrow. that's how long we've had this album \u{1F90D}",
+      'twenty years ago tomorrow, a 16-year-old put out eleven songs with her name on every single writing credit.',
+      'on-this-day:debut-20th-anniversary:2026-10-24',
+    );
+    const findings = checkSiblingOpener('x.json', all[1].data, all);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toContain('ig.json');
+    expect(findings[0]).toContain('twenty years ago');
+    // The gates that missed it stay silent on the same pair, which is why
+    // this rule had to exist rather than widening either of them.
+    expect(checkOpeners('x.json', all[1].data, [all[0].data])).toEqual([]);
+    expect(checkCrossPostCopy('x.json', all[1].data, all)).toEqual([]);
+  });
+
+  it("fails the 2026-10-29 pair — both halves open on \"'back to december'\"", () => {
+    const all = pair(
+      "'back to december' is the one that gets me every time.",
+      "'back to december' still wrecks me — the ONE time Taylor wrote the apology instead of getting one.",
+      'timeline:love-story:back-to-december-lautner:2026-10-29',
+    );
+    const findings = checkSiblingOpener('x.json', all[1].data, all);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toContain('back to december');
+    expect(checkOpeners('x.json', all[1].data, [all[0].data])).toEqual([]);
+  });
+
+  it('passes a pair whose X half opens on a different clause', () => {
+    const all = pair(
+      "'back to december' is the one that gets me every time.",
+      'she wrote the apology that time — the ONE time, in a catalogue full of being left.',
+    );
+    expect(checkSiblingOpener('x.json', all[1].data, all)).toEqual([]);
+  });
+
+  it('compares case- and punctuation-insensitively, and ignores a leading emoji or quote', () => {
+    const all = pair('\u{1F90D} "Twenty years ago," she wrote her own credits.', 'twenty years ago — eleven songs, every credit hers.');
+    expect(checkSiblingOpener('x.json', all[1].data, all)).toHaveLength(1);
+  });
+
+  it('matches an already-posted Instagram sibling, so the queued X half can still be rewritten', () => {
+    const posted = [{ file: 'social/posted/ig.json', data: { platform: 'instagram', campaign: 'c1', body: 'twenty years ago tomorrow. the album turns twenty.' } }];
+    const x = { platform: 'x', campaign: 'c1', body: 'twenty years ago tomorrow, a 16-year-old put out eleven songs.' };
+    const findings = checkSiblingOpener('x.json', x, [{ file: 'x.json', data: x }], posted);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toContain('social/posted/ig.json');
+  });
+
+  it('is a no-op for the Instagram half (one pair, one finding — the X half is the one rewritten)', () => {
+    const all = pair('twenty years ago tomorrow. the album turns twenty.', 'twenty years ago tomorrow, eleven songs landed.');
+    expect(checkSiblingOpener('ig.json', all[0].data, all)).toEqual([]);
+  });
+
+  it('is a no-op with no campaign or no IG sibling (checkCampaignPair already flags those)', () => {
+    expect(checkSiblingOpener('x.json', { platform: 'x', body: 'twenty years ago tomorrow, eleven songs.' }, [])).toEqual([]);
+    const lonely = [{ file: 'x.json', data: { platform: 'x', campaign: 'lonely', body: 'twenty years ago tomorrow, eleven songs.' } }];
+    expect(checkSiblingOpener('x.json', lonely[0].data, lonely)).toEqual([]);
+  });
+
+  it('is a no-op when the body is shorter than the clause window', () => {
+    const all = pair('twenty years', 'twenty years');
+    expect(checkSiblingOpener('x.json', all[1].data, all)).toEqual([]);
+  });
+
+  it('is wired into checkDraft', async () => {
+    const igBody = 'twenty years ago tomorrow. the album turns twenty.';
+    const xBody = 'twenty years ago tomorrow, eleven songs landed.';
+    const allQueue = [
+      { file: 'social/queue/ig.json', data: { platform: 'instagram', campaign: 'c1', body: igBody, scheduledAt: '2026-10-24T15:00:00Z', why: 'w' } },
+      { file: 'social/queue/x.json', data: { platform: 'x', campaign: 'c1', body: xBody, scheduledAt: '2026-10-24T15:00:00Z', why: 'w' } },
+    ];
+    const findings = await checkDraft(allQueue[1], { allQueue, openerContext: [] });
+    expect(findings.some((f) => f.startsWith('sibling opener:'))).toBe(true);
+  });
+});
+
+describe('openerClause', () => {
+  it('peels punctuation off both ends of every word but keeps internal apostrophes', () => {
+    expect(openerClause("'back to december' is the one", 3)).toBe('back to december');
+    expect(openerClause('Twenty years ago, tomorrow.', 4)).toBe('twenty years ago tomorrow');
+    expect(openerClause("that's how long we've had this", 3)).toBe("that's how long");
+  });
+
+  it('folds curly apostrophes so the two halves of a pair compare equal', () => {
+    expect(openerClause('‘back to december’ is the one', 3)).toBe(openerClause("'back to december' still wrecks me", 3));
+  });
+
+  it('is empty for an empty or wordless body', () => {
+    expect(openerClause('', 3)).toBe('');
+    expect(openerClause('\u{1F90D}\u{1F90D}', 3)).toBe('');
   });
 });
 

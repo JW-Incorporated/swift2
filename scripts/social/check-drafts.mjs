@@ -50,6 +50,12 @@
 //                     same day: every one of those 11 was a generic 403 from
 //                     exceeding X's 280-character *weighted* length, not
 //                     duplicate content — see docs/decisions.md).
+//   - sibling opener — Rule C (social/calendar.md, strategy §2's sibling rule,
+//                     #6539): an X draft whose first `pairing.siblingOpenerWords`
+//                     words are its IG sibling's opening clause, punctuation- and
+//                     case-insensitive. Rule 3's 6-word match cannot see it when
+//                     words 4-6 differ, which is how both halves of 2026-10-24
+//                     and 2026-10-29 shipped on one clause. See checkSiblingOpener.
 //   - length        — X drafts only. X counts a tweet's length by its own
 //                     "weighted" rule, not raw JS string length: any
 //                     autolinked URL counts as exactly 23 characters
@@ -258,6 +264,29 @@ function normalizeOpener(text) {
 function firstWords(text, n) {
   const normalized = normalizeOpener(text).replace(/\s+/g, ' ');
   return normalized.split(' ').filter(Boolean).slice(0, n).join(' ');
+}
+
+/**
+ * The opening `n` words as a punctuation-insensitive clause: the leading
+ * non-letter run stripped (normalizeOpener), curly apostrophes folded, then
+ * punctuation peeled off both ends of every word — so `'back to december' is
+ * the one…` and `'back to december' still wrecks me…` both open on the clause
+ * `back to december`, and `twenty years ago tomorrow.` matches `twenty years
+ * ago tomorrow,`. Internal apostrophes survive, so `that's` stays one word.
+ *
+ * Deliberately a separate function from firstWords(): Rule 3's 6-word reuse
+ * match and the first-word diversity cap keep their exact current behaviour
+ * (#6539 brief: "keep the existing 6-word Rule 3 as is").
+ */
+export function openerClause(text, n) {
+  return normalizeOpener(text)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map((word) => word.replace(/^[^\p{L}\p{N}]+/u, '').replace(/[^\p{L}\p{N}]+$/u, ''))
+    .filter(Boolean)
+    .slice(0, n)
+    .join(' ');
 }
 
 /**
@@ -531,6 +560,53 @@ export function checkSimultaneousPair(file, item, allQueueItems, params = PARAMS
       `${wanted} sibling ${sibling.file} — "all at once" means both siblings ship together (2026-09-10, kanban t_bac31b1a, ` +
       `Joey: "one idea goes out to X, Instagram... all together"), not hours apart same day. Set both \`scheduledAt\` values ` +
       `to the same instant (or within ${windowMs / 60000} minutes of each other).`,
+  ];
+}
+
+/**
+ * Rule C — the X half may not open on the IG half's opening clause
+ * (social/calendar.md "Rule C", strategy §2's sibling rule, PR #7101; asked
+ * as #6539 on 2026-11-02 and enforced here).
+ *
+ * Two pairs shipped a fortnight apart with both halves on one opening clause:
+ * 2026-10-24 opened `twenty years ago tomorrow` on BOTH halves, and 2026-10-29
+ * opened `'back to december'` on both. Nothing we had could see it. Rule 3's
+ * reuse match compares the first SIX words and words 4-6 differed every time
+ * (`...tomorrow that's how` vs `...tomorrow a 16-year-old`), and
+ * checkCrossPostCopy needs ~80% whole-body overlap while these two halves
+ * genuinely are different posts after the first clause. The shared opener is
+ * the part a reader sees twice in one scroll, so it is checked on its own:
+ * the first `pairing.siblingOpenerWords` words, punctuation- and
+ * case-insensitive.
+ *
+ * X-only, like checkCrossPostCopy and for the same reason the rule itself is
+ * written that way: the X half is drafted first as its own post, so rewriting
+ * the X opener is the fix, and one pair yields one finding rather than two.
+ * An already-posted IG sibling still counts — the X half is in the queue and
+ * can still be rewritten, which is the whole point of catching it pre-merge.
+ */
+export function checkSiblingOpener(file, item, allQueueItems, allPosted = [], params = PARAMS) {
+  if (item.platform !== 'x') return [];
+  const campaign = typeof item.campaign === 'string' ? item.campaign.trim() : '';
+  if (!campaign) return []; // checkCampaignPair already flags a missing campaign
+
+  const words = params.pairing.siblingOpenerWords;
+  const mine = openerClause(item.body, words);
+  if (!mine || mine.split(' ').length < words) return []; // too short to be a shared clause
+
+  const isSibling = (o) =>
+    o.file !== file &&
+    o.data?.platform === 'instagram' &&
+    (typeof o.data.campaign === 'string' ? o.data.campaign.trim() : '') === campaign;
+  const sibling = (allQueueItems ?? []).find(isSibling) ?? (allPosted ?? []).find(isSibling);
+  if (!sibling) return []; // checkCampaignPair already flags a missing sibling
+
+  if (openerClause(sibling.data.body, words) !== mine) return [];
+  return [
+    `sibling opener: this X draft and its Instagram sibling ${sibling.file} (campaign "${campaign}") both open on "${mine}" — ` +
+      `the X half may not open on the IG half's opening clause (social/calendar.md Rule C, strategy §2's sibling rule, #6539): ` +
+      `a reader scrolling both sees the same first line twice. Rewrite the X opener so the first ${words} words differ ` +
+      `(social/strategy-params.json pairing.siblingOpenerWords).`,
   ];
 }
 
@@ -1279,6 +1355,7 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     ...checkCampaignPair(target.file, target.data, allQueue, allPosted, params),
     ...checkSimultaneousPair(target.file, target.data, allQueue, params),
     ...checkCrossPostCopy(target.file, target.data, allQueue, params),
+    ...checkSiblingOpener(target.file, target.data, allQueue, allPosted, params),
     ...checkFastLaneDisplacement(target.file, target.data, allQueue),
     ...checkNewsExtra(target.file, target.data, allQueue, allPosted),
     ...checkLength(target.data, params),
