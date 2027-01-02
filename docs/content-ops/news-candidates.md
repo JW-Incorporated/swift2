@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 79
+
+## Fans Criticize Joe Alwyn's Rumored Partner for Wedding Joke
+
+- first seen: 2027-01-02 11:41 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift fans have voiced their disapproval of a joke made by Joe Alwyn's rumored new partner regarding a wedding in NYC. The commentary stems from the fans' connection to Swift and their reactions to the situation.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16406385/taylor-swift-fans-slam-joe-alwyn-rumored-girlfriend-joke-travis-kelce-wedding.html
 
 ## Taylor Swift Included on Anne Hathaway's Director Wishlist
 
@@ -686,19 +694,3 @@ Stories: 80
   - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
   - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/travis-kelce-taylor-swift-christmas-gifts-marital-home/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-160653739.html
-
-## Taylor Swift's Career May Face Challenges in 2027
-
-- first seen: 2026-12-30 10:47 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: A recent article from Newsweek discusses potential challenges facing Taylor Swift's career in 2027. The analysis suggests that her long-standing success may encounter significant obstacles in the future.
-- sources:
-  - [established] Newsweek — https://www.newsweek.com/entertainment/taylor-swift-biggest-challengers-2027-12859641
-
-## Taylor Swift's Music Engages Kids on HBO's Harry Potter Set
-
-- first seen: 2026-12-30 10:47 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's music played a role in keeping 350 kids engaged during filming on the set of HBO's Harry Potter. The involvement showcases the positive impact of her songs in various settings.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swifts-music-helped-keep-064835977.html
