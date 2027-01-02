@@ -113,7 +113,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The color-wheel title track: an entire relationship graded by hue, with red reserved for the parts that refuse to fade.',
       summary:
-        'Loving him was primary-color intense, losing him was gray-blue; the song is a paint chart for a relationship that ran too hot to keep.',
+        'Each stage of the romance gets its own color, the brightest for being in it and the coldest for losing it; the song is a paint chart for a relationship that ran too hot to keep.',
       inspiration:
         'Swift explained the title concept on release: the album covers relationships defined by extreme, red emotions — this song is the legend for that map.',
       themes: ['emotional intensity', 'synesthetic memory', 'aftermath'],
@@ -128,7 +128,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "The title track is the album's legend — the key that explains what every other song's temperature means. Swift's stated concept maps a relationship's emotional stages to colors: breakup blue, the dark gray of losing someone, and the burning red of a love too intense to keep. Naming the whole album after the hottest band on that spectrum was the era's mission statement, and she described the relationship at its center as the worst thing and the best thing at once.",
+          "The title track is the album's legend — the key that explains what every other song's temperature means. Swift's stated concept maps a relationship's emotional stages to colors: breakup blue, the dark gray of losing someone, and the fiercest red for a love too intense to keep. Naming the whole album after the hottest band on that spectrum was the era's mission statement, and she described the relationship at its center as the worst thing and the best thing at once.",
           "It also marks the exact midpoint of her country-to-pop transition. Serviced to country radio in June 2013, it spent 42 weeks on Hot Country Songs — then her longest run on that chart — while its production pointed unmistakably forward. NPR's Ken Tucker singled out how the color device turns familiar imagery into efficient emotional shorthand, which is the album's whole trick in miniature."
         ],
         meaning: {
@@ -188,7 +188,7 @@ const TRACKS = [
       producers: ['Dan Wilson'],
       note: 'The Dan Wilson co-write that whispers what the rest of Red shouts — wanting something you know is a bad idea, slowly.',
       summary:
-        'Attraction on an unsafe road: she can see exactly where the slope leads and takes the first step anyway.',
+        'Attraction on an unsafe road: she knows how this is likely to end and takes the first step anyway.',
       inspiration:
         'Written with Semisonic’s Dan Wilson, who has described building the song around the tension between gentleness and danger.',
       themes: ['temptation', 'knowing better', 'slow-burn desire'],
@@ -327,7 +327,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Nathan Chapman'],
       note: 'Never a single, always the masterpiece: born as a 10-plus-minute soundcheck ad-lib on the Speak Now tour, trimmed with Liz Rose, and canonized by fans as the best thing she has ever written.',
       summary:
-        'A relationship reconstructed object by object — a scarf left at a sister’s house, an autumn upstate, a refrigerator-light dance — because remembering precisely is the only power left.',
+        'A relationship reconstructed object by object — a piece of clothing left behind at a relative’s house, an autumn upstate, a late-night dance in the kitchen — because remembering precisely is the only power left.',
       inspiration:
         'Reportedly began as a long, improvised vent during tour rehearsals; Liz Rose was called in to help carve a song out of it. Taylor has never named the song’s subject.',
       themes: ['memory as evidence', 'grief for a specific autumn', 'the scarf'],
@@ -408,7 +408,7 @@ const TRACKS = [
       singleReleaseDate: '2013-03-12',
       note: 'The birthday-party single that made an age into a brand — and later, the Eras Tour’s nightly hat-giveaway ritual.',
       summary:
-        'Being 22 as a mood: dressed up like hipsters, ditching the heartbreak for one night, happy-free-confused in exactly that order.',
+        'Being 22 as a mood: dressing ironically, ditching the heartbreak for one night, and feeling several contradictory things at once.',
       inspiration:
         'Swift tied it to the specific joy of her early-twenties friend group — the rare Red song about friends, not the relationship.',
       themes: ['friendship', 'youth', 'joy as defiance'],
@@ -432,7 +432,7 @@ const TRACKS = [
           ],
           supported: [
             "Critics treat it as joy-as-craft: Rob Sheffield called it far more fun than actually being 22, The Guardian's Alexis Petridis ranked it among her very best singles, and outlets credit it with turning 22nd birthdays into a cultural milestone.",
-            "Within the album it works as deliberate relief — one night of dressing up like hipsters and ditching the heartbreak, sequenced right after the record's heaviest song."
+            "Within the album it works as deliberate relief — one night of dressing up and ditching the heartbreak, sequenced right after the record's heaviest song."
           ],
           fanTheories: [
             "Fans read the song's mocking spoken aside as a jab at a specific detractor or at the too-cool crowd that dismissed her music, and speculate about which real friends the night out depicts; Swift has never identified a target or a cast."
@@ -452,7 +452,7 @@ const TRACKS = [
           {
             relatedId: "song:starlight",
             label: "Starlight",
-            why: "Both are youth bottled on purpose: 22 documents her own happy-free-confused present, Starlight invents the same giddiness for two teenagers in 1945."
+            why: "Both are youth bottled on purpose: 22 documents her own giddy, mixed-up present, Starlight invents the same giddiness for two teenagers in 1945."
           }
         ],
         sources: [
@@ -501,7 +501,7 @@ const TRACKS = [
       singleReleaseDate: '2012-08-13',
       note: 'Her first Hot 100 No. 1 — written in roughly 25 minutes after a friend of an ex walked into the studio and the on-off drama wrote itself.',
       summary:
-        'A breakup declared with a flounce and an eye-roll, indie-record condescension included — the never-ever is doing gleeful, spiteful work.',
+        'A breakup declared with a flounce and an eye-roll, music-snob condescension included — the never-ever is doing gleeful, spiteful work.',
       inspiration:
         'Studio lore: an associate of an ex interrupted the session, Taylor vented about the never-quite-over relationship, and Martin and Shellback turned the rant into the hook on the spot.',
       themes: ['on-again-off-again fatigue', 'liberation', 'playful spite'],
@@ -526,7 +526,7 @@ const TRACKS = [
           ],
           supported: [
             "Critics split on its kiss-off comedy: Rolling Stone praised its zing and Billboard highlighted the sardonic sneer in Swift's delivery, while dissenters heard commercial calculation — the divide itself became part of the song's story.",
-            "The spoken-word aside and the mocking indie-record jab work as theater: a breakup declared with a flounce, where the never-ever is doing gleeful, spiteful work on purpose."
+            "The spoken-word aside and the mocking jab at his taste in music work as theater: a breakup declared with a flounce, where the never-ever is doing gleeful, spiteful work on purpose."
           ],
           fanTheories: [
             "Fans and press speculate about who the ex is, pointing to the timeline and the indie-music-snobbery jab; Taylor has described the relationship's dynamic in interviews but has not named the person, and this guide doesn't name anyone."
@@ -576,7 +576,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Nathan Chapman'],
       note: 'The album’s screen-door palate cleanser — a fight that ends in laughter instead of a bridge full of tears.',
       summary:
-        'Domestic comedy about a couple who argue and stay: she throws a phone, he shows up with a football helmet, and staying becomes the punchline and the point.',
+        'Domestic comedy about a couple who argue and stay: she throws a phone, he comes back in protective headgear, and staying becomes the punchline and the point.',
       inspiration:
         'Swift called it an idealized sketch of the kind of easygoing love she had observed rather than lived — deliberately placed after the album’s heaviest stretch.',
       themes: ['staying', 'humor in love', 'domestic warmth'],
@@ -820,9 +820,9 @@ const TRACKS = [
       releaseDate: '2012-10-22',
       writers: ['Taylor Swift'],
       producers: ['Jeff Bhasker'],
-      note: 'Her fame-parable about the star who took the money and vanished — written by someone quietly wondering if she would ever want the same exit.',
+      note: 'Her fame-parable about the star who cashed out and vanished — written by someone quietly wondering if she would ever want the same exit.',
       summary:
-        'A golden-age starlet chooses a rose garden over Madison Square Garden; the narrator, now famous herself, starts to suspect the runaway was the lucky one.',
+        'A golden-age starlet trades the biggest stages for a quiet garden; the narrator, now famous herself, starts to suspect the runaway was the lucky one.',
       inspiration:
         'Often read as inspired by artists who walked away from fame at their peak; fans map it onto figures like Joni Mitchell (unconfirmed specifics).',
       themes: ['cost of fame', 'escape', 'foreshadowing'],
@@ -960,7 +960,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Nathan Chapman', 'Dann Huff'],
       note: 'Sparked by a single old photograph of Ethel and Bobby Kennedy dancing as teenagers in 1945 — historical fan-fiction, Taylor style.',
       summary:
-        'She invents the whole night around one snapshot: two seventeen-year-olds crashing a yacht-club party, the future unwritten and gleaming.',
+        'She invents the whole night around one snapshot: two seventeen-year-olds sneaking into a party they were not invited to, the future unwritten and gleaming.',
       inspiration:
         'Reportedly written after seeing a vintage photo of young Ethel and Robert F. Kennedy; Ethel Kennedy attended a screening of the video era with her.',
       themes: ['imagined history', 'youthful glamour', 'possibility'],
@@ -984,7 +984,7 @@ const TRACKS = [
       writers: ['Taylor Swift'],
       producers: ['Taylor Swift', 'Nathan Chapman', 'Dann Huff'],
       singleReleaseDate: '2012-10-01',
-      note: 'The gentle country closer released as the second single — a Wednesday-café first date that quietly reboots her belief in the whole enterprise.',
+      note: 'The gentle country closer released as the second single — a midweek coffee-shop first date that quietly reboots her belief in the whole enterprise.',
       summary:
         'After months of bracing for criticism that never comes, she notices she is laughing on a first date — and that heartbreak did not get the last word.',
       inspiration:
@@ -1002,7 +1002,7 @@ const TRACKS = [
       dossier: {
         whyItMatters: [
           "Begin Again is Red's quiet thesis about recovery: released October 1, 2012 as the album's second single — deliberately country and gentle right after the lead single's pop detonation — it debuted and peaked at No. 7 on the Hot 100 and went platinum within six months. Swift's own framing, delivered on Good Morning America as the song premiered, is the plainest she has ever been about a track: it's about getting through a really bad relationship, dusting yourself off, and the vulnerability of a first date after a horrible breakup.",
-          "As the standard edition's closer, it does structural work no other Red song can: after fifteen tracks of collision and wreckage, the album ends on a Wednesday-café first date where she notices she's laughing. Critics from Rolling Stone to Billboard read the restraint as maturity, and musicologist James E. Perone hears it as the record's thematic conclusion — the wreckage surveyed, something lasting finally possible."
+          "As the standard edition's closer, it does structural work no other Red song can: after fifteen tracks of collision and wreckage, the album ends on a midweek coffee-shop first date where she notices she's laughing. Critics from Rolling Stone to Billboard read the restraint as maturity, and musicologist James E. Perone hears it as the record's thematic conclusion — the wreckage surveyed, something lasting finally possible."
         ],
         meaning: {
           confirmed: [
@@ -1026,7 +1026,7 @@ const TRACKS = [
           {
             relatedId: "song:everything-has-changed",
             label: "Everything Has Changed",
-            why: "Both catch love at the threshold — Begin Again cautiously over coffee on a Wednesday, Everything Has Changed all at once on a trampoline."
+            why: "Both catch love at the threshold — Begin Again cautiously over a midweek coffee, Everything Has Changed all at once on a trampoline."
           },
           {
             relatedId: "song:state-of-grace",
@@ -1061,7 +1061,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Nathan Chapman'],
       note: 'The deluxe cut about the birthday party where the one person who mattered never walked in.',
       summary:
-        'Standing in a party dress watching the door: the relationship ends not with a fight but with an empty doorway at her own birthday.',
+        'Dressed up at her own party and watching the door: the relationship ends not with a fight but with an empty doorway at her own birthday.',
       inspiration:
         'Swift has not named the song’s subject; the party scenario is the song’s own explicit frame.',
       themes: ['disappointment', 'the no-show', 'endings you watch happen'],
@@ -1191,7 +1191,7 @@ const TRACKS = [
       isFromTheVault: true,
       note: 'Written for Red, shelved, then gifted to Little Big Town in 2016 — where it won CMA Song of the Year before her own version surfaced in the vault.',
       summary:
-        'Missing someone and refusing to apologize for leaving: the love was real, but so was the pattern — she just wishes he had been a better man.',
+        'Missing someone and refusing to apologize for leaving: the love was real, but so was the pattern — she only wishes he had behaved better.',
       inspiration:
         'History: cut from the original Red, recorded by Little Big Town in 2016 (CMA Song of the Year), reclaimed by Taylor on Red TV.',
       themes: ['leaving well', 'grief without regret', 'what he could have been'],
@@ -1233,7 +1233,7 @@ const TRACKS = [
           {
             relatedId: "song:red",
             label: "Red",
-            why: "The title track calls the love \"burning\"; \"Better Man\" is the clear-eyed accounting after the fire — a man who couldn't become who she needed."
+            why: "The title track paints the love as a blaze; \"Better Man\" is the clear-eyed accounting after the fire — a man who couldn't become who she needed."
           }
         ],
         sources: [
@@ -1290,7 +1290,7 @@ const TRACKS = [
           ],
           supported: [
             "Bridgers told Billboard that recording it was 'just been a dream', and that she got teary doing her part.",
-            "Rolling Stone's reading is that the duet works because Swift's adult voice and Bridgers' hushed one meet at a place of earned wisdom, and that Bridgers was 18 when Red came out, which makes the chorus about knowing everything at 18 and nothing at 22 land. That is the outlet's reading, not Swift's."
+            "Rolling Stone's reading is that the duet works because Swift's adult voice and Bridgers' hushed one meet at a place of earned wisdom, and that Bridgers was 18 when Red came out, which makes the chorus about certainty at 18 giving way to doubt at 22 land. That is the outlet's reading, not Swift's."
           ]
         },
         connections: [
@@ -1509,7 +1509,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The harmonica-laced class-warfare kiss-off with Chris Stapleton — and a wedding-crasher video directed by Blake Lively.',
       summary:
-        'A small-town girl toasts the rich ex at his own imaginary wedding: his organic-shoes world never fit her, but she bets she still haunts it.',
+        'A small-town girl toasts the rich ex at his own imaginary wedding: his rarefied, upscale world never fit her, but she bets she still haunts it.',
       inspiration:
         'Written with Lori McKenna in the Red era; the 2021 video (Lively’s directing debut for Swift) staged the revenge-at-the-wedding fantasy with red-velvet cake.',
       themes: ['class contrast', 'haunting an ex', 'country wit'],
@@ -1696,7 +1696,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The original uncut draft, restored after nine years of fan lobbying — it became the longest song ever to hit No. 1 on the Hot 100, with a Sadie Sink short film to match.',
       summary:
-        'Every excised verse returned: the ages, the keys thrown, the twin-flame speech — plus the short film (Sink and Dylan O’Brien) that Swift wrote and directed, which won video-of-the-year trophies and made the scarf mythology canon.',
+        'Every excised verse returned: the age gap, the car-keys scene, the soulmate speech — plus the short film (Sink and Dylan O’Brien) that Swift wrote and directed, which won video-of-the-year trophies and made the scarf mythology canon.',
       inspiration:
         'The full-length version from the original 2011 writing sessions; fan demand for the mythical 10-minute cut is the documented reason it exists in public.',
       themes: ['the director’s cut of heartbreak', 'age-gap retrospect', 'fan-willed history'],

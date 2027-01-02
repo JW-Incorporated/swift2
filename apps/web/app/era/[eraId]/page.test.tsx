@@ -138,6 +138,13 @@ describe('era page markup (what a crawler or a no-JavaScript browser gets)', () 
     expect(pageHtml(ERAS[ERAS.length - 1]!.id)).not.toContain('The era after');
   });
 
+  it('links every song of the track guide to its own page (docs/specs/2026-12-24-growth.md §8)', () => {
+    const html = pageHtml('red');
+    const model = eraPageModel(findEra('red')!);
+    expect(model.tracks.length).toBeGreaterThan(0);
+    for (const track of model.tracks) expect(html).toContain(`href="/song/${track.slug}"`);
+  });
+
   it('shows the defining moments with machine-readable dates and the track guide', () => {
     const model = eraPageModel(findEra('fearless')!);
     const html = pageHtml('fearless');

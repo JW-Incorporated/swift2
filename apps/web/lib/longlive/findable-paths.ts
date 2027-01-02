@@ -24,6 +24,19 @@ export function storyPath(slug: string): string {
   return `/story/${slug}`;
 }
 
+/** Every song, by album (docs/specs/2026-12-24-growth.md). */
+export const SONGS_PATH = '/songs';
+
+/** A song's own page. `slug` is the track's permanent name in the track guide. */
+export function songPath(slug: string): string {
+  return `/song/${slug}`;
+}
+
+/** The same song inside the full experience (the reader's existing `?song=` deep link). */
+export function songExperiencePath(trackKey: string): string {
+  return `/?song=${encodeURIComponent(trackKey)}`;
+}
+
 /** The Blank Spaces page: the Love Story thread's relationship timeline. */
 export const BLANK_SPACES_PATH = '/blank-spaces';
 

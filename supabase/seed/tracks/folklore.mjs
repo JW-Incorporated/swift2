@@ -125,7 +125,7 @@ const TRACKS = [
       singleReleaseDate: '2020-07-24',
       note: 'The lead single and Betty’s side of the confirmed-fictional teenage love triangle — it debuted at Hot 100 No. 1 the same week the album topped the chart.',
       summary:
-        'Betty, years later, remembers being young and discarded and chosen again — the title image is being someone’s favorite old comfort object rescued from under the bed.',
+        'Betty, years later, remembers being young and discarded and chosen again — the title image is a worn garment someone discarded and another person picked up.',
       inspiration:
         'Confirmed by Swift: one of three songs (with betty and august) telling an invented love triangle from three perspectives.',
       themes: ['teenage love triangle', 'being chosen late', 'memory'],
@@ -154,7 +154,7 @@ const TRACKS = [
           ],
           supported: [
             'Critics read cardigan as Swift’s most indie turn to date — a muted piano-and-atmosphere lead single built with the National’s Aaron Dessner rather than a radio-first pop play — and treated the choice of it as the album’s opening statement of intent.',
-            'The title metaphor (being someone’s favorite old comfort object, rescued from under the bed) was a frequent point of praise as a compressed image for being discarded and chosen again.',
+            'The title metaphor (a worn garment someone discarded and another person picked up) was a frequent point of praise as a compressed image for being discarded and chosen again.',
           ],
         },
         connections: [
@@ -264,7 +264,7 @@ const TRACKS = [
           {
             relatedId: "song:starlight",
             label: "Starlight",
-            why: "Rolling Stone's Rob Sheffield matched the two: both use the word 'marvelous' and both are inspired by people who lived decades before Swift was born."
+            why: "Rolling Stone's Rob Sheffield matched the two: both lean on the same old-fashioned adjective and both are inspired by people who lived decades before Swift was born."
           },
           {
             relatedId: "song:love-story",
@@ -320,7 +320,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The Bon Iver duet born from Joe Alwyn playing piano around the house — two exes arguing in parallel, never actually hearing each other.',
       summary:
-        'A breakup staged as two monologues: he saw no warning signs, she gave hundreds — the album’s masterclass in talking past someone you loved.',
+        'A breakup staged as two monologues: he says nothing told him it was ending, she says everything did — the album’s masterclass in talking past someone you loved.',
       inspiration:
         'Alwyn co-wrote it as William Bowery, an identity Taylor confirmed in the Long Pond film (per Billboard); Vernon recorded his half remotely mid-pandemic.',
       themes: ['miscommunication', 'exile from a shared world', 'two truths'],
@@ -552,12 +552,12 @@ const TRACKS = [
       releaseDate: '2020-07-24',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Aaron Dessner'],
-      note: 'Track seven, about being seven — a childhood friendship in Pennsylvania remembered like a folk song passed down.',
+      note: 'Track seven, about being seven — a childhood friendship in Pennsylvania remembered the way an old tune is handed on.',
       summary:
         'Two little girls, one of them living in a frightening house, plotting pirate escapes to India: childhood loyalty recalled before the narrator understood what she was seeing. Love as an heirloom you keep passing on.',
       inspiration:
         'Swift placed it in her own Pennsylvania childhood geography; the friend and her troubled home are drawn with deliberate, unresolved ambiguity.',
-      themes: ['childhood memory', 'innocent witness to trouble', 'love passed down'],
+      themes: ['childhood memory', 'innocent witness to trouble', 'love that outlasts childhood'],
       sourceUrl: 'https://en.wikipedia.org/wiki/Seven_(Taylor_Swift_song)',
       sources: [
         wiki(
@@ -636,12 +636,12 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The third corner of the love triangle — the girl with no name in the other two songs gets the most sympathetic song of the three.',
       summary:
-        'The summer fling from the other woman’s side: she knew he was never hers, and wanted him anyway. Swift has defended Augustine on the record — not a villain, just a girl who hoped.',
+        'The summer fling from the other woman’s side: she knew she had no claim on him, and wanted him anyway. Swift has defended Augustine on the record — not a villain, just a girl who hoped.',
       inspiration:
         'Confirmed as the triangle’s third perspective; in the Long Pond film Swift named the character Augustine and argued for her sympathetically.',
       themes: ['the other girl', 'summer as a whole lifetime', 'hope against fact'],
       easterEggs:
-        'August slipping away like a bottle of wine became an annual fan ritual every August 1st — a documented yearly meme-moment.',
+        'The song’s image of the month draining away became an annual fan ritual every August 1st — a documented yearly meme-moment.',
       sourceUrl: 'https://en.wikipedia.org/wiki/August_(song)',
       sources: [wiki('August (song)', 'August_(song)', 'song article: triangle role'), ALBUM, BB_LONG_POND],
       dossier: {
@@ -734,9 +734,9 @@ const TRACKS = [
       releaseDate: '2020-07-24',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'An affair anatomized in second person — the dwindling mercurial high, the private language, the ruin. The bridge is a fan-canonized scream.',
+      note: 'An affair anatomized in second person — the thrill that keeps shrinking, the private language, the ruin. The bridge is a fan-canonized scream.',
       summary:
-        'Instructions for sneaking around, curdling into an indictment: an affair builds a secret world exactly one person wide, then bills you for it a million times over.',
+        'Instructions for sneaking around, curdling into an indictment: an affair builds a secret world exactly one person wide, then bills you for it again and again.',
       inspiration: null,
       themes: ['infidelity', 'secret worlds', 'self-erasure'],
       sourceUrl: 'https://en.wikipedia.org/wiki/Illicit_Affairs',
@@ -829,10 +829,10 @@ const TRACKS = [
             'As an album cut, never released as a single, it debuted at No. 37 on the Billboard Hot 100 (chart dated Aug. 8, 2020) and was later certified Platinum in Australia and Gold in the UK.',
           ],
           supported: [
-            'The title recolors the East-Asian red-thread-of-fate folk motif as a single thread of gold — the same gold Swift uses elsewhere for arrived, settled love.',
+            'The title recolors the East-Asian red-thread-of-fate folk motif in gold — the same gold Swift uses elsewhere for arrived, settled love.',
           ],
           fanTheories: [
-            'The biographical mapping (the teal-shirt line, the yogurt-shop job, the park) onto Swift’s own documented history is fan and press reading the lyric invites; it has never been confirmed by Swift or Dessner.',
+            'The biographical mapping (the shirt-color line, the teenage job, the park) onto Swift’s own documented history is fan and press reading the lyric invites; it has never been confirmed by Swift or Dessner.',
           ],
         },
         connections: [
@@ -985,9 +985,9 @@ const TRACKS = [
       releaseDate: '2020-07-24',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Aaron Dessner'],
-      note: 'Her grandfather’s war and 2020’s frontline medical workers in one hymn — twenty minutes of trauma, a lifetime of not talking about it.',
+      note: 'Her grandfather’s war and 2020’s frontline medical workers in one hymn — a few minutes of trauma, a lifetime of not talking about it.',
       summary:
-        'Verse one lands at Guadalcanal with Dean Swift; verse two follows frontline medical workers through the pandemic. Both generations discover some things cannot be spoken, only slept off in dreams.',
+        'Verse one lands at Guadalcanal with Dean Swift; verse two follows frontline medical workers through the pandemic. Both generations find there are experiences no one can put into words, only carry into sleep.',
       inspiration:
         'Taylor describes it as drawing parallels between her grandfather’s WWII service and what pandemic frontline workers were going through.',
       themes: ['generational trauma', 'war and pandemic', 'the unspeakable'],
@@ -1069,7 +1069,7 @@ const TRACKS = [
       isSingle: true,
       note: 'James’s apology — the harmonica-flavored boy-POV corner of the triangle, co-written by Joe Alwyn under the Bowery pseudonym.',
       summary:
-        'A seventeen-year-old shows up at a party to grovel: he did the damage in august, heard about it through the grapevine, and bets everything on a doorstep apology. Whether Betty takes him back stays unwritten.',
+        'A seventeen-year-old shows up at her party to grovel: he did the damage in august, heard about it through the grapevine, and bets everything on a doorstep apology. Whether Betty takes him back stays unwritten.',
       inspiration:
         'The triangle from James’s perspective, with character names borrowed from friends’ daughters.',
       themes: ['apology', 'teenage recklessness', 'asking forgiveness'],
@@ -1263,7 +1263,7 @@ const TRACKS = [
       releaseDate: '2020-08-18',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The bonus-track coda in the English Lake District — retiring from the discourse to die where the Romantic poets did, plus one essential companion.',
+      note: 'The bonus-track coda in the English Lake District — retiring from the discourse to the landscape the Lake Poets made famous, plus one essential companion.',
       summary:
         'An escape fantasy with a Wordsworth pun in it: leave the hunters and clowns to their internet, take the muse, grow roses somewhere with no wifi. The album’s whole ethos in miniature.',
       inspiration:

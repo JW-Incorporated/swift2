@@ -7,6 +7,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-24 — Song pages: `/song/<slug>` for every song in the track guide, and `/songs`
+
+**Decision (made by the build agent under the owner's instruction of 2026-12-24; a new set of public addresses, so recorded before the code; reversible, see below).** The site gains one server-rendered page for each of the 244 songs the track guide holds (`/song/all-too-well`) and a list of all of them by album (`/songs`). Spec: `docs/specs/2026-12-24-growth.md`.
+
+**Why.** The vault's largest body of researched writing is the track guide: 244 songs, a median of about 330 words each, 197 with a sourced dossier. All of it sits inside the reader, whose every address has `/` as its canonical, so no search engine can show it, and a fan cannot share one song as a page. A song is the thing fans look up most. This puts the writing we already have at an address of its own, and every song page links on to the era, the date page of its release and the stories that name it.
+
+- **URL shape is permanent once indexed:** `/song/<slug>`, the track's own slug from the seed. The 244 names live at launch are frozen in `apps/web/lib/longlive/song-names.json`; a test fails when one of them stops answering, so a renamed or removed song is caught before it becomes a dead link. A song added later is not in that list.
+- **Nothing new is written or sourced.** Every sentence is the track guide's own, with its sources listed. The tiers stay apart as the reader keeps them: confirmed, supported, and fan theory (labelled unconfirmed).
+- **No lines, in two layers.** Code cannot tell a lyric from a quoted remark, so a paragraph that quotes three words or more is left off the page unless the quotation is the name of a song or an album (the Sky's rule, `sky-words.ts`). The page says how many paragraphs it left out and links the song in the reader, where the vault already prints them. About a fifth of the paragraphs go this way. That filter catches quoted lines only. Lyric wording written without quotation marks is not something code can see: it is covered by the track seed's rule that prose describes a lyric and never reproduces it (`supabase/seed/tracks/_example.mjs`), and by a hand audit of every note and printed paragraph on 2026-12-24, which rewrote 181 places in the seed (so the reader's track guide changed with them). The wordings the audit took out are pinned in a test against the rendered pages. A quotation of one or two words passes the filter, as it does on the Sky.
+- **Indexing floor, and a staged rollout:** a song page may be indexed when it has a source and at least 120 words of the track guide's writing left on it after that rule. At launch only pages with 300 words or more are in the sitemap; every other page renders `noindex, follow`. Widening is one constant (`MIN_INDEXABLE_WORDS`), and the pages it would add are listed in `apps/web/lib/longlive/song-held-for-later.json`.
+- **Additive, no per-visitor work.** The reader is not changed. The ways in are links: each song in an era page's track guide, the home footer, the sitemap. Baked data only: no database, network or model call, and no client script of its own.
+
+**Alternatives considered:** thread pages (thirteen pages against 244, and each needs its own content review); pages that answer "how old was she when" (search engines answer that themselves, on the results page); printing the quoted paragraphs with the quotation cut out (reads as a page with holes); one long page per album (the era page already is that, and a search for one song wants one song).
+
+**Reversing it:** delete `apps/web/app/song`, `apps/web/app/songs`, `apps/web/components/findable/Song*.tsx` and `apps/web/lib/longlive/song*.ts(x)`, and take out the links (era page track guide, home footer) and the `findableEntries()` lines. Nothing else reads them and no data is written. Indexed song URLs would then 404, so a removal after indexing should redirect them to their era page. The pages read the Sky's quotation rule (`sky-words.ts`, `knownTitles()` in `sky.ts`): removing the Sky means keeping those two.
+
+---
+
 ## 2026-12-23 — A daily game at /daily: Long Story Short
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; a product addition, so recorded before the code; reversible, see below).** The website gets a daily game at `/daily`. Five moments from the vault are shown out of order; the player puts them in order, earliest first, in four tries, and can share a grid of squares that gives nothing away. Spec: `docs/specs/2026-12-23-daily-game.md`.

@@ -206,7 +206,7 @@ const TRACKS = [
             "NME reported that Swift told an Eras Tour crowd in Melbourne that writing the album was 'really a lifeline for me,' reminding her how much songwriting gets her through difficult periods, adding 'I never had an album where I needed songwriting more than I needed it on Tortured Poets.'"
           ],
           supported: [
-            "Beats Per Minute's John Wohlmacher read the song as satirical: Swift acknowledges that she and her partner fall short of Thomas and Smith, calling them 'modern idiots,' a self-critique that great art comes from honest self-realization, not fame (per Wikipedia).",
+            "Beats Per Minute's John Wohlmacher read the song as satirical: Swift acknowledges that she and her partner fall short of Thomas and Smith, calling the pair fools of their own era, a self-critique that great art comes from honest self-realization, not fame (per Wikipedia).",
             "Reception was split: Clash's Lauren Webb heard a 1980s power-ballad sensibility, The New York Times's Lindsay Zoladz called it 'chatty, radiant,' while The Irish Times's Finn McRedmond thought it crammed in too many words and Pitchfork's Olivia Horn called it a winking track whose metaphors fall flat (all per Wikipedia)."
           ],
           fanTheories: [
@@ -375,7 +375,7 @@ const TRACKS = [
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       isSingle: true,
-      note: 'Love as alien abduction: dazzled, experimented on, then dropped back in a field — a love-bomb hangover set to pillowy synth-pop.',
+      note: 'Love as alien abduction: dazzled, studied, then set back down in the middle of nowhere — a love-bomb hangover set to pillowy synth-pop.',
       summary:
         'A cosmic fling ends and re-entry is the injury: ordinary life feels like the wrong planet. Gen-Z idiom in the title, UFO imagery in the verses, grief in everything else. It debuted and peaked at No. 2 on the Billboard Hot 100 and Global 200 — held off the top only by “Fortnight” — inside the record week Swift held the entire top 14, and became a fixed number in the revamped Eras Tour set from May 2024. See the dossier for the full production, chart and reception record.',
       inspiration:
@@ -452,7 +452,7 @@ const TRACKS = [
           {
             who: "Olivia Horn",
             context: "Pitchfork",
-            note: "Credited the juxtaposition between its 'banal hook' and its 'cosmic love' description.",
+            note: "Credited the juxtaposition between its 'banal hook' and its description of a love on a planetary scale.",
           },
         ],
         sources: [
@@ -675,7 +675,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The rebound with a prison metaphor — first call after release goes to the old flame who waited.',
+      note: 'The rebound with a prison metaphor — the first person she phones on getting out is the old flame who waited.',
       summary:
         'A long relationship recast as a sentence served: now sprung, she runs straight to someone from before the walls went up. The giddy escape reads knowingly temporary. A tremolo-guitar, spring-reverb opening gives way near 2:25 to a tempo-dropping outro and its “I did my time” refrain; it debuted and peaked at No. 11 on the Hot 100 in the album’s top-14 week.',
       inspiration: null,
@@ -745,7 +745,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The Florence + the Machine team-up: Florida as national witness-protection program, three exclamation points mandatory.',
       summary:
-        'Two women flee their crime scenes (romantic and otherwise) to the one state where nobody asks questions — a gothic-country power ballad Swift produced with Jack Antonoff (Antonoff on guitars, bass, cello, piano and synths; Welch adding drums, piano and percussion) that pushes insistent verses into thunderclap-drum refrains around Welch’s choir-like voice. It debuted and peaked at No. 8 on the Billboard Hot 100 and the Global 200 — Florence + the Machine’s first-ever top 10 on either chart — and the two performed it together only four times, live-debuting it at the Aug. 20, 2024 Wembley finale (Welch rising from beneath the stage) and reprising it on all three Miami nights (Oct. 18–20, 2024), the only shows Florence joined the tour.',
+        'Two women flee their crime scenes (romantic and otherwise) to the one state that lets people start over unexamined — a gothic-country power ballad Swift produced with Jack Antonoff (Antonoff on guitars, bass, cello, piano and synths; Welch adding drums, piano and percussion) that pushes insistent verses into thunderclap-drum refrains around Welch’s choir-like voice. It debuted and peaked at No. 8 on the Billboard Hot 100 and the Global 200 — Florence + the Machine’s first-ever top 10 on either chart — and the two performed it together only four times, live-debuting it at the Aug. 20, 2024 Wembley finale (Welch rising from beneath the stage) and reprising it on all three Miami nights (Oct. 18–20, 2024), the only shows Florence joined the tour.',
       inspiration:
         'Confirmed premise: Swift told iHeartRadio the song runs on true-crime logic — people who commit a crime and vanish to Florida to reinvent themselves and blend in — mapped onto fleeing heartbreak. Welch told British Vogue that Swift approached her with “a concept and a story,” which Welch called her favorite way to start a song.',
       themes: ['escape', 'reinvention', 'gothic humor'],
@@ -1050,7 +1050,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The fixer-upper delusion with a saloon-door twang — a 2:36 country-Western pastiche whose last line, "Woah, maybe I can’t," pulls the rug out from under the whole premise.',
+      note: 'The fixer-upper delusion with a saloon-door twang — a 2:36 country-Western pastiche whose last line pulls the rug out from under the whole premise.',
       summary:
         'She parades a "project" of a man before a horrified audience and insists she alone sees the potential — until the closing concession undoes it. A sparse Western/Americana pastiche of tremolo guitars and drum machine (Antonoff on Moog and Mellotron); critics read it as self-aware satire and one of the album’s sonic highlights, and Billboard ranked it 18th of the 31 tracks. It debuted and peaked at No. 20 on the Hot 100 as every TTPD track charted at once.',
       inspiration: null,
@@ -1095,7 +1095,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
-      note: 'The piano dirge that redefines its own acronym by the final line — love of my life curdling into loss of my life.',
+      note: 'The piano dirge that redefines its own acronym by the final line — the endearment curdling into its opposite.',
       summary:
         'A returned lover promises everything with confetti-cannon sincerity, then vanishes on schedule: she inventories the con and files him under the acronym’s crueler expansion. A spare, evermore-adjacent Aaron Dessner piano ballad that builds quietly to the final-line turn, it peaked at No. 12 on the Hot 100 inside TTPD’s record top-14 sweep (No. 16 Global 200; UK No. 20). Critics made it a standout — The Hollywood Reporter called it the album’s "most emotional track," with Pitchfork the notable dissent.',
       inspiration:
@@ -1139,7 +1139,7 @@ const TRACKS = [
           ],
           supported: [
             "Named reviewers singled it out for its vocal ache and the acronym inversion — The Hollywood Reporter ('most emotional track'), Business Insider (the only TTPD song that made her cry), USA Today (an ache 'raked over with nails') — with Pitchfork the notable dissent that it fell emotionally flat. Variety's Chris Willman ranked it No. 21 of Swift's 75 best songs.",
-            "The love-of-my-life-to-loss-of-my-life inversion of the internet shorthand 'loml' is the device critics point to as the song's engine."
+            "The closing inversion of the internet shorthand 'loml', devotion turned to bereavement, is the device critics point to as the song's engine."
           ],
           fanTheories: [
             "The song is widely read autobiographically, but Swift has named no subject and offered no gloss beyond the lyric's own device; any specific real-person reading is unconfirmed fan/press inference."
@@ -1193,7 +1193,7 @@ const TRACKS = [
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       isSingle: true,
-      note: 'The confirmed Eras Tour confession — performing the biggest show on earth nightly while privately wrecked, its counted "1, 2, 3, 4" intro widely heard as a stage count-off.',
+      note: 'The confirmed Eras Tour confession — performing the biggest show on earth nightly while privately wrecked, its counted-in intro widely heard as a stage count-off.',
       summary:
         'Explicitly about smiling through the 2023 tour dates while her life fell apart offstage: the depression-era show-must-go-on anthem, ending with the giddy, unhinged brag that she pulled it off.',
       inspiration:
@@ -1372,7 +1372,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "The one unclouded love song on a grief album — widely called the standard edition's only track with a happy ending — and the one whose imagery made the muse reading a national headline: end-zone, trophy, winning-streak and 'the team' vocabulary that every outlet pointed the same direction.",
+          "The one unclouded love song on a grief album — widely called the standard edition's only track with a happy ending — and the one whose imagery made the muse reading a national headline: a sustained run of football and championship vocabulary that every outlet pointed the same direction.",
           "A Swift/Antonoff production of echoing drums and layered vocals that critics filed as electropop with pop-rock and R&B tints; its central football pun split reviewers sharply, from five-star defenses to 'terrible.'"
         ],
         meaning: {
@@ -1386,7 +1386,7 @@ const TRACKS = [
             "It is broadly described as the album's rare uncomplicated-joy song — the chemistry-as-love-that-finally-works counterweight to the surrounding wreckage."
           ],
           fanTheories: [
-            "The football vocabulary is read near-universally by the press (Today, Slate and others) as pointing to Taylor's public relationship, tying the trophy/winning-streak imagery to the Chiefs' Super Bowl LVIII win (Feb. 11, 2024), roughly two months before release. The relationship is public record; the song's address is not. Taylor has not named the subject of 'The Alchemy' in any interview, liner note or dedication, and this guide doesn't name anyone — it remains a fan-and-press reading."
+            "The football vocabulary is read near-universally by the press (Today, Slate and others) as pointing to Taylor's public relationship, tying the championship imagery to the Chiefs' Super Bowl LVIII win (Feb. 11, 2024), roughly two months before release. The relationship is public record; the song's address is not. Taylor has not named the subject of 'The Alchemy' in any interview, liner note or dedication, and this guide doesn't name anyone — it remains a fan-and-press reading."
           ]
         },
         connections: [
@@ -1416,7 +1416,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
-      note: 'The standard edition’s closer: the it-girl assembly line from Clara Bow to Stevie Nicks to — in the final twist — a hungrier new girl being told she looks like Taylor Swift.',
+      note: 'The standard edition’s closer: the it-girl assembly line from Clara Bow to Stevie Nicks to — in the final twist — a hungrier new girl being measured against Swift herself.',
       summary:
         'Each generation’s dazzling girl is complimented as an upgrade on the last, then shelved: the industry conveyor examined by its current occupant, who writes her own replacement into the last verse by name.',
       inspiration:
@@ -1428,7 +1428,7 @@ const TRACKS = [
       sources: [wiki('Clara Bow (song)', 'Clara_Bow_(song)', 'song article: named figures'), ALBUM],
       dossier: {
         whyItMatters: [
-          "The standard edition's closer is the catalog's starkest fourth-wall break: a chain of it-girls — the 1920s silent-film star Clara Bow, then Stevie Nicks, then a hungrier newcomer told she looks like Taylor Swift — each praised as an upgrade on the last and then quietly shelved. Swift examines the industry conveyor from inside it and writes her own eventual replacement into the final verse by name, closing the album on the machine's own logic rather than a personal grievance.",
+          "The standard edition's closer is the catalog's starkest fourth-wall break: a chain of it-girls — the 1920s silent-film star Clara Bow, then Stevie Nicks, then a hungrier newcomer measured against Swift herself — each praised as an upgrade on the last and then quietly shelved. Swift examines the industry conveyor from inside it and writes her own eventual replacement into the final verse by name, closing the album on the machine's own logic rather than a personal grievance.",
           "The name is the argument. Clara Bow was Hollywood's original 'It Girl' — the phrase coined for her 1927 film 'It,' from Elinor Glyn's story — the silent era's biggest sex symbol, whose stardom the studio system used up and discarded, exactly the arc the song traces forward. Critics treated the closer as a highlight: Consequence's Mary Siroky called it the album's 'clear highlight,' its spare production leaving the thesis exposed, and NPR included it among its best songs of 2024. It debuted and peaked at No. 21 on the Billboard Hot 100 the week the album arrived, and No. 22 on the Billboard Global 200."
         ],
         meaning: {
@@ -1500,7 +1500,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'The Anthology opener named for a real London pub — which promptly became a Swiftie pilgrimage site with a themed menu, to the owners’ delight.',
       summary:
-        'An ex forgets to turn off location sharing and she watches him walk into their old bar: grief via app notification, modern heartbreak’s most specific opening scene. The actual Vauxhall pub leaned in, documented worldwide.',
+        'A phone setting left on after the breakup lets her follow her ex on the map into a pub: grief via app notification, modern heartbreak’s most specific opening scene. The actual Vauxhall pub leaned in, documented worldwide.',
       inspiration:
         'The real Black Dog pub in London confirmed the tourist wave publicly — the era’s best example of a lyric geotagging itself.',
       themes: ['digital-age grief', 'shared places lost', 'watching from afar'],
@@ -1531,7 +1531,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "The song that opens the Anthology's fifteen-track second half, and the era's clearest example of a lyric geotagging itself: an ex forgets to turn off location sharing and the narrator watches him walk into their old bar — grief delivered as an app notification. A real Vauxhall pub of that name became a Swiftie pilgrimage overnight.",
+          "The song that opens the Anthology's fifteen-track second half, and the era's clearest example of a lyric geotagging itself: a phone setting left on after the breakup lets the narrator follow her ex on the map into a pub — grief delivered as an app notification. A real Vauxhall pub of that name became a Swiftie pilgrimage overnight.",
           "A sole-written Swift lyric on a bare-piano Antonoff production that ruptures into a screamed 'old habits die screaming' climax — critics called it an emo peak and one of the Anthology's best."
         ],
         meaning: {
@@ -1582,7 +1582,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
-      note: 'The double-meaning threat: win him back or get him back — she has not decided, and the song refuses to either.',
+      note: 'The double-meaning threat: win him back or get him back — her mind is not made up, and the song refuses to settle it either.',
       summary:
         'Revenge and reunion held in deliberate superposition: whichever hurts more, probably. Critics filed the restrained, synth-forward production in Midnights’ dusky-electropop lineage (and reached for Olivia Rodrigo comparisons), not reputation. It debuted and peaked at No. 26 on the Hot 100 during the album’s top-14 week, and Swift twice worked it into Eras Tour surprise sets — Amsterdam (July 5, 2024) mashed with “Dress,” then Munich (July 28, 2024).',
       inspiration: null,
@@ -1659,7 +1659,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
-      note: 'Coleridge’s cursed bird, self-applied — she is the omen the wise men warn him about, and she arrives anyway.',
+      note: 'Coleridge’s cursed bird, self-applied — she is the bad omen he has been warned off, and she arrives anyway.',
       summary:
         'A woman preceded by her own mythology: dangerous to love, per the pamphlet. She accepts the albatross label, then rewrites it — the curse shows up to rescue him.',
       inspiration:
@@ -1689,19 +1689,19 @@ const TRACKS = [
             "An official lyric video (not a music video) accompanied the track on Swift's YouTube channel."
           ],
           supported: [
-            "No on-record Swift gloss defines who 'the albatross' is; the dominant critic-and-fan reading takes the Coleridge frame as reputation-as-curse — a woman preceded by her own myth who turns out to be the rescuer, not the omen. Annotators read the third-person 'wise men' opening as critics warning her lover about the danger of loving her, then the first-person final turn as her claiming the omen label and recasting it as salvation.",
+            "No on-record Swift gloss defines who 'the albatross' is; the dominant critic-and-fan reading takes the Coleridge frame as reputation-as-curse — a woman preceded by her own myth who turns out to be the rescuer, not the omen. Annotators read the third-person opening as critics warning her lover about the danger of loving her, then the first-person final turn as her claiming the omen label and recasting it as salvation.",
             "Ranking lists placed it mid-pack (Billboard 25th of 31, The Hollywood Reporter 19th, Rob Sheffield's Rolling Stone discography ranking 215th), but close-readings single it out as the Anthology's key literary set-piece, with outlets including Vogue Australia and Today foregrounding the Coleridge 'Rime of the Ancient Mariner' albatross frame."
           ],
           fanTheories: [
             "Critics and fans cluster it with 'Cassandra' (the disbelieved prophetess) and 'Clara Bow' (the mythologized woman) as the Anthology's self-mythology thread, reinforced by its live mashups with reputation-era songs — an interpretive consensus, not a stated one.",
-            "A widely circulated fan reading maps the song's 'wise men' warnings onto her own life — an interpretation, not anything Taylor has stated."
+            "A widely circulated fan reading maps the song's warnings from onlookers onto her own life — an interpretation, not anything Taylor has stated."
           ]
         },
         connections: [
           {
             relatedId: "song:cassandra",
             label: "Cassandra",
-            why: "The Anthology's closest sibling: both are women disbelieved and punished for what they see — the prophetess no one heeds and the omen the wise men warn against."
+            why: "The Anthology's closest sibling: both are women disbelieved and punished for what they see — the prophetess no one heeds and the omen everyone is warned against."
           },
           {
             relatedId: "song:clara-bow",
@@ -1860,7 +1860,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "Track 21 sits deep inside 'The Anthology,' the fifteen-song second half (tracks 17–31) that surprise-dropped at 2 a.m. ET on release night — that half opens with 'The Black Dog' (track 17), not this song. It turns a breakup into a coroner's report performed for an audience of gossips — the couple, their friends, the fans and the press all leaning in for the cause of death — and its sustained clinical metaphor (a 'fatal fever,' a 'death rattle') is the detail reviewers single out.",
+          "Track 21 sits deep inside 'The Anthology,' the fifteen-song second half (tracks 17–31) that surprise-dropped at 2 a.m. ET on release night — that half opens with 'The Black Dog' (track 17), not this song. It turns a breakup into a coroner's report performed for an audience of gossips — the couple, their friends, the fans and the press all leaning in for the cause of death — and its sustained clinical metaphor, of illness and last breaths, is the detail reviewers single out.",
           "It punched above its bonus-track billing. Recorded with Aaron Dessner at his Long Pond studio (Hudson Valley), Kitty Committee (Los Angeles) and Thomas Bartlett's Paris studio, its waltz-time build runs from near-whispered verses on insistent piano arpeggios to a surging London Contemporary Orchestra string crescendo (conducted by Robert Ames). It reached No. 35 on the Billboard Hot 100 during the album's record week — just outside the top 14 it monopolized — Variety later ranked it 11th among Swift's best songs and The Independent named it one of 2024's best, and Swift brought it to the stage twice: a solo-piano debut at the final Stockholm show (May 19, 2024) and a lone reprise mashed with 'You're Losing Me' in Toronto (Nov. 23, 2024)."
         ],
         meaning: {
@@ -1940,7 +1940,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
-      note: 'The 90s-rock crush song that made a grown superstar feel sixteen again — video games and a "marry, kiss, or kill" reference.',
+      note: 'The 90s-rock crush song that made a grown superstar feel sixteen again — video games and a nod to a well-known party game.',
       summary:
         'New love that regresses her to gym-class butterflies: teasing, truth-or-dare, learning someone’s aunts’ names. The Anthology’s second unambiguous burst of happiness, alongside The Alchemy.',
       inspiration:
@@ -1963,7 +1963,7 @@ const TRACKS = [
       releaseDate: '2024-04-19',
       writers: ['Taylor Swift', 'Aaron Dessner'],
       producers: ['Taylor Swift', 'Aaron Dessner'],
-      note: 'The escapist’s manifesto — secret gardens, imaginary decades, and a much-debated line about which decade she would actually survive.',
+      note: 'The escapist’s manifesto — private imagined refuges, imaginary decades, and a much-debated line about which decade she would actually survive.',
       summary:
         'When the present is unbearable she emigrates inward: books, invented worlds, lunar vacations. The nostalgia-with-asterisks verse (the 1830s, minus everything wrong with the 1830s) generated its own documented discourse cycle. It debuted at No. 34 on the Hot 100 in the release week and was a documented Eras Tour one-off — played only once, at its Cardiff live debut.',
       inspiration: null,
@@ -2015,7 +2015,7 @@ const TRACKS = [
           {
             relatedId: "song:the-lakes",
             label: "The Lakes",
-            why: "Its live-debut mashup partner and its spiritual twin: both flee an unbearable present into a Romantic retreat — the Lake District in one, invented 'secret gardens' and imaginary decades in the other."
+            why: "Its live-debut mashup partner and its spiritual twin: both flee an unbearable present into a Romantic retreat — the Lake District in one, invented private refuges and imaginary decades in the other."
           }
         ],
         sources: [
@@ -2305,7 +2305,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "A solo-written piano ballad addressed from Wendy's side of the window to a man perpetually twenty-five in his own head — Swift formally releasing a promise she kept far too long. It is one of the catalog's cleanest long-range callbacks, answering folklore's 'cardigan' and its Peter-losing-Wendy line four years later.",
+          "A solo-written piano ballad addressed from Wendy's side of the window to a man perpetually twenty-five in his own head — Swift formally releasing a promise she kept far too long. It is one of the catalog's cleanest long-range callbacks, answering folklore's 'cardigan' and its Peter Pan line four years later.",
           "Rob Sheffield (Rolling Stone) called it the Anthology's 'show-stopper'; other rankings put it near the bottom — a track that divided critics as sharply as it moved fans."
         ],
         meaning: {
@@ -2316,7 +2316,7 @@ const TRACKS = [
           ],
           supported: [
             "The song builds the J. M. Barrie Peter Pan frame — Wendy waiting for a boy who won't grow up — and its callback to 'cardigan' is a critic-documented link (Sheffield ties the two directly). Reception split: Rolling Stone named it a standout, while a Hollywood Reporter ranking placed it second-to-last.",
-            "The 'lost boys' / never-growing-up motif recurs across Swift's childhood songs; whether the Peter/Wendy naming was deliberately seeded across both 'Peter' and 'cardigan' is a fan-and-critic inference — no Swift or Dessner statement on the song is on record."
+            "The Neverland / never-growing-up motif recurs across Swift's childhood songs; whether the Peter/Wendy naming was deliberately seeded across both 'Peter' and 'cardigan' is a fan-and-critic inference — no Swift or Dessner statement on the song is on record."
           ],
           fanTheories: [
             "Some outlets read 'Peter' (with 'cardigan') as pointed at a specific past relationship, citing a publicly performed 'cardigan' mouthed-lyric moment; this is unconfirmed fan-and-press interpretation and Swift has named no one. Separately, actor Peter Krause (9-1-1) jokingly 'responded' to sharing the title in a social clip — a gag, not a real connection to the song."
@@ -2326,7 +2326,7 @@ const TRACKS = [
           {
             relatedId: "song:cardigan",
             label: "cardigan",
-            why: "The song 'Peter' answers: folklore's 'cardigan' introduced the Peter-losing-Wendy image, and 'Peter' closes that window four years later (a critic-drawn link)."
+            why: "The song 'Peter' answers: folklore's 'cardigan' introduced the Peter Pan image, and 'Peter' closes that window four years later (a critic-drawn link)."
           },
           {
             relatedId: "song:evermore",
@@ -2471,7 +2471,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Aaron Dessner'],
       note: 'The gentlest thing on the Anthology — a lullaby promising to guard a child’s unbothered world for as long as possible.',
       summary:
-        'Addressed to a small boy in swing-set-and-dragonfly years: the adults will hold the sadness so he does not have to know it exists yet. Widely reported to be named for co-writer Aaron Dessner’s young son Robin — Dessner has a son of that name (he said so himself in 2016), though a direct statement that this song is for him is not on the public record. It debuted at No. 55 on the Hot 100 in the album’s record week, and Swift played it live once, as a Zurich surprise-song mashup with “Never Grow Up” (July 10, 2024).',
+        'Addressed to a small boy in his playground years: the adults will hold the sadness so he does not have to know it exists yet. Widely reported to be named for co-writer Aaron Dessner’s young son Robin — Dessner has a son of that name (he said so himself in 2016), though a direct statement that this song is for him is not on the public record. It debuted at No. 55 on the Hot 100 in the album’s record week, and Swift played it live once, as a Zurich surprise-song mashup with “Never Grow Up” (July 10, 2024).',
       inspiration:
         'Strongly reported as named for co-writer Dessner’s young son Robin; the son’s name is family-published, the song-dedication itself uncomfirmed by Dessner on record.',
       themes: ['protected childhood', 'buying time for innocence', 'tenderness'],
@@ -2551,7 +2551,7 @@ const TRACKS = [
       producers: ['Taylor Swift', 'Aaron Dessner'],
       note: 'The solo-written final word of the whole double album — an old heartbreak reread years later, then formally handed over to the readers.',
       summary:
-        'She revisits the draft of a long-ago too-young romance, watches younger women live its echoes, and concludes the story stopped being hers the moment it became everyone’s. The closing thesis of the TTPD project: the pain was hers, the manuscript is ours.',
+        'She revisits the draft of a long-ago too-young romance, watches younger women live its echoes, and concludes it passed out of her hands the moment it became everyone’s. The closing thesis of the TTPD project: the pain was hers, the manuscript is ours.',
       inspiration:
         'Functions as the album’s stated epilogue — its closing line about the manuscript’s ownership is the era’s mission statement, quoted in essentially every review.',
       themes: ['art outliving pain', 'handing over the story', 'epilogue'],

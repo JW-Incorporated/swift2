@@ -203,9 +203,9 @@ export default {
       writers: ['Taylor Swift', 'Max Martin', 'Shellback', 'Ali Payami'],
       producers: ['Max Martin', 'Shellback', 'Ali Payami'],
       singleReleaseDate: '2015-02-09',
-      note: 'The nocturnal drive of the album — a cyclical, can’t-quit attraction dressed in red lips and a James Dean squint.',
+      note: 'The nocturnal drive of the album — a cyclical, can’t-quit attraction costumed in old-Hollywood cool.',
       summary:
-        'Two people who keep crashing back together because the chemistry is timeless even when the relationship is not — desire as a classic silhouette that never goes out of fashion.',
+        'Two people who keep crashing back together because the chemistry is timeless even when the relationship is not — desire as a classic silhouette that stays current.',
       inspiration:
         'Taylor has not named the song’s subject; she has described the song as being about relationships that circle back forever.',
       themes: ['cyclical attraction', 'timelessness', 'glamour with dread underneath'],
@@ -305,7 +305,7 @@ export default {
       isSingle: true,
       note: 'The first Taylor–Antonoff cut on a Taylor Swift album — anxious love rendered as a chanted loop, with a reported snowmobile crash referenced in the bridge.',
       summary:
-        'A fragile relationship where every month felt like a cliffhanger: are we safe yet, are we clear yet — panic as a chorus you cannot stop repeating.',
+        'A fragile relationship where every month felt like a cliffhanger: the same anxious question asked again and again — panic as a chorus you cannot stop repeating.',
       inspiration:
         'Per the song’s Wikipedia article, the bridge’s snowmobile accident is described as a real event that was kept from the press — the song is about a relationship lived in constant fear of the next disaster.',
       themes: ['anxiety in love', 'fragility', 'surviving the crash'],
@@ -507,9 +507,9 @@ export default {
       writers: ['Taylor Swift', 'Max Martin', 'Shellback'],
       producers: ['Max Martin', 'Shellback'],
       singleReleaseDate: '2014-08-18',
-      note: 'The lead single that announced the pop pivot with a horn section and a shrug — haters gonna hate entered the permanent lexicon.',
+      note: 'The lead single that announced the pop pivot with a horn section and a shrug — its chorus catchphrase entered the permanent lexicon.',
       summary:
-        'Her policy statement on criticism: the players, haters, and heartbreakers keep doing their thing, and she keeps dancing. Deliberately the album’s most frictionless joy.',
+        'Her policy statement on criticism: her critics, doubters and exes keep doing their thing, and she keeps dancing. Deliberately the album’s most frictionless joy.',
       inspiration:
         'Swift introduced it at the 1989 announcement livestream as her answer to years of public scrutiny — chosen as the lead single precisely because it laughed instead of argued.',
       themes: ['resilience', 'ignoring the noise', 'joy as strategy'],
@@ -632,7 +632,7 @@ export default {
       releaseDate: '2014-10-27',
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff', 'Max Martin'],
-      note: 'Born from an Antonoff guitar loop Taylor heard and claimed on the spot — 2 a.m. headlights outside an ex’s street.',
+      note: 'Born from an Antonoff guitar loop Taylor heard and claimed on the spot — late-night headlights outside an ex’s street.',
       summary:
         'Two stubborn exes driving past each other’s lives, each wishing the other would make the first move neither will make.',
       inspiration:
@@ -999,7 +999,7 @@ export default {
       producers: ['Taylor Swift', 'Ryan Tedder', 'Noel Zancanella'],
       note: 'Love as a fox hunt — written about starting a relationship while the paparazzi already had the map.',
       summary:
-        'Two people planning a romance like a heist: the watchers are the hunters, the lovers are the foxes, and privacy is the getaway route.',
+        'Two people planning a romance like a heist: the onlookers are cast as predators, the couple as their quarry, and privacy is the getaway route.',
       inspiration:
         'Described as written about knowing in advance that any new relationship would be hunted for sport — the hiding plan drafted before the love existed.',
       themes: ['surveillance', 'protecting love', 'us versus the lens'],
@@ -1016,7 +1016,7 @@ export default {
             'The re-recording on 1989 (Taylor’s Version), released October 27, 2023, was produced again with Tedder and Zancanella.',
           ],
           supported: [
-            'Taylor has tied the song to the media scrutiny around her while she was making 1989: a partner who worries about the attention, and her answer that she knows places they can hide. The hunters-and-foxes imagery casts the photographers as the pursuers.',
+            'Taylor has tied the song to the media scrutiny around her while she was making 1989: a partner who worries about the attention, and her answer that she can find them somewhere out of sight. The predator-and-prey imagery casts the photographers as the pursuers.',
           ],
         },
         live: [
@@ -1132,7 +1132,7 @@ export default {
       releaseDate: '2014-10-27',
       writers: ['Taylor Swift', 'Max Martin', 'Shellback'],
       producers: ['Max Martin', 'Shellback'],
-      note: 'The deluxe track that runs Alice in Wonderland as a relationship allegory — green eyes, Cheshire grins, and a fall down the rabbit hole with no bottom.',
+      note: 'The deluxe track that runs Alice in Wonderland as a relationship allegory — Carroll’s grinning cat, a striking pair of eyes, and a plunge with no bottom.',
       summary:
         'Falling fast into a dazzling, disorienting romance and losing the plot together: madness as the destination both of them chose.',
       inspiration: null,
@@ -1149,12 +1149,12 @@ export default {
       dossier: {
         whyItMatters: [
           'For nearly four months it was a CD-only bonus on the Target-exclusive deluxe edition of 1989. On February 17, 2015 it became the first of the three deluxe songs released to iTunes, which Taylor announced on Twitter as out "LIKE RIGHT NOW."',
-          'Her most direct borrowing from Alice in Wonderland: falling down the rabbit hole stands in for falling in love fast and losing your bearings together.',
+          'Her most direct borrowing from Alice in Wonderland: the tumble into Carroll’s underground world stands in for falling in love fast and losing your bearings together.',
         ],
         meaning: {
           confirmed: [
             'Written by Taylor with Max Martin and Shellback and produced by Martin and Shellback, it is an electropop track of about four minutes, track 14 of the deluxe edition.',
-            'With 1989 (Taylor’s Version) on October 27, 2023, Taylor shared her handwritten first drafts of Wonderland and New Romantics. The Wonderland draft had an early verse in which the couple dance down hallways and call each other king and queen. It was later reworked into a quieter account of the two parting ways.',
+            'With 1989 (Taylor’s Version) on October 27, 2023, Taylor shared her handwritten first drafts of Wonderland and New Romantics. The Wonderland draft had an early verse in which the couple play at being royalty in the hallways. It was later reworked into a quieter account of the two parting ways.',
             'The re-recording, produced by Taylor and Christopher Rowe, came out on 1989 (Taylor’s Version) the same day.',
           ],
           supported: [
@@ -1213,7 +1213,7 @@ export default {
       producers: ['Taylor Swift', 'Jack Antonoff'],
       note: 'Written over an Antonoff instrumental about a love she had only witnessed, not lived.',
       summary:
-        'A definition of real love assembled from small, unglamorous proofs — burnt toast on a Sunday, a word whispered mid-dance — narrated by someone standing just outside it.',
+        'A definition of real love assembled from small, unglamorous proofs — a spoiled breakfast, a word whispered mid-dance — narrated by someone standing just outside it.',
       inspiration:
         'A song about the ordinary intimacy of a love observed from the outside.',
       themes: ['quiet love', 'witnessing intimacy', 'yearning for the ordinary'],
@@ -1273,7 +1273,7 @@ export default {
       singleReleaseDate: '2016-02-23',
       note: 'The deluxe cut fans insisted was the best song on the record until it got promoted to single — a generation shrugging brightly at its own heartbreak.',
       summary:
-        'An anthem for treating heartbreak as raw material: bored, broke, and building castles from the bricks thrown at you. Fans consider its non-album status a historic injustice, affectionately.',
+        'An anthem for treating heartbreak as raw material: bored, broke, and making something grand out of what was hurled at you. Fans consider its non-album status a historic injustice, affectionately.',
       inspiration: null,
       themes: ['generational irony', 'heartbreak as material', 'collective joy'],
       sourceUrl: 'https://en.wikipedia.org/wiki/New_Romantics_(song)',
@@ -1454,7 +1454,7 @@ export default {
       writers: ['Taylor Swift', 'Jack Antonoff'],
       producers: ['Taylor Swift', 'Jack Antonoff'],
       isFromTheVault: true,
-      note: 'The shortest track on 1989 (Taylor\'s Version) at 2:26 — a disco-strut post-mortem on all the things she no longer has to pretend to enjoy.',
+      note: 'The shortest track on 1989 (Taylor\'s Version) at 2:26 — a disco-strut post-mortem that lists the borrowed tastes she can finally drop.',
       summary:
         'After the silence sets in, the wins count themselves: no more faking a taste for his music, his friends, his idea of her. Petty, precise, and over in under two and a half minutes.',
       inspiration:
@@ -1579,7 +1579,7 @@ export default {
       summary:
         'The question you ask when a breakup never got a clean ending: who ended what, and when, and why is he already photographed with someone new. The sharpest-elbowed writing in the 1989 vault.',
       inspiration:
-        'Fans connect its blue-dress and boat imagery to heavily photographed 2013–14 tabloid moments (unconfirmed by Swift); its Hot 100 No. 1 debut in 2023 is the documented headline.',
+        'Fans connect its wardrobe and boat-trip imagery to heavily photographed 2013–14 tabloid moments (unconfirmed by Swift); its Hot 100 No. 1 debut in 2023 is the documented headline.',
       themes: ['ambiguous endings', 'receipts', 'delayed vindication'],
       fanLore:
         'Fan reading (unconfirmed): the paparazzi-era references fans treat as timestamping the subject.',
@@ -1608,7 +1608,7 @@ export default {
           ],
           fanTheories: [
             "Widely repeated fan theory (not confirmed by Taylor): the song is about a past relationship, based on lyrical details fans connect to that era, including 'blue dress on a boat,' read as a reference to a paparazzi photo of Taylor alone on a boat. Taylor has not named the subject, and this guide doesn't name anyone.",
-            "Fans have also speculated about who a lyric about a 'new girl' who resembles the narrator refers to, though this reading is speculative and unconfirmed."
+            "Fans have also speculated about who a lyric about a successor who resembles the narrator refers to, though this reading is speculative and unconfirmed."
           ]
         },
         connections: [

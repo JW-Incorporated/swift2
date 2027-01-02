@@ -125,7 +125,7 @@ const TRACKS = [
             "Written solo by Taylor and produced by Nathan Chapman and Taylor; she has described it as a true account of meeting a close friend in ninth grade and the heartbreaks that followed both of them, and has said her friend gave permission for the personal references.",
             "It was released to US country radio on Aug. 31, 2009 as the fourth single from Fearless and peaked at No. 23 on the Billboard Hot 100.",
             "The music video was directed by Roman White and uses green-screen staging to revisit high-school scenes, featuring her friend alongside Taylor.",
-            "The lyric turns on her friend's real heartbreak — a friend who gave everything to a boy who changed his mind — which Taylor has repeatedly pointed to as the song's most personal and painful line."
+            "The lyric turns on her friend's real heartbreak — a friend whose boyfriend took her trust and then walked away — which Taylor has repeatedly pointed to as the song's most personal and painful line."
           ],
           supported: [
             "Critics have singled out \"Fifteen\" as evidence of Taylor's early gift for specific, diaristic detail — drawing on a real friend and a real feeling rather than a generic teen archetype.",
@@ -339,7 +339,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The anti-fairy tale — no prince, no rescue — which won her Grammys for Best Country Song and Best Female Country Vocal.',
       summary:
-        'The moment after the apology when you realize the story is not a fairy tale: she leaves the small town and the boy who was never going to change.',
+        'The moment after the apology when you realize real life has no storybook ending: she leaves the small town and the boy who was never going to change.',
       inspiration:
         'Swift and Liz Rose wrote it as the disillusioned counterpart to Love Story; its early placement in a Grey’s Anatomy premiere was a milestone Swift celebrated publicly.',
       themes: ['disillusionment', 'self-rescue', 'leaving'],
@@ -413,7 +413,7 @@ const TRACKS = [
       writers: ['Taylor Swift', 'Liz Rose'],
       producers: ['Nathan Chapman', 'Taylor Swift'],
       isSingle: true,
-      note: 'Bleachers-versus-cheer-captain, the biggest pop crossover of the era — and the video whose VMA win triggered the most consequential interruption in award-show history.',
+      note: 'Girl-next-door versus popular girlfriend, the biggest pop crossover of the era — and the video whose VMA win triggered the most consequential interruption in award-show history.',
       summary:
         'The girl next door watches her crush waste his time on someone who does not get him; the whole song is her closing argument.',
       inspiration:
@@ -428,14 +428,14 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "Fearless's biggest pure-pop moment and, at the time, the highest-charting song of Swift's career: it peaked at No. 2 on the Billboard Hot 100. Co-written with Liz Rose, it takes the oldest teen-movie setup — the girl next door versus the cheer captain — and makes the whole song her closing argument for why she's the easier person to love. Swift has said it was sparked by overhearing a male friend on a tense, defensive phone call with his girlfriend.",
+          "Fearless's biggest pure-pop moment and, at the time, the highest-charting song of Swift's career: it peaked at No. 2 on the Billboard Hot 100. Co-written with Liz Rose, it takes the oldest teen-movie setup — the girl next door versus the popular girlfriend — and makes the whole song her closing argument for why she's the easier person to love. Swift has said it was sparked by overhearing a male friend on a tense, defensive phone call with his girlfriend.",
           "Its Roman White-directed video — in which Swift plays both the bespectacled band geek and the popular brunette — won Best Female Video at the 2009 MTV VMAs, and that acceptance speech became one of the most-replayed moments in award-show history when Kanye West took the microphone to say Beyoncé \"had one of the best videos of all time.\" The interruption seeded a public storyline that Swift would still be working through eras later."
         ],
         meaning: {
           confirmed: [
             "Written by Swift and Liz Rose and produced by Nathan Chapman and Swift; Swift has said the idea came from overhearing a male friend placating his girlfriend on the phone, which she spun into the perspective of the girl who would be easier to love.",
             "Released as the third single from Fearless, it peaked at No. 2 on the Billboard Hot 100 — her highest position at that point — reached No. 1 on Hot Country Songs, and is certified 7× platinum by the RIAA.",
-            "The music video, directed by Roman White, casts Swift as both leads — the sympathetic blonde girl-next-door and the unsympathetic brunette cheer captain — and won Best Female Video at the 2009 MTV Video Music Awards on Sept. 13, 2009.",
+            "The music video, directed by Roman White, casts Swift as both leads — the sympathetic blonde girl-next-door and the unsympathetic brunette cheerleader — and won Best Female Video at the 2009 MTV Video Music Awards on Sept. 13, 2009.",
             "During Swift's VMA acceptance speech, Kanye West walked on stage, took the microphone, and said Beyoncé \"had one of the best videos of all time\"; the song was also nominated for Record of the Year, Song of the Year, and Best Female Pop Vocal Performance at the 2010 Grammys."
           ],
           supported: [
@@ -443,7 +443,7 @@ const TRACKS = [
             "The VMA interruption is widely treated as an origin point for the years-long public narrative between them that carried into the reputation era."
           ],
           fanTheories: [
-            "Fans have long read the girl-next-door narrator as a lightly fictionalized Swift-as-underdog persona rather than a literal account, part of the early-career self-image the Fearless songs build — the outsider watching the popular crowd from the bleachers."
+            "Fans have long read the girl-next-door narrator as a lightly fictionalized Swift-as-underdog persona rather than a literal account, part of the early-career self-image the Fearless songs build — the outsider watching the popular crowd from the sidelines."
           ]
         },
         connections: [
@@ -455,7 +455,7 @@ const TRACKS = [
           {
             relatedId: "song:fifteen",
             label: "Fifteen",
-            why: "Two sides of the same high-school world — \"Fifteen\" the tender coming-of-age memory, \"You Belong With Me\" the bleachers-and-cheer-captain fantasy of being finally seen."
+            why: "Two sides of the same high-school world — \"Fifteen\" the tender coming-of-age memory, \"You Belong With Me\" the high-school fantasy of being finally seen."
           },
           {
             relatedId: "song:white-horse",
@@ -663,7 +663,7 @@ const TRACKS = [
       releaseDate: '2008-11-11',
       writers: ['Taylor Swift', 'John Rich'],
       producers: ['Nathan Chapman', 'Taylor Swift'],
-      note: 'Co-written with John Rich — the safe, polite boyfriend loses to the memory of a screaming-in-the-rain love.',
+      note: 'Co-written with John Rich — the safe, polite boyfriend loses to the memory of a stormier, louder love.',
       summary:
         'A perfect-on-paper relationship that feels like nothing, held against a chaotic past love that felt like everything: the album’s case that intensity beats comfort.',
       inspiration:
@@ -688,7 +688,7 @@ const TRACKS = [
           supported: [
             "Gigwise hears the song's structure as mirroring its idea: the verses, about the drama-free partner, are softer, while the chorus is full of tension and is 'dominating and addictive.'",
             "Per its Wikipedia entry, the verses are led by a string quartet and a marching snare that, as Swift described, makes the new boyfriend seem stiff, while distorted electric guitars carry the rest of the song, including the chorus where she remembers the old relationship. Slant's Jonathan Keefe pointed to a nearly a cappella bridge.",
-            "Several critics hear a turning point in her storytelling: iHeartRadio's Emily Lee felt it was the first Swift song with a fictional narrative. Its details also anticipate later habits: cars, faked smiles and kissing in the rain all recur across her catalog, as the Wikipedia article notes."
+            "Several critics hear a turning point in her storytelling: iHeartRadio's Emily Lee felt it was the first Swift song with a fictional narrative. Its details also anticipate later habits: cars, faked smiles and rain-soaked kisses all recur across her catalog, as the Wikipedia article notes."
           ]
         },
         live: [
@@ -864,7 +864,7 @@ const TRACKS = [
       ],
       dossier: {
         whyItMatters: [
-          "Fearless's quietest and most disarming song: a thank-you letter to Andrea Swift that Swift wrote and recorded in secret, then revealed on Christmas synced to a home-video montage she had edited herself. Where the album's singles chase romance, \"The Best Day\" drops the fairy tale entirely to name the actual people who raised her — a mother who once drove her to another town to outrun a run of mean girls, an \"excellent father,\" a little brother — and it has become her de facto Mother's Day standard ever since.",
+          "Fearless's quietest and most disarming song: a thank-you letter to Andrea Swift that Swift wrote and recorded in secret, then revealed on Christmas synced to a home-video montage she had edited herself. Where the album's singles chase romance, \"The Best Day\" drops the fairy tale entirely to name the actual people who raised her — a mother who once drove her to another town to outrun a run of mean girls, a father she singles out for praise, a little brother — and it has become her de facto Mother's Day standard ever since.",
           "It is the clearest early proof that Swift's gift was never only for heartbreak. Written from a child's vantage — \"the way that I used to talk when I was 5\" — it treats plain gratitude as a subject worth a whole song, and the fact that she kept it hidden until it was finished, so her mother wouldn't see it coming, is exactly the kind of gesture fans point to when they describe the family at the center of her story."
         ],
         meaning: {
@@ -925,7 +925,7 @@ const TRACKS = [
       isSingle: true,
       note: 'Written as an underdog anthem for her tiny label — released early as an AT&T Team USA song for the 2008 Beijing Olympics.',
       summary:
-        'A fight song about believing the scrappy operation you belong to will win someday — the closing promise that these walls will come down.',
+        'A fight song about believing the scrappy operation you belong to will win someday — the closing promise that whatever stands in the way will give.',
       inspiration:
         'Reportedly inspired by being on Big Machine, then a startup label competing against giants; its Olympics placement made it the album’s advance single.',
       themes: ['underdogs', 'perseverance', 'victory'],
@@ -941,7 +941,7 @@ const TRACKS = [
       dossier: {
         whyItMatters: [
           "The song Swift wrote about her own underdog fight — being signed to Big Machine, a brand-new label with no money going up against the majors — and it doubles as the album's most improbable origin story. It was released early, in August 2008, as part of the AT&T Team USA soundtrack for the Beijing Olympics, months before Fearless itself arrived. A private label anthem became, briefly, a national one, playing under NBC's Olympic highlight reels with its proceeds going to the U.S. Olympic team.",
-          "As the closing track of Fearless, \"Change\" is where the album stops narrating romance and makes a promise instead: that the scrappy operation you belong to will win, that these walls will come down. It is the earliest example of a mode Swift returns to for the rest of her career — the defiant, we-were-doubted-and-we-won anthem — and hearing it as track thirteen recasts the whole record as a bet that paid off."
+          "As the closing track of Fearless, \"Change\" is where the album stops narrating romance and makes a promise instead: that the scrappy operation you belong to will win, that the barriers in front of it will give way. It is the earliest example of a mode Swift returns to for the rest of her career — the defiant, we-were-doubted-and-we-won anthem — and hearing it as track thirteen recasts the whole record as a bet that paid off."
         ],
         meaning: {
           confirmed: [
@@ -962,7 +962,7 @@ const TRACKS = [
           {
             relatedId: "song:long-live",
             label: "Long Live",
-            why: "The Speak Now victory lap to this song's opening bet — \"Change\" promises the walls will come down, \"Long Live\" celebrates the night they did."
+            why: "The Speak Now victory lap to this song's opening bet — \"Change\" promises the barriers will give way, \"Long Live\" celebrates the night they did."
           },
           {
             relatedId: "song:mean",
@@ -1033,7 +1033,7 @@ const TRACKS = [
       releaseDate: '2009-10-26',
       writers: ['Taylor Swift', 'Liz Rose'],
       producers: ['Nathan Chapman', 'Taylor Swift'],
-      note: 'A Platinum Edition slow-burner about leaving the window open for someone you have stopped chasing.',
+      note: 'A Platinum Edition slow-burner about keeping a way back in for someone you have stopped chasing.',
       summary:
         'She is done fighting for someone’s attention but not done hoping — surrender that still leaves a door unlocked.',
       inspiration: null,
@@ -1067,7 +1067,7 @@ const TRACKS = [
       releaseDate: '2009-10-26',
       writers: ['Taylor Swift'],
       producers: ['Nathan Chapman', 'Taylor Swift'],
-      note: 'The Platinum cut about saying leave when you mean stay — with a bridge that explodes exactly the way the argument did.',
+      note: 'The Platinum cut about telling someone to go while hoping he will not — with a bridge that explodes exactly the way the argument did.',
       summary:
         'A post-fight standoff where pride says one thing and the heart means the opposite; she wants the grand gesture, not the silence.',
       inspiration: null,
@@ -1145,7 +1145,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The first From The Vault song ever released — a 2008 castoff with Maren Morris harmonies, previewing the whole re-recording project.',
       summary:
-        'Being clean but not new: a breakup leaves a residue no amount of moving on scrubs off. Wiser and wearier than anything that made the 2008 cut.',
+        'Being clean but not new: a breakup leaves a residue that outlasts every attempt to move on. Wiser and wearier than anything that made the 2008 cut.',
       inspiration:
         'Written for the original Fearless and left off; released March 2021 with Maren Morris as the debut vault track.',
       themes: ['lingering heartbreak', 'memory', 'experience as scar tissue'],
@@ -1231,7 +1231,7 @@ const TRACKS = [
       isSingle: true,
       note: 'The vault’s sharpest 2008-era kiss-off — a boy who moved on suspiciously fast, skewered with the Mr.-titles gimmick.',
       summary:
-        'A catalog of a casually cruel ex’s personas, from charming to checked-out — teenage Swift already perfecting the receipts-song format.',
+        'A catalog of an offhandedly unkind ex’s personas, from charming to checked-out — teenage Swift already perfecting the receipts-song format.',
       inspiration:
         'Written in the Fearless era and shelved until 2021; Swift has not named the song’s subject.',
       themes: ['double standards in moving on', 'wit as armor', 'receipts'],
@@ -1257,7 +1257,7 @@ const TRACKS = [
             "Swift released it on Wednesday, April 7, 2021, per Billboard, with the full album due that Friday."
           ],
           supported: [
-            "Billboard heard it as a classic Fearless-era tale of romantic woe, coming after the character-driven folklore and evermore: the narrator runs through the epithets for a man who says the right things at the right time before changing his mind. That is the outlet's description, not an account of the song's subject."
+            "Billboard heard it as a classic Fearless-era tale of romantic woe, coming after the character-driven folklore and evermore: the narrator runs through the epithets for a man who is all polish and good timing before changing his mind. That is the outlet's description, not an account of the song's subject."
           ],
           fanTheories: [
             "Fans have long attached the song to a specific teenage-era relationship. Swift has not named anyone in the sources cited here, and this guide does not either."

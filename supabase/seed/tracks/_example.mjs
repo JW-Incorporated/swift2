@@ -14,6 +14,14 @@
 //     real source exists (same no-fabrication rule as the rest of the Vault).
 //   - NO theories about relationships, private life, sexuality, family, or
 //     identity — content/lyrical/Easter-egg notes only (per the 2026-07-04 brief).
+//   - NEVER the song's own wording in prose. note, discussion, themes and every
+//     dossier field describe what a lyric says; they do not reproduce it, with
+//     or without quotation marks (no "the chorus about <the line itself>", no
+//     hyphen-joined line used as an adjective). Code can only catch a quoted
+//     line (the song pages and the Sky drop any text that quotes three words
+//     or more); an unquoted one is caught by this rule and by review, so it is
+//     on the writer. The audit of 2026-12-24 rewrote every case found; see
+//     docs/specs/2026-12-24-growth.md §3.
 //   - sources: [{ outlet, url }] — same shape as moment.sources.
 //
 //   - discussion (OPTIONAL): string[] of real, researched paragraphs — why
