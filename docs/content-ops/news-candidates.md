@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 80
 
 ## Taylor Swift Included on Anne Hathaway's Director Wishlist
 
@@ -702,11 +702,3 @@ Stories: 81
 - summary: Taylor Swift's music played a role in keeping 350 kids engaged during filming on the set of HBO's Harry Potter. The involvement showcases the positive impact of her songs in various settings.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swifts-music-helped-keep-064835977.html
-
-## Report Reveals Twist on Taylor Swift's Chiefs Game Absence
-
-- first seen: 2026-12-30 09:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent report discusses an unexpected angle regarding Taylor Swift's absence from a Chiefs game, capturing fans' attention. The details in the report suggest there is more to the story than initially perceived.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-085018642.html
