@@ -27,6 +27,14 @@ so far".
 
 Stories: 82
 
+## Anne Hathaway Shows Support for Taylor Swift
+
+- first seen: 2027-01-02 05:02 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Anne Hathaway expresses her enthusiasm for Taylor Swift and hints at a potential 'Devil Wears Prada 3.'
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/anne-hathaway-down-taylor-swift-042127844.html
+
 ## Taylor Swift Discusses New Year Aspirations in Surprise TV Appearance
 
 - first seen: 2027-01-02 04:04 UTC | category: music | importance: 5
@@ -710,12 +718,3 @@ Stories: 82
 - summary: In a recent interview, Ronnie Dunn discussed the advice he offered to a young Taylor Swift, which she later praised as 'sage advice.' This highlights the mentorship and influence experienced artists have on emerging talent.
 - sources:
   - [unverified] Country Thang Daily — https://www.countrythangdaily.com/ronnie-dunn-reveals-what-he-told-a-young-taylor-swift-long-before-she-praised-his-sage-advice/
-
-## Taylor Swift Possibly Hints at Attending Chiefs-Patriots Game
-
-- first seen: 2026-12-30 04:40 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift dropped hints about possibly attending the recent Chiefs-Patriots game. The news has sparked interest among fans regarding her presence at the event.
-- sources:
-  - [unverified] Men's Journal — https://www.mensjournal.com/sports/travis-kelce-receives-awesome-christmas-gift-from-taylor-swifts-father
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dropped-hint-she-032548426.html
