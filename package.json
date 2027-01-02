@@ -125,6 +125,6 @@
     "why-is-node-running": "3.2.2"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.22.0"
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }
