@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 79
+Stories: 77
+
+## Anne Hathaway expresses interest in collaborating with Taylor Swift
+
+- first seen: 2027-01-02 13:06 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Anne Hathaway has shared her enthusiasm for a potential future collaboration with Taylor Swift, stating she is 'so down' for it. This indicates a positive sentiment toward the possibility of working together creatively.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/anne-hathaway-reveals-she-down-090533421.html
 
 ## Fans Criticize Joe Alwyn's Rumored Partner for Wedding Joke
 
@@ -658,39 +666,3 @@ Stories: 79
 - summary: A fan claims to have proof that Taylor Swift was secretly present at the Chiefs vs 49ers game. This sighting has intrigued many of her fans, sparking discussions online.
 - sources:
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-secretly-chiefs-vs-134427481.html
-
-## Taylor Swift's Dad Gifts Travis Kelce for the Holiday Season
-
-- first seen: 2026-12-30 12:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's father has given Travis Kelce a notable Christmas gift, making headlines in the process. The gesture has caught the attention of fans and media alike.
-- sources:
-  - [unverified] ClutchPoints — https://clutchpoints.com/celebrity/taylor-swift-dad-scott-christmas-travis-kelce-best-gift
-
-## Taylor Swift's Dad Gifts Travis Kelce Special Present
-
-- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 10
-- summary: In the spirit of the holidays, Taylor Swift's father has presented Travis Kelce with a memorable gift that is being referred to as the 'best' gift. The gesture highlights the connection between Swift, Kelce, and her family.
-- sources:
-  - [unverified] Complex — https://www.complex.com/pop-culture/a/helen-storms/taylor-swift-kelce-kids-joke
-  - [established] Entertainment Weekly — https://ew.com/travis-kelce-taylor-swift-dad-christmas-present-12431020
-  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261230943702/travis-kelce-taylor-swift-first-christmas-married/
-  - [unverified] New York Post — https://nypost.com/2026/12/30/sports/the-christmas-gifts-travis-kelce-taylor-swift-got-to-celebrate-their-marriage/
-  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/30/travis-kelce-christmas-present-taylor-swift-dad/
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235106852/travis-kelce-favorite-christmas-present-taylor-swift/
-  - [unverified] The Comeback — https://thecomeback.com/nfl/the-top-five-taylor-swift-travis-kelce-storylines-of-2026.html
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/celebrities/2026/12/30/taylor-swift-travis-kelce-christmas-gifts-new-heights/93424348007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-awesome-gifts-151422049.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dad-won-christmas-120543405.html
-
-## Travis Kelce Discusses Gifts from Their First Christmas Together
-
-- first seen: 2026-12-30 12:41 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 4
-- summary: Travis Kelce reveals the thoughtful gifts he and Taylor Swift exchanged for their first Christmas as a married couple. This intimate glimpse highlights their relationship during the holiday season.
-- sources:
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74819044/taylor-swift-travis-kelce-first-christmas-married-gifts-2026/
-  - [established] People — https://people.com/travis-kelce-shares-touching-gifts-he-and-taylor-swift-received-for-their-first-christmas-married-12430200
-  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/travis-kelce-taylor-swift-christmas-gifts-marital-home/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-sweet-gifts-160653739.html
