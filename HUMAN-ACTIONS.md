@@ -2,7 +2,7 @@
 
 <!-- ha-format: 2 -->
 
-> **17 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **15 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
@@ -29,30 +29,6 @@
 1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
 
 **Worked if:** the next brief no longer lists #8041 under stalled.
-
-## #202 🟡 [DECIDE] #7899 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-26 -->
-<!-- marjorie-chase: 96h issue=7899 -->
-<!-- ha verify: issue-closed 7899 -->
-
-**Why:** Marjorie dispatched it on 2026-12-19 (Update Vault page i-knew-it-i-knew-you-oscar-buzz for the Dec. 15 Oscar shortlist). Nothing has moved since 2026-12-22. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7899 under stalled.
-
-## #201 🟡 [DECIDE] #7746 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-26 -->
-<!-- marjorie-chase: 96h issue=7746 -->
-<!-- ha verify: issue-closed 7746 -->
-
-**Why:** Marjorie dispatched it on 2026-12-14 (Tell search engines about new era and story pages the day they go live (IndexNow)). Nothing has moved since 2026-12-22. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7746 under stalled.
 
 ## #198 🔴 [BLOCKING] Sign Quen's own Chrome in to your personal Facebook (~4 min)
 <!-- ha filed=2026-12-21 -->
