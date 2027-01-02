@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 77
+Stories: 78
+
+## Taylor Swift and Travis Kelce Connected to Other Stars
+
+- first seen: 2027-01-02 14:06 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores how Taylor Swift and Travis Kelce serve as an unexpected connection between two other celebrities. Their relationship is highlighted as a central theme.
+- sources:
+  - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-travis-kelce-wedding-link-between-ice-spice-millie-bobby-brown-friendship
 
 ## Anne Hathaway expresses interest in collaborating with Taylor Swift
 
