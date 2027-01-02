@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 78
+Stories: 79
+
+## Anne Hathaway Expresses Interest in Collaborating with Taylor Swift
+
+- first seen: 2027-01-02 00:12 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Anne Hathaway has expressed her willingness to collaborate with Taylor Swift, stating she would be 'so down' for such a project. This interest highlights the potential for a partnership between the two talented artists.
+- sources:
+  - [established] Entertainment Weekly — https://ew.com/anne-hathaway-would-be-so-down-to-collaborate-with-taylor-swift-12438428
+
+## Taylor Swift Shares Insightful Quote About Personal Struggles
+
+- first seen: 2027-01-02 00:12 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's latest quote reflects on her experiences of isolation and personal challenges during her career. The statement provides a glimpse into her emotional journey and creative process.
+- sources:
+  - [unverified] Women.com — https://www.women.com/2358492/quote-of-the-day-taylor-swift-couldnt-forgive-myself/
 
 ## Taylor Swift Appears Publicly Amid Pregnancy Speculations
 
@@ -679,11 +695,3 @@ Stories: 78
 - summary: Brooks & Dunn reflect on their early interactions with Taylor Swift and share insights about their Willie Nelson Lifetime Achievement Honor along with their plans for New Year's Eve.
 - sources:
   - [unverified] Woman's World — https://www.womansworld.com/entertainment/celebrities/brooks-dunn-on-taylor-swift-their-cma-lifetime-honor-and-nye-plans
-
-## Taylor Swift Prefers Traditional Gossip Over Social Media
-
-- first seen: 2026-12-29 23:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent article, Taylor Swift expresses her preference for receiving gossip in traditional ways rather than through social media. This insight highlights her views on modern communication methods.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-gets-her-gossip-the-same-way-people-did-before-social-media-and-she-loves-it
