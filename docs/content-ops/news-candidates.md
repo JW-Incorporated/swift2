@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 79
+Stories: 80
+
+## Taylor Swift Surprises Fans with Unannounced Appearance
+
+- first seen: 2027-01-02 01:11 UTC | category: sighting | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen making a surprise appearance, sparking interest among fans amid ongoing pregnancy rumors. The sighting has drawn significant attention online and among her followers.
+- sources:
+  - [unverified] thecomeback.com — https://thecomeback.com/culture/taylor-swift-makes-appearance-ryan-seacrests-new-years-rockin-eve-show.html
+
+## Taylor Swift and Travis Kelce's Wedding Highlights of 2026
+
+- first seen: 2027-01-02 01:11 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Yahoo Lifestyle Canada discusses the biggest winners and losers of 2026, featuring Taylor Swift and Travis Kelce's wedding among the highlights. The article explores various significant events from the year.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/2026s-biggest-winners-losers-taylor-000700523.html
 
 ## Anne Hathaway Expresses Interest in Collaborating with Taylor Swift
 
@@ -687,11 +703,3 @@ Stories: 79
 - summary: Fans have shared their reactions as Jason Kelce's wife looks to spend time with Travis Kelce and Taylor Swift while discussing her husband's new hobby. The situation has drawn a variety of relatable responses from the public.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/lifestyle/family-relationships/articles/relatable-m-kylie-fans-react-022923977.html
-
-## Brooks & Dunn Discuss Early Encounters with Taylor Swift and NYE Plans
-
-- first seen: 2026-12-30 00:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Brooks & Dunn reflect on their early interactions with Taylor Swift and share insights about their Willie Nelson Lifetime Achievement Honor along with their plans for New Year's Eve.
-- sources:
-  - [unverified] Woman's World — https://www.womansworld.com/entertainment/celebrities/brooks-dunn-on-taylor-swift-their-cma-lifetime-honor-and-nye-plans
