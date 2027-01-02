@@ -51,6 +51,11 @@
  *                retention, rolling-summary fold)
  *                PLAN.md Stage 11 (feature spec); docs/decisions.md 2026-08-23
  *                item 6 (the 180-day retention figure)
+ *   - weekly email (added 2026-12-24, switched off; docs/specs/2026-12-24-audience.md):
+ *                apps/web/components/findable/NewsletterSignup.tsx (the form)
+ *                apps/web/app/api/newsletter/route.ts (IP rate limit, no storage)
+ *                apps/web/lib/longlive/newsletter.ts (the one call to Buttondown:
+ *                the address and the IP, nothing else)
  *   - Android app (verified 2026-08-30, ahead of the Google Play release):
  *                apps/mobile/app.json (name "LongLive", package
  *                ai.jwlabs.longlive, no `android.permissions` declared)

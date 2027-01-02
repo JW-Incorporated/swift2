@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-24 — The weekly email: built switched off, signs up through our own server, and the privacy policy says so now
+
+**Decision (made by the build agent, 2026-12-24; the email itself and Buttondown were the owner's call of 2026-12-20, below; reversible, see the end).** The sign-up and the weekly issue are built and switched off (`docs/specs/2026-12-24-audience.md`). Legal review required before go-live. Four calls a later change would have to live with:
+
+- **One switch, in the site's environment, and it needs the key too.** `newsletterOn()` is true only with `NEWSLETTER_ENABLED=true` and `BUTTONDOWN_API_KEY` in Vercel. Off, the page, the issue feed and the form's endpoint are 404 and nothing links to them. Switching on is the owner's go.
+- **The form posts to our own server, not to Buttondown.** The site's rule is `form-action 'self'`; Buttondown's own embed form would need that rule widened for one page. Instead `POST /api/newsletter` hands the address and the visitor's IP to Buttondown's API and stores nothing. The price: the address passes through our server, and the site needs its own copy of the API key.
+- **The issue is generated, never written.** `weeklyDigest` prints what the vault files under the week's dates, confirmed moments only, and never a headline that quotes anything. No person and no model reads an issue before it goes out, which is why it may only print what the reviewed vault already says.
+- **The privacy policy describes the sign-up while it is still off**, the way it describes Clownbot's memory, because the switch can be flipped without a release. Its effective date is not changed here; it changes at switch-on, to a date the owner names.
+
+**Why.** A list takes a year to grow and costs nothing to start; a spike in traffic leaves nothing behind without one. The owner takes only lanes that run without a person, so the email has to write itself.
+
+**Alternatives considered.** Buttondown's embed form with a wider `form-action` (no key on the site and no address through our server, but it loosens a security rule that has no exception today); a link out to Buttondown's hosted page (no code, but an extra step where most visitors stop); leaving the privacy text for the switch-on change (the policy's own rule is that a data path and its disclosure ship together); building the weekly sender now (it wires a secret into a workflow and emails real people: it waits for the owner's go, and is specified in the spec's §7).
+
+**Going back.** Unset `NEWSLETTER_ENABLED` and redeploy (the sitemap is written at build time); or revert the change. Nothing is stored on our side. The privacy text reverts with the code, and `newsletter.test.ts` fails if only one of the two goes.
+
+---
+
 ## 2026-12-23 — A daily game at /daily: Long Story Short
 
 **Decision (made by the build agent under the owner's instruction of 2026-12-23, "use more fable tokens please. allow fable to be creative. do cool stuff"; a product addition, so recorded before the code; reversible, see below).** The website gets a daily game at `/daily`. Five moments from the vault are shown out of order; the player puts them in order, earliest first, in four tries, and can share a grid of squares that gives nothing away. Spec: `docs/specs/2026-12-23-daily-game.md`.

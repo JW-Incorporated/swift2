@@ -21,6 +21,7 @@ import {
   navLink,
   textLink,
 } from './shared';
+import { NewsletterInvite } from './NewsletterSignup';
 import { YourDayPanel } from './YourDayPanel';
 
 // A server-rendered date page (`/on-this-day/<month>-<day>`,
@@ -181,6 +182,8 @@ export function OnThisDayPage({ model }: { model: DayPageModel }) {
               </ul>
             </section>
           )}
+
+          <NewsletterInvite className="mt-12" />
         </article>
       </main>
 
