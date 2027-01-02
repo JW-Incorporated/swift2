@@ -12,6 +12,7 @@ import {
   storyPageMeta,
   storyPageModel,
 } from '@/lib/longlive/story';
+import { storyShopEnabled, storyShopSlots } from '@/lib/longlive/story-shop';
 
 // One real, server-rendered page per curated moment (#6306; spec:
 // docs/specs/2026-12-12-findable-pages.md). Rendered per request from baked
@@ -74,11 +75,17 @@ export default async function Page({ params }: Params) {
   if (!found) notFound();
   if (found.kind === 'moved') permanentRedirect(found.to);
   const model = storyPageModel(found.item);
+  // Off by default. The catalogue is only loaded when the switch is on, so an off page costs nothing.
+  const shop = storyShopEnabled()
+    ? storyShopSlots(found.item, {
+        official: (await import('@/lib/longlive/merch')).MERCH_CATALOGUE.officialStore,
+      })
+    : [];
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <>
       <JsonLd data={storyPageJsonLd(model, storyPageMeta(found.item))} nonce={nonce} />
-      <StoryPage model={model} />
+      <StoryPage model={model} shop={shop} />
     </>
   );
 }

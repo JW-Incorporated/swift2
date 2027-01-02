@@ -179,7 +179,7 @@ Pages must be worth indexing on their own: real text, dates, sources, and links 
 - Media: the moment's own photos with credit lines where known, each with alt text; the official video as the existing click-to-play facade, with a plain link to the video inside `<noscript>`, since the facade needs a script. A moment whose only image is the era-art stand-in shows no photo block.
 - "More from this story": the moments it covers (§4.4).
 - Related stories (resolved `relatedIds`, thread membership), the previous and next story in the era by date, and the era page.
-- A button to open the same moment in the experience: `/?item=<slug>`. Not shown, and still in the reader: the embedded social post, shop links and clue cards. Each loads a third party or needs the reader around it. A story built on an Instagram post links to the post instead.
+- A button to open the same moment in the experience: `/?item=<slug>`. Not shown, and still in the reader: the embedded social post, shop links and clue cards. Each loads a third party or needs the reader around it. A story built on an Instagram post links to the post instead. Since 2026-12-24 a story page can carry shop links of its own, as plain links that load nothing and need no reader: built and switched off (`STORY_SHOP_ENABLED`, `docs/specs/2026-12-24-affiliate.md`).
 
 ## 6. Search and sharing plumbing
 
