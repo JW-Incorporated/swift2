@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 80
+Stories: 81
+
+## Taylor Swift Included on Anne Hathaway's Director Wishlist
+
+- first seen: 2027-01-02 08:46 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Anne Hathaway has named Taylor Swift among her dream list of directors in a recent interview. This highlights Swift's growing reputation in the film industry.
+- sources:
+  - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/taylor-swift-anne-hathaways-dream-080000219.html
 
 ## Anne Hathaway Shows Support for Taylor Swift
 
