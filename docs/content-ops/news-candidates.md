@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 81
+Stories: 80
 
 ## Anne Hathaway Shows Support for Taylor Swift
 
@@ -702,11 +702,3 @@ Stories: 81
 - summary: A recent report discusses an unexpected angle regarding Taylor Swift's absence from a Chiefs game, capturing fans' attention. The details in the report suggest there is more to the story than initially perceived.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-chiefs-game-absence-085018642.html
-
-## Paapa Essiedu Discusses Taylor Swift's Connection to HBO's 'Harry Potter'
-
-- first seen: 2026-12-30 07:43 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Paapa Essiedu has revealed an unexpected connection between Taylor Swift and HBO's 'Harry Potter'. The details of this connection were shared in a recent article by Parade Magazine.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-holds-a-surprising-guinness-world-record-and-its-not-exactly-a-compliment
